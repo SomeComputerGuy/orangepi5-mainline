@@ -1,18 +1,26 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ricardo Pardini <ricardo@pardini.net>
-Date: Sat, 24 Oct 2026 00:31:54 +0200
-Subject: [PATCH] ata: ahci: READ CAPACITY must return the last LBA, not the
- sector count
+Date: Fri, 27 Nov 2026 14:13:00 +0100
+Subject: [PATCH 3/6] ata: ahci: return the last LBA from emulated READ
+ CAPACITY
 
-- SCSI READ CAPACITY (10/16) returns the address of the last block
-- scsi_read_capacity() adds 1 since 5f7c06bdc3c ("scsi: fix disk capacity too small by one sector")
-- AHCI emulation returned ata_id_n_sectors(), so AHCI disks are now one sector too big
-- Reading that sector times out in AHCI (10 s); ums aborts when the host reads the backup GPT
+SCSI READ CAPACITY returns the address of the last block, and since
+commit 5f7c06bdc3c6 ("scsi: fix disk capacity too small by one sector")
+scsi_read_capacity() adds one to get the block count. The AHCI emulation
+returns the sector count instead, so AHCI disks are now reported one
+sector too large.
 
-Fixes: 5f7c06bdc3c ("scsi: fix disk capacity too small by one sector")
-Assisted-by: Claude Opus 5.5
+Reading that non-existent sector ends in a 10 s AHCI timeout. With
+"ums 0 scsi 0" this happens as soon as the host looks for the backup
+GPT, and UMS exits.
+
+Return n_sectors - 1 from both handlers, keeping the READ CAPACITY (10)
+clamp.
+
+Fixes: 5f7c06bdc3c6 ("scsi: fix disk capacity too small by one sector")
+Cc: Julius Lehmann <lehmanju@devpi.de>
 Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
-Link: https://github.com/armbian/build/blob/fb22cb0f1940bfeaabdfefd5a05a3ccb70087734/patch/u-boot/v2026.10/general-ata-ahci-read-capacity-must-return-the-last-lba.patch
+Reviewed-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
  drivers/ata/ahci.c | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
@@ -43,3 +51,6 @@ index 38e953ee79c..c806ee55d70 100644
  	cap = cpu_to_be64(cap);
  	memcpy(pccb->pdata, &cap, sizeof(cap));
  
+-- 
+2.55.0
+

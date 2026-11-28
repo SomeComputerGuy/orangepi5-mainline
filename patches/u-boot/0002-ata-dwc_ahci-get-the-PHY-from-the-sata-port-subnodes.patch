@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ricardo Pardini <ricardo@pardini.net>
+Date: Fri, 27 Nov 2026 14:12:59 +0100
+Subject: [PATCH 2/6] ata: dwc_ahci: get the PHY from the sata-port subnodes if
+ any
+
+If the controller node has sata-port subnodes, take the PHY of the
+first enabled one instead, like Linux's libahci_platform does.
+
+This fixes probing on RK3588 and on RK356x sata1/sata2, whose DTs
+have the PHY in sata-port@0.
+
+Link: https://patch.msgid.link/20260201191804.41421-2-heiko@sntech.de
+Cc: Jonas Karlman <jonas@kwiboo.se>
+Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+Reviewed-by: Quentin Schulz <quentin.schulz@cherry.de>
+---
+ drivers/ata/dwc_ahci.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/ata/dwc_ahci.c b/drivers/ata/dwc_ahci.c
+index 138a025cb02..97315441950 100644
+--- a/drivers/ata/dwc_ahci.c
++++ b/drivers/ata/dwc_ahci.c
+@@ -55,8 +55,20 @@ static int dwc_ahci_probe(struct udevice *dev)
+ 	struct dwc_ahci_priv *priv = dev_get_priv(dev);
+ 	int ret;
+ 	struct phy phy;
+-
+-	ret = generic_phy_get_by_index(dev, 0, &phy);
++	ofnode node;
++
++	/* Like Linux: first enabled sata-port subnode, else the controller */
++	if (dev_get_child_count(dev)) {
++		ret = -ENODEV;
++		dev_for_each_subnode(node, dev) {
++			if (!ofnode_is_enabled(node))
++				continue;
++			ret = generic_phy_get_by_index_nodev(node, 0, &phy);
++			break;
++		}
++	} else {
++		ret = generic_phy_get_by_index(dev, 0, &phy);
++	}
+ 	if (ret) {
+ 		pr_err("can't get the phy from DT\n");
+ 		return ret;
+-- 
+2.55.0
+

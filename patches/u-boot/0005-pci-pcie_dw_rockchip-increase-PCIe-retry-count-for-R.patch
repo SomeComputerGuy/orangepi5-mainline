@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Robert Pahle <robert.pahle@gmail.com>
 Date: Wed, 6 May 2026 00:00:00 +0000
-Subject: pci: pcie_dw_rockchip: increase PCIe retry count for Rock 5B cold
- boot
+Subject: [PATCH 5/6] pci: pcie_dw_rockchip: increase PCIe retry count for Rock
+ 5B cold boot
 
 On RK3588 (Rock 5B), NVMe drives fail to enumerate after a cold boot
 (complete power loss) because the PCIe link does not train within the
@@ -22,7 +22,7 @@ Link: https://github.com/armbian/build/blob/fb22cb0f1940bfeaabdfefd5a05a3ccb7008
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pci/pcie_dw_rockchip.c b/drivers/pci/pcie_dw_rockchip.c
-index 111111111111..222222222222 100644
+index 61117fa95e6..1d420926bad 100644
 --- a/drivers/pci/pcie_dw_rockchip.c
 +++ b/drivers/pci/pcie_dw_rockchip.c
 @@ -269,14 +269,14 @@ static int rk_pcie_link_up(struct rk_pcie *priv)
@@ -43,5 +43,5 @@ index 111111111111..222222222222 100644
  			dev_seq(priv->dw.dev));
  		return -EIO;
 -- 
-Armbian
+2.55.0
 

@@ -1,0 +1,137 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 28 Nov 2026 18:17:11 +0000
+Subject: [PATCH] rockchip: rk3588: Enable the PHP SMMU for the OS
+
+The StreamIDs of the RK3588 PHP SMMU masters (GMAC0/1, SATA0-2,
+USB3OTG_2) come from PHP GRF registers that reset to 0, so the OS can
+not use this SMMU. OS drivers must not set StreamIDs up (Arm BSA
+R_ITS_DEV_9).
+
+Assign StreamIDs 1-6, add the matching iommus to the OS device tree and
+enable the SMMU there, so the IDs and their description come from one
+place. Offsets: RK3588 TRM Part 1, PHP_GRF. A device tree without the
+SMMU clock is left unchanged: the OS would gate the clock as unused.
+BL31 (TF-A v2.15, rkbin v1.56) keeps the IDs across system suspend.
+
+Suggested-by: Robin Murphy <robin.murphy@arm.com>
+Link: https://lore.kernel.org/r/03b2548c-e451-408e-b5df-a5dec8c290f8@arm.com
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ arch/arm/mach-rockchip/rk3588/Kconfig  | 14 ++++++
+ arch/arm/mach-rockchip/rk3588/rk3588.c | 60 ++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+
+diff --git a/arch/arm/mach-rockchip/rk3588/Kconfig b/arch/arm/mach-rockchip/rk3588/Kconfig
+index 841ae490e85..072c09a9294 100644
+--- a/arch/arm/mach-rockchip/rk3588/Kconfig
++++ b/arch/arm/mach-rockchip/rk3588/Kconfig
+@@ -415,6 +415,20 @@ config TARGET_TOYBRICK_RK3588
+ 	  2x Ethernet Port
+ 
+ 
++config ROCKCHIP_RK3588_PHP_SMMU
++	bool "Enable the PHP SMMU for the OS"
++	select OF_SYSTEM_SETUP
++	imply ROCKCHIP_OTP
++	imply MISC
++	help
++	  Program the StreamIDs of the PHP SMMU masters (GMAC, SATA,
++	  USB3OTG_2), add matching iommus properties to the OS device tree
++	  and enable the SMMU there. A device tree without the SMMU clock
++	  is left unchanged.
++	  Deep suspend powers the SMMU off. A Linux kernel without SMMUv3
++	  system sleep support then resumes with the SMMU in bypass and
++	  corrupts memory. Say N unless the OS has it.
++
+ config ROCKCHIP_BOOT_MODE_REG
+ 	default 0xfd588080
+ 
+diff --git a/arch/arm/mach-rockchip/rk3588/rk3588.c b/arch/arm/mach-rockchip/rk3588/rk3588.c
+index f69792670d0..4584cabfb09 100644
+--- a/arch/arm/mach-rockchip/rk3588/rk3588.c
++++ b/arch/arm/mach-rockchip/rk3588/rk3588.c
+@@ -20,6 +20,9 @@
+ #define USB3OTG0_CON1			0x001c
+ #define USB3OTG1_CON1			0x0034
+ 
++#define PHP_GRF_BASE			0xfd5b0000
++#define PHP_SMMU_PATH			"/iommu@fcb00000"
++
+ #define FIREWALL_DDR_BASE		0xfe030000
+ #define FW_DDR_MST5_REG			0x54
+ #define FW_DDR_MST13_REG		0x74
+@@ -337,6 +340,57 @@ static int fdt_path_set_name(void *fdt, const char *path, const char *name)
+ 	return fdt_set_name(fdt, nodeoffset, name);
+ }
+ 
++static const struct {
++	const char *path;
++	u16 sid_aw, sid_ar;
++} php_smmu_masters[] = {
++	{ "/ethernet@fe1b0000", 0x74, 0x9c },
++	{ "/ethernet@fe1c0000", 0x7c, 0xa4 },
++	{ "/sata@fe210000", 0x84, 0xac },
++	{ "/sata@fe220000", 0x8c, 0xb4 },
++	{ "/sata@fe230000", 0x94, 0xbc },
++	{ "/usb@fcd00000", 0xcc, 0xc4 },
++};
++
++/*
++ * The PHP SMMU masters all reset to StreamID 0. Give them StreamIDs 1-6
++ * and describe them in the OS device tree.
++ */
++static int rk3588_php_smmu_fixup(void *blob)
++{
++	void __iomem *grf = (void __iomem *)PHP_GRF_BASE;
++	u32 phandle, sid;
++	fdt32_t prop[2];
++	int i, node, ret;
++
++	/* Without its clock in the DT, the OS gates the SMMU clock as unused */
++	node = fdt_path_offset(blob, PHP_SMMU_PATH);
++	if (node < 0 || !fdt_getprop(blob, node, "clocks", NULL))
++		return 0;
++
++	phandle = fdt_create_phandle(blob, node);
++	if (!phandle)
++		return 0;
++
++	for (i = 0; i < ARRAY_SIZE(php_smmu_masters); i++) {
++		sid = i + 1;
++		writel(sid, grf + php_smmu_masters[i].sid_aw);
++		writel(sid, grf + php_smmu_masters[i].sid_ar);
++
++		node = fdt_path_offset(blob, php_smmu_masters[i].path);
++		if (node < 0)
++			continue;
++
++		prop[0] = cpu_to_fdt32(phandle);
++		prop[1] = cpu_to_fdt32(sid);
++		ret = fdt_setprop(blob, node, "iommus", prop, sizeof(prop));
++		if (ret)
++			return ret;
++	}
++
++	return fdt_status_okay_by_pathf(blob, PHP_SMMU_PATH);
++}
++
+ /*
+  * RK3582 is a variant of the RK3588S with some IP blocks disabled. What blocks
+  * are disabled/non-working is indicated by ip-state in OTP. ft_system_setup()
+@@ -362,6 +416,12 @@ int ft_system_setup(void *blob, struct bd_info *bd)
+ 	if (!IS_ENABLED(CONFIG_OF_SYSTEM_SETUP))
+ 		return 0;
+ 
++	if (IS_ENABLED(CONFIG_ROCKCHIP_RK3588_PHP_SMMU)) {
++		ret = rk3588_php_smmu_fixup(blob);
++		if (ret)
++			return ret;
++	}
++
+ 	if (!IS_ENABLED(CONFIG_ROCKCHIP_OTP) || !CONFIG_IS_ENABLED(MISC))
+ 		return -ENOSYS;
+ 
+-- 
+2.55.0
+

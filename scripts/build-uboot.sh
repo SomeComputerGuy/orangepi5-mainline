@@ -100,6 +100,16 @@ scripts/config --enable GPIO_HOG
 # adapters, e.g. the original CP2102, can't do). The DDR init blob still
 # prints its first few lines at 1500000.
 scripts/config --set-val BAUDRATE 115200
+# PHP SMMU (patches/u-boot/0004): U-Boot assigns the StreamIDs and enables
+# the SMMU in the Linux DT. Default on once the stock kernel has SMMUv3
+# system sleep support (Pranjal Shrivastava's series): deep suspend loses
+# the SMMU state.
+PHP_SMMU=${PHP_SMMU:-off}
+case "$PHP_SMMU" in
+  on) scripts/config --enable ROCKCHIP_RK3588_PHP_SMMU ;;
+  off) ;;
+  *) echo "PHP_SMMU must be on or off"; exit 1 ;;
+esac
 if [ "$M2_MODE" = auto ]; then
   scripts/config --enable USE_PREBOOT --set-str PREBOOT "$M2_DETECT"
 fi
@@ -108,5 +118,5 @@ make -j"$J" BL31="$BL31" ROCKCHIP_TPL="$DDR_BLOB"
 
 mkdir -p "$OUT"
 cp u-boot-rockchip.bin u-boot-rockchip-spi.bin "$OUT/"
-printf 'M.2 mode: %s\nBL31: %s\n' "$M2_MODE" "$BL31_SRC" > "$OUT/u-boot-m2-mode.txt"
+printf 'M.2 mode: %s\nBL31: %s\nPHP SMMU: %s\n' "$M2_MODE" "$BL31_SRC" "$PHP_SMMU" > "$OUT/u-boot-m2-mode.txt"
 ls -l "$OUT"/u-boot-rockchip*.bin
