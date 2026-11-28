@@ -84,8 +84,9 @@ Other
 - **10-bit video (NV15, P010) through the RGA3 scaler/converter.**
 - **NPU frequency scaling**, 200 MHz to 1 GHz, with thermal throttling. Mainline keeps the
   NPU at 200 MHz; the series is posted.
-- **M.2 SATA SSD as the boot disk**: a devicetree variant plus U-Boot fixes. Not in
-  mainline; Armbian has an equivalent.
+- **M.2 SATA SSD as the boot disk**: a devicetree variant plus U-Boot fixes (Ricardo
+  Pardini's posted SATA series; passes on the board). Not in mainline; Armbian has an
+  equivalent.
 
 ## Work in progress
 
@@ -122,16 +123,19 @@ Not finished. Listed so you know what is coming; no dates.
   output needs Dolby's licence and is not planned.
 - Parity with the vendor's MPP stack: still missing are compressed (AFBC) decoder output,
   VP8 encode and multiview HEVC. Planned.
-- Second IOMMU (MMU600_PHP) for SATA, USB 3 and Ethernet: now in the kernel patches. SATA,
-  USB 3, Ethernet and deep suspend pass on the board; data transfer over the USB-C port is
-  not tested yet. Posted upstream.
+- Second IOMMU (MMU600_PHP) for SATA, USB 3 and Ethernet: reworked after review so U-Boot
+  sets the stream IDs and turns the IOMMU on. SATA, Ethernet, USB 3 and suspend pass on the
+  board with the reworked U-Boot; data transfer over the USB-C port is not tested yet. Off in
+  the image (`PHP_SMMU=off` in `scripts/build-uboot.sh`) until the stock kernel has the IOMMU
+  suspend fixes.
 - Crypto engine: driver ported; self-tests and the hardware random number generator pass
   on the board. A test under concurrent load is pending.
 - OP-TEE with a firmware TPM and secure storage: on the board, OP-TEE's test suite (no
   failures), TPM sealing, PCRs, a TPM-unlocked LUKS volume, and TPM state over 3 of 3 reboots
   pass. Upgrading the Debian OP-TEE client package while the TPM is in use no longer hangs
   the TPM (kernel and packaging fix, passed on the board). The hardware unique key is derived
-  from the board's factory key through the key ladder. Test firmware only, booted from SD; no
+  from the board's factory key through the key ladder, now at boot (passes on 4 of 4 boots).
+  Test firmware only, booted from SD; no
   fuses or keys are burned. The OP-TEE change that makes the fused key optional is posted.
 - UEFI Secure Boot the way a PC does it: U-Boot as UEFI firmware with Microsoft's
   certificate checks Ubuntu's signed shim, GRUB and kernel; your own keys are enrolled with
