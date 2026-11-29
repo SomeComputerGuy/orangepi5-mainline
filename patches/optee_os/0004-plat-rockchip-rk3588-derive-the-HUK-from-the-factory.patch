@@ -1,0 +1,619 @@
+From 8bfce17daca7e08ee9e3a74200db07637c9816e7 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 19:37:04 +0000
+Subject: [PATCH 4/7] plat-rockchip: rk3588: derive the HUK from the factory
+ OTP key
+
+The RK3588 secure OTP holds a 256-bit key that only the key ladder can
+read. Rockchip's BL32 uses it as the root of its hardware unique key:
+the key ladder moves it into the key table of the secure crypto engine
+and the engine computes HMAC-SHA256 over 16 bytes of secure OTP data;
+the first 128 bits are the HUK. The key never reaches software and
+nothing is written to the OTP.
+
+Add CFG_RK3588_HUK_KEYLADDER to derive the HUK the same way. If the
+factory key slot is blank, detected by comparing the result with the
+HMAC under an all-zero key, the existing OTP HUK slot handling is used.
+Any other failure is an error rather than a fallback to another key.
+
+CFG_RK3588_HUK_KEYLADDER_DIAG adds a bring-up log: which secure OTP
+areas are programmed (counts only, never values), an engine self-test
+and a short fingerprint of the HUK to compare boots.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/arch/arm/plat-rockchip/conf.mk           |  12 +
+ core/arch/arm/plat-rockchip/platform_config.h |  16 +
+ core/arch/arm/plat-rockchip/platform_rk3588.c |  15 +
+ .../arm/plat-rockchip/rk3588_huk_keylad.c     | 459 ++++++++++++++++++
+ .../arm/plat-rockchip/rk3588_huk_keylad.h     |  19 +
+ core/arch/arm/plat-rockchip/sub.mk            |   1 +
+ 6 files changed, 522 insertions(+)
+ create mode 100644 core/arch/arm/plat-rockchip/rk3588_huk_keylad.c
+ create mode 100644 core/arch/arm/plat-rockchip/rk3588_huk_keylad.h
+
+diff --git a/core/arch/arm/plat-rockchip/conf.mk b/core/arch/arm/plat-rockchip/conf.mk
+index 445e54879..8f3826ea0 100644
+--- a/core/arch/arm/plat-rockchip/conf.mk
++++ b/core/arch/arm/plat-rockchip/conf.mk
+@@ -216,6 +216,18 @@ ifeq ($(CFG_RK3588_HUK_PROGRAM_OTP)-$(CFG_RK3588_HUK_INSECURE_TEST_KEY),y-y)
+ $(error CFG_RK3588_HUK_INSECURE_TEST_KEY needs CFG_RK3588_HUK_PROGRAM_OTP=n)
+ endif
+ 
++# Derive the HUK from the factory key in the secure OTP through the key
++# ladder (KEYLAD) and the secure crypto engine (CRYPTO_S), the way the
++# vendor's BL32 does. Nothing is written to the OTP. If the factory key slot
++# is blank, the HUK falls back to the OTP HUK slot handling above.
++CFG_RK3588_HUK_KEYLADDER ?= n
++# Bring-up only: log which secure OTP areas are programmed (counts, never
++# values) and self-test the engine.
++CFG_RK3588_HUK_KEYLADDER_DIAG ?= n
++ifeq ($(CFG_RK3588_HUK_KEYLADDER),y)
++$(call force,CFG_ROCKCHIP_KEYLAD,y)
++endif
++
+ CFG_TZDRAM_START ?= 0x30000000
+ CFG_TZDRAM_SIZE ?= 0x02000000
+ CFG_SHMEM_START ?= 0x32000000
+diff --git a/core/arch/arm/plat-rockchip/platform_config.h b/core/arch/arm/plat-rockchip/platform_config.h
+index bd9142567..24b1b7db5 100644
+--- a/core/arch/arm/plat-rockchip/platform_config.h
++++ b/core/arch/arm/plat-rockchip/platform_config.h
+@@ -187,6 +187,22 @@
+ #define ROCKCHIP_OTP_RSA_HASH_INDEX		0x270
+ #define ROCKCHIP_OTP_RSA_HASH_SIZE		0x8
+ 
++#define SCRU_BASE		0xfd7d0000
++#define SCRU_SIZE		SIZE_K(4)
++
++#define KEYLAD_S_BASE		0xfe380000
++#define KEYLAD_S_SIZE		SIZE_K(64)
++
++#define CRYPTO_S_BASE		0xfe390000
++#define CRYPTO_S_SIZE		SIZE_K(32)
++/* CRYPTO_S as seen from the key ladder's write-only bus (key table port) */
++#define CRYPTO_S_KL_BASE	0xfe420000
++
++/* Key ladder HUK: factory key and per-chip data in the secure OTP */
++#define ROCKCHIP_OTP_KL_HUK_KEY_INDEX		0x18
++#define ROCKCHIP_OTP_KL_HUK_DATA_INDEX		0x0d
++#define ROCKCHIP_OTP_KL_HUK_DATA_SIZE		0x4
++
+ #elif defined(PLATFORM_FLAVOR_rk3576)
+ 
+ #define GIC_BASE		0x2a700000
+diff --git a/core/arch/arm/plat-rockchip/platform_rk3588.c b/core/arch/arm/plat-rockchip/platform_rk3588.c
+index 82fbcb29b..b08363fff 100644
+--- a/core/arch/arm/plat-rockchip/platform_rk3588.c
++++ b/core/arch/arm/plat-rockchip/platform_rk3588.c
+@@ -22,6 +22,8 @@
+ #include <tee/tee_cryp_utl.h>
+ #include <utee_defines.h>
+ 
++#include "rk3588_huk_keylad.h"
++
+ #define FIREWALL_DDR_RGN(i)		((i) * 0x4)
+ #define FIREWALL_DDR_CON		0xf0
+ #define FIREWALL_DSU_RGN(i)		((i) * 0x4)
+@@ -277,6 +279,19 @@ TEE_Result tee_otp_get_hw_unique_key(struct tee_hw_unique_key *hwkey)
+ 		goto out;
+ 	}
+ 
++	if (IS_ENABLED(CFG_RK3588_HUK_KEYLADDER)) {
++		res = rk3588_keylad_derive_huk(huk->data);
++		if (res == TEE_SUCCESS) {
++			IMSG("HUK: derived from the factory key through the key ladder");
++			goto out;
++		}
++		if (res != TEE_ERROR_NO_DATA) {
++			/* No fallback: another key would hide the failure */
++			EMSG("HUK: key ladder derivation failed: %#"PRIx32, res);
++			goto out;
++		}
++	}
++
+ 	/* Try to read and cache the HUK persisted in the OTP */
+ 	res = read_huk(huk);
+ 	if (res == TEE_SUCCESS) {
+diff --git a/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c b/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c
+new file mode 100644
+index 000000000..8b42fe5be
+--- /dev/null
++++ b/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c
+@@ -0,0 +1,459 @@
++// SPDX-License-Identifier: BSD-2-Clause
++/*
++ * RK3588 hardware unique key from the factory key in the secure OTP.
++ *
++ * The secure OTP holds a 256-bit key that the key ladder (KEYLAD) can move
++ * into the key table of the secure crypto engine (CRYPTO_S) without software
++ * ever seeing it. The HUK is the first 128 bits of
++ *
++ *	HMAC-SHA256(key = factory OTP key, message = 16 bytes of secure OTP)
++ *
++ * computed by CRYPTO_S with its key table as the key. This gives the same
++ * key as Rockchip's own BL32 on the same chip.
++ *
++ * Copyright (C) 2026 Arun Iyengar <aiyengar1990@gmail.com>
++ */
++
++#include <crypto/crypto.h>
++#include <drivers/rockchip_keylad.h>
++#include <drivers/rockchip_otp.h>
++#include <io.h>
++#include <kernel/cache_helpers.h>
++#include <kernel/panic.h>
++#include <kernel/tee_common_otp.h>
++#include <mm/core_memprot.h>
++#include <platform_config.h>
++#include <string.h>
++#include <string_ext.h>
++#include <trace.h>
++#include <util.h>
++#include <utee_defines.h>
++
++#include "rk3588_huk_keylad.h"
++
++/* SECURECRU clock gates (bit set = clock off) */
++#define SCRU_GATE_CON(n)		(0x0800 + (n) * 4)
++#define SCRU_GATE_CON01_MASK		(BIT32(4) | BIT32(6) | BIT32(7) | \
++					 BIT32(8) | BIT32(9) | BIT32(11) | \
++					 BIT32(12) | BIT32(13) | BIT32(14))
++#define SCRU_GATE_CON02_MASK		(BIT32(13) | BIT32(14))
++
++/* CRYPTO registers */
++#define CRYPTO_RST_CTL			0x0004
++#define CRYPTO_DMA_INT_EN		0x0008
++#define CRYPTO_DMA_INT_ST		0x000c
++#define CRYPTO_DMA_CTL			0x0010
++#define CRYPTO_DMA_LLI_ADDR		0x0014
++#define CRYPTO_FIFO_CTL			0x0040
++#define CRYPTO_BC_CTL			0x0044
++#define CRYPTO_HASH_CTL			0x0048
++#define CRYPTO_CIPHER_ST		0x004c
++#define CRYPTO_CH0_KEY0			0x0180
++#define CRYPTO_HASH_DOUT0		0x03a0
++#define CRYPTO_HASH_VALID		0x03e4
++#define CRYPTO_KEY_SEL			0x0610
++#define CRYPTO_HMAC_VERSION		0x0690
++#define CRYPTO_CRYPTO_VERSION		0x06f0
++
++#define WMASK_ALL			0xffff0000
++#define RST_CTL_CC_PKA			(BIT32(0) | BIT32(2))
++#define DMA_CTL_START			BIT32(0)
++#define DMA_INT_LOCKSTEP		BIT32(7)
++#define DMA_INT_SRC_ITEM_DONE		BIT32(2)
++#define FIFO_CTL_BYTESWAP		(BIT32(0) | BIT32(1))
++#define HASH_CTL_SHA256			SHIFT_U32(2, 4)
++#define HASH_CTL_HMAC			BIT32(3)
++#define HASH_CTL_HW_PAD			BIT32(2)
++#define HASH_CTL_ENABLE			BIT32(0)
++#define CIPHER_ST_OTP_KEY_VALID		BIT32(2)
++#define HMAC_VERSION_SHA256		BIT32(1)
++#define KEY_SEL_KEY_TABLE		0x5a5a5a5a
++#define HASH_VALID			BIT32(0)
++
++/* The HMAC key registers: one SHA-256 block */
++#define HMAC_KEY_WORDS			16
++
++/* LLI descriptor (TRM "LLI Item Description") */
++#define LLI_USER_CIPHER_START		BIT32(0)
++#define LLI_USER_STRING_START		BIT32(1)
++#define LLI_USER_STRING_LAST		BIT32(2)
++#define LLI_DMA_CTRL_LAST		BIT32(0)
++#define LLI_DMA_CTRL_SRC_DONE_INT	BIT32(10)
++
++#define CRYPTO_POLL_TIMEOUT_US		50000
++
++struct crypto_lli {
++	uint32_t src_addr;
++	uint32_t src_len;
++	uint32_t dst_addr;
++	uint32_t dst_len;
++	uint32_t user_define;
++	uint32_t iv_offset;
++	uint32_t dma_ctrl;
++	uint32_t next_addr;
++};
++
++/* DMA buffers: cache line aligned, 32-bit addressable (TEE RAM) */
++static struct {
++	struct crypto_lli lli;
++	uint8_t msg[64];
++} dma_buf __aligned(64);
++
++register_phys_mem_pgdir(MEM_AREA_IO_SEC, CRYPTO_S_BASE, CRYPTO_S_SIZE);
++register_phys_mem_pgdir(MEM_AREA_IO_SEC, SCRU_BASE, SCRU_SIZE);
++
++static vaddr_t crypto_base(void)
++{
++	vaddr_t base = (vaddr_t)phys_to_virt(CRYPTO_S_BASE, MEM_AREA_IO_SEC,
++					     CRYPTO_S_SIZE);
++
++	if (!base)
++		panic("CRYPTO_S base not mapped");
++
++	return base;
++}
++
++/*
++ * The secure crypto, key ladder and OTP clocks run from reset and the boot
++ * firmware leaves them running; make sure nothing gated them.
++ */
++static void ungate_clocks(void)
++{
++	vaddr_t scru = (vaddr_t)phys_to_virt(SCRU_BASE, MEM_AREA_IO_SEC,
++					     SCRU_SIZE);
++	uint32_t g1 = 0;
++	uint32_t g2 = 0;
++
++	if (!scru)
++		panic("SCRU base not mapped");
++
++	g1 = io_read32(scru + SCRU_GATE_CON(1)) & SCRU_GATE_CON01_MASK;
++	g2 = io_read32(scru + SCRU_GATE_CON(2)) & SCRU_GATE_CON02_MASK;
++	if (!g1 && !g2)
++		return;
++
++	IMSG("HUK: ungating secure crypto clocks (gate1 %#"PRIx32" gate2 %#"PRIx32")",
++	     g1, g2);
++	if (g1)
++		io_write32(scru + SCRU_GATE_CON(1), SHIFT_U32(g1, 16));
++	if (g2)
++		io_write32(scru + SCRU_GATE_CON(2), SHIFT_U32(g2, 16));
++}
++
++static TEE_Result crypto_reset(vaddr_t base)
++{
++	uint32_t val = 0;
++	unsigned int i = 0;
++
++	io_write32(base + CRYPTO_RST_CTL, RST_CTL_CC_PKA | WMASK_ALL);
++	if (IO_READ32_POLL_TIMEOUT(base + CRYPTO_RST_CTL, val, !val, 1,
++				   CRYPTO_POLL_TIMEOUT_US))
++		return TEE_ERROR_BUSY;
++
++	io_write32(base + CRYPTO_KEY_SEL, 0);
++	for (i = 0; i < HMAC_KEY_WORDS; i++)
++		io_write32(base + CRYPTO_CH0_KEY0 + i * 4, 0);
++	io_write32(base + CRYPTO_DMA_INT_EN, 0);
++	io_write32(base + CRYPTO_BC_CTL, WMASK_ALL);
++	io_write32(base + CRYPTO_HASH_CTL, WMASK_ALL);
++
++	return TEE_SUCCESS;
++}
++
++/*
++ * HMAC-SHA256 of @msg on CRYPTO_S. @key (at most 64 bytes) goes into the key
++ * registers; with @key == NULL the key comes from the key table instead.
++ */
++static TEE_Result scrypto_hmac_sha256(const uint8_t *key, size_t key_len,
++				      const uint8_t *msg, size_t msg_len,
++				      uint8_t out[TEE_SHA256_HASH_SIZE])
++{
++	vaddr_t base = crypto_base();
++	TEE_Result res = TEE_SUCCESS;
++	uint8_t kbuf[HMAC_KEY_WORDS * 4] = { };
++	uint32_t val = 0;
++	unsigned int i = 0;
++
++	if (msg_len > sizeof(dma_buf.msg) || key_len > sizeof(kbuf))
++		return TEE_ERROR_BAD_PARAMETERS;
++	if (!(io_read32(base + CRYPTO_HMAC_VERSION) & HMAC_VERSION_SHA256))
++		return TEE_ERROR_NOT_SUPPORTED;
++
++	/*
++	 * Each operation ends with a reset. Do not reset before a key table
++	 * operation: the key ladder has just loaded the table.
++	 */
++	if (key) {
++		res = crypto_reset(base);
++		if (res)
++			return res;
++		memcpy(kbuf, key, key_len);
++		for (i = 0; i < HMAC_KEY_WORDS; i++)
++			io_write32(base + CRYPTO_CH0_KEY0 + i * 4,
++				   get_be32(kbuf + i * 4));
++		memzero_explicit(kbuf, sizeof(kbuf));
++	}
++
++	memset(&dma_buf, 0, sizeof(dma_buf));
++	memcpy(dma_buf.msg, msg, msg_len);
++	dma_buf.lli.src_addr = virt_to_phys(dma_buf.msg);
++	dma_buf.lli.src_len = msg_len;
++	dma_buf.lli.user_define = LLI_USER_CIPHER_START |
++				  LLI_USER_STRING_START |
++				  LLI_USER_STRING_LAST;
++	dma_buf.lli.dma_ctrl = LLI_DMA_CTRL_LAST | LLI_DMA_CTRL_SRC_DONE_INT;
++	dcache_clean_range(&dma_buf, sizeof(dma_buf));
++
++	io_write32(base + CRYPTO_FIFO_CTL, FIFO_CTL_BYTESWAP | WMASK_ALL);
++	io_write32(base + CRYPTO_DMA_INT_EN, 0);
++	io_write32(base + CRYPTO_DMA_LLI_ADDR, virt_to_phys(&dma_buf.lli));
++	io_write32(base + CRYPTO_KEY_SEL, key ? 0 : KEY_SEL_KEY_TABLE);
++	io_write32(base + CRYPTO_HASH_CTL,
++		   HASH_CTL_SHA256 | HASH_CTL_HMAC | HASH_CTL_HW_PAD |
++		   HASH_CTL_ENABLE | WMASK_ALL);
++	io_write32(base + CRYPTO_DMA_CTL,
++		   DMA_CTL_START | SHIFT_U32(DMA_CTL_START, 16));
++
++	if (IO_READ32_POLL_TIMEOUT(base + CRYPTO_DMA_INT_ST, val,
++				   val & ~DMA_INT_LOCKSTEP, 1,
++				   CRYPTO_POLL_TIMEOUT_US)) {
++		EMSG("HUK: CRYPTO_S DMA timeout");
++		res = TEE_ERROR_BUSY;
++		goto out;
++	}
++	io_write32(base + CRYPTO_DMA_INT_ST, val);
++	if ((val & ~DMA_INT_LOCKSTEP) != DMA_INT_SRC_ITEM_DONE) {
++		EMSG("HUK: CRYPTO_S DMA status %#"PRIx32, val);
++		res = TEE_ERROR_GENERIC;
++		goto out;
++	}
++
++	if (IO_READ32_POLL_TIMEOUT(base + CRYPTO_HASH_VALID, val,
++				   val & HASH_VALID, 1,
++				   CRYPTO_POLL_TIMEOUT_US)) {
++		EMSG("HUK: CRYPTO_S hash timeout");
++		res = TEE_ERROR_BUSY;
++		goto out;
++	}
++	for (i = 0; i < TEE_SHA256_HASH_SIZE / 4; i++)
++		put_be32(out + i * 4,
++			 io_read32(base + CRYPTO_HASH_DOUT0 + i * 4));
++	io_write32(base + CRYPTO_HASH_VALID, HASH_VALID);
++
++out:
++	memzero_explicit(&dma_buf, sizeof(dma_buf));
++	if (crypto_reset(base) && !res)
++		res = TEE_ERROR_BUSY;
++
++	return res;
++}
++
++/* Put the factory key into the CRYPTO_S HMAC key registers (or zeroes) */
++static TEE_Result load_key_table(bool with_key)
++{
++	TEE_Result res = TEE_SUCCESS;
++
++	res = rockchip_keylad_clear();
++	if (!res && with_key)
++		res = rockchip_keylad_load_otp(ROCKCHIP_OTP_KL_HUK_KEY_INDEX,
++					       0);
++	/* Whole HMAC block: key in words 0-7, zero padding in words 8-15 */
++	if (!res)
++		res = rockchip_keylad_send(0, HMAC_KEY_WORDS,
++					   CRYPTO_S_KL_BASE + CRYPTO_CH0_KEY0);
++	return res;
++}
++
++static TEE_Result huk_hmac(const uint8_t *msg, size_t len,
++			   uint8_t out[TEE_SHA256_HASH_SIZE])
++{
++	TEE_Result res = TEE_SUCCESS;
++
++	res = load_key_table(true);
++	if (res) {
++		EMSG("HUK: key ladder transfer failed: %#"PRIx32, res);
++	} else {
++		res = scrypto_hmac_sha256(NULL, 0, msg, len, out);
++		if (res)
++			EMSG("HUK: CRYPTO_S HMAC failed: %#"PRIx32, res);
++	}
++
++	/* Never leave the key in the key tables */
++	if (load_key_table(false))
++		EMSG("HUK: clearing the key tables failed");
++
++	return res;
++}
++
++static TEE_Result sw_hmac_sha256(const uint8_t *key, size_t key_len,
++				 const uint8_t *msg, size_t len,
++				 uint8_t out[TEE_SHA256_HASH_SIZE])
++{
++	TEE_Result res = TEE_SUCCESS;
++	void *ctx = NULL;
++
++	res = crypto_mac_alloc_ctx(&ctx, TEE_ALG_HMAC_SHA256);
++	if (res)
++		return res;
++	res = crypto_mac_init(ctx, key, key_len);
++	if (!res)
++		res = crypto_mac_update(ctx, msg, len);
++	if (!res)
++		res = crypto_mac_final(ctx, out, TEE_SHA256_HASH_SIZE);
++	crypto_mac_free_ctx(ctx);
++
++	return res;
++}
++
++#ifdef CFG_RK3588_HUK_KEYLADDER_DIAG
++/*
++ * Read-only diagnostics for bring-up: which secure OTP areas are programmed
++ * (counts of nonzero words only, never key values), engine self-test.
++ */
++static void otp_count(const char *what, uint32_t index, uint32_t count)
++{
++	uint32_t w[8] = { };
++	uint32_t i = 0;
++	uint32_t nz = 0;
++	TEE_Result res = rockchip_otp_read_secure(w, index, count);
++
++	for (i = 0; i < count; i++)
++		if (w[i])
++			nz++;
++	IMSG("HUKDIAG: otp %s words %#"PRIx32"+%"PRIu32": read %#"PRIx32", nonzero %"PRIu32,
++	     what, index, count, res, nz);
++	memzero_explicit(w, sizeof(w));
++}
++
++static void diag_pre(void)
++{
++	/* RFC 4231 test case 2 */
++	static const uint8_t tc2_out[] = {
++		0x5b, 0xdc, 0xc1, 0x46, 0xbf, 0x60, 0x75, 0x4e,
++		0x6a, 0x04, 0x24, 0x26, 0x08, 0x95, 0x75, 0xc7,
++		0x5a, 0x00, 0x3f, 0x08, 0x9d, 0x27, 0x39, 0x83,
++		0x9d, 0xec, 0x58, 0xb9, 0x64, 0xec, 0x38, 0x43,
++	};
++	vaddr_t scru = (vaddr_t)phys_to_virt(SCRU_BASE, MEM_AREA_IO_SEC,
++					     SCRU_SIZE);
++	vaddr_t cb = crypto_base();
++	uint8_t out[TEE_SHA256_HASH_SIZE] = { };
++	uint32_t w = 0;
++	TEE_Result res = TEE_SUCCESS;
++
++	IMSG("HUKDIAG: scru gate1 %#"PRIx32" gate2 %#"PRIx32,
++	     io_read32(scru + SCRU_GATE_CON(1)),
++	     io_read32(scru + SCRU_GATE_CON(2)));
++	IMSG("HUKDIAG: crypto_s version %#"PRIx32" hmac_version %#"PRIx32" cipher_st %#"PRIx32,
++	     io_read32(cb + CRYPTO_CRYPTO_VERSION),
++	     io_read32(cb + CRYPTO_HMAC_VERSION),
++	     io_read32(cb + CRYPTO_CIPHER_ST));
++
++	if (!rockchip_otp_read_secure(&w, 0x8, 1))
++		IMSG("HUKDIAG: otp word 0x8 (secure boot) %#"PRIx32, w);
++	if (!rockchip_otp_read_secure(&w, 0x17, 1))
++		IMSG("HUKDIAG: otp byte 0x5d (vendor security level) %#"PRIx32,
++		     (w >> 8) & 0xff);
++	otp_count("kl-data", ROCKCHIP_OTP_KL_HUK_DATA_INDEX, 4);
++	otp_count("kl-key", ROCKCHIP_OTP_KL_HUK_KEY_INDEX, 8);
++	otp_count("oem-key0", 0x28, 8);
++	otp_count("oem-key1", 0x30, 8);
++	otp_count("oem-key2", 0x38, 8);
++	otp_count("oem-huk", 0x58, 4);
++	otp_count("oem-key3", 0x68, 8);
++	otp_count("upstream-huk", ROCKCHIP_OTP_HUK_INDEX, 4);
++
++	res = scrypto_hmac_sha256((const uint8_t *)"Jefe", 4,
++				  (const uint8_t *)"what do ya want for nothing?",
++				  28, out);
++	IMSG("HUKDIAG: engine selftest (normal key) res %#"PRIx32" %s", res,
++	     !res && !memcmp(out, tc2_out, sizeof(out)) ? "OK" : "MISMATCH");
++
++	res = load_key_table(true);
++	IMSG("HUKDIAG: key ladder transfer res %#"PRIx32" cipher_st %#"PRIx32,
++	     res, io_read32(cb + CRYPTO_CIPHER_ST));
++	load_key_table(false);
++
++	memzero_explicit(out, sizeof(out));
++}
++
++static void diag_post(const uint8_t data[16], const uint8_t *huk_mac)
++{
++	uint8_t again[TEE_SHA256_HASH_SIZE] = { };
++	uint8_t fp[TEE_SHA256_HASH_SIZE] = { };
++	TEE_Result res = TEE_SUCCESS;
++
++	res = huk_hmac(data, 16, again);
++	IMSG("HUKDIAG: second derivation res %#"PRIx32" stable %s", res,
++	     !res && !memcmp(again, huk_mac, sizeof(again)) ? "yes" : "NO");
++
++	/* 32-bit fingerprint to compare boots; reveals nothing usable */
++	if (!sw_hmac_sha256(huk_mac, HW_UNIQUE_KEY_LENGTH,
++			    (const uint8_t *)"opi5-huk-fp", 11, fp))
++		IMSG("HUKDIAG: huk fingerprint %02x%02x%02x%02x",
++		     fp[0], fp[1], fp[2], fp[3]);
++
++	memzero_explicit(again, sizeof(again));
++}
++#else
++static void diag_pre(void)
++{
++}
++
++static void diag_post(const uint8_t data[16] __unused,
++		      const uint8_t *huk_mac __unused)
++{
++}
++#endif
++
++TEE_Result rk3588_keylad_derive_huk(uint8_t huk[HW_UNIQUE_KEY_LENGTH])
++{
++	static const uint8_t zero_key[32];
++	uint32_t data[ROCKCHIP_OTP_KL_HUK_DATA_SIZE] = { };
++	uint8_t mac[TEE_SHA256_HASH_SIZE] = { };
++	uint8_t ref[TEE_SHA256_HASH_SIZE] = { };
++	TEE_Result res = TEE_SUCCESS;
++
++	static_assert(sizeof(data) == 16);
++	static_assert(HW_UNIQUE_KEY_LENGTH <= sizeof(mac));
++
++	ungate_clocks();
++	diag_pre();
++
++	res = rockchip_otp_read_secure(data, ROCKCHIP_OTP_KL_HUK_DATA_INDEX,
++				       ROCKCHIP_OTP_KL_HUK_DATA_SIZE);
++	if (res) {
++		EMSG("HUK: reading the secure OTP failed: %#"PRIx32, res);
++		goto out;
++	}
++
++	res = huk_hmac((const uint8_t *)data, sizeof(data), mac);
++	if (res)
++		goto out;
++
++	/*
++	 * A blank factory key slot gives HMAC(all-zero key, data): anybody
++	 * who can read the OTP data can compute that, so it is no HUK.
++	 */
++	res = sw_hmac_sha256(zero_key, sizeof(zero_key),
++			     (const uint8_t *)data, sizeof(data), ref);
++	if (res)
++		goto out;
++
++	diag_post((const uint8_t *)data, mac);
++
++	if (!memcmp(mac, ref, sizeof(mac))) {
++		IMSG("HUK: factory key slot in the secure OTP is blank");
++		res = TEE_ERROR_NO_DATA;
++		goto out;
++	}
++
++	memcpy(huk, mac, HW_UNIQUE_KEY_LENGTH);
++
++out:
++	memzero_explicit(data, sizeof(data));
++	memzero_explicit(mac, sizeof(mac));
++	memzero_explicit(ref, sizeof(ref));
++
++	return res;
++}
+diff --git a/core/arch/arm/plat-rockchip/rk3588_huk_keylad.h b/core/arch/arm/plat-rockchip/rk3588_huk_keylad.h
+new file mode 100644
+index 000000000..19ca9c155
+--- /dev/null
++++ b/core/arch/arm/plat-rockchip/rk3588_huk_keylad.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: BSD-2-Clause */
++/*
++ * Copyright (C) 2026 Arun Iyengar <aiyengar1990@gmail.com>
++ */
++
++#ifndef __RK3588_HUK_KEYLAD_H
++#define __RK3588_HUK_KEYLAD_H
++
++#include <kernel/tee_common_otp.h>
++#include <tee_api_types.h>
++
++/*
++ * Derive the HUK from the factory key in the secure OTP through the key
++ * ladder and the secure crypto engine. TEE_ERROR_NO_DATA: the factory key
++ * slot is blank on this chip.
++ */
++TEE_Result rk3588_keylad_derive_huk(uint8_t huk[HW_UNIQUE_KEY_LENGTH]);
++
++#endif /* __RK3588_HUK_KEYLAD_H */
+diff --git a/core/arch/arm/plat-rockchip/sub.mk b/core/arch/arm/plat-rockchip/sub.mk
+index d5f3cd675..95d54bb25 100644
+--- a/core/arch/arm/plat-rockchip/sub.mk
++++ b/core/arch/arm/plat-rockchip/sub.mk
+@@ -7,6 +7,7 @@ srcs-$(PLATFORM_FLAVOR_rk3399) += platform_rk3399.c
+ srcs-$(PLATFORM_FLAVOR_rk3506) += platform_rk3506.c
+ srcs-$(PLATFORM_FLAVOR_rk3576) += platform_rk3576.c
+ srcs-$(PLATFORM_FLAVOR_rk3588) += platform_rk3588.c
++srcs-$(CFG_RK3588_HUK_KEYLADDER) += rk3588_huk_keylad.c
+ srcs-$(PLATFORM_FLAVOR_rv1106) += platform_rv1106.c
+ 
+ ifneq ($(filter rk322x rv1106, $(PLATFORM_FLAVOR)),)

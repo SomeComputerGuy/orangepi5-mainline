@@ -1,0 +1,210 @@
+From 8227041888527595518c7058ffeffa7565da5f03 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 20:02:56 +0000
+Subject: [PATCH 6/7] plat-rockchip: rk3588: key ladder HUK: check the clocks
+ and resets first
+
+An access to a block whose clock is gated or that is held in reset stalls
+the bus, and no timeout gets out of that. The vendor firmware enables the
+secure crypto, key ladder and OTP clocks around each use, including the
+clocks of the OTP macro, its arbiter and the auto read logic in the
+non-secure CRU. Those three are shared with the non-secure OTP controller
+and the normal world gates them whenever its driver is idle, so a
+derivation after boot could not read the OTP.
+
+Before the first access, ungate these CRU clocks too and release the
+secure crypto, key ladder and secure OTP resets if anything asserted
+them. Log the reset and CRU gate state in the bring-up diagnostics.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/arch/arm/plat-rockchip/platform_config.h |   3 +
+ .../arm/plat-rockchip/rk3588_huk_keylad.c     | 112 +++++++++++++-----
+ 2 files changed, 87 insertions(+), 28 deletions(-)
+
+diff --git a/core/arch/arm/plat-rockchip/platform_config.h b/core/arch/arm/plat-rockchip/platform_config.h
+index 24b1b7db5..fe3ee63f2 100644
+--- a/core/arch/arm/plat-rockchip/platform_config.h
++++ b/core/arch/arm/plat-rockchip/platform_config.h
+@@ -187,6 +187,9 @@
+ #define ROCKCHIP_OTP_RSA_HASH_INDEX		0x270
+ #define ROCKCHIP_OTP_RSA_HASH_SIZE		0x8
+ 
++#define CRU_BASE		0xfd7c0000
++#define CRU_SIZE		SIZE_K(4)
++
+ #define SCRU_BASE		0xfd7d0000
+ #define SCRU_SIZE		SIZE_K(4)
+ 
+diff --git a/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c b/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c
+index 8b42fe5be..bdd4bce1b 100644
+--- a/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c
++++ b/core/arch/arm/plat-rockchip/rk3588_huk_keylad.c
+@@ -19,6 +19,7 @@
+ #include <drivers/rockchip_otp.h>
+ #include <io.h>
+ #include <kernel/cache_helpers.h>
++#include <kernel/delay.h>
+ #include <kernel/panic.h>
+ #include <kernel/tee_common_otp.h>
+ #include <mm/core_memprot.h>
+@@ -31,12 +32,27 @@
+ 
+ #include "rk3588_huk_keylad.h"
+ 
+-/* SECURECRU clock gates (bit set = clock off) */
++/*
++ * SECURECRU clock gates (bit set = clock off) and soft resets (bit set = in
++ * reset) of the secure crypto engine, the key ladder and the secure OTP
++ * controller. Gates and resets use the same bit positions.
++ */
+ #define SCRU_GATE_CON(n)		(0x0800 + (n) * 4)
+-#define SCRU_GATE_CON01_MASK		(BIT32(4) | BIT32(6) | BIT32(7) | \
++#define SCRU_SOFTRST_CON(n)		(0x0a00 + (n) * 4)
++#define SCRU_CON01_MASK			(BIT32(4) | BIT32(6) | BIT32(7) | \
+ 					 BIT32(8) | BIT32(9) | BIT32(11) | \
+ 					 BIT32(12) | BIT32(13) | BIT32(14))
+-#define SCRU_GATE_CON02_MASK		(BIT32(13) | BIT32(14))
++#define SCRU_CON02_MASK			(BIT32(13) | BIT32(14))
++
++/*
++ * CRU clock gates of the OTP macro, its arbiter and the auto read logic.
++ * They are shared with the non-secure OTP controller, whose driver in the
++ * normal world gates them when it is idle.
++ */
++#define CRU_GATE_CON(n)			(0x0800 + (n) * 4)
++#define CRU_GATE_CON18_OTP_MASK		(BIT32(11) | BIT32(12) | BIT32(13))
++
++#define RESET_SETTLE_US			10
+ 
+ /* CRYPTO registers */
+ #define CRYPTO_RST_CTL			0x0004
+@@ -101,6 +117,7 @@ static struct {
+ 
+ register_phys_mem_pgdir(MEM_AREA_IO_SEC, CRYPTO_S_BASE, CRYPTO_S_SIZE);
+ register_phys_mem_pgdir(MEM_AREA_IO_SEC, SCRU_BASE, SCRU_SIZE);
++register_phys_mem_pgdir(MEM_AREA_IO_SEC, CRU_BASE, CRU_SIZE);
+ 
+ static vaddr_t crypto_base(void)
+ {
+@@ -113,31 +130,68 @@ static vaddr_t crypto_base(void)
+ 	return base;
+ }
+ 
+-/*
+- * The secure crypto, key ladder and OTP clocks run from reset and the boot
+- * firmware leaves them running; make sure nothing gated them.
+- */
+-static void ungate_clocks(void)
++static vaddr_t scru_base(void)
+ {
+-	vaddr_t scru = (vaddr_t)phys_to_virt(SCRU_BASE, MEM_AREA_IO_SEC,
++	vaddr_t base = (vaddr_t)phys_to_virt(SCRU_BASE, MEM_AREA_IO_SEC,
+ 					     SCRU_SIZE);
+-	uint32_t g1 = 0;
+-	uint32_t g2 = 0;
+ 
+-	if (!scru)
++	if (!base)
+ 		panic("SCRU base not mapped");
+ 
+-	g1 = io_read32(scru + SCRU_GATE_CON(1)) & SCRU_GATE_CON01_MASK;
+-	g2 = io_read32(scru + SCRU_GATE_CON(2)) & SCRU_GATE_CON02_MASK;
+-	if (!g1 && !g2)
+-		return;
+-
+-	IMSG("HUK: ungating secure crypto clocks (gate1 %#"PRIx32" gate2 %#"PRIx32")",
+-	     g1, g2);
+-	if (g1)
+-		io_write32(scru + SCRU_GATE_CON(1), SHIFT_U32(g1, 16));
+-	if (g2)
+-		io_write32(scru + SCRU_GATE_CON(2), SHIFT_U32(g2, 16));
++	return base;
++}
++
++static vaddr_t cru_base(void)
++{
++	vaddr_t base = (vaddr_t)phys_to_virt(CRU_BASE, MEM_AREA_IO_SEC,
++					     CRU_SIZE);
++
++	if (!base)
++		panic("CRU base not mapped");
++
++	return base;
++}
++
++/* Clear the bits of @mask that are set in a register with a write mask */
++static bool clear_bits(vaddr_t reg, uint32_t mask, const char *what)
++{
++	uint32_t val = io_read32(reg) & mask;
++
++	if (!val)
++		return false;
++
++	IMSG("HUK: %s %#"PRIx32": clearing", what, val);
++	io_write32(reg, SHIFT_U32(val, 16));
++
++	return true;
++}
++
++/*
++ * An access to a block without a clock or in reset stalls the bus. The
++ * clocks run and the resets are released from power on, and the boot
++ * firmware leaves them like that, but later the normal world gates the
++ * shared OTP clocks. Check everything before the first access: ungate what
++ * is gated, release what is in reset.
++ */
++static void enable_clocks(void)
++{
++	vaddr_t scru = scru_base();
++	bool rst = false;
++
++	clear_bits(scru + SCRU_GATE_CON(1), SCRU_CON01_MASK,
++		   "secure clock gates 1");
++	clear_bits(scru + SCRU_GATE_CON(2), SCRU_CON02_MASK,
++		   "secure clock gates 2");
++	clear_bits(cru_base() + CRU_GATE_CON(18), CRU_GATE_CON18_OTP_MASK,
++		   "OTP clock gates");
++
++	rst = clear_bits(scru + SCRU_SOFTRST_CON(1), SCRU_CON01_MASK,
++			 "secure resets 1");
++	if (clear_bits(scru + SCRU_SOFTRST_CON(2), SCRU_CON02_MASK,
++		       "secure resets 2"))
++		rst = true;
++	if (rst)
++		udelay(RESET_SETTLE_US);
+ }
+ 
+ static TEE_Result crypto_reset(vaddr_t base)
+@@ -334,16 +388,18 @@ static void diag_pre(void)
+ 		0x5a, 0x00, 0x3f, 0x08, 0x9d, 0x27, 0x39, 0x83,
+ 		0x9d, 0xec, 0x58, 0xb9, 0x64, 0xec, 0x38, 0x43,
+ 	};
+-	vaddr_t scru = (vaddr_t)phys_to_virt(SCRU_BASE, MEM_AREA_IO_SEC,
+-					     SCRU_SIZE);
++	vaddr_t scru = scru_base();
+ 	vaddr_t cb = crypto_base();
+ 	uint8_t out[TEE_SHA256_HASH_SIZE] = { };
+ 	uint32_t w = 0;
+ 	TEE_Result res = TEE_SUCCESS;
+ 
+-	IMSG("HUKDIAG: scru gate1 %#"PRIx32" gate2 %#"PRIx32,
++	IMSG("HUKDIAG: scru gate1 %#"PRIx32" gate2 %#"PRIx32" rst1 %#"PRIx32" rst2 %#"PRIx32" cru gate18 %#"PRIx32,
+ 	     io_read32(scru + SCRU_GATE_CON(1)),
+-	     io_read32(scru + SCRU_GATE_CON(2)));
++	     io_read32(scru + SCRU_GATE_CON(2)),
++	     io_read32(scru + SCRU_SOFTRST_CON(1)),
++	     io_read32(scru + SCRU_SOFTRST_CON(2)),
++	     io_read32(cru_base() + CRU_GATE_CON(18)));
+ 	IMSG("HUKDIAG: crypto_s version %#"PRIx32" hmac_version %#"PRIx32" cipher_st %#"PRIx32,
+ 	     io_read32(cb + CRYPTO_CRYPTO_VERSION),
+ 	     io_read32(cb + CRYPTO_HMAC_VERSION),
+@@ -417,7 +473,7 @@ TEE_Result rk3588_keylad_derive_huk(uint8_t huk[HW_UNIQUE_KEY_LENGTH])
+ 	static_assert(sizeof(data) == 16);
+ 	static_assert(HW_UNIQUE_KEY_LENGTH <= sizeof(mac));
+ 
+-	ungate_clocks();
++	enable_clocks();
+ 	diag_pre();
+ 
+ 	res = rockchip_otp_read_secure(data, ROCKCHIP_OTP_KL_HUK_DATA_INDEX,

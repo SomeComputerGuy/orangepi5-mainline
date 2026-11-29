@@ -1,0 +1,90 @@
+From 55b862bbc6042c1e13d5fd76fc02d1b91f298836 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 18:52:14 +0000
+Subject: [PATCH 1/7] plat-rockchip: rk3588: make programming the HUK into OTP
+ optional
+
+When the secure OTP holds no hardware unique key, OP-TEE generates one
+and programs it into the OTP the first time the HUK is needed. That
+burns fuses as a side effect of first using secure storage, which a
+board vendor or a developer may not want, and it cannot be undone.
+
+Add CFG_RK3588_HUK_PROGRAM_OTP (default y, the current behaviour). With
+n the OTP is never written and tee_otp_get_hw_unique_key() fails until
+a HUK is provisioned. For development, CFG_RK3588_HUK_INSECURE_TEST_KEY=y
+falls back to an all-zero key with a loud warning instead.
+
+Also log which key source is used.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/arch/arm/plat-rockchip/conf.mk           | 13 +++++++++
+ core/arch/arm/plat-rockchip/platform_rk3588.c | 29 +++++++++++++++----
+ 2 files changed, 36 insertions(+), 6 deletions(-)
+
+diff --git a/core/arch/arm/plat-rockchip/conf.mk b/core/arch/arm/plat-rockchip/conf.mk
+index 44f7acce8..445e54879 100644
+--- a/core/arch/arm/plat-rockchip/conf.mk
++++ b/core/arch/arm/plat-rockchip/conf.mk
+@@ -203,6 +203,19 @@ CFG_RK_SECURE_BOOT ?= y
+ # potentially brick your device.
+ CFG_RK_SECURE_BOOT_SIMULATION ?= y
+ 
++# The hardware unique key (HUK) lives in the secure OTP. If none is
++# programmed yet, OP-TEE generates one from the TRNG and programs it the
++# first time the HUK is needed (CFG_RK3588_HUK_PROGRAM_OTP=y). Programming
++# OTP cannot be undone. With CFG_RK3588_HUK_PROGRAM_OTP=n the OTP is never
++# written and the HUK is unavailable until it is provisioned, unless
++# CFG_RK3588_HUK_INSECURE_TEST_KEY=y, which falls back to an all-zero key:
++# for development only, secure storage is then not confidential.
++CFG_RK3588_HUK_PROGRAM_OTP ?= y
++CFG_RK3588_HUK_INSECURE_TEST_KEY ?= n
++ifeq ($(CFG_RK3588_HUK_PROGRAM_OTP)-$(CFG_RK3588_HUK_INSECURE_TEST_KEY),y-y)
++$(error CFG_RK3588_HUK_INSECURE_TEST_KEY needs CFG_RK3588_HUK_PROGRAM_OTP=n)
++endif
++
+ CFG_TZDRAM_START ?= 0x30000000
+ CFG_TZDRAM_SIZE ?= 0x02000000
+ CFG_SHMEM_START ?= 0x32000000
+diff --git a/core/arch/arm/plat-rockchip/platform_rk3588.c b/core/arch/arm/plat-rockchip/platform_rk3588.c
+index 3172245ee..82fbcb29b 100644
+--- a/core/arch/arm/plat-rockchip/platform_rk3588.c
++++ b/core/arch/arm/plat-rockchip/platform_rk3588.c
+@@ -279,14 +279,31 @@ TEE_Result tee_otp_get_hw_unique_key(struct tee_hw_unique_key *hwkey)
+ 
+ 	/* Try to read and cache the HUK persisted in the OTP */
+ 	res = read_huk(huk);
+-	if (res != TEE_ERROR_NO_DATA)
++	if (res == TEE_SUCCESS) {
++		IMSG("HUK: using the key programmed in OTP");
+ 		goto out;
+-
+-	/* Try to generate and use a new HUK and persist it in the OTP */
+-	res = generate_huk(huk);
+-	if (res != TEE_SUCCESS)
++	}
++	if (res != TEE_ERROR_NO_DATA) {
++		EMSG("HUK: reading the OTP failed: %#"PRIx32, res);
+ 		goto out;
+-	res = persist_huk(huk);
++	}
++
++	if (IS_ENABLED(CFG_RK3588_HUK_PROGRAM_OTP)) {
++		/* Generate a new HUK and persist it in the OTP */
++		res = generate_huk(huk);
++		if (res != TEE_SUCCESS)
++			goto out;
++		res = persist_huk(huk);
++		if (res == TEE_SUCCESS)
++			IMSG("HUK: generated a new key and programmed it in OTP");
++	} else if (IS_ENABLED(CFG_RK3588_HUK_INSECURE_TEST_KEY)) {
++		EMSG("HUK: OTP holds no key and programming it is disabled");
++		EMSG("HUK: using an all-zero test key, secure storage is NOT confidential");
++		memset(huk->data, 0, sizeof(huk->data));
++		res = TEE_SUCCESS;
++	} else {
++		EMSG("HUK: OTP holds no key and programming it is disabled");
++	}
+ 
+ out:
+ 	if (res == TEE_SUCCESS) {

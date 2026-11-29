@@ -1,0 +1,140 @@
+From 7089b5a990e3111869e379f80a9ec7bbb35fac03 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 19:37:04 +0000
+Subject: [PATCH 2/7] drivers: rockchip_otp: add rockchip_otp_load_key_secure()
+
+On the RK3588 the key ladder (KEYLAD) takes OTP keys straight from the
+secure OTP controller: software starts a normal read burst and the key
+ladder captures the words, which then never pass through the CPU.
+
+Split the read burst out of rockchip_otp_read_secure() and add
+rockchip_otp_load_key_secure(), which runs the burst without reading
+the data registers.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/drivers/rockchip_otp.c         | 64 +++++++++++++++++++----------
+ core/include/drivers/rockchip_otp.h | 10 +++++
+ 2 files changed, 53 insertions(+), 21 deletions(-)
+
+diff --git a/core/drivers/rockchip_otp.c b/core/drivers/rockchip_otp.c
+index 88c554b8f..6b94bce45 100644
+--- a/core/drivers/rockchip_otp.c
++++ b/core/drivers/rockchip_otp.c
+@@ -40,24 +40,24 @@
+ 
+ register_phys_mem_pgdir(MEM_AREA_IO_SEC, OTP_S_BASE, OTP_S_SIZE);
+ 
+-TEE_Result rockchip_otp_read_secure(uint32_t *value, uint32_t index,
+-				    uint32_t count)
++static vaddr_t otp_s_base(void)
+ {
+ 	vaddr_t base = (vaddr_t)phys_to_virt(OTP_S_BASE, MEM_AREA_IO_SEC,
+ 					     OTP_S_SIZE);
+-	uint32_t int_status = 0;
+-	uint32_t i = 0;
+-	uint32_t val = 0;
+-	uint32_t auto_ctrl_val = 0;
+-	TEE_Result res = TEE_SUCCESS;
+ 
+ 	if (!base)
+ 		panic("OTP_S base not mapped");
+ 
+-	/* Check for invalid parameters or exceeding hardware burst limit */
+-	if (!value || !count || count > BURST_SIZE ||
+-	    (index + count > MAX_INDEX))
+-		return TEE_ERROR_BAD_PARAMETERS;
++	return base;
++}
++
++/* Run one auto-mode read burst of @count words starting at word @index */
++static TEE_Result otp_s_auto_read(vaddr_t base, uint32_t index,
++				  uint32_t count)
++{
++	uint32_t int_status = 0;
++	uint32_t auto_ctrl_val = 0;
++	TEE_Result res = TEE_SUCCESS;
+ 
+ 	/* Setup read: index, count, command = READ */
+ 	auto_ctrl_val = SHIFT_U32(index, ADDR_SHIFT) |
+@@ -93,27 +93,49 @@ TEE_Result rockchip_otp_read_secure(uint32_t *value, uint32_t index,
+ 		return TEE_ERROR_BUSY;
+ 	}
+ 
++	return TEE_SUCCESS;
++}
++
++TEE_Result rockchip_otp_read_secure(uint32_t *value, uint32_t index,
++				    uint32_t count)
++{
++	vaddr_t base = otp_s_base();
++	TEE_Result res = TEE_SUCCESS;
++	uint32_t i = 0;
++
++	/* Check for invalid parameters or exceeding hardware burst limit */
++	if (!value || !count || count > BURST_SIZE ||
++	    (index + count > MAX_INDEX))
++		return TEE_ERROR_BAD_PARAMETERS;
++
++	res = otp_s_auto_read(base, index, count);
++	if (res)
++		return res;
++
+ 	/* Read out the data */
+-	for (i = 0; i < count; i++) {
+-		val = io_read32(base + OTP_S_DOUT +
+-				(i * sizeof(uint32_t)));
+-		value[i] = val;
+-	}
++	for (i = 0; i < count; i++)
++		value[i] = io_read32(base + OTP_S_DOUT +
++				     i * sizeof(uint32_t));
+ 
+ 	return TEE_SUCCESS;
+ }
+ 
++TEE_Result rockchip_otp_load_key_secure(uint32_t index, uint32_t count)
++{
++	/* Same burst as a read; the consumer (key ladder) captures the words */
++	if (!count || count > BURST_SIZE || (index + count > MAX_INDEX))
++		return TEE_ERROR_BAD_PARAMETERS;
++
++	return otp_s_auto_read(otp_s_base(), index, count);
++}
++
+ TEE_Result rockchip_otp_write_secure(const uint32_t *value, uint32_t index,
+ 				     uint32_t count)
+ {
+-	vaddr_t base = (vaddr_t)phys_to_virt(OTP_S_BASE, MEM_AREA_IO_SEC,
+-					     OTP_S_SIZE);
++	vaddr_t base = otp_s_base();
+ 	uint32_t int_status = 0;
+ 	uint32_t i = 0;
+ 
+-	if (!base)
+-		panic("OTP_S base not mapped");
+-
+ 	/* Check for invalid parameters or exceeding hardware limits */
+ 	if (!value || !count || count > BURST_SIZE ||
+ 	    (index + count > MAX_INDEX))
+diff --git a/core/include/drivers/rockchip_otp.h b/core/include/drivers/rockchip_otp.h
+index 0070609b3..e9c54c025 100644
+--- a/core/include/drivers/rockchip_otp.h
++++ b/core/include/drivers/rockchip_otp.h
+@@ -18,6 +18,16 @@
+ TEE_Result rockchip_otp_read_secure(uint32_t *value, uint32_t index,
+ 				    uint32_t count);
+ 
++/*
++ * Make the secure OTP controller read the fuses at index without returning
++ * them. Used to feed OTP keys into a hardware consumer such as the key ladder
++ * (KEYLAD), which captures the words when its source is set to OTP.
++ *
++ * @index	index of the first word in 32 bit words
++ * @count	number of 32 bit words
++ */
++TEE_Result rockchip_otp_load_key_secure(uint32_t index, uint32_t count);
++
+ /*
+  * Write the OTP fuses at index
+  *

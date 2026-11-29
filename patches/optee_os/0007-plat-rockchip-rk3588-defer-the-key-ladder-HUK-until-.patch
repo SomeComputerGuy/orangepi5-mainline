@@ -1,0 +1,101 @@
+From 2401a59becc8b0fd5a02e0d33f26b86be379a71c Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 20:03:11 +0000
+Subject: [PATCH 7/7] plat-rockchip: rk3588: defer the key ladder HUK until
+ after boot
+
+The key ladder derivation is the first use of KEYLAD and CRYPTO_S. All
+its waits are bounded, but an access to a block that does not answer
+stalls the bus and cannot be timed out. tee_fs_init_key_manager() asks
+for the HUK from an initcall, so such a stall would stop OP-TEE before
+it returns to the boot loader, and a board that boots from SPI flash has
+no way back except the mask ROM.
+
+Add CFG_RK3588_HUK_KEYLADDER_DEFERRED (default y): the HUK is refused
+while OP-TEE boots and derived when it is first needed afterwards; the
+secure storage key follows on its first use. Nothing of the key ladder,
+the crypto engine or the secure OTP is touched during boot then, and a
+failure can only affect a running system.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/arch/arm/plat-rockchip/conf.mk           |  8 ++++++
+ core/arch/arm/plat-rockchip/platform_rk3588.c | 25 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+
+diff --git a/core/arch/arm/plat-rockchip/conf.mk b/core/arch/arm/plat-rockchip/conf.mk
+index 8f3826ea0..722ec3691 100644
+--- a/core/arch/arm/plat-rockchip/conf.mk
++++ b/core/arch/arm/plat-rockchip/conf.mk
+@@ -224,6 +224,14 @@ CFG_RK3588_HUK_KEYLADDER ?= n
+ # Bring-up only: log which secure OTP areas are programmed (counts, never
+ # values) and self-test the engine.
+ CFG_RK3588_HUK_KEYLADDER_DIAG ?= n
++# The key ladder derivation uses KEYLAD, CRYPTO_S and the secure OTP. An
++# access to a block that does not answer cannot be timed out, and while
++# OP-TEE boots that would stop the boot before the normal world bootloader
++# runs. With CFG_RK3588_HUK_KEYLADDER_DEFERRED=y nothing of this is touched
++# during boot: the HUK is derived when it is first needed after boot, and
++# the secure storage key with it. Use n (derive during boot, as the other
++# HUK sources do) only on hardware where the deferred derivation has worked.
++CFG_RK3588_HUK_KEYLADDER_DEFERRED ?= y
+ ifeq ($(CFG_RK3588_HUK_KEYLADDER),y)
+ $(call force,CFG_ROCKCHIP_KEYLAD,y)
+ endif
+diff --git a/core/arch/arm/plat-rockchip/platform_rk3588.c b/core/arch/arm/plat-rockchip/platform_rk3588.c
+index b08363fff..35e83c5dc 100644
+--- a/core/arch/arm/plat-rockchip/platform_rk3588.c
++++ b/core/arch/arm/plat-rockchip/platform_rk3588.c
+@@ -8,6 +8,7 @@
+ #include <common.h>
+ #include <crypto/crypto.h>
+ #include <drivers/rockchip_otp.h>
++#include <initcall.h>
+ #include <io.h>
+ #include <kernel/panic.h>
+ #include <kernel/mutex.h>
+@@ -73,6 +74,9 @@ static struct mutex huk_mutex = MUTEX_INITIALIZER;
+ /* Cache the HUK in memory */
+ static struct tee_hw_unique_key *huk;
+ 
++/* OP-TEE has finished booting, see CFG_RK3588_HUK_KEYLADDER_DEFERRED */
++static bool boot_done;
++
+ int platform_secure_ddr_region(int rgn, paddr_t st, size_t sz)
+ {
+ 	vaddr_t fw_ddr_base = (vaddr_t)phys_to_virt_io(FIREWALL_DDR_BASE,
+@@ -267,6 +271,18 @@ TEE_Result tee_otp_get_hw_unique_key(struct tee_hw_unique_key *hwkey)
+ 	if (!hwkey)
+ 		return TEE_ERROR_BAD_PARAMETERS;
+ 
++	if (IS_ENABLED(CFG_RK3588_HUK_KEYLADDER) &&
++	    IS_ENABLED(CFG_RK3588_HUK_KEYLADDER_DEFERRED) && !boot_done) {
++		/*
++		 * Do not touch the key ladder, the crypto engine or the OTP
++		 * while booting: a block that does not answer would stop
++		 * the boot for good. The HUK is derived on its first use
++		 * once the normal world runs.
++		 */
++		IMSG("HUK: key ladder derivation deferred until after boot");
++		return TEE_ERROR_BUSY;
++	}
++
+ 	mutex_lock(&huk_mutex);
+ 
+ 	/* Try to use the cached HUK from memory */
+@@ -333,6 +349,15 @@ out:
+ 	return res;
+ }
+ 
++static TEE_Result huk_boot_done(void)
++{
++	boot_done = true;
++
++	return TEE_SUCCESS;
++}
++
++boot_final(huk_boot_done);
++
+ #ifdef CFG_WITH_SOFTWARE_PRNG
+ void plat_init_soft_prng(void)
+ {

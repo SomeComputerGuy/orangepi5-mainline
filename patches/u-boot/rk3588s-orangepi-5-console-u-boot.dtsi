@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * The console runs at 115200 (CONFIG_BAUDRATE). Once SPL passes the FDT to
+ * BL31 and OP-TEE, both take the UART and its rate from stdout-path, so it
+ * has to say 115200 too (the Linux DT keeps its own stdout-path).
+ */
+/ {
+	chosen {
+		stdout-path = "serial2:115200n8";
+	};
+};

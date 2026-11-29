@@ -5,6 +5,7 @@
 #   gst-plugins-bad1.0  v4l2codecs fixes and stateless H.264/H.265 encoders, kmssink fixes (patches/gstreamer)
 #   gst-plugins-good1.0 v4l2 colorimetry, single-dmabuf import, souphttpsrc HEAD race (patches/gst-plugins-good)
 #   alsa-ucm-conf       UCM for the RK3588 HDMI/DP and ES8388 sound cards (Architecture: all)
+#   optee-client        tee-supplicant started by udev once OP-TEE's device exists (firmware TPM)
 # Rootless: mmdebstrap --mode=unshare + qemu-user binfmt, no sudo.
 # Each source builds in its own persistent arm64 chroot (stonking-arm64-<source>,
 # made on first use by arm64-chroot / scripts/build-chroot.sh, kept in
@@ -112,16 +113,17 @@ declare -A VERSION=(
   [gst-plugins-bad1.0]=1.28.6-1ubuntu1
   [gst-plugins-good1.0]=1.28.7-1ubuntu0.1   # stonking-security (CVE-2026-111183), was 1.28.7-1build1
   [alsa-ucm-conf]=1.2.16.1-1ubuntu1
+  [optee-client]=4.10.0-1
 )
-declare -A REV=([ffmpeg]=6 [mpv]=3 [gst-plugins-bad1.0]=8 [gst-plugins-good1.0]=5 [alsa-ucm-conf]=1)
-declare -A PDIR=([ffmpeg]=ffmpeg [mpv]=mpv [gst-plugins-bad1.0]=gstreamer [gst-plugins-good1.0]=gst-plugins-good [alsa-ucm-conf]=alsa-ucm-conf)
+declare -A REV=([ffmpeg]=6 [mpv]=3 [gst-plugins-bad1.0]=8 [gst-plugins-good1.0]=5 [alsa-ucm-conf]=1 [optee-client]=1)
+declare -A PDIR=([ffmpeg]=ffmpeg [mpv]=mpv [gst-plugins-bad1.0]=gstreamer [gst-plugins-good1.0]=gst-plugins-good [alsa-ucm-conf]=alsa-ucm-conf [optee-client]=optee-client)
 # Architecture: all sources (built with -A); the rest build their arm64 packages
 declare -A BUILD=([alsa-ucm-conf]=all)
 
 if [ $# -gt 0 ]; then
   SOURCES=("$@")
 else
-  SOURCES=(ffmpeg mpv gst-plugins-bad1.0 gst-plugins-good1.0 alsa-ucm-conf)
+  SOURCES=(ffmpeg mpv gst-plugins-bad1.0 gst-plugins-good1.0 alsa-ucm-conf optee-client)
 fi
 
 # apt cache: apt-cacher-ng on 127.0.0.1:3142 is used if it is listening

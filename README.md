@@ -8,7 +8,8 @@ a mainline kernel and boot firmware with patches that are meant to go upstream.
 | Kernel (7.3.0+opi5.17) | Linux v7.3 | `patches/linux` |
 | Boot loader | U-Boot v2026.10 | `patches/u-boot` |
 | Firmware | TF-A v2.15.0 | `patches/tf-a` |
-| Media packages | Ubuntu's FFmpeg, mpv, GStreamer, alsa-ucm-conf | `patches/<package>` |
+| Secure firmware | OP-TEE 4.11.0 | `patches/optee_os` |
+| Media packages | Ubuntu's FFmpeg, mpv, GStreamer, alsa-ucm-conf, optee-client | `patches/<package>` |
 
 Sources are fetched from pinned upstream commits; no binaries are stored here.
 
@@ -21,7 +22,7 @@ flash scripts use sudo; the rest runs as a normal user.
 ./install-deps.sh                         # host packages
 scripts/fetch-sources.sh                  # pinned sources into src/
 scripts/build-kernel.sh                   # kernel debs (OPI5_EXTRA=1 adds patches/linux-extra)
-scripts/build-uboot.sh                    # TF-A + U-Boot
+scripts/build-uboot.sh                    # TF-A + OP-TEE + U-Boot (OPTEE=off: no OP-TEE)
 scripts/build-media-debs.sh               # FFmpeg, mpv, GStreamer, alsa-ucm-conf rebuilds
 scripts/build-va-driver.sh                # VA-API driver (desktop image only)
 scripts/build-image.sh                    # server image
@@ -38,6 +39,8 @@ copy `cidata/user-data.example` to `cidata/user-data` and edit it before buildin
 
 To move to the M.2 SSD and put U-Boot in SPI flash, copy `scripts/opi5-install-ssd` and
 `out/u-boot-rockchip-spi.bin` to the board (booted from SD) and run the script with sudo.
+To update the firmware in SPI flash later, run `scripts/opi5-update-spi` on the board with
+`out/u-boot-rockchip-spi.bin` beside it; it keeps a backup, and `--restore <backup>` puts it back.
 `scripts/flash-uboot-sd.sh` rewrites only the boot loader on an SD card. Serial console:
 UART2 at 115200 baud.
 
@@ -135,7 +138,7 @@ Not finished. Listed so you know what is coming; no dates.
   pass. Upgrading the Debian OP-TEE client package while the TPM is in use no longer hangs
   the TPM (kernel and packaging fix, passed on the board). The hardware unique key is derived
   from the board's factory key through the key ladder, now at boot (passes on 4 of 4 boots).
-  Test firmware only, booted from SD; no
+  Part of the standard firmware build; in SPI flash on the test board: pending. No
   fuses or keys are burned. The OP-TEE change that makes the fused key optional is posted.
 - UEFI Secure Boot the way a PC does it: U-Boot as UEFI firmware with Microsoft's
   certificate checks Ubuntu's signed shim, GRUB and kernel; your own keys are enrolled with

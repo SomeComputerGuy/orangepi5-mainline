@@ -31,12 +31,15 @@
 !/scripts/opi5.config
 !/scripts/opi5-extra.config
 !/scripts/opi5-install-ssd
+!/scripts/opi5-update-spi
 
 /patches/*
 !/patches/linux/
 !/patches/linux-extra/
 !/patches/u-boot/
 !/patches/tf-a/
+!/patches/optee_os/
+!/patches/optee-client/
 !/patches/ffmpeg/
 !/patches/mpv/
 !/patches/gstreamer/

@@ -3,7 +3,8 @@
 # (default: src/). Nothing third-party is stored in this repository; this is
 # where it comes from. See docs/SOURCES.md.
 #
-# Usage: fetch-sources.sh [linux] [u-boot] [tf-a] [rkbin] [libva-v4l2-request] [u-boot-upstream]
+# Usage: fetch-sources.sh [linux] [u-boot] [tf-a] [rkbin] [optee_os] [optee_ftpm] [ms-tpm-20-ref]
+#                         [libva-v4l2-request] [u-boot-upstream]
 #        (no argument: all of them except u-boot-upstream)
 # Existing trees are left alone (only their pinned commit is checked).
 # Shallow clones keep the downloads small (Linux ~250 MB instead of ~5 GB).
@@ -18,12 +19,16 @@ PINS=(
   "rkbin https://github.com/rockchip-linux/rkbin.git - 3e288fe814e059dd06833495f845cab04ac20a5c"
   # VA-API driver (scripts/build-va-driver.sh; GPL-3.0-or-later, branch opi5/main)
   "libva-v4l2-request https://github.com/SomeComputerGuy/libva-v4l2_request.git - 069af0906f8803047457309d8e1d46f861a1c0d0"
+  # OP-TEE (BL32) and the firmware TPM TA (scripts/build-uboot.sh, OPTEE=on)
+  "optee_os https://github.com/OP-TEE/optee_os.git 4.11.0 f54190f22611dd5ad5d22546fd4209aa100f56bd"
+  "optee_ftpm https://github.com/OP-TEE/optee_ftpm.git 4.11.0 f09f4cdad21028289d4e8fc573893b75f7228dc7"
+  "ms-tpm-20-ref https://github.com/microsoft/ms-tpm-20-ref.git - 98b60a44aba79b15fcce1c0d1e46cf5918400f6a"
   # Base for patches/upstream/u-boot (only needed to regenerate those patches)
   "u-boot-upstream https://source.denx.de/u-boot/u-boot.git v2027.01-rc1 dfcfc4c9f78d1743f490a497082a4ec8e058aae8"
 )
 
 want=("$@")
-[ ${#want[@]} -gt 0 ] || want=(linux u-boot tf-a rkbin libva-v4l2-request)
+[ ${#want[@]} -gt 0 ] || want=(linux u-boot tf-a rkbin optee_os optee_ftpm ms-tpm-20-ref libva-v4l2-request)
 mkdir -p "$OPI5_SRC"
 for w in "${want[@]}"; do
   found=
@@ -43,7 +48,7 @@ for w in "${want[@]}"; do
         git -c advice.detachedHead=false clone -q --depth 1 --branch "$ref" "$url" "$dir"
       fi
     fi
-    # The build scripts reset linux and tf-a to their tag before patching, so
+    # The build scripts reset linux, tf-a and optee_os to their tag before patching, so
     # the pinned commit only has to be present (and the tag, if any, match it)
     git -C "$dir" cat-file -e "$commit^{commit}" 2>/dev/null || { echo "$name: commit $commit missing in $dir"; exit 1; }
     if [ "$ref" != - ] && got=$(git -C "$dir" rev-parse -q --verify "$ref^{commit}"); then

@@ -1,0 +1,109 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
+# opi5-update-spi: run ON the Orange Pi 5 to replace the boot firmware in its SPI NOR flash.
+#   sudo opi5-update-spi [--yes] [IMAGE]          back up the flash, then write IMAGE (default:
+#                                                 u-boot-rockchip-spi.bin next to this script)
+#   sudo opi5-update-spi [--yes] --restore BACKUP  write a backup made by this script back
+# Backups go to /var/backups/opi5-spi (whole flash, read twice, sha256) and are never overwritten;
+# copy them off the board too. The flash is written with its loader header (first 36 KiB) last and
+# compared in full, so an interrupted write leaves a flash the boot ROM skips (it then boots an SD
+# card holding a loader, scripts/flash-uboot-sd.sh), never a half-written loader.
+# Not part of the image: copy it and out/u-boot-rockchip-spi.bin to the board. Needs mtd-utils.
+set -euo pipefail
+BKDIR=${BKDIR:-/var/backups/opi5-spi}
+NOR=16777216
+HEAD=$((0x9000))	# padding + the idblock header at 0x8000
+
+die() { echo "opi5-update-spi: $*" >&2; exit 1; }
+YES= RESTORE= IMG=
+while [ $# -gt 0 ]; do
+	case "$1" in
+	--yes) YES=1 ;;
+	--restore) RESTORE=1 ;;
+	-h|--help) sed -n '3,11p' "$0"; exit 0 ;;
+	-*) die "unknown option $1" ;;
+	*) [ -z "$IMG" ] || die "one image only"; IMG=$1 ;;
+	esac
+	shift
+done
+[ -n "$RESTORE" ] && [ -z "$IMG" ] && die "--restore needs the backup file"
+IMG=${IMG:-$(dirname "$(readlink -f "$0")")/u-boot-rockchip-spi.bin}
+[ "$(id -u)" = 0 ] || [ -n "${MTD:-}" ] || die "run as root (sudo $0)"
+command -v flash_erase > /dev/null || die "flash_erase not found: sudo apt install mtd-utils"
+
+mtd_dev() {
+	# MTD override: host tests on a plain file only, never a device
+	if [ -n "${MTD:-}" ]; then [ -f "$MTD" ] && [ ! -L "$MTD" ] || die "MTD override must be a plain file"; echo "$MTD"; return; fi
+	local m; m=$(awk -F: '/sfc|nor|spi/ {print "/dev/" $1; exit}' /proc/mtd)
+	[ -n "$m" ] && [ -c "$m" ] || die "SPI NOR flash not found in /proc/mtd"
+	[ $(( 0x$(awk -v m="$(basename "$m")" -F'[: ]+' '$1 == m {print $2}' /proc/mtd) )) = $NOR ] || die "unexpected $m size"
+	echo "$m"
+}
+magic() { dd if="$1" bs=1 skip=$(($2)) count=4 status=none | od -An -tx1 | tr -d ' \n'; }
+is_spi_image() { [ "$(magic "$1" 0x8000)" = 524b4e53 ] && [ "$(magic "$1" 0x60000)" = d00dfeed ]; }	# RKNS + FIT
+blank() { cmp -s -n "$2" "$1" <(head -c "$2" /dev/zero | tr '\0' '\377'); }
+erase_used() {	# erase every erase block that is not blank already
+	local mtd=$1 es=4096 off cnt
+	[ -c "$mtd" ] && es=$(cat "/sys/class/mtd/$(basename "$mtd")/erasesize")
+	python3 -I -c '
+import sys
+d = open(sys.argv[1], "rb").read(); es = int(sys.argv[2]); blank = b"\xff" * es; start = None
+for i in range(0, len(d) + es, es):
+    used = i < len(d) and d[i:i + es] != blank
+    if used and start is None:
+        start = i
+    elif not used and start is not None:
+        print(start, (i - start) // es); start = None
+' "$mtd" "$es" > "$T/erase"
+	while read -r off cnt; do flash_erase -q "$mtd" "$off" "$cnt" || return 1; done < "$T/erase"
+}
+
+L=/run/lock; [ -w "$L" ] || L=${TMPDIR:-/tmp}
+exec 9> "$L/opi5-update-spi.lock"
+flock -n 9 || die "another opi5-update-spi is running"
+mtd=$(mtd_dev)
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+[ -f "$IMG" ] || die "$IMG not found"
+if [ -n "$RESTORE" ]; then
+	[ "$(stat -c %s "$IMG")" = $NOR ] || die "$IMG is not a whole-flash backup"
+	[ ! -f "$IMG.sha256" ] || (cd "$(dirname "$IMG")" && sha256sum -c --quiet "$(basename "$IMG").sha256") || die "$IMG does not match its .sha256"
+	is_spi_image "$IMG" || die "$IMG holds no boot loader (no RKNS at 0x8000 / FIT at 0x60000)"
+	cp "$IMG" "$T/target"
+else
+	[ "$(stat -c %s "$IMG")" -le $NOR ] || die "$IMG is larger than the flash"
+	is_spi_image "$IMG" || die "$IMG is not an SPI image (out/u-boot-rockchip-spi.bin; no RKNS at 0x8000 / FIT at 0x60000)"
+	{ cat "$IMG"; head -c $((NOR - $(stat -c %s "$IMG"))) /dev/zero | tr '\0' '\377'; } > "$T/target"
+fi
+if cmp -s "$T/target" "$mtd"; then echo "The flash already holds $IMG."; exit 0; fi
+
+# Backup of the current flash (skipped if an identical one exists)
+dd if="$mtd" of="$T/now" bs=64k status=none
+dd if="$mtd" bs=64k status=none | cmp -s - "$T/now" || die "two reads of the flash differ: nothing written"
+sum=$(sha256sum < "$T/now" | cut -d' ' -f1)
+mkdir -p "$BKDIR"
+bk=$(grep -l "^$sum " "$BKDIR"/*.sha256 2>/dev/null | head -1 || true)
+if [ -n "$bk" ] && cmp -s "${bk%.sha256}" "$T/now"; then
+	bk=${bk%.sha256}
+else
+	bk=$BKDIR/spi-$(date +%Y%m%d-%H%M%S).bin
+	cp "$T/now" "$bk"; (cd "$BKDIR" && sha256sum "$(basename "$bk")" > "$bk.sha256"); sync
+	cmp -s "$bk" "$T/now" || die "backup $bk does not read back: nothing written"
+fi
+echo "Backup of the current flash: $bk"
+is_spi_image "$T/now" || echo "(the flash holds no boot loader now)"
+
+if [ -z "$YES" ]; then
+	echo "This rewrites the boot firmware in $mtd with $IMG."
+	echo "Do not power off until it says Done."
+	read -rp "Type YES to continue: " ok; [ "$ok" = YES ] || exit 1
+fi
+fail() { echo "opi5-update-spi: $*" >&2; echo "The board may not boot from the flash now. Rerun this command, or put back the backup: $0 --restore $bk" >&2; exit 1; }
+erase_used "$mtd" || fail "flash_erase failed"
+blank "$mtd" $NOR || fail "the flash is not blank after erasing"
+n=$(python3 -I -c 'import sys; d = open(sys.argv[1], "rb").read().rstrip(b"\xff"); print(max((len(d) + 4095) // 4096 * 4096, 0xa000))' "$T/target")
+dd if="$T/target" of="$mtd" bs=4096 skip=$((HEAD / 4096)) seek=$((HEAD / 4096)) count=$(((n - HEAD) / 4096)) conv=notrunc status=none
+cmp -s -n $((NOR - HEAD)) -i $HEAD:$HEAD "$T/target" "$mtd" || fail "written data does not read back (loader header not written yet)"
+dd if="$T/target" of="$mtd" bs=4096 count=$((HEAD / 4096)) conv=notrunc status=none
+cmp -s "$T/target" "$mtd" || fail "the flash differs from the image after writing the header"
+sync
+echo "Done: $mtd holds $(basename "$IMG"), verified. To go back: sudo $0 --restore $bk"

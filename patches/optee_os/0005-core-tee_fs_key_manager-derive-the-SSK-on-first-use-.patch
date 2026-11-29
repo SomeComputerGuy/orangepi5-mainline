@@ -1,0 +1,82 @@
+From 84242bd50c5e9f88755161783e706dd3cdc31d4b Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 20:02:36 +0000
+Subject: [PATCH 5/7] core: tee_fs_key_manager: derive the SSK on first use if
+ not done at boot
+
+The secure storage key (SSK) is derived from the HUK once, from a
+service_init_late() initcall. If the HUK is not available at that point,
+secure storage stays unusable until the next boot, even when the HUK
+becomes available later.
+
+Derive the SSK from tee_fs_fek_crypt() when the initcall could not, so
+that a platform may provide its HUK only after OP-TEE has booted (for
+instance because deriving it needs hardware that must not be able to
+stop the boot). A mutex serializes the derivation.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/tee/tee_fs_key_manager.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/core/tee/tee_fs_key_manager.c b/core/tee/tee_fs_key_manager.c
+index e40277cb8..02c75fe52 100644
+--- a/core/tee/tee_fs_key_manager.c
++++ b/core/tee/tee_fs_key_manager.c
+@@ -20,6 +20,7 @@
+ #include <crypto/crypto.h>
+ #include <initcall.h>
+ #include <kernel/huk_subkey.h>
++#include <kernel/mutex.h>
+ #include <kernel/tee_common_otp.h>
+ #include <kernel/tee_ta_manager.h>
+ #include <stdlib.h>
+@@ -36,6 +37,9 @@ struct tee_fs_ssk {
+ };
+ 
+ static struct tee_fs_ssk tee_fs_ssk;
++static struct mutex tee_fs_ssk_mutex = MUTEX_INITIALIZER;
++
++static TEE_Result tee_fs_init_key_manager(void);
+ 
+ static TEE_Result do_hmac(void *out_key, size_t out_key_size,
+ 			  const void *in_key, size_t in_key_size,
+@@ -85,8 +89,10 @@ TEE_Result tee_fs_fek_crypt(const TEE_UUID *uuid, TEE_OperationMode mode,
+ 	if (size != TEE_FS_KM_FEK_SIZE)
+ 		return TEE_ERROR_BAD_PARAMETERS;
+ 
+-	if (tee_fs_ssk.is_init == 0)
+-		return TEE_ERROR_GENERIC;
++	/* The HUK may not have been available when OP-TEE booted: try again */
++	res = tee_fs_init_key_manager();
++	if (res != TEE_SUCCESS)
++		return res;
+ 
+ 	if (uuid) {
+ 		res = do_hmac(tsk, sizeof(tsk), tee_fs_ssk.key,
+@@ -141,15 +147,24 @@ static TEE_Result tee_fs_init_key_manager(void)
+ 
+ 	COMPILE_TIME_ASSERT(TEE_FS_KM_SSK_SIZE <= HUK_SUBKEY_MAX_LEN);
+ 
++	mutex_lock(&tee_fs_ssk_mutex);
++
++	if (tee_fs_ssk.is_init)
++		goto out;
++
+ 	res = huk_subkey_derive(HUK_SUBKEY_SSK, NULL, 0,
+ 				tee_fs_ssk.key, sizeof(tee_fs_ssk.key));
+ 	if (res == TEE_SUCCESS) {
+ 		tee_fs_ssk.is_init = 1;
+ 	} else {
+ 		memzero_explicit(&tee_fs_ssk, sizeof(tee_fs_ssk));
+-		EMSG("Secure storage will not be available");
++		EMSG("Secure storage is not available: no secure storage key (%#"PRIx32")",
++		     res);
+ 	}
+ 
++out:
++	mutex_unlock(&tee_fs_ssk_mutex);
++
+ 	return res;
+ }
+ 

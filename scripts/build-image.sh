@@ -104,6 +104,9 @@ PKGS=(
   # and alsa-utils, whose udev rule (alsactl) applies their boot defaults: without
   # it the ES8388 jack starts at -96 dB. The desktop seed has both anyway.
   alsa-ucm-conf alsa-utils
+  # Firmware TPM (OP-TEE in the boot firmware): tee-supplicant serves its storage
+  # (our optee-client rebuild starts it by udev, patches/optee-client)
+  tee-supplicant
 )
 # Desktop: Ubuntu Desktop as Ubuntu preinstalls it on boards (the Raspberry Pi desktop
 # image is ubuntu-desktop with its Recommends; scripts/desktop-exclude.pref leaves out
@@ -155,13 +158,13 @@ if [ -n "$ROOTFS_TAR" ]; then
   POST+=(--customize-hook='rm -rf "$1/tmp/opi5-top"')
 fi
 # Local repository with our rebuilds (out/debs-media: FFmpeg, mpv, GStreamer,
-# alsa-ucm-conf, the VA-API driver; they sort above the archive versions, and
+# alsa-ucm-conf, optee-client, the VA-API driver; they sort above the archive versions, and
 # overlay/ pins them). apt reads it at the same path outside (mmdebstrap) and
 # inside the chroot, from a world-readable copy (see build-media-debs.sh).
 # Both variants get the same repository, which customize-rootfs.sh also keeps in
 # the image as an apt source, so packages from these sources that aren't
 # preinstalled (mpv, ffmpeg, libmpv2 for a Jellyfin client, ...) install as our builds.
-need=(ffmpeg libmpv2 gstreamer1.0-plugins-bad gstreamer1.0-plugins-good v4l2-request-va-driver alsa-ucm-conf)
+need=(ffmpeg libmpv2 gstreamer1.0-plugins-bad gstreamer1.0-plugins-good v4l2-request-va-driver alsa-ucm-conf tee-supplicant)
 for p in "${need[@]}"; do
   ls "$OUT"/debs-media/"${p}"_*+opi5*.deb >/dev/null 2>&1 ||
     { echo "missing the $p rebuild in $OUT/debs-media (run scripts/build-media-debs.sh)"; exit 1; }

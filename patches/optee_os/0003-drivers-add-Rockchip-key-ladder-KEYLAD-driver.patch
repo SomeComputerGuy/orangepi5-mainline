@@ -1,0 +1,214 @@
+From f5acde5fd1d63968fb2c003b6d57a81b03cf30ce Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 19:37:04 +0000
+Subject: [PATCH 3/7] drivers: add Rockchip key ladder (KEYLAD) driver
+
+The RK3588 key ladder copies keys from the secure OTP into its key table
+and writes key table words out to the key registers of other blocks,
+such as the secure crypto engine, over a write-only bus. Software never
+sees the keys.
+
+Add the three operations needed for that: load 8 OTP words into a key
+table slot, write key table words to a destination, clear the table.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ core/drivers/rockchip_keylad.c         | 134 +++++++++++++++++++++++++
+ core/drivers/sub.mk                    |   1 +
+ core/include/drivers/rockchip_keylad.h |  34 +++++++
+ 3 files changed, 169 insertions(+)
+ create mode 100644 core/drivers/rockchip_keylad.c
+ create mode 100644 core/include/drivers/rockchip_keylad.h
+
+diff --git a/core/drivers/rockchip_keylad.c b/core/drivers/rockchip_keylad.c
+new file mode 100644
+index 000000000..8d54208ee
+--- /dev/null
++++ b/core/drivers/rockchip_keylad.c
+@@ -0,0 +1,134 @@
++// SPDX-License-Identifier: BSD-2-Clause
++/*
++ * Rockchip key ladder (KEYLAD), as found on the RK3588: moves keys from the
++ * secure OTP into a key table and from there into the key registers of other
++ * blocks (secure crypto engine), so that the keys are never visible to
++ * software.
++ *
++ * Copyright (C) 2026 Arun Iyengar <aiyengar1990@gmail.com>
++ */
++
++#include <drivers/rockchip_keylad.h>
++#include <drivers/rockchip_otp.h>
++#include <io.h>
++#include <kernel/panic.h>
++#include <mm/core_memprot.h>
++#include <platform_config.h>
++#include <trace.h>
++#include <util.h>
++
++#define KEYLAD_APB_CMD		0x0450
++#define KEYLAD_APB_PADDR	0x0454
++#define KEYLAD_APB_PWDATA	0x0458
++#define KEYLAD_OTP_COPY		0x060c
++#define KEYLAD_SRC_NUM_SEL	0x0620
++#define KEYLAD_SRC_NUM_DONE	0x0624
++/* Not in the TRM register list; clears the key table (self-clearing bit 0) */
++#define KEYLAD_KT_CLEAR		0x0644
++
++#define APB_CMD_EN		BIT32(0)
++#define OTP_COPY_EN		BIT32(2)
++#define OTP_COPY_SEL_MASK	GENMASK_32(1, 0)
++#define SRC_NUM_SEL_OTP		0
++#define SRC_NUM_DONE		BIT32(0)
++#define KT_CLEAR_START		BIT32(0)
++
++#define KEYLAD_POLL_TIMEOUT_US	10000
++
++register_phys_mem_pgdir(MEM_AREA_IO_SEC, KEYLAD_S_BASE, KEYLAD_S_SIZE);
++
++static vaddr_t keylad_base(void)
++{
++	vaddr_t base = (vaddr_t)phys_to_virt(KEYLAD_S_BASE, MEM_AREA_IO_SEC,
++					     KEYLAD_S_SIZE);
++
++	if (!base)
++		panic("KEYLAD base not mapped");
++
++	return base;
++}
++
++static TEE_Result keylad_wait(vaddr_t reg, uint32_t mask, uint32_t want)
++{
++	uint32_t val = 0;
++
++	if (IO_READ32_POLL_TIMEOUT(reg, val, (val & mask) == want, 1,
++				   KEYLAD_POLL_TIMEOUT_US))
++		return TEE_ERROR_BUSY;
++
++	return TEE_SUCCESS;
++}
++
++TEE_Result rockchip_keylad_load_otp(uint32_t otp_index, unsigned int slot)
++{
++	vaddr_t base = keylad_base();
++	TEE_Result res = TEE_SUCCESS;
++
++	if (slot >= ROCKCHIP_KEYLAD_KT_WORDS / ROCKCHIP_KEYLAD_SLOT_WORDS)
++		return TEE_ERROR_BAD_PARAMETERS;
++
++	/* Take the next source words from the OTP controller */
++	io_write32(base + KEYLAD_SRC_NUM_DONE, SRC_NUM_DONE);
++	io_write32(base + KEYLAD_SRC_NUM_SEL, SRC_NUM_SEL_OTP);
++
++	res = rockchip_otp_load_key_secure(otp_index,
++					   ROCKCHIP_KEYLAD_SLOT_WORDS);
++	if (res)
++		return res;
++
++	res = keylad_wait(base + KEYLAD_SRC_NUM_DONE, SRC_NUM_DONE,
++			  SRC_NUM_DONE);
++	if (res) {
++		EMSG("KEYLAD: OTP words did not arrive");
++		return res;
++	}
++
++	/* Copy them into the requested 256-bit slot of the key table */
++	io_write32(base + KEYLAD_OTP_COPY,
++		   OTP_COPY_EN | (slot & OTP_COPY_SEL_MASK));
++	res = keylad_wait(base + KEYLAD_OTP_COPY, OTP_COPY_EN, 0);
++	if (res)
++		EMSG("KEYLAD: OTP key copy timed out");
++
++	return res;
++}
++
++TEE_Result rockchip_keylad_send(unsigned int first, unsigned int count,
++				paddr_t dest)
++{
++	vaddr_t base = keylad_base();
++	TEE_Result res = TEE_SUCCESS;
++	unsigned int i = 0;
++
++	if (first >= ROCKCHIP_KEYLAD_KT_WORDS ||
++	    count > ROCKCHIP_KEYLAD_KT_WORDS - first ||
++	    !IS_ALIGNED(dest, sizeof(uint32_t)) || dest > UINT32_MAX)
++		return TEE_ERROR_BAD_PARAMETERS;
++
++	for (i = 0; i < count; i++) {
++		io_write32(base + KEYLAD_APB_PADDR,
++			   dest + i * sizeof(uint32_t));
++		io_write32(base + KEYLAD_APB_PWDATA, first + i);
++		io_write32(base + KEYLAD_APB_CMD, APB_CMD_EN);
++		res = keylad_wait(base + KEYLAD_APB_CMD, APB_CMD_EN, 0);
++		if (res) {
++			EMSG("KEYLAD: key table write-out timed out");
++			return res;
++		}
++	}
++
++	return TEE_SUCCESS;
++}
++
++TEE_Result rockchip_keylad_clear(void)
++{
++	vaddr_t base = keylad_base();
++	TEE_Result res = TEE_SUCCESS;
++
++	io_write32(base + KEYLAD_KT_CLEAR, KT_CLEAR_START);
++	res = keylad_wait(base + KEYLAD_KT_CLEAR, KT_CLEAR_START, 0);
++	if (res)
++		EMSG("KEYLAD: key table clear timed out");
++
++	return res;
++}
+diff --git a/core/drivers/sub.mk b/core/drivers/sub.mk
+index de6bb20d4..2c0a5c53a 100644
+--- a/core/drivers/sub.mk
++++ b/core/drivers/sub.mk
+@@ -96,6 +96,7 @@ srcs-$(CFG_RISCV_APLIC_MSI) += aplic_priv.c aplic_msi.c
+ srcs-$(CFG_RISCV_IMSIC) += imsic.c
+ srcs-$(CFG_RISCV_ZKR_RNG) += riscv_zkr_rng.c
+ srcs-$(CFG_ROCKCHIP_OTP) += rockchip_otp.c
++srcs-$(CFG_ROCKCHIP_KEYLAD) += rockchip_keylad.c
+ srcs-$(CFG_SIFIVE_UART) += sifive_uart.c
+ srcs-$(CFG_HISILICON_CRYPTO_DRIVER) += hisi_trng.c
+ srcs-$(CFG_WIDEVINE_HUK) += widevine_huk.c
+diff --git a/core/include/drivers/rockchip_keylad.h b/core/include/drivers/rockchip_keylad.h
+new file mode 100644
+index 000000000..4be1eceb3
+--- /dev/null
++++ b/core/include/drivers/rockchip_keylad.h
+@@ -0,0 +1,34 @@
++/* SPDX-License-Identifier: BSD-2-Clause */
++/*
++ * Copyright (C) 2026 Arun Iyengar <aiyengar1990@gmail.com>
++ */
++
++#ifndef __DRIVERS_ROCKCHIP_KEYLAD_H
++#define __DRIVERS_ROCKCHIP_KEYLAD_H
++
++#include <tee_api_types.h>
++#include <types_ext.h>
++
++/* The KEYLAD key table: 32 words, loaded from OTP in slots of 8 words */
++#define ROCKCHIP_KEYLAD_KT_WORDS	32
++#define ROCKCHIP_KEYLAD_SLOT_WORDS	8
++
++/*
++ * Copy 8 words of secure OTP starting at word @otp_index into key table
++ * slot @slot (0-3, words 8 * slot .. 8 * slot + 7). The key does not pass
++ * through the CPU.
++ */
++TEE_Result rockchip_keylad_load_otp(uint32_t otp_index, unsigned int slot);
++
++/*
++ * Write key table words @first .. @first + @count - 1 to the consecutive
++ * 32-bit registers at physical address @dest through the key ladder's
++ * write-only bus (e.g. the key registers of the secure crypto engine).
++ */
++TEE_Result rockchip_keylad_send(unsigned int first, unsigned int count,
++				paddr_t dest);
++
++/* Zero the whole key table */
++TEE_Result rockchip_keylad_clear(void);
++
++#endif /* __DRIVERS_ROCKCHIP_KEYLAD_H */
