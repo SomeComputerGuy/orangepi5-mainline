@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 26 Nov 2026 11:20:59 +0000
+Subject: [PATCH 792/824] media: rockchip: iep2: v5: clear iommu_lost on
+ runtime suspend (b4/iep2 v5)
+
+A failed restore failed every later job: device_run() skips the PM
+get while iommu_lost is set, so runtime resume never ran to clear it.
+Clear it in runtime suspend instead; the IOMMU resume reprograms it.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/iep2/iep2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/iep2/iep2.c b/drivers/media/platform/rockchip/iep2/iep2.c
+index 2fb56f244f83..9e573faafc74 100644
+--- a/drivers/media/platform/rockchip/iep2/iep2.c
++++ b/drivers/media/platform/rockchip/iep2/iep2.c
+@@ -1037,6 +1037,8 @@ static int iep_runtime_suspend(struct device *dev)
+ 	struct iep_dev *iep = dev_get_drvdata(dev);
+ 
+ 	clk_bulk_disable_unprepare(iep->num_clks, iep->clks);
++	/* The IOMMU suspends with us and its resume reprograms it */
++	iep->iommu_lost = false;
+ 
+ 	return 0;
+ }
+@@ -1045,8 +1047,6 @@ static int iep_runtime_resume(struct device *dev)
+ {
+ 	struct iep_dev *iep = dev_get_drvdata(dev);
+ 
+-	iep->iommu_lost = false;
+-
+ 	return clk_bulk_prepare_enable(iep->num_clks, iep->clks);
+ }
+ 

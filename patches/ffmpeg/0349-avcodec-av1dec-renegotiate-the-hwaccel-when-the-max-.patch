@@ -1,0 +1,65 @@
+From 31e7310c900ccd9d512d8a766a53b9bd1101209f Mon Sep 17 00:00:00 2001
+From: Marcos Ashton Iglesias <marcosashiglesias@gmail.com>
+Date: Fri, 9 Oct 2026 18:52:06 +0100
+Subject: [PATCH 349/349] avcodec/av1dec: renegotiate the hwaccel when the max
+ frame size grows
+
+A new sequence header kept the negotiated hwaccel whenever the software
+pixel format was unchanged, even if its new maximum frame size no
+longer fit the surfaces. The second sequence header in
+av1-1-b8-03-sizeup.ivf raises the maximum from 352x288 to 1280x720,
+and with -hwaccel cuda -hwaccel_output_format cuda NVDEC failed with
+CUDA_ERROR_INVALID_VALUE, while with Vulkan the 1280x720 frames came
+out on 352x288 images. Keep the hwaccel only if the new maximum fits
+the size it was negotiated for.
+
+Follow-up to 51538457af0.
+
+(cherry picked from commit c27078d64ca4bf5da87bcc36ed3c04e5e764ee79)
+---
+ libavcodec/av1dec.c | 8 ++++++--
+ libavcodec/av1dec.h | 2 ++
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/libavcodec/av1dec.c b/libavcodec/av1dec.c
+index 2c279ba30c..6446d98d2b 100644
+--- a/libavcodec/av1dec.c
++++ b/libavcodec/av1dec.c
+@@ -668,8 +668,10 @@ static int get_pixel_format(AVCodecContext *avctx)
+     *fmtp = AV_PIX_FMT_NONE;
+ 
+     /* the negotiated hwaccel can only be kept if the underlying pixel
+-     * format did not change, otherwise its surfaces have the wrong format */
+-    if (pix_fmt == avctx->sw_pix_fmt)
++     * format did not change and the new maximum frame size fits */
++    if (pix_fmt == avctx->sw_pix_fmt &&
++        avctx->coded_width  <= s->hwaccel_width &&
++        avctx->coded_height <= s->hwaccel_height)
+         for (int i = 0; pix_fmts[i] != pix_fmt; i++)
+             if (pix_fmts[i] == avctx->pix_fmt) {
+                 s->pix_fmt = pix_fmt;
+@@ -691,6 +693,8 @@ static int get_pixel_format(AVCodecContext *avctx)
+     }
+ 
+     s->pix_fmt = pix_fmt;
++    s->hwaccel_width  = avctx->coded_width;
++    s->hwaccel_height = avctx->coded_height;
+     avctx->pix_fmt = ret;
+ 
+     av_log(avctx, AV_LOG_DEBUG, "AV1 decode get format: %s.\n",
+diff --git a/libavcodec/av1dec.h b/libavcodec/av1dec.h
+index 10c807f73f..5743b7bb41 100644
+--- a/libavcodec/av1dec.h
++++ b/libavcodec/av1dec.h
+@@ -87,6 +87,8 @@ typedef struct AV1DecContext {
+     AVCodecContext *avctx;
+ 
+     enum AVPixelFormat pix_fmt;
++    /* coded size the hwaccel was negotiated for */
++    int hwaccel_width, hwaccel_height;
+     CodedBitstreamContext *cbc;
+     CodedBitstreamFragment current_obu;
+     AVPacket *pkt;
+-- 
+2.55.0
+

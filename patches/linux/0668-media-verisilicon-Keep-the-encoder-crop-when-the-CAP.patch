@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:12:35 +0000
+Subject: [PATCH 668/824] media: verisilicon: Keep the encoder crop when the
+ CAPTURE format is re-applied
+
+S_SELECTION stores the crop in the CAPTURE format. Setting the same
+CAPTURE format again while OUTPUT buffers exist rounds it back up to
+whole macroblocks, losing the crop. Keep it.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index bf590671c786..725ccbc7bac4 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -813,6 +813,12 @@ static int hantro_set_fmt_cap(struct hantro_ctx *ctx,
+ 	if (ret)
+ 		return ret;
+ 
++	/* Re-applying the format keeps the crop rectangle. */
++	if (ctx->is_encoder && !reset_raw_fmt) {
++		pix_mp->width = ctx->dst_fmt.width;
++		pix_mp->height = ctx->dst_fmt.height;
++	}
++
+ 	ctx->vpu_dst_fmt = hantro_find_format(ctx, pix_mp->pixelformat);
+ 	ctx->dst_fmt = *pix_mp;
+ 	ret = hantro_set_reference_frames_format(ctx);

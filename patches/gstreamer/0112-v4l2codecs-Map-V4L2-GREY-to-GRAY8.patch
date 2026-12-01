@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 05:28:03 +0000
+Subject: [PATCH] v4l2codecs: Map V4L2 GREY to GRAY8
+
+Monochrome (4:0:0) H.264 decodes to V4L2_PIX_FMT_GREY on rkvdec and
+Hantro. Without a mapping, negotiation fails with format UNKNOWN.
+---
+ sys/v4l2codecs/gstv4l2format.c | 1 +
+ sys/v4l2codecs/gstv4l2format.h | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/sys/v4l2codecs/gstv4l2format.c b/sys/v4l2codecs/gstv4l2format.c
+index 717c791c01..9451b688d1 100644
+--- a/sys/v4l2codecs/gstv4l2format.c
++++ b/sys/v4l2codecs/gstv4l2format.c
+@@ -56,6 +56,7 @@ static const GstV4l2FormatDesc gst_v4l2_descriptions[] = {
+   {V4L2_PIX_FMT_NC12,             GST_VIDEO_FORMAT_UNKNOWN,         DRM_FORMAT_NV12,    DRM_FORMAT_MOD_BROADCOM_SAND128, 2},
+   {V4L2_PIX_FMT_NV12,             GST_VIDEO_FORMAT_NV12,            DRM_FORMAT_INVALID, DRM_FORMAT_MOD_INVALID, 0},
+   {V4L2_PIX_FMT_YUV420M,          GST_VIDEO_FORMAT_I420,            DRM_FORMAT_INVALID, DRM_FORMAT_MOD_INVALID, 0},
++  {V4L2_PIX_FMT_GREY,             GST_VIDEO_FORMAT_GRAY8,           DRM_FORMAT_INVALID, DRM_FORMAT_MOD_INVALID, 0},
+ };
+ /* *INDENT-ON* */
+ #define GST_V4L2_FORMAT_DESC_COUNT (G_N_ELEMENTS (gst_v4l2_descriptions))
+diff --git a/sys/v4l2codecs/gstv4l2format.h b/sys/v4l2codecs/gstv4l2format.h
+index 4012d7dd0f..8cc9c93726 100644
+--- a/sys/v4l2codecs/gstv4l2format.h
++++ b/sys/v4l2codecs/gstv4l2format.h
+@@ -41,6 +41,7 @@
+     "NV12_4L4, " \
+     "NV12, " \
+     "I420, " \
++    "GRAY8, " \
+     "}"
+ 
+ 

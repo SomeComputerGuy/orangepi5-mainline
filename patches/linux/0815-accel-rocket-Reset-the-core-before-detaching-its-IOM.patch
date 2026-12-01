@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 05:04:01 +0000
+Subject: [PATCH 815/824] accel/rocket: Reset the core before detaching its
+ IOMMU
+
+A timed-out job leaves the NPU master hung on the bus. The IOMMU then
+cannot enter stall mode, the detach fails and the IOMMU core warns:
+
+  rk_iommu fdab9000.iommu: Enable stall request timed out, status: 0x0001cb
+  WARNING: drivers/iommu/iommu.c:157 at __iommu_group_set_core_domain+0x5c/0x98
+
+Reset the core first, as the vendor driver does.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+(cherry picked from commit c035749849d324c53e8319b7831511a110b94a12)
+(cherry picked from commit 5cdbb6c66270fe13ffa89662ea72fbb73f7544a9)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/accel/rocket/rocket_job.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 9d3f82dc7700..77dfbe5ca06a 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -407,14 +407,17 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+ 
+ 		rocket_devfreq_record_idle(core);
+ 
+-		iommu_detach_group(NULL, core->iommu_group);
+-
+ 		core->in_flight_job = NULL;
+ 	}
+ 
+-	/* Proceed with reset now. */
++	/*
++	 * Reset before detaching: the IOMMU cannot stall while a hung job
++	 * keeps the bus busy, and then the detach fails.
++	 */
+ 	rocket_core_reset(core);
+ 
++	iommu_detach_group(NULL, core->iommu_group);
++
+ 	if (put_job_ref)
+ 		pm_runtime_put_autosuspend(core->dev);
+ 

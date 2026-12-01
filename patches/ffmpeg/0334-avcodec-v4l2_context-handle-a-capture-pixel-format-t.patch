@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:24:40 +0000
+Subject: [PATCH] avcodec/v4l2_context: handle a capture pixel format the
+ driver changes
+
+VIDIOC_TRY_FMT replaces a pixel format the driver does not support
+instead of failing, so check the format it returns. On a source change,
+reinitialize the capture queue also when only the pixel format changed
+(e.g. a JPEG decoder outputting the next image's chroma subsampling).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ libavcodec/v4l2_context.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/libavcodec/v4l2_context.c b/libavcodec/v4l2_context.c
+index f9bc219e0b..4e5a2fda31 100644
+--- a/libavcodec/v4l2_context.c
++++ b/libavcodec/v4l2_context.c
+@@ -82,6 +82,15 @@ static AVRational v4l2_get_sar(V4L2Context *ctx)
+     return sar;
+ }
+ 
++static inline int v4l2_pixelformat_changed(V4L2Context *ctx, struct v4l2_format *fmt2)
++{
++    struct v4l2_format *fmt1 = &ctx->format;
++
++    return V4L2_TYPE_IS_MULTIPLANAR(ctx->type) ?
++        fmt1->fmt.pix_mp.pixelformat != fmt2->fmt.pix_mp.pixelformat :
++        fmt1->fmt.pix.pixelformat != fmt2->fmt.pix.pixelformat;
++}
++
+ static inline unsigned int v4l2_resolution_changed(V4L2Context *ctx, struct v4l2_format *fmt2)
+ {
+     struct v4l2_format *fmt1 = &ctx->format;
+@@ -201,7 +210,8 @@ static int v4l2_handle_event(V4L2Context *ctx)
+         return 0;
+     }
+ 
+-    if (v4l2_resolution_changed(&s->capture, &cap_fmt)) {
++    if (v4l2_resolution_changed(&s->capture, &cap_fmt) ||
++        v4l2_pixelformat_changed(&s->capture, &cap_fmt)) {
+         s->capture.height = v4l2_get_height(&cap_fmt);
+         s->capture.width = v4l2_get_width(&cap_fmt);
+         s->capture.sample_aspect_ratio = v4l2_get_sar(&s->capture);
+@@ -485,6 +495,11 @@ static inline int v4l2_try_raw_format(V4L2Context* ctx, enum AVPixelFormat pixfm
+     if (ret)
+         return AVERROR(EINVAL);
+ 
++    /* the driver replaces a format it does not support */
++    if ((V4L2_TYPE_IS_MULTIPLANAR(ctx->type) ? fmt->fmt.pix_mp.pixelformat :
++                                               fmt->fmt.pix.pixelformat) != v4l2_fmt)
++        return AVERROR(EINVAL);
++
+     return 0;
+ }
+ 
+-- 
+2.55.0
+

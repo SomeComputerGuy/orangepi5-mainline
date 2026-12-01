@@ -1,0 +1,122 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 20:24:09 +0000
+Subject: [PATCH 705/824] PM / devfreq: Do not change the frequency of a
+ suspended device (fix)
+
+devfreq-suspend-sync v2 (Sashiko): clamped resume_freq then the deferred update, passive parent updates not deferred, error paths.
+---
+ drivers/devfreq/devfreq.c | 46 +++++++++++++++++++++++----------------
+ include/linux/devfreq.h   |  2 --
+ 2 files changed, 27 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
+index 5ca9c1adadf0..d256d377068b 100644
+--- a/drivers/devfreq/devfreq.c
++++ b/drivers/devfreq/devfreq.c
+@@ -410,11 +410,11 @@ int devfreq_update_target(struct devfreq *devfreq, unsigned long freq)
+ 
+ 	/*
+ 	 * The device may be powered down while it is suspended. Leave it
+-	 * alone, devfreq_resume_device() does the update.
++	 * alone, devfreq_resume_device() does the update. A passive device
++	 * (freq set) still follows its parent, as exynos-bus needs.
+ 	 */
+-	if (devfreq->suspended) {
++	if (devfreq->suspended && !freq) {
+ 		devfreq->update_pending = true;
+-		devfreq->pending_freq = freq;
+ 		return 0;
+ 	}
+ 
+@@ -1186,9 +1186,18 @@ int devfreq_suspend_device(struct devfreq *devfreq)
+ 		resume_freq = devfreq->previous_freq;
+ 		ret = devfreq_set_target(devfreq, devfreq->suspend_freq, 0);
+ 		devfreq->resume_freq = resume_freq;
++		if (ret)
++			devfreq->suspended = false;
+ 	}
+ 	mutex_unlock(&devfreq->lock);
+ 
++	if (ret) {
++		atomic_dec(&devfreq->suspend_count);
++		if (devfreq->governor)
++			devfreq->governor->event_handler(devfreq,
++						DEVFREQ_GOV_RESUME, NULL);
++	}
++
+ 	return ret;
+ }
+ EXPORT_SYMBOL(devfreq_suspend_device);
+@@ -1203,7 +1212,8 @@ EXPORT_SYMBOL(devfreq_suspend_device);
+  */
+ int devfreq_resume_device(struct devfreq *devfreq)
+ {
+-	int ret;
++	unsigned long min_freq, max_freq;
++	int ret, err;
+ 
+ 	if (!devfreq)
+ 		return -EINVAL;
+@@ -1214,28 +1224,26 @@ int devfreq_resume_device(struct devfreq *devfreq)
+ 	mutex_lock(&devfreq->lock);
+ 	devfreq->suspended = false;
+ 	ret = 0;
+-	if (devfreq->update_pending && devfreq->governor) {
+-		/*
+-		 * Run the update deferred while suspended. It takes the
+-		 * limits set meanwhile into account, unlike resume_freq.
+-		 */
+-		devfreq->update_pending = false;
+-		ret = devfreq_update_target(devfreq, devfreq->pending_freq);
+-	} else if (devfreq->resume_freq) {
+-		ret = devfreq_set_target(devfreq, devfreq->resume_freq, 0);
++	if (devfreq->resume_freq) {
++		/* Limits may have changed while suspended */
++		devfreq_get_freq_range(devfreq, &min_freq, &max_freq);
++		ret = devfreq_set_target(devfreq,
++					 clamp(devfreq->resume_freq, min_freq, max_freq), 0);
+ 	}
++	/* Run the update deferred while suspended */
++	if (!ret && devfreq->update_pending && devfreq->governor)
++		ret = devfreq_update_target(devfreq, 0);
++	devfreq->update_pending = false;
+ 	mutex_unlock(&devfreq->lock);
+-	if (ret)
+-		return ret;
+ 
+ 	if (devfreq->governor) {
+-		ret = devfreq->governor->event_handler(devfreq,
++		err = devfreq->governor->event_handler(devfreq,
+ 					DEVFREQ_GOV_RESUME, NULL);
+-		if (ret)
+-			return ret;
++		if (!ret)
++			ret = err;
+ 	}
+ 
+-	return 0;
++	return ret;
+ }
+ EXPORT_SYMBOL(devfreq_resume_device);
+ 
+diff --git a/include/linux/devfreq.h b/include/linux/devfreq.h
+index 71b5193673f7..35c88fa9d599 100644
+--- a/include/linux/devfreq.h
++++ b/include/linux/devfreq.h
+@@ -170,7 +170,6 @@ struct devfreq_stats {
+  * @suspended:	 the device is suspended, frequency updates are deferred
+  *		 until it is resumed. Protected by @lock.
+  * @update_pending:	 a frequency update was deferred while suspended.
+- * @pending_freq:	 the frequency argument of the deferred update.
+  * @stats:	Statistics of devfreq device behavior
+  * @transition_notifier_list: list head of DEVFREQ_TRANSITION_NOTIFIER notifier
+  * @cdev:	Cooling device pointer if the devfreq has cooling property
+@@ -216,7 +215,6 @@ struct devfreq {
+ 	atomic_t suspend_count;
+ 	bool suspended;
+ 	bool update_pending;
+-	unsigned long pending_freq;
+ 
+ 	/* information for device frequency transitions */
+ 	struct devfreq_stats stats;

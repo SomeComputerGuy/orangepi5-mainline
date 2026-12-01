@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 19:14:54 +0000
+Subject: [PATCH 690/824] iommu/vsi: Don't resume the IOMMU in its interrupt
+ handler (fix)
+
+Comment dropped (pre-send review P4).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/iommu/vsi-iommu.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
+index 0f531ea0ecfa..ffbf3cc0637d 100644
+--- a/drivers/iommu/vsi-iommu.c
++++ b/drivers/iommu/vsi-iommu.c
+@@ -197,7 +197,6 @@ static irqreturn_t vsi_iommu_irq(int irq, void *dev_id)
+ 	dma_addr_t iova;
+ 	u32 status;
+ 
+-	/* Hard IRQ context: the IOMMU can't be resumed here */
+ 	if (pm_runtime_get_if_active(iommu->dev) <= 0)
+ 		return IRQ_NONE;
+ 

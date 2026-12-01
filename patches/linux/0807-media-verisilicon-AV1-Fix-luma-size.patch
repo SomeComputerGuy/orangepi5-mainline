@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Date: Wed, 25 Nov 2026 13:28:24 +0100
+Subject: [PATCH 807/824] media: verisilicon: AV1: Fix luma size
+
+Use the values computed by v4l2 helpers to get luma size.
+Unlike before this will also take care of padding.
+
+Fixes: 727a400686a2c ("media: verisilicon: Add Rockchip AV1 decoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+(cherry picked from commit f92f1b52e14866d914b41f9aff30bc1ecc9753c9)
+---
+ drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index 81a2009739c8..63a4a9bfe357 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -240,7 +240,7 @@ static void rockchip_vpu981_av1_dec_clean_refs(struct hantro_ctx *ctx)
+ 
+ static size_t rockchip_vpu981_av1_dec_luma_size(struct hantro_ctx *ctx)
+ {
+-	return ctx->dst_fmt.width * ctx->dst_fmt.height * ctx->bit_depth / 8;
++	return ctx->ref_fmt.plane_fmt[0].bytesperline * ctx->ref_fmt.height;
+ }
+ 
+ static size_t rockchip_vpu981_av1_dec_chroma_size(struct hantro_ctx *ctx)

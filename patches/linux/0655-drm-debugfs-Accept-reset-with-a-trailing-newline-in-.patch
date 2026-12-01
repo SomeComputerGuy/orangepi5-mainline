@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 05:17:57 +0000
+Subject: [PATCH 655/824] drm/debugfs: Accept "reset" with a trailing newline
+ in edid_override (fix)
+
+Upstream v2 (Jani Nikula): memdup_user_nul() + sysfs_streq(), writes above 256 EDID blocks rejected before the copy.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/drm_debugfs.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_debugfs.c b/drivers/gpu/drm/drm_debugfs.c
+index 3c6290457fa3..7c39c8ed3984 100644
+--- a/drivers/gpu/drm/drm_debugfs.c
++++ b/drivers/gpu/drm/drm_debugfs.c
+@@ -565,16 +565,15 @@ static ssize_t edid_write(struct file *file, const char __user *ubuf,
+ 	char *buf;
+ 	int ret;
+ 
+-	buf = memdup_user(ubuf, len);
++	/* An EDID has at most 256 blocks */
++	if (len > 256 * EDID_LENGTH)
++		return -EINVAL;
++
++	buf = memdup_user_nul(ubuf, len);
+ 	if (IS_ERR(buf))
+ 		return PTR_ERR(buf);
+ 
+-	/*
+-	 * An EDID is at least 128 bytes, so "reset" with the trailing newline
+-	 * that "echo reset" adds can't be mistaken for one.
+-	 */
+-	if ((len == 5 || (len == 6 && buf[5] == '\n')) &&
+-	    !strncmp(buf, "reset", 5))
++	if (sysfs_streq(buf, "reset"))
+ 		ret = drm_edid_override_reset(connector);
+ 	else
+ 		ret = drm_edid_override_set(connector, buf, len);

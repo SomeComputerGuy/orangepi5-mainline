@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sun, 29 Nov 2026 18:40:47 +0000
+Subject: [PATCH 812/824] regmap: Don't free the bus context when devm init
+ fails
+
+Since the devres is added after __regmap_init(), a failure to add it
+runs regmap_exit(), which frees the bus context. Callers that free
+their context when __devm_regmap_init() fails (spi-avmm, sch56xx) then
+free it twice.
+
+Allocate the devres before __regmap_init() again.
+
+Fixes: b1ef855c6260 ("regmap: Simplify devres handling")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/base/regmap/regmap.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+index a7c8e9d02981..78b8cda39a83 100644
+--- a/drivers/base/regmap/regmap.c
++++ b/drivers/base/regmap/regmap.c
+@@ -1185,9 +1185,9 @@ struct regmap *__regmap_init(struct device *dev,
+ }
+ EXPORT_SYMBOL_GPL(__regmap_init);
+ 
+-static void devm_regmap_release(void *regmap)
++static void devm_regmap_release(struct device *dev, void *res)
+ {
+-	regmap_exit(regmap);
++	regmap_exit(*(struct regmap **)res);
+ }
+ 
+ struct regmap *__devm_regmap_init(struct device *dev,
+@@ -1197,17 +1197,21 @@ struct regmap *__devm_regmap_init(struct device *dev,
+ 				  struct lock_class_key *lock_key,
+ 				  const char *lock_name)
+ {
+-	struct regmap *regmap;
+-	int ret;
++	struct regmap **ptr, *regmap;
++
++	ptr = devres_alloc(devm_regmap_release, sizeof(*ptr), GFP_KERNEL);
++	if (!ptr)
++		return ERR_PTR(-ENOMEM);
+ 
+ 	regmap = __regmap_init(dev, bus, bus_context, config,
+ 			       lock_key, lock_name);
+-	if (IS_ERR(regmap))
++	if (IS_ERR(regmap)) {
++		devres_free(ptr);
+ 		return regmap;
++	}
+ 
+-	ret = devm_add_action_or_reset(dev, devm_regmap_release, regmap);
+-	if (ret)
+-		return ERR_PTR(ret);
++	*ptr = regmap;
++	devres_add(dev, ptr);
+ 
+ 	return regmap;
+ }

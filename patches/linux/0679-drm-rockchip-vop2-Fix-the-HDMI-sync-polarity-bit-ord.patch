@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 11:59:59 +0000
+Subject: [PATCH 679/824] drm/rockchip: vop2: Fix the HDMI sync polarity bit
+ order on RK3588 (fix)
+
+vop2-fixes v3 review 1113: 1-line comment.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+index 2e0b0c2d52bd..1b4b6cee2562 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+@@ -1715,10 +1715,7 @@ static u32 rk3588_get_mipi_port_mux(int vp_id)
+ 		return 0;
+ }
+ 
+-/*
+- * GRF_VO1_CON0 has the vsync polarity bit below the hsync one, each set
+- * for a negative sync.
+- */
++/* GRF_VO1_CON0: vsync bit below the hsync bit, each set for a negative sync */
+ static u32 rk3588_get_hdmi_pol(u32 polflags)
+ {
+ 	u32 val;

@@ -1,0 +1,31 @@
+From 122a8889fd95a66db9fb02aeeed6adea67e45bb2 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 14:48:45 +0000
+Subject: [PATCH 345/345] avcodec/av1dec: offer the V4L2 Request hwaccel for
+ 8-bit 4:0:0
+
+V4L2 Request decoders output 4:0:0 as GREY. 10-bit 4:0:0 is not offered:
+GREY is 8-bit.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ libavcodec/av1dec.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/libavcodec/av1dec.c b/libavcodec/av1dec.c
+index 9e5ceab4b2..40712f5837 100644
+--- a/libavcodec/av1dec.c
++++ b/libavcodec/av1dec.c
+@@ -653,6 +653,9 @@ static int get_pixel_format(AVCodecContext *avctx)
+     case AV_PIX_FMT_GRAY8:
+ #if CONFIG_AV1_NVDEC_HWACCEL
+         *fmtp++ = AV_PIX_FMT_CUDA;
++#endif
++#if CONFIG_AV1_V4L2REQUEST_HWACCEL
++        *fmtp++ = AV_PIX_FMT_DRM_PRIME;
+ #endif
+         break;
+     case AV_PIX_FMT_GRAY10:
+-- 
+2.55.0
+

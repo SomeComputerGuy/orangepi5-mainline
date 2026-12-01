@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 12:39:56 +0000
+Subject: [PATCH 685/824] iommu/vsi: Don't resume the IOMMU in its interrupt
+ handler
+
+The interrupt handler calls pm_runtime_resume_and_get(), which can
+sleep, in hard IRQ context. Handle the interrupt only if the IOMMU is
+active.
+
+Fixes: 917ace84b770 ("iommu: Add verisilicon IOMMU driver")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/iommu/vsi-iommu.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
+index a8ff8842d792..54c44378591c 100644
+--- a/drivers/iommu/vsi-iommu.c
++++ b/drivers/iommu/vsi-iommu.c
+@@ -197,7 +197,8 @@ static irqreturn_t vsi_iommu_irq(int irq, void *dev_id)
+ 	dma_addr_t iova;
+ 	u32 status;
+ 
+-	if (pm_runtime_resume_and_get(iommu->dev) < 0)
++	/* Hard IRQ context: the IOMMU can't be resumed here */
++	if (pm_runtime_get_if_active(iommu->dev) <= 0)
+ 		return IRQ_NONE;
+ 
+ 	spin_lock_irqsave(&iommu->lock, flags);

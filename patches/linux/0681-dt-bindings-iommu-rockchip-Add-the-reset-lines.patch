@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 12:14:48 +0000
+Subject: [PATCH 681/824] dt-bindings: iommu: rockchip: Add the reset lines
+
+Some Rockchip IOMMUs, e.g. those of the RK3588 VEPU121 encoder cores,
+sit in the register block of their master and have no reset lines of
+their own: the master's AXI and AHB resets also cover them. Describe
+them.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+index 6ce41d11ff5e..6db9c39fc914 100644
+--- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
++++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+@@ -57,6 +57,11 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  resets:
++    items:
++      - description: AXI reset line
++      - description: AHB reset line
++
+   rockchip,disable-mmu-reset:
+     $ref: /schemas/types.yaml#/definitions/flag
+     description: |

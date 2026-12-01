@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Tue, 1 Dec 2026 04:00:22 +0000
+Subject: [PATCH 822/824] media: verisilicon: Decode monochrome H.264 to GREY
+ on Rockchip (fix)
+
+Set the CAPTURE payload when the job starts (Sashiko, h264-mono v3).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 11c4c178f7e0..2276ebc010d7 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -357,6 +357,10 @@ static void device_run(void *priv)
+ 	    (!hantro_dec_buf_fits(ctx, &dst->vb2_buf) || !hantro_dec_frame_fits(ctx)))
+ 		goto err_clk_disable;
+ 
++	if (!ctx->is_encoder)
++		vb2_set_plane_payload(&dst->vb2_buf, 0,
++				      ctx->dst_fmt.plane_fmt[0].sizeimage);
++
+ 	if (ctx->codec_ops->run(ctx))
+ 		goto err_clk_disable;
+ 

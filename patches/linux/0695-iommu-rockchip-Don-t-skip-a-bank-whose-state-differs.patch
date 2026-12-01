@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 19:44:24 +0000
+Subject: [PATCH 695/824] iommu/rockchip: Don't skip a bank whose state differs
+ from the others (fix)
+
+iommu-rockchip-faults v2 comment/message cuts.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/iommu/rockchip-iommu.c | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+index 045473e8118c..016cbaf9acf3 100644
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -374,14 +374,6 @@ static void rk_iommu_zap_lines(struct rk_iommu *iommu, dma_addr_t iova_start,
+ 	}
+ }
+ 
+-/*
+- * The banks of one IOMMU are commanded together but don't always share one
+- * state: a reset of the master, or a FORCE_RESET that times out, can put one
+- * bank into bypass and leave another one translating. The helpers below look
+- * at every bank on its own, so that no command is skipped for a bank only
+- * because another one is in a different state.
+- */
+-
+ /* Every bank that translates is stalled (a bank in bypass cannot stall). */
+ static bool rk_iommu_is_stall_active(struct rk_iommu *iommu)
+ {

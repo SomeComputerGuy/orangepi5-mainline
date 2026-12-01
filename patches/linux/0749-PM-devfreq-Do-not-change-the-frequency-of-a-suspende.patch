@@ -1,0 +1,152 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 06:39:16 +0000
+Subject: [PATCH 749/824] PM / devfreq: Do not change the frequency of a
+ suspended device (fix)
+
+v3 (b4/devfreq-suspend-sync): Sashiko v2 VF1, VF2, PVF1, PVF2.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/devfreq/devfreq.c            | 68 ++++++++++++++--------------
+ drivers/devfreq/governor_userspace.c |  3 +-
+ 2 files changed, 35 insertions(+), 36 deletions(-)
+
+diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
+index b8a7080386e2..f88a22bc4530 100644
+--- a/drivers/devfreq/devfreq.c
++++ b/drivers/devfreq/devfreq.c
+@@ -1152,7 +1152,7 @@ EXPORT_SYMBOL(devm_devfreq_remove_device);
+  *
+  * This function is intended to be called by the pm callbacks
+  * (e.g., runtime_suspend, suspend) of the device driver that
+- * holds the devfreq.
++ * holds the devfreq. On error, devfreq stays suspended.
+  */
+ int devfreq_suspend_device(struct devfreq *devfreq)
+ {
+@@ -1172,7 +1172,7 @@ int devfreq_suspend_device(struct devfreq *devfreq)
+ 		ret = devfreq->governor->event_handler(devfreq,
+ 					DEVFREQ_GOV_SUSPEND, NULL);
+ 		if (ret)
+-			goto err;
++			return ret;
+ 	}
+ 
+ 	if (devfreq->suspend_freq) {
+@@ -1188,15 +1188,10 @@ int devfreq_suspend_device(struct devfreq *devfreq)
+ 		devfreq->resume_freq = resume_freq;
+ 		mutex_unlock(&devfreq->lock);
+ 		if (ret)
+-			goto err;
++			return ret;
+ 	}
+ 
+ 	return 0;
+-
+-err:
+-	/* Callers may abort their suspend without resuming: undo it */
+-	devfreq_resume_device(devfreq);
+-	return ret;
+ }
+ EXPORT_SYMBOL(devfreq_suspend_device);
+ 
+@@ -1206,54 +1201,57 @@ EXPORT_SYMBOL(devfreq_suspend_device);
+  *
+  * This function is intended to be called by the pm callbacks
+  * (e.g., runtime_resume, resume) of the device driver that
+- * holds the devfreq.
++ * holds the devfreq. On error, devfreq stays suspended.
+  */
+ int devfreq_resume_device(struct devfreq *devfreq)
+ {
+ 	unsigned long min_freq, max_freq, freq;
+-	int ret = 0, err;
++	int ret = 0;
+ 	u32 flags;
+ 
+ 	if (!devfreq)
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&devfreq->lock);
+-	/* Count 0: a failed devfreq_suspend_device() already resumed */
+-	if (!devfreq->suspend_count || --devfreq->suspend_count > 0) {
++	if (--devfreq->suspend_count > 0) {
+ 		mutex_unlock(&devfreq->lock);
+ 		return 0;
+ 	}
+ 
+-	freq = devfreq->resume_freq;
+-	if (!freq && devfreq->update_pending)
+-		freq = devfreq->previous_freq;
+-	if (freq) {
+-		/* Limits may have changed while suspended */
+-		devfreq_get_freq_range(devfreq, &min_freq, &max_freq);
+-		freq = clamp(freq, min_freq, max_freq);
+-		flags = freq == max_freq ? DEVFREQ_FLAG_LEAST_UPPER_BOUND : 0;
+-		ret = devfreq_set_target(devfreq, freq, flags);
+-	}
+ 	/*
+-	 * Run the update deferred while suspended. Polling governors
+-	 * re-evaluate after DEVFREQ_GOV_RESUME, on fresh load data.
++	 * Run the update deferred while suspended, except for polling
++	 * governors, which re-evaluate on fresh load data after
++	 * DEVFREQ_GOV_RESUME, and the passive governor, which follows its
++	 * parent. These resume within the current limits.
+ 	 */
+-	if (!ret && devfreq->update_pending && devfreq->governor &&
+-	    !IS_SUPPORTED_ATTR(devfreq->governor->attrs, POLLING_INTERVAL)) {
+-		err = devfreq_update_target(devfreq, 0);
+-		if (err)
+-			dev_err(&devfreq->dev,
+-				"failed to update frequency on resume (%d)\n", err);
++	if (devfreq->update_pending && devfreq->governor &&
++	    !IS_SUPPORTED_ATTR(devfreq->governor->attrs, POLLING_INTERVAL) &&
++	    strncmp(devfreq->governor->name, DEVFREQ_GOV_PASSIVE,
++		    DEVFREQ_NAME_LEN)) {
++		ret = devfreq_update_target(devfreq, 0);
++	} else {
++		freq = devfreq->resume_freq;
++		if (!freq && devfreq->update_pending)
++			freq = devfreq->previous_freq;
++		if (freq) {
++			devfreq_get_freq_range(devfreq, &min_freq, &max_freq);
++			freq = clamp(freq, min_freq, max_freq);
++			flags = freq == max_freq ? DEVFREQ_FLAG_LEAST_UPPER_BOUND : 0;
++			ret = devfreq_set_target(devfreq, freq, flags);
++		}
++	}
++	if (ret) {
++		/* The caller may keep the device powered down */
++		devfreq->suspend_count++;
++		mutex_unlock(&devfreq->lock);
++		return ret;
+ 	}
+ 	devfreq->update_pending = false;
+ 	mutex_unlock(&devfreq->lock);
+ 
+-	if (devfreq->governor) {
+-		err = devfreq->governor->event_handler(devfreq,
++	if (devfreq->governor)
++		ret = devfreq->governor->event_handler(devfreq,
+ 					DEVFREQ_GOV_RESUME, NULL);
+-		if (!ret)
+-			ret = err;
+-	}
+ 
+ 	return ret;
+ }
+diff --git a/drivers/devfreq/governor_userspace.c b/drivers/devfreq/governor_userspace.c
+index 3906ebedbae8..0f73710951c1 100644
+--- a/drivers/devfreq/governor_userspace.c
++++ b/drivers/devfreq/governor_userspace.c
+@@ -27,7 +27,8 @@ static int devfreq_userspace_func(struct devfreq *df, unsigned long *freq)
+ 	if (data->valid)
+ 		*freq = data->user_frequency;
+ 	else
+-		*freq = df->previous_freq; /* No user freq specified yet */
++		/* No user freq specified yet: keep the one from before suspend */
++		*freq = df->resume_freq ?: df->previous_freq;
+ 
+ 	return 0;
+ }

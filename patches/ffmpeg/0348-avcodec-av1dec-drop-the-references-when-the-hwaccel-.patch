@@ -1,0 +1,34 @@
+From 80b6f21e6e19232f8af162d269729ea519c6cd73 Mon Sep 17 00:00:00 2001
+From: Marcos Ashton Iglesias <marcosashiglesias@gmail.com>
+Date: Wed, 11 Nov 2026 13:58:40 +0000
+Subject: [PATCH 348/349] avcodec/av1dec: drop the references when the hwaccel
+ is renegotiated
+
+They were decoded by the previous hwaccel, and with Vulkan the next key
+frame submitted ref[0] as a slot that the new session doesn't know
+(VUID-vkCmdBeginVideoCodingKHR-slotIndex-07239).
+
+(cherry picked from commit 539cc1d23b1fd17eb618c2b6ac4493499861dc64)
+---
+ libavcodec/av1dec.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/libavcodec/av1dec.c b/libavcodec/av1dec.c
+index 9f0244e0e8..2c279ba30c 100644
+--- a/libavcodec/av1dec.c
++++ b/libavcodec/av1dec.c
+@@ -1255,6 +1255,11 @@ static int get_current_frame(AVCodecContext *avctx)
+             return ret;
+         }
+ 
++        /* the old references can't be used with a new hwaccel */
++        if (!ret)
++            for (int i = 0; i < FF_ARRAY_ELEMS(s->ref); i++)
++                av1_frame_unref(&s->ref[i]);
++
+         if (!ret && FF_HW_HAS_CB(avctx, decode_params)) {
+             ret = FF_HW_CALL(avctx, decode_params, AV1_OBU_SEQUENCE_HEADER,
+                              s->seq_data_ref->data, s->seq_data_ref->size);
+-- 
+2.55.0
+

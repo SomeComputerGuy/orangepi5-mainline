@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:00:43 +0000
+Subject: [PATCH 663/824] media: verisilicon: Reinitialize the IOMMU after
+ resetting an encoder core (fix)
+
+hantro-robust v3 review B2: fail the probe if the empty domain can't be
+allocated.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 1f1363ec70a6..18ec2b3a27ec 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -1597,12 +1597,8 @@ static int hantro_alloc_empty_domain(struct hantro_dev *vpu)
+ 		return 0;
+ 
+ 	domain = iommu_paging_domain_alloc(vpu->dev);
+-	if (IS_ERR(domain)) {
+-		/* Not fatal, the IOMMU just won't be restored after a reset. */
+-		dev_warn(vpu->dev, "Failed to allocate an empty IOMMU domain: %pe\n",
+-			 domain);
+-		return 0;
+-	}
++	if (IS_ERR(domain))
++		return PTR_ERR(domain);
+ 
+ 	vpu->empty_domain = domain;
+ 

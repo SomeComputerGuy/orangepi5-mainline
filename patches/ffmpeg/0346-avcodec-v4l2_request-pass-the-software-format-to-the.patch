@@ -1,0 +1,31 @@
+From d4f2c08998c2ccca1c73b838a832b3e5234e4c5b Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 14:48:45 +0000
+Subject: [PATCH 346/346] avcodec/v4l2_request: pass the software format to the
+ frames context
+
+H.264 outputs 4:0:0 as 4:2:0. Let the hwcontext download GREY frames
+in that format, as software decoding does.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ libavcodec/v4l2_request.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/libavcodec/v4l2_request.c b/libavcodec/v4l2_request.c
+index ab8352b..b96e645 100644
+--- a/libavcodec/v4l2_request.c
++++ b/libavcodec/v4l2_request.c
+@@ -908,7 +908,8 @@ int ff_v4l2_request_frame_params(AVCodecContext *avctx,
+     }
+ 
+     hwfc->format = AV_PIX_FMT_DRM_PRIME;
+-    hwfc->sw_format = AV_PIX_FMT_NONE;
++    // The CAPTURE format sets sw_format, this one only picks a download format
++    hwfc->sw_format = avctx->sw_pix_fmt;
+     hwfc->width = avctx->coded_width;
+     hwfc->height = avctx->coded_height;
+ 
+-- 
+2.55.0
+

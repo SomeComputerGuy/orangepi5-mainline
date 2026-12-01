@@ -115,7 +115,7 @@ declare -A VERSION=(
   [alsa-ucm-conf]=1.2.16.1-1ubuntu1
   [optee-client]=4.10.0-1
 )
-declare -A REV=([ffmpeg]=6 [mpv]=3 [gst-plugins-bad1.0]=8 [gst-plugins-good1.0]=5 [alsa-ucm-conf]=1 [optee-client]=1)
+declare -A REV=([ffmpeg]=10 [mpv]=3 [gst-plugins-bad1.0]=14 [gst-plugins-good1.0]=7 [alsa-ucm-conf]=1 [optee-client]=1)
 declare -A PDIR=([ffmpeg]=ffmpeg [mpv]=mpv [gst-plugins-bad1.0]=gstreamer [gst-plugins-good1.0]=gst-plugins-good [alsa-ucm-conf]=alsa-ucm-conf [optee-client]=optee-client)
 # Architecture: all sources (built with -A); the rest build their arm64 packages
 declare -A BUILD=([alsa-ucm-conf]=all)

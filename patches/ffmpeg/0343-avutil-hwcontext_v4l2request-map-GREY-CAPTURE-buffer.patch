@@ -1,0 +1,148 @@
+From 34e16d259766952fb3faa0d71cbb2f372773d94f Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 14:48:45 +0000
+Subject: [PATCH 343/346] avutil/hwcontext_v4l2request: map GREY CAPTURE
+ buffers
+
+Drivers decode 4:0:0 streams to V4L2_PIX_FMT_GREY (rkvdec and Hantro
+H.264, AV1). Map it to GRAY8 / DRM_FORMAT_R8 with one plane. Download
+it as GRAY8, or as YUV420P with neutral chroma when sw_format asks for
+4:2:0 before init (H.264 outputs 4:0:0 as 4:2:0).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ libavutil/hwcontext_v4l2request.c | 55 ++++++++++++++++++++++++++++---
+ 1 file changed, 50 insertions(+), 5 deletions(-)
+
+diff --git a/libavutil/hwcontext_v4l2request.c b/libavutil/hwcontext_v4l2request.c
+index c4c43d0..a6bdaa5 100644
+--- a/libavutil/hwcontext_v4l2request.c
++++ b/libavutil/hwcontext_v4l2request.c
+@@ -33,6 +33,7 @@
+ #include "hwcontext_drm.h"
+ #include "hwcontext_internal.h"
+ #include "hwcontext_v4l2request_internal.h"
++#include "imgutils.h"
+ #include "intreadwrite.h"
+ #include "mem.h"
+ #include "thread.h"
+@@ -84,6 +85,9 @@ typedef struct V4L2RequestFramesContext {
+      * they were released, bit n for buffer index n.
+      */
+     uint64_t remove_pending;
++
++    // Download format of GREY frames: GRAY8, or the 4:2:0 format of the caller
++    enum AVPixelFormat gray_format;
+ } V4L2RequestFramesContext;
+ 
+ typedef struct V4L2RequestBuffer {
+@@ -108,6 +112,7 @@ static const struct {
+     uint32_t bit_depth;
+ } v4l2request_capture_pixelformats[] = {
+     { V4L2_PIX_FMT_NV12, AV_PIX_FMT_NV12, DRM_FORMAT_NV12, DRM_FORMAT_MOD_LINEAR, 8 },
++    { V4L2_PIX_FMT_GREY, AV_PIX_FMT_GRAY8, DRM_FORMAT_R8, DRM_FORMAT_MOD_LINEAR, 8 },
+ #if defined(V4L2_PIX_FMT_NV12_32L32)
+     { V4L2_PIX_FMT_NV12_32L32, AV_PIX_FMT_YUV420P, DRM_FORMAT_NV12, DRM_FORMAT_MOD_ALLWINNER_TILED, 8 },
+ #endif
+@@ -193,8 +198,9 @@ static int v4l2request_set_drm_descriptor(AVDRMFrameDescriptor *desc,
+                              format->fmt.pix_mp.plane_fmt[0].bytesperline :
+                              format->fmt.pix.bytesperline;
+ 
+-    // AFBC formats only use 1 plane, remaining use 2 planes
+-    if ((desc->objects[0].format_modifier >> 56) != DRM_FORMAT_MOD_VENDOR_ARM) {
++    // AFBC formats and GREY only use 1 plane, remaining use 2 planes
++    if ((desc->objects[0].format_modifier >> 56) != DRM_FORMAT_MOD_VENDOR_ARM &&
++        pixelformat != V4L2_PIX_FMT_GREY) {
+         layer->nb_planes = 2;
+         layer->planes[1].object_index = 0;
+         layer->planes[1].offset = layer->planes[0].pitch *
+@@ -1163,6 +1169,7 @@ static int v4l2request_frames_init(AVHWFramesContext *hwfc)
+ {
+     V4L2RequestFramesContext *hwctx = hwfc->hwctx;
+     AVV4L2RequestFramesContextInternal *fctxi;
++    enum AVPixelFormat sw_format = hwfc->sw_format;
+     uint32_t pixelformat;
+     int ret;
+ 
+@@ -1206,6 +1213,11 @@ static int v4l2request_frames_init(AVHWFramesContext *hwfc)
+         }
+     }
+ 
++    // Decoders that output 4:0:0 as 4:2:0 (H.264) ask for it in sw_format
++    hwctx->gray_format = AV_PIX_FMT_GRAY8;
++    if (sw_format == AV_PIX_FMT_YUV420P || sw_format == AV_PIX_FMT_YUVJ420P)
++        hwctx->gray_format = sw_format;
++
+     // Initialize buffer pool for CAPTURE buffers
+     fctxi->capture.pool = av_buffer_pool_init2(sizeof(V4L2RequestBuffer), hwfc,
+                                                v4l2request_capture_buffer_alloc, NULL);
+@@ -1500,6 +1512,7 @@ static int v4l2request_transfer_get_formats(AVHWFramesContext *hwfc,
+                                             enum AVHWFrameTransferDirection dir,
+                                             enum AVPixelFormat **formats)
+ {
++    V4L2RequestFramesContext *hwctx = hwfc->hwctx;
+     enum AVPixelFormat *fmts;
+     uint32_t pixelformat;
+ 
+@@ -1527,9 +1540,13 @@ static int v4l2request_transfer_get_formats(AVHWFramesContext *hwfc,
+         fmts[1] = AV_PIX_FMT_YUV422P10;
+     } else
+ #endif
+-    if (hwfc->sw_format == AV_PIX_FMT_YUV420P ||
+-        hwfc->sw_format == AV_PIX_FMT_YUV420P10 ||
+-        hwfc->sw_format == AV_PIX_FMT_YUV422P10)
++    if (pixelformat == V4L2_PIX_FMT_GREY) {
++        fmts[0] = hwctx->gray_format;
++        fmts[1] = hwctx->gray_format == AV_PIX_FMT_GRAY8 ? AV_PIX_FMT_YUV420P :
++                                                           AV_PIX_FMT_GRAY8;
++    } else if (hwfc->sw_format == AV_PIX_FMT_YUV420P ||
++               hwfc->sw_format == AV_PIX_FMT_YUV420P10 ||
++               hwfc->sw_format == AV_PIX_FMT_YUV422P10)
+         fmts[0] = AV_PIX_FMT_NONE;
+ 
+     *formats = fmts;
+@@ -1612,6 +1629,31 @@ fail:
+ }
+ #endif
+ 
++/* 4:0:0 to 4:2:0 with neutral chroma, as the H.264 software decoder outputs it. */
++static int v4l2request_transfer_gray_yuv420p(AVHWFramesContext *hwfc,
++                                             AVFrame *dst, const AVFrame *src)
++{
++    int w = FFMIN(dst->width, src->width), h = FFMIN(dst->height, src->height);
++    AVFrame *map;
++    int ret;
++
++    map = av_frame_alloc();
++    if (!map)
++        return AVERROR(ENOMEM);
++
++    ret = v4l2request_map_frame(hwfc, map, src);
++    if (!ret) {
++        av_image_copy_plane(dst->data[0], dst->linesize[0],
++                            map->data[0], map->linesize[0], w, h);
++        for (int i = 1; i < 3; i++)
++            for (int y = 0; y < (h + 1) >> 1; y++)
++                memset(dst->data[i] + y * dst->linesize[i], 0x80, (w + 1) >> 1);
++    }
++
++    av_frame_free(&map);
++    return ret;
++}
++
+ static int v4l2request_transfer_data_from(AVHWFramesContext *hwfc,
+                                           AVFrame *dst, const AVFrame *src)
+ {
+@@ -1637,6 +1679,9 @@ static int v4l2request_transfer_data_from(AVHWFramesContext *hwfc,
+         return v4l2request_transfer_10bit_packed(hwfc, dst, src, 1);
+     }
+ #endif
++    if (drm_format == DRM_FORMAT_R8 &&
++        (dst->format == AV_PIX_FMT_YUV420P || dst->format == AV_PIX_FMT_YUVJ420P))
++        return v4l2request_transfer_gray_yuv420p(hwfc, dst, src);
+ 
+     map = av_frame_alloc();
+     if (!map)
+-- 
+2.55.0
+

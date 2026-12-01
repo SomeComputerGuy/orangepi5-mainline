@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 21 Nov 2026 03:15:10 +0000
+Subject: [PATCH 774/824] media: rockchip: iep2: fail the probe if the IOMMU
+ domain allocation fails (b4/iep2 v4)
+
+
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/iep2/iep2.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/iep2/iep2.c b/drivers/media/platform/rockchip/iep2/iep2.c
+index 83b7e46a9191..fce77d32889a 100644
+--- a/drivers/media/platform/rockchip/iep2/iep2.c
++++ b/drivers/media/platform/rockchip/iep2/iep2.c
+@@ -1216,10 +1216,9 @@ static int iep_probe(struct platform_device *pdev)
+ 
+ 	if (iommu_get_domain_for_dev(dev)) {
+ 		iep->empty_domain = iommu_paging_domain_alloc(dev);
+-		if (IS_ERR(iep->empty_domain)) {
+-			dev_warn(dev, "cannot allocate empty IOMMU domain\n");
+-			iep->empty_domain = NULL;
+-		}
++		if (IS_ERR(iep->empty_domain))
++			return dev_err_probe(dev, PTR_ERR(iep->empty_domain),
++					     "failed to allocate IOMMU domain\n");
+ 	}
+ 
+ 	pm_runtime_set_autosuspend_delay(dev, IEP_AUTOSUSPEND_MS);

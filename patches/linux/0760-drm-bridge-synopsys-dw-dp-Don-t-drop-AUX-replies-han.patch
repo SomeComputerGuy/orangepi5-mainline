@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 20 Nov 2026 07:38:15 +0000
+Subject: [PATCH 760/824] drm/bridge: synopsys: dw-dp: Don't drop AUX replies
+ handled late
+
+The AUX reply is signalled from the threaded IRQ handler. Under load
+that thread can run more than 10 ms after the reply, and the transfer
+fails with "timeout waiting for AUX reply" although the sink answered.
+The DPCD helpers retry, so the message comes in bursts.
+
+On timeout, let a pending handler run before giving up.
+
+Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index b8e840b53795..f1d045da3b33 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -1704,6 +1704,11 @@ static ssize_t dw_dp_aux_xfer(struct dw_dp *dp, struct drm_dp_aux_msg *msg)
+ 	regmap_write(dp->regmap, DW_DP_AUX_CMD, value);
+ 
+ 	status = wait_for_completion_timeout(&dp->complete, timeout);
++	if (!status) {
++		/* The reply may be in, with the IRQ thread not run yet */
++		synchronize_irq(dp->irq);
++		status = completion_done(&dp->complete);
++	}
+ 	if (!status) {
+ 		dev_err(dp->dev, "timeout waiting for AUX reply\n");
+ 		regmap_update_bits(dp->regmap, DW_DP_SOFT_RESET_CTRL,

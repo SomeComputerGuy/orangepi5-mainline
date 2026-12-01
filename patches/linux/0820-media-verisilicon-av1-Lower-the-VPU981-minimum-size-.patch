@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 11:01:49 +0000
+Subject: [PATCH 820/824] media: verisilicon: av1: Lower the VPU981 minimum
+ size to 16x16
+
+The decoder lays out NV12_4L4 lines ALIGN(width, 16) bytes apart. With
+a 64x64 minimum, frames narrower than 49 pixels get a 64-byte
+bytesperline that does not match what the hardware wrote. The 64x64
+minimum is not a decoder limit: smaller frames decode into 16x16-sized
+buffers.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 7eb1047ccefa..82ba2682eb5a 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -21,7 +21,7 @@
+ #define RK3066_ACLK_MAX_FREQ (300 * 1000 * 1000)
+ #define RK3288_ACLK_MAX_FREQ (400 * 1000 * 1000)
+ 
+-#define ROCKCHIP_VPU981_MIN_SIZE 64
++#define ROCKCHIP_VPU981_MIN_SIZE 16
+ 
+ /*
+  * The H1 and VEPU2 JPEG encoders take the picture size in macroblocks in

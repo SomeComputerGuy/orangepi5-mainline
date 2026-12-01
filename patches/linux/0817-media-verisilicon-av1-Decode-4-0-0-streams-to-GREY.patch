@@ -1,0 +1,185 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 07:52:24 +0000
+Subject: [PATCH 817/824] media: verisilicon: av1: Decode 4:0:0 streams to GREY
+
+For a 4:0:0 stream the post-processor leaves the NV12/P010 chroma at
+zero, which is not a valid 4:2:0 picture. Offer GREY instead, as for
+4:0:0 H.264, and keep the references in their 4:2:0 format.
+
+The post-processor writes no chroma for GREY, so point its chroma
+address at the luma plane.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro.h   |  5 ++--
+ .../media/platform/verisilicon/hantro_drv.c   | 29 +++++++++++++++----
+ .../media/platform/verisilicon/hantro_v4l2.c  | 23 ++++++++++++++-
+ .../verisilicon/rockchip_vpu981_hw_av1_dec.c  |  4 +++
+ .../platform/verisilicon/rockchip_vpu_hw.c    | 14 +++++++++
+ 5 files changed, 67 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index a65161f55394..117372a1f2cb 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -312,7 +312,7 @@ struct hantro_dev {
+  * @ctrl_handler:	Control handler used to register controls.
+  * @jpeg_quality:	User-specified JPEG compression quality.
+  * @bit_depth:		Bit depth of current frame
+- * @monochrome:		The H.264 SPS is 4:0:0 and the variant has a 4:0:0 format
++ * @monochrome:		The stream is 4:0:0 and the variant has a 4:0:0 format
+  * @need_postproc:	Set to true if the bitstream features require to
+  *			use the post-processor.
+  *
+@@ -403,7 +403,8 @@ struct hantro_fmt {
+ static inline bool hantro_is_monochrome(const struct hantro_ctx *ctx)
+ {
+ 	return ctx->monochrome && ctx->vpu_src_fmt &&
+-	       ctx->vpu_src_fmt->codec_mode == HANTRO_MODE_H264_DEC;
++	       (ctx->vpu_src_fmt->codec_mode == HANTRO_MODE_H264_DEC ||
++		ctx->vpu_src_fmt->codec_mode == HANTRO_MODE_AV1_DEC);
+ }
+ 
+ struct hantro_reg {
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index f6f6e74cf73e..150981377ec8 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -560,6 +560,10 @@ static bool hantro_has_monochrome_fmt(const struct hantro_ctx *ctx)
+ 		if (variant->dec_fmts[i].monochrome)
+ 			return true;
+ 
++	for (i = 0; i < variant->num_postproc_fmts; i++)
++		if (variant->postproc_fmts[i].monochrome)
++			return true;
++
+ 	return false;
+ }
+ 
+@@ -656,18 +660,33 @@ static int hantro_av1_s_ctrl(struct v4l2_ctrl *ctrl)
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_STATELESS_AV1_SEQUENCE:
+ 	{
+-		int bit_depth = ctrl->p_new.p_av1_sequence->bit_depth;
++		const struct v4l2_ctrl_av1_sequence *seq = ctrl->p_new.p_av1_sequence;
++		int bit_depth = seq->bit_depth;
+ 		bool need_postproc = HANTRO_AUTO_POSTPROC;
++		bool monochrome, old_monochrome = ctx->monochrome;
++		int ret;
+ 
+-		if (ctrl->p_new.p_av1_sequence->flags
+-		    & V4L2_AV1_SEQUENCE_FLAG_FILM_GRAIN_PARAMS_PRESENT)
++		if (seq->flags & V4L2_AV1_SEQUENCE_FLAG_FILM_GRAIN_PARAMS_PRESENT)
+ 			need_postproc = HANTRO_FORCE_POSTPROC;
+ 
++		/* 4:0:0 decodes to a 4:0:0 format only */
++		monochrome = (seq->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME) &&
++			     hantro_has_monochrome_fmt(ctx);
++
+ 		if (ctx->bit_depth == bit_depth &&
+-		    ctx->need_postproc == need_postproc)
++		    ctx->need_postproc == need_postproc &&
++		    ctx->monochrome == monochrome)
+ 			return 0;
+ 
+-		return hantro_reset_raw_fmt(ctx, bit_depth, need_postproc);
++		if (ctx->monochrome != monochrome &&
++		    vb2_is_streaming(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx)))
++			return -EBUSY;
++
++		ctx->monochrome = monochrome;
++		ret = hantro_reset_raw_fmt(ctx, bit_depth, need_postproc);
++		if (ret)
++			ctx->monochrome = old_monochrome;
++		return ret;
+ 	}
+ 	default:
+ 		return -EINVAL;
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index f60436c949ff..12955d7d6f3e 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -139,13 +139,34 @@ hantro_find_format(const struct hantro_ctx *ctx, u32 fourcc)
+ 	return NULL;
+ }
+ 
++/* References keep their chroma planes, also for 4:0:0 streams */
++static const struct hantro_fmt *
++hantro_get_ref_fmt(const struct hantro_ctx *ctx)
++{
++	const struct hantro_fmt *formats;
++	unsigned int i, num_fmts;
++
++	if (!hantro_is_monochrome(ctx))
++		return hantro_get_default_fmt(ctx, false, ctx->bit_depth,
++					      HANTRO_AUTO_POSTPROC);
++
++	formats = hantro_get_formats(ctx, &num_fmts, HANTRO_AUTO_POSTPROC);
++	for (i = 0; i < num_fmts; i++)
++		if (formats[i].codec_mode == HANTRO_MODE_NONE &&
++		    !formats[i].monochrome &&
++		    hantro_check_depth_match(&formats[i], ctx->bit_depth))
++			return &formats[i];
++
++	return NULL;
++}
++
+ static int
+ hantro_set_reference_frames_format(struct hantro_ctx *ctx)
+ {
+ 	const struct hantro_fmt *fmt;
+ 
+ 	/* References use the stream depth, even when CAPTURE is post-processed */
+-	fmt = hantro_get_default_fmt(ctx, false, ctx->bit_depth, HANTRO_AUTO_POSTPROC);
++	fmt = hantro_get_ref_fmt(ctx);
+ 	if (!fmt)
+ 		return -EINVAL;
+ 
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f662bf3d59ee..6f092a9b6812 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -2375,6 +2375,7 @@ static void rockchip_vpu981_postproc_enable(struct hantro_ctx *ctx)
+ 		hantro_reg_write(vpu, &av1_pp_out_format, 1);
+ 		break;
+ 	case V4L2_PIX_FMT_NV12:
++	case V4L2_PIX_FMT_GREY:
+ 		hantro_reg_write(vpu, &av1_pp_out_format, 3);
+ 		break;
+ 	case V4L2_PIX_FMT_NV15:
+@@ -2395,6 +2396,9 @@ static void rockchip_vpu981_postproc_enable(struct hantro_ctx *ctx)
+ 	hantro_reg_write(vpu, &av1_pp_exist, 0);
+ 
+ 	hantro_write_addr(vpu, AV1_PP_OUT_LU, dst_dma);
++	/* No chroma is written for GREY: keep the address inside the buffer */
++	if (ctx->dst_fmt.pixelformat == V4L2_PIX_FMT_GREY)
++		chroma_offset = 0;
+ 	hantro_write_addr(vpu, AV1_PP_OUT_CH, dst_dma + chroma_offset);
+ }
+ 
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index c85af24b7947..7eb1047ccefa 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -141,6 +141,20 @@ static const struct hantro_fmt rockchip_vpu981_postproc_fmts[] = {
+ 			.step_height = MB_DIM,
+ 		},
+ 	},
++	{
++		.fourcc = V4L2_PIX_FMT_GREY,
++		.codec_mode = HANTRO_MODE_NONE,
++		.postprocessed = true,
++		.monochrome = true,
++		.frmsize = {
++			.min_width = ROCKCHIP_VPU981_MIN_SIZE,
++			.max_width = FMT_4K_WIDTH,
++			.step_width = MB_DIM,
++			.min_height = ROCKCHIP_VPU981_MIN_SIZE,
++			.max_height = FMT_4K_HEIGHT,
++			.step_height = MB_DIM,
++		},
++	},
+ 	{
+ 		.fourcc = V4L2_PIX_FMT_NV15,
+ 		.codec_mode = HANTRO_MODE_NONE,

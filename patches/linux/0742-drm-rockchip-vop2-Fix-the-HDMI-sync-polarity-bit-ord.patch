@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 04:35:46 +0000
+Subject: [PATCH 742/824] drm/rockchip: vop2: Fix the HDMI sync polarity bit
+ order on RK3588 (fix)
+
+vop2-fixes v4 4/8: named GRF polarity bits (Damon Ding).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h | 8 ++------
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 5 ++---
+ 2 files changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+index adbfae376db3..bbaa153d048b 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+@@ -376,12 +376,6 @@ struct vop2_video_port {
+ 	 * OVL_PORT_SEL, protected by &vop2.ovl_lock
+ 	 */
+ 	unsigned int ovl_layers;
+-
+-	/**
+-	 * @lut3d: buffer the 3D LUT is loaded from (AXI DMA), allocated on
+-	 * first use, see vop2_crtc_set_lut3d()
+-	 */
+-	struct rockchip_gem_object *lut3d;
+ };
+ 
+ /**
+@@ -573,6 +567,8 @@ enum dst_factor_mode {
+ #define RK3588_GRF_SOC_CON1			0x0304
+ #define RK3588_GRF_VOP_CON2			0x08
+ #define RK3588_GRF_VO1_CON0			0x00
++#define RK3588_HDMI_VSYNC_INVERT		BIT(0)
++#define RK3588_HDMI_HSYNC_INVERT		BIT(1)
+ 
+ /* System registers definition */
+ #define RK3568_REG_CFG_DONE			0x000
+diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+index 1b4b6cee2562..ef1df78d3498 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+@@ -1715,13 +1715,12 @@ static u32 rk3588_get_mipi_port_mux(int vp_id)
+ 		return 0;
+ }
+ 
+-/* GRF_VO1_CON0: vsync bit below the hsync bit, each set for a negative sync */
+ static u32 rk3588_get_hdmi_pol(u32 polflags)
+ {
+ 	u32 val;
+ 
+-	val = (polflags & BIT(VSYNC_POSITIVE)) ? 0 : BIT(0);
+-	val |= (polflags & BIT(HSYNC_POSITIVE)) ? 0 : BIT(1);
++	val = (polflags & BIT(VSYNC_POSITIVE)) ? 0 : RK3588_HDMI_VSYNC_INVERT;
++	val |= (polflags & BIT(HSYNC_POSITIVE)) ? 0 : RK3588_HDMI_HSYNC_INVERT;
+ 
+ 	return val;
+ }

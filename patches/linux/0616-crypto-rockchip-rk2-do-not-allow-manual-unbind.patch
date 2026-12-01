@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 18:13:06 +0000
+Subject: [PATCH 616/824] crypto: rockchip: rk2 - do not allow manual unbind
+
+The algorithm templates (rkc->algs) and the device state are freed in
+remove(). A transform keeps a reference on its crypto_alg and on the
+module, but not on the device, so unbinding the device through sysfs
+while a transform is allocated frees memory the transform still uses
+(cra_refcnt, the back-pointer to the device, the engine).
+
+Set suppress_bind_attrs: remove() then runs only on module unload, and
+the module references of live transforms keep that from happening while
+any of them exists.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/crypto/rockchip/rk2_crypto.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/crypto/rockchip/rk2_crypto.c b/drivers/crypto/rockchip/rk2_crypto.c
+index d66c9eab48dc..f693b35d8584 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.c
++++ b/drivers/crypto/rockchip/rk2_crypto.c
+@@ -790,6 +790,14 @@ static struct platform_driver crypto_driver = {
+ 		   .name = "rk2-crypto",
+ 		   .pm = pm_ptr(&rk2_crypto_pm_ops),
+ 		   .of_match_table = crypto_of_id_table,
++		   /*
++		    * A transform holds a reference on its crypto_alg (and on
++		    * this module) but not on the device: an unbind would free
++		    * rkc->algs and rkc under live transforms. Without manual
++		    * unbind, remove() only runs at module unload, which the
++		    * module references of live transforms prevent.
++		    */
++		   .suppress_bind_attrs = true,
+ 		   },
+ };
+ 

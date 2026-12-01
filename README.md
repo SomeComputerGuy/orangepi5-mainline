@@ -5,7 +5,7 @@ a mainline kernel and boot firmware with patches that are meant to go upstream.
 
 | Part | Base | Patches |
 |---|---|---|
-| Kernel (7.3.0+opi5.17) | Linux v7.3 | `patches/linux` |
+| Kernel (7.3.0+opi5.18) | Linux v7.3 | `patches/linux` |
 | Boot loader | U-Boot v2026.10 | `patches/u-boot` |
 | Firmware | TF-A v2.15.0 | `patches/tf-a` |
 | Secure firmware | OP-TEE 4.11.0 | `patches/optee_os` |
@@ -107,7 +107,7 @@ Not finished. Listed so you know what is coming; no dates.
 - HDMI interlaced modes pass on the board (DisplayPort interlaced not tested yet). Display
   writeback: written, board test pending.
 - IEP2 deinterlacer: the driver is in the image and passes v4l2-compliance. FFmpeg
-  deinterlacing passes on the board with the reworked driver (comes with the next kernel);
+  deinterlacing passes on the board with the reworked driver;
   GStreamer does not negotiate formats with it yet.
   Posted upstream.
 - MPEG-4 Part 2 / H.263 decode: the kernel driver is in the image; the FFmpeg fixes and
@@ -117,8 +117,8 @@ Not finished. Listed so you know what is coming; no dates.
   pictures and some bit-depth cases are untested.
 - H.264 MVC (3D) decode: the kernel decodes both views; FFmpeg and GStreamer only show
   the base view.
-- VC-1 decode: passes on the board (9 streams identical to the software decoder); comes
-  with the next kernel.
+- VC-1 decode: passes on the board (9 streams identical to the software decoder); in the
+  current kernel.
 - VP9: one group of conformance streams (very small frame sizes) still fails.
 - Encoders: an FFmpeg encoder is planned; today only GStreamer can use them.
 - HDR10+ and Dolby Vision video: decoding with the metadata kept is in testing. Sending HDR10+

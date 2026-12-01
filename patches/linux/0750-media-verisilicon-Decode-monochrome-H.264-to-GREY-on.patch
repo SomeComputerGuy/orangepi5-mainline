@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 07:03:59 +0000
+Subject: [PATCH 750/824] media: verisilicon: Decode monochrome H.264 to GREY
+ on Rockchip (fix)
+
+-EBUSY only while CAPTURE streams, as rkvdec. With VIDIOC_REMOVE_BUFS,
+GStreamer keeps CAPTURE buffers still held downstream allocated, so a
+4:2:0 -> 4:0:0 switch failed on vb2_is_busy(). Undersized old buffers
+are still refused by buf_prepare.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index e4748e12c7a0..94923192bc21 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -572,7 +572,7 @@ static int hantro_h264_s_ctrl(struct v4l2_ctrl *ctrl)
+ 			ctx->monochrome = false;
+ 			return 0;
+ 		}
+-		if (vb2_is_busy(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx))) {
++		if (vb2_is_streaming(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx))) {
+ 			ctx->monochrome = !monochrome;
+ 			return -EBUSY;
+ 		}

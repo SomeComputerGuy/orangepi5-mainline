@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 20:43:12 +0000
+Subject: [PATCH 706/824] usb: dwc3: tell xHCI that it lost its state when the
+ core is powered off (fix)
+
+Joonhoe Kim's v2 <20261112141512.1840-1-26rote@gmail.com> in place of v1
+(TODO 150): flag also in OTG mode with the host role, cleared by the
+xhci-plat resume quirk, comment dropped.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/usb/dwc3/core.c | 3 ++-
+ drivers/usb/dwc3/core.h | 4 ++--
+ drivers/usb/dwc3/host.c | 9 ++-------
+ 3 files changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 21746fc8624a..8a41238f41c4 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -2617,7 +2617,6 @@ static int dwc3_suspend_common(struct dwc3 *dwc, pm_message_t msg)
+ 			dwc->xhci_power_lost = 1;
+ 			break;
+ 		}
+-		dwc->xhci_power_lost = 0;
+ 
+ 		/*
+ 		 * The core and its PHYs stay powered to keep the suspended bus:
+@@ -2659,6 +2658,8 @@ static int dwc3_suspend_common(struct dwc3 *dwc, pm_message_t msg)
+ 
+ 		dwc3_otg_exit(dwc);
+ 		dwc3_core_exit(dwc);
++		if (dwc->current_otg_role == DWC3_OTG_ROLE_HOST)
++			dwc->xhci_power_lost = 1;
+ 		break;
+ 	default:
+ 		/* do nothing */
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index ee1afa0d106a..3283ab1951c4 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -1188,8 +1188,8 @@ struct dwc3_glue_ops {
+  * @suspended: set to track suspend event due to U3/L2.
+  * @susphy_state: state of DWC3_GUSB2PHYCFG_SUSPHY + DWC3_GUSB3PIPECTL_SUSPHY
+  *		  before PM suspend.
+- * @xhci_power_lost: the core was powered off for system suspend in host
+- *		     mode; xHCI must not try to restore its state on resume
++ * @xhci_power_lost: the core was powered off for system suspend; xHCI
++ *		     must not try to restore its state on resume
+  * @imod_interval: set the interrupt moderation interval in 250ns
+  *			increments or 0 to disable.
+  * @max_cfg_eps: current max number of IN eps used across all USB configs.
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index c7143a8e3e32..0cb6e64d1dbf 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -76,18 +76,13 @@ static void dwc3_xhci_plat_start(struct usb_hcd *hcd)
+ 	dwc3_enable_susphy(dwc, true);
+ }
+ 
+-/*
+- * dwc3_suspend_common() powers the core off for system suspend in host mode
+- * when the controller may not wake the system. The xHCI registers and its
+- * saved internal state are gone then: tell xhci-plat, so that xhci_resume()
+- * resets the controller instead of restoring registers and asking it to
+- * restore a state it no longer has.
+- */
+ static int dwc3_xhci_resume_quirk(struct usb_hcd *hcd)
+ {
+ 	struct dwc3 *dwc = dev_get_drvdata(hcd->self.controller->parent);
+ 
+ 	hcd_to_xhci_priv(hcd)->power_lost = dwc->xhci_power_lost;
++	dwc->xhci_power_lost = 0;
++
+ 	return 0;
+ }
+ 

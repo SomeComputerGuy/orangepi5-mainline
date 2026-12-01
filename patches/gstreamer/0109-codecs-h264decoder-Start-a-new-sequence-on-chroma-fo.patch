@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sun, 15 Nov 2026 08:01:46 +0000
+Subject: [PATCH] codecs: h264decoder: Start a new sequence on chroma format or
+ bit depth change
+
+A change of only chroma_format_idc (e.g. 4:0:0 to 4:2:0) or bit depth
+did not call new_sequence(), so subclasses kept the old output format.
+---
+ gst-libs/gst/codecs/gsth264decoder.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/gst-libs/gst/codecs/gsth264decoder.c b/gst-libs/gst/codecs/gsth264decoder.c
+index 81ae9f9..94d0af0 100644
+--- a/gst-libs/gst/codecs/gsth264decoder.c
++++ b/gst-libs/gst/codecs/gsth264decoder.c
+@@ -87,6 +87,8 @@ struct _GstH264DecoderPrivate
+ 
+   guint8 profile_idc;
+   gint width, height;
++  guint8 chroma_format_idc;
++  guint8 bit_depth_luma_minus8, bit_depth_chroma_minus8;
+ 
+   guint nal_length_size;
+ 
+@@ -2527,14 +2529,21 @@ gst_h264_decoder_process_sps (GstH264Decoder * self, GstH264SPS * sps)
+       gst_h264_decoder_get_max_num_reorder_frames (self, sps, max_dpb_size);
+ 
+   if (priv->width != sps->width || priv->height != sps->height ||
++      priv->chroma_format_idc != sps->chroma_format_idc ||
++      priv->bit_depth_luma_minus8 != sps->bit_depth_luma_minus8 ||
++      priv->bit_depth_chroma_minus8 != sps->bit_depth_chroma_minus8 ||
+       prev_max_dpb_size != max_dpb_size || prev_interlaced != interlaced ||
+       prev_max_reorder_frames != max_reorder_frames) {
+     GstH264DecoderClass *klass = GST_H264_DECODER_GET_CLASS (self);
+ 
+     GST_DEBUG_OBJECT (self,
+-        "SPS updated, resolution: %dx%d -> %dx%d, dpb size: %d -> %d, "
++        "SPS updated, resolution: %dx%d -> %dx%d, chroma_format_idc: %d -> %d, "
++        "bit depth: %d/%d -> %d/%d, dpb size: %d -> %d, "
+         "interlaced %d -> %d, max_reorder_frames: %d -> %d",
+         priv->width, priv->height, sps->width, sps->height,
++        priv->chroma_format_idc, sps->chroma_format_idc,
++        priv->bit_depth_luma_minus8 + 8, priv->bit_depth_chroma_minus8 + 8,
++        sps->bit_depth_luma_minus8 + 8, sps->bit_depth_chroma_minus8 + 8,
+         prev_max_dpb_size, max_dpb_size, prev_interlaced, interlaced,
+         prev_max_reorder_frames, max_reorder_frames);
+ 
+@@ -2563,6 +2572,9 @@ gst_h264_decoder_process_sps (GstH264Decoder * self, GstH264SPS * sps)
+     priv->profile_idc = sps->profile_idc;
+     priv->width = sps->width;
+     priv->height = sps->height;
++    priv->chroma_format_idc = sps->chroma_format_idc;
++    priv->bit_depth_luma_minus8 = sps->bit_depth_luma_minus8;
++    priv->bit_depth_chroma_minus8 = sps->bit_depth_chroma_minus8;
+ 
+     gst_h264_dpb_set_max_num_frames (priv->dpb, max_dpb_size);
+     gst_h264_dpb_set_interlaced (priv->dpb, interlaced);
+-- 
+2.55.0
+

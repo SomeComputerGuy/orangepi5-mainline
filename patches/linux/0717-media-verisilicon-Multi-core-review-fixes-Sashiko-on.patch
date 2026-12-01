@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 14 Nov 2026 00:49:28 +0000
+Subject: [PATCH 717/824] media: verisilicon: Multi-core review fixes (Sashiko
+ on RFC v1)
+
+Fail the probe on a failed component match instead of passing an ERR_PTR on, without leaking the node, and cancel every core's watchdog before unregistering. Same code as b4/hantro-multicore v2 patch 3.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 7562a171a1c1..ffc7805c7aec 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -1526,14 +1526,21 @@ static int hantro_get_core_role(struct hantro_dev *vpu,
+ 			component_match_add_release(vpu->dev, match,
+ 						    component_release_of,
+ 						    component_compare_of, node);
+-			(*num_cores)++;
+-			continue;
++			if (!IS_ERR(*match)) {
++				(*num_cores)++;
++				continue;
++			}
++			/* The failed match didn't take the reference. */
++			of_node_put(node);
+ 		}
+ 
+ 		of_node_put(node);
+ 		break;
+ 	}
+ 
++	if (IS_ERR(*match))
++		return PTR_ERR(*match);
++
+ 	if (!found_main)
+ 		return -EINVAL;
+ 
+@@ -1926,10 +1933,12 @@ static int hantro_master_bind(struct device *dev)
+ static void hantro_master_unbind(struct device *dev)
+ {
+ 	struct hantro_dev *vpu = dev_get_drvdata(dev);
++	unsigned int i;
+ 
+ 	/* Wait for running jobs and don't start new ones on unbound cores. */
+ 	v4l2_m2m_suspend(vpu->m2m_dev);
+-	cancel_delayed_work_sync(&vpu->watchdog_work);
++	for (i = 0; i < vpu->num_cores; i++)
++		cancel_delayed_work_sync(&vpu->cores[i]->watchdog_work);
+ 
+ 	hantro_unregister_devices(vpu);
+ 	component_unbind_all(dev, vpu);

@@ -1,0 +1,83 @@
+From b57a9133ddf85aad6bba9a9a2480158d5bf34ace Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 13:58:32 +0000
+Subject: [PATCH 342/342] avcodec/v4l2_request_av1: take the frame size from
+ the frame header
+
+av1dec parses the whole temporal unit before it decodes the frames, so
+the CBS context holds the size of the last frame header in the unit.
+With spatial layers every frame was sent with the size of the top layer
+(av1-1-b8-22-svc-L2T1, L2T2). Use the size in the frame header.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ libavcodec/v4l2_request_av1.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/libavcodec/v4l2_request_av1.c b/libavcodec/v4l2_request_av1.c
+index ffd370f322..8ae3ee7dd4 100644
+--- a/libavcodec/v4l2_request_av1.c
++++ b/libavcodec/v4l2_request_av1.c
+@@ -131,6 +131,13 @@ static void fill_frame(struct v4l2_ctrl_av1_frame *ctrl, const AV1DecContext *s)
+ {
+     const AV1RawFrameHeader *frame_header = s->raw_frame_header;
+     const CodedBitstreamAV1Context *cbctx = s->cbc->priv_data;
++    int upscaled_width = frame_header->frame_width_minus_1 + 1;
++    int superres_denom = frame_header->use_superres ?
++                         frame_header->coded_denom + AV1_SUPERRES_DENOM_MIN :
++                         AV1_SUPERRES_NUM;
++    int frame_width = (upscaled_width * AV1_SUPERRES_NUM + superres_denom / 2) /
++                      superres_denom;
++    int frame_height = frame_header->frame_height_minus_1 + 1;
+     uint8_t remap_lr_type[4] = {
+         V4L2_AV1_FRAME_RESTORE_NONE,
+         V4L2_AV1_FRAME_RESTORE_SWITCHABLE,
+@@ -183,9 +190,7 @@ static void fill_frame(struct v4l2_ctrl_av1_frame *ctrl, const AV1DecContext *s)
+             .lr_uv_shift = frame_header->lr_uv_shift,
+         },
+ 
+-        .superres_denom = frame_header->use_superres ?
+-                          frame_header->coded_denom + AV1_SUPERRES_DENOM_MIN :
+-                          AV1_SUPERRES_NUM,
++        .superres_denom = superres_denom,
+         .skip_mode_frame[0] = frame_header->skip_mode_present ?
+                               s->cur_frame.skip_mode_frame_idx[0] : 0,
+         .skip_mode_frame[1] = frame_header->skip_mode_present ?
+@@ -193,13 +198,13 @@ static void fill_frame(struct v4l2_ctrl_av1_frame *ctrl, const AV1DecContext *s)
+         .primary_ref_frame = frame_header->primary_ref_frame,
+         .frame_type = frame_header->frame_type,
+         .order_hint = frame_header->order_hint,
+-        .upscaled_width = cbctx->upscaled_width,
++        .upscaled_width = upscaled_width,
+         .interpolation_filter = frame_header->interpolation_filter,
+         .tx_mode = frame_header->tx_mode,
+-        .frame_width_minus_1 = cbctx->frame_width - 1,
+-        .frame_height_minus_1 = cbctx->frame_height - 1,
+-        .render_width_minus_1 = cbctx->render_width - 1,
+-        .render_height_minus_1 = cbctx->render_height - 1,
++        .frame_width_minus_1 = frame_width - 1,
++        .frame_height_minus_1 = frame_height - 1,
++        .render_width_minus_1 = frame_header->render_width_minus_1,
++        .render_height_minus_1 = frame_header->render_height_minus_1,
+         .current_frame_id = frame_header->current_frame_id,
+         .refresh_frame_flags = frame_header->refresh_frame_flags,
+     };
+@@ -235,13 +240,13 @@ static void fill_frame(struct v4l2_ctrl_av1_frame *ctrl, const AV1DecContext *s)
+         ctrl->tile_info.mi_col_starts[i] = frame_header->tile_start_col_sb[i];
+         ctrl->tile_info.width_in_sbs_minus_1[i] = frame_header->width_in_sbs_minus_1[i];
+     }
+-    ctrl->tile_info.mi_col_starts[i] = 2 * ((cbctx->frame_width + 7) >> 3);
++    ctrl->tile_info.mi_col_starts[i] = 2 * ((frame_width + 7) >> 3);
+ 
+     for (i = 0; i < frame_header->tile_rows; i++) {
+         ctrl->tile_info.mi_row_starts[i] = frame_header->tile_start_row_sb[i];
+         ctrl->tile_info.height_in_sbs_minus_1[i] = frame_header->height_in_sbs_minus_1[i];
+     }
+-    ctrl->tile_info.mi_row_starts[i] = 2 * ((cbctx->frame_height + 7) >> 3);
++    ctrl->tile_info.mi_row_starts[i] = 2 * ((frame_height + 7) >> 3);
+ 
+     if (frame_header->diff_uv_delta)
+         ctrl->quantization.flags |= V4L2_AV1_QUANTIZATION_FLAG_DIFF_UV_DELTA;
+-- 
+2.55.0
+

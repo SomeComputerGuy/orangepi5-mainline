@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Wed, 18 Nov 2026 03:37:03 +0000
+Subject: [PATCH 738/824] drm/debugfs: Accept "reset" with a trailing newline
+ in edid_override (fix)
+
+Upstream v3: drop the 256-block length check (Jani Nikula).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/drm_debugfs.c | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_debugfs.c b/drivers/gpu/drm/drm_debugfs.c
+index 7c39c8ed3984..77b22730d091 100644
+--- a/drivers/gpu/drm/drm_debugfs.c
++++ b/drivers/gpu/drm/drm_debugfs.c
+@@ -565,10 +565,6 @@ static ssize_t edid_write(struct file *file, const char __user *ubuf,
+ 	char *buf;
+ 	int ret;
+ 
+-	/* An EDID has at most 256 blocks */
+-	if (len > 256 * EDID_LENGTH)
+-		return -EINVAL;
+-
+ 	buf = memdup_user_nul(ubuf, len);
+ 	if (IS_ERR(buf))
+ 		return PTR_ERR(buf);

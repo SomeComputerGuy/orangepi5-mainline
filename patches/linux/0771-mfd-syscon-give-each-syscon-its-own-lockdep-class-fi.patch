@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 20 Nov 2026 21:51:03 +0000
+Subject: [PATCH 771/824] mfd: syscon: give each syscon its own lockdep class
+ (fix)
+
+Drop the field comment, as sent (v1 <20261120-syscon-lockdep-v1-1-aed779a004b8@gmail.com>).
+---
+ drivers/mfd/syscon.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
+index 6e2c303126ca..34f278dfd2a8 100644
+--- a/drivers/mfd/syscon.c
++++ b/drivers/mfd/syscon.c
+@@ -31,7 +31,7 @@ struct syscon {
+ 	struct regmap *regmap;
+ 	struct reset_control *reset;
+ 	struct list_head list;
+-	spinlock_t lock;		/* regmap lock */
++	spinlock_t lock;
+ 	unsigned long lock_flags;
+ 	struct lock_class_key lock_key;
+ };

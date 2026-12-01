@@ -1,0 +1,42 @@
+From 1cf845b62da58dfbeffdc6fae3b1deec6163f1df Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 14:48:45 +0000
+Subject: [PATCH 344/345] avcodec/v4l2_request: set the in-place frame stride
+ of one-plane formats
+
+
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ libavcodec/v4l2_request.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/libavcodec/v4l2_request.c b/libavcodec/v4l2_request.c
+index 364038372c..ab8352b9a0 100644
+--- a/libavcodec/v4l2_request.c
++++ b/libavcodec/v4l2_request.c
+@@ -641,8 +641,8 @@ static void v4l2_request_set_frame_layout(AVCodecContext *avctx,
+     int width = avctx->coded_width;
+     int height = avctx->coded_height;
+ 
+-    // Only linear formats with a line stride per plane (NV12, P010, ...)
+-    if (desc->nb_layers != 1 || layer->nb_planes != 2 ||
++    // Only linear formats with a line stride per plane (NV12, P010, GREY, ...)
++    if (desc->nb_layers != 1 || layer->nb_planes > 2 ||
+         desc->objects[0].format_modifier != DRM_FORMAT_MOD_LINEAR)
+         return;
+ 
+@@ -684,8 +684,8 @@ static void v4l2_request_set_frame_layout(AVCodecContext *avctx,
+         pitch = ctx->layout.pitch;
+     }
+ 
+-    layer->planes[0].pitch = pitch;
+-    layer->planes[1].pitch = pitch;
++    for (int i = 0; i < layer->nb_planes; i++)
++        layer->planes[i].pitch = pitch;
+ }
+ 
+ int ff_v4l2_request_start_frame(AVCodecContext *avctx,
+-- 
+2.55.0
+

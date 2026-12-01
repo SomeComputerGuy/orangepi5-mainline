@@ -1,0 +1,278 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 04:46:52 +0000
+Subject: [PATCH 743/824] usb: core: usb-port-pairing v6 (b4/usb-port-pairing
+ 1a8584ed20fe)
+
+Connector peer only under a "usb" node; dwc3 SuperSpeed port connect_type
+fallback from the graph only.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/usb/core/hub.h  |  2 +-
+ drivers/usb/core/of.c   | 65 +++++++++++++++++++++++++++++------------
+ drivers/usb/core/port.c | 57 +++++++++++++++++++++++-------------
+ include/linux/usb/of.h  |  5 ++++
+ 4 files changed, 89 insertions(+), 40 deletions(-)
+
+diff --git a/drivers/usb/core/hub.h b/drivers/usb/core/hub.h
+index 1213a242fa34..70241024e169 100644
+--- a/drivers/usb/core/hub.h
++++ b/drivers/usb/core/hub.h
+@@ -122,7 +122,7 @@ struct usb_port {
+ 	unsigned int is_superspeed:1;
+ 	unsigned int usb3_lpm_u1_permit:1;
+ 	unsigned int usb3_lpm_u2_permit:1;
+-	bool connector_peer;
++	unsigned int connector_peer:1;
+ };
+ 
+ #define to_usb_port(_dev) \
+diff --git a/drivers/usb/core/of.c b/drivers/usb/core/of.c
+index df789cef265c..5596936c5605 100644
+--- a/drivers/usb/core/of.c
++++ b/drivers/usb/core/of.c
+@@ -90,6 +90,38 @@ static bool usb_of_has_devices_or_graph(const struct usb_device *hub)
+ 	return false;
+ }
+ 
++/**
++ * usb_of_port_is_hotplug() - check for a hotplug port in the OF graph
++ * @hub: hub to which port is for @port1
++ * @port1: graph port of the port
++ *
++ * Hotplug ports are connected to an available remote node, e.g.
++ * usb-a-connector compatible node, in the OF graph.
++ *
++ * Return: true if @port1 leads to an available node in the graph.
++ */
++bool usb_of_port_is_hotplug(struct usb_device *hub, int port1)
++{
++	struct device_node *np = hub->dev.of_node;
++	struct device_node *ep, *remote_np;
++	bool ret;
++
++	if (!of_graph_is_present(np))
++		return false;
++
++	ep = of_graph_get_endpoint_by_regs(np, port1, -1);
++	if (!ep)
++		return false;
++
++	remote_np = of_graph_get_remote_port_parent(ep);
++	of_node_put(ep);
++	ret = of_device_is_available(remote_np);
++	of_node_put(remote_np);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(usb_of_port_is_hotplug);
++
+ /**
+  * usb_of_get_connect_type() - get a USB hub's port connect_type
+  * @hub: hub to which port is for @port1
+@@ -106,7 +138,7 @@ static bool usb_of_has_devices_or_graph(const struct usb_device *hub)
+  */
+ enum usb_port_connect_type usb_of_get_connect_type(struct usb_device *hub, int port1)
+ {
+-	struct device_node *np, *child, *ep, *remote_np;
++	struct device_node *child;
+ 	enum usb_port_connect_type connect_type;
+ 
+ 	/* Only set connect_type if binding has ports/hardwired devices. */
+@@ -116,21 +148,8 @@ enum usb_port_connect_type usb_of_get_connect_type(struct usb_device *hub, int p
+ 	/* Assume port is unused if there's a graph or a child node. */
+ 	connect_type = USB_PORT_NOT_USED;
+ 
+-	np = hub->dev.of_node;
+-	/*
+-	 * Hotplug ports are connected to an available remote node, e.g.
+-	 * usb-a-connector compatible node, in the OF graph.
+-	 */
+-	if (of_graph_is_present(np)) {
+-		ep = of_graph_get_endpoint_by_regs(np, port1, -1);
+-		if (ep) {
+-			remote_np = of_graph_get_remote_port_parent(ep);
+-			of_node_put(ep);
+-			if (of_device_is_available(remote_np))
+-				connect_type = USB_PORT_CONNECT_TYPE_HOT_PLUG;
+-			of_node_put(remote_np);
+-		}
+-	}
++	if (usb_of_port_is_hotplug(hub, port1))
++		connect_type = USB_PORT_CONNECT_TYPE_HOT_PLUG;
+ 
+ 	/*
+ 	 * Hard-wired ports are child nodes with a reg property corresponding
+@@ -145,6 +164,14 @@ enum usb_port_connect_type usb_of_get_connect_type(struct usb_device *hub, int p
+ }
+ EXPORT_SYMBOL_GPL(usb_of_get_connect_type);
+ 
++static bool usb_of_in_usb_node(const struct device_node *np)
++{
++	for (; np; np = np->parent)
++		if (of_node_name_eq(np, "usb"))
++			return true;
++	return false;
++}
++
+ static bool usb_of_is_connector(const struct device_node *np)
+ {
+ 	return of_device_is_compatible(np, "usb-a-connector") ||
+@@ -188,7 +215,8 @@ static struct device_node *usb_of_connector_remote(struct device_node *con,
+  * @peer_port: returns the graph port of the peer
+  *
+  * Return: the node with the peer port, with a reference, if the other half
+- * of @port's connector leads to a different node. NULL otherwise.
++ * of @port's connector leads to a different node that is or is under a "usb"
++ * node. NULL otherwise.
+  */
+ struct device_node *usb_of_get_connector_peer(struct usb_device *hub, u32 port,
+ 					      bool superspeed, u32 *peer_port)
+@@ -222,7 +250,8 @@ struct device_node *usb_of_get_connector_peer(struct usb_device *hub, u32 port,
+ 	/* Same-node peers are paired by port number */
+ 	peer = usb_of_connector_remote(con, superspeed ? 0 : 1, peer_port);
+ 	if (peer && (peer == np || !*peer_port ||
+-		     !of_device_is_available(peer))) {
++		     !of_device_is_available(peer) ||
++		     !usb_of_in_usb_node(peer))) {
+ 		of_node_put(peer);
+ 		peer = NULL;
+ 	}
+diff --git a/drivers/usb/core/port.c b/drivers/usb/core/port.c
+index da7037bbbf57..2cb23fa9f75f 100644
+--- a/drivers/usb/core/port.c
++++ b/drivers/usb/core/port.c
+@@ -683,18 +683,41 @@ static int match_connector_peer(struct usb_device *peer_hdev, void *p)
+ 	return 1;
+ }
+ 
++/* Set before device_register(): sysfs stores write the same word */
++static struct usb_port *find_connector_peer(struct usb_hub *hub, int port1)
++{
++	struct usb_port *port_dev = hub->ports[port1 - 1];
++	struct usb_device *hdev = hub->hdev;
++	struct usb_connector_peer cp;
++	bool found;
++
++	cp.np = usb_of_get_connector_peer(hdev, usb_port_graph_id(hdev, port1),
++					  port_dev->is_superspeed, &cp.port);
++	if (!cp.np)
++		return NULL;
++
++	cp.port_dev = port_dev;
++	cp.peer = NULL;
++	found = usb_for_each_dev(&cp, match_connector_peer);
++	of_node_put(cp.np);
++	/* Without the peer hub yet, wait for it */
++	if (cp.peer || !found)
++		port_dev->connector_peer = 1;
++	return cp.peer;
++}
++
+ /*
+  * Find the peer port either via explicit platform firmware "location"
+  * data, a DT connector, the peer hcd for root hubs, or the upstream peer
+  * relationship for all other hubs.
+  */
+-static void find_and_link_peer(struct usb_hub *hub, int port1)
++static void find_and_link_peer(struct usb_hub *hub, int port1,
++			       struct usb_port *con_peer)
+ {
+ 	struct usb_port *port_dev = hub->ports[port1 - 1], *peer;
+ 	struct usb_device *hdev = hub->hdev;
+ 	struct usb_device *peer_hdev;
+ 	struct usb_hub *peer_hub;
+-	struct usb_connector_peer cp;
+ 
+ 	/*
+ 	 * If location data is available then we can only peer this port
+@@ -708,22 +731,10 @@ static void find_and_link_peer(struct usb_hub *hub, int port1)
+ 		return;
+ 	}
+ 
+-	cp.np = usb_of_get_connector_peer(hdev, usb_port_graph_id(hdev, port1),
+-					  port_dev->is_superspeed, &cp.port);
+-	if (cp.np) {
+-		bool found;
+-
+-		cp.port_dev = port_dev;
+-		cp.peer = NULL;
+-		found = usb_for_each_dev(&cp, match_connector_peer);
+-		of_node_put(cp.np);
+-		if (cp.peer)
+-			link_peers_report(port_dev, cp.peer);
+-		/* Without the peer hub yet, wait for it */
+-		if (cp.peer || !found) {
+-			port_dev->connector_peer = true;
+-			return;
+-		}
++	if (port_dev->connector_peer) {
++		if (con_peer)
++			link_peers_report(port_dev, con_peer);
++		return;
+ 	}
+ 
+ 	if (!hdev->parent) {
+@@ -809,6 +820,7 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
+ {
+ 	struct usb_port *port_dev;
+ 	struct usb_device *hdev = hub->hdev;
++	struct usb_port *con_peer;
+ 	u32 graph_id;
+ 	int retval;
+ 
+@@ -824,9 +836,11 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
+ 
+ 	graph_id = usb_port_graph_id(hdev, port1);
+ 	port_dev->connect_type = usb_of_get_connect_type(hdev, graph_id);
+-	/* dwc3 graphs give the SuperSpeed port port@1 */
++	/* dwc3: port@1 is the SuperSpeed port, child reg 1 the USB 2.0 one */
+ 	if (port_dev->connect_type == USB_PORT_NOT_USED && graph_id != port1)
+-		port_dev->connect_type = usb_of_get_connect_type(hdev, port1);
++		port_dev->connect_type = usb_of_port_is_hotplug(hdev, port1) ?
++					 USB_PORT_CONNECT_TYPE_HOT_PLUG :
++					 usb_of_get_connect_type(hdev, port1);
+ 	hub->ports[port1 - 1] = port_dev;
+ 	port_dev->portnum = port1;
+ 	set_bit(port1, hub->power_bits);
+@@ -838,6 +852,7 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
+ 		port_dev->dev.groups = port_dev_usb3_group;
+ 	} else
+ 		port_dev->dev.groups = port_dev_group;
++	con_peer = find_connector_peer(hub, port1);
+ 	port_dev->dev.type = &usb_port_device_type;
+ 	port_dev->dev.driver = &usb_port_driver;
+ 	dev_set_name(&port_dev->dev, "%s-port%d", dev_name(&hub->hdev->dev),
+@@ -869,7 +884,7 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
+ 		goto err_put_kn;
+ 	}
+ 
+-	find_and_link_peer(hub, port1);
++	find_and_link_peer(hub, port1, con_peer);
+ 
+ 	/*
+ 	 * Enable runtime pm and hold a refernce that hub_configure()
+diff --git a/include/linux/usb/of.h b/include/linux/usb/of.h
+index 4be581bd2758..6de8029749b4 100644
+--- a/include/linux/usb/of.h
++++ b/include/linux/usb/of.h
+@@ -18,6 +18,7 @@ enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0);
+ bool of_usb_host_tpl_support(struct device_node *np);
+ int of_usb_update_otg_caps(struct device_node *np,
+ 			struct usb_otg_caps *otg_caps);
++bool usb_of_port_is_hotplug(struct usb_device *hub, int port1);
+ enum usb_port_connect_type usb_of_get_connect_type(struct usb_device *hub, int port1);
+ struct device_node *usb_of_get_device_node(struct usb_device *hub, int port1);
+ struct device_node *usb_of_get_connector_peer(struct usb_device *hub, u32 port,
+@@ -41,6 +42,10 @@ static inline int of_usb_update_otg_caps(struct device_node *np,
+ {
+ 	return 0;
+ }
++static inline bool usb_of_port_is_hotplug(struct usb_device *hub, int port1)
++{
++	return false;
++}
+ static inline enum usb_port_connect_type
+ usb_of_get_connect_type(const struct usb_device *hub, int port1)
+ {

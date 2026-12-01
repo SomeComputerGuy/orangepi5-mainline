@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 20:08:00 +0000
+Subject: [PATCH 699/824] media: rkvdec: vdpu381: Compress the co-located
+ motion vectors of HEVC (fix)
+
+rkvdec-colmv v2 5/5: HEVC colmv size from the RK3588 TRM.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index f0d78fc22f10..d133a646e92c 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -116,6 +116,12 @@ static u64 vdpu381_colmv_size(u32 fourcc, u32 width, u32 height)
+ 	if (fourcc == V4L2_PIX_FMT_H264_SLICE)
+ 		return vdpu381_colmv_seg_size(width, height, 16, 4, 16);
+ 
++	/* The HEVC CTU size is not known here: take the largest */
++	if (fourcc == V4L2_PIX_FMT_HEVC_SLICE)
++		return max3(vdpu381_colmv_seg_size(width, height, 16, 16, 16),
++			    vdpu381_colmv_seg_size(width, height, 32, 16, 16),
++			    vdpu381_colmv_seg_size(width, height, 64, 16, 16));
++
+ 	return rkvdec_colmv_size(fourcc, width, height);
+ }
+ 

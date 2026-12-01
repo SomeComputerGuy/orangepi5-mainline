@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 21:09:15 +0000
+Subject: [PATCH 708/824] iommu/vsi: Unlink the IOMMU from its old domain under
+ that domain's lock
+
+Attaching a paging domain moves iommu->node to the new domain's list
+holding only the new domain's lock. A concurrent map or unmap on the old
+domain walks the old list in vsi_iommu_flush_tlb() and can follow the
+moved node into the new list.
+
+Unlink the IOMMU under the old domain's lock first.
+
+Fixes: 917ace84b770 ("iommu: Add verisilicon IOMMU driver")
+Cc: stable@vger.kernel.org
+(cherry picked from commit d35202cf1fd1919476c5437217b5c13303b8507b)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/iommu/vsi-iommu.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
+index a3a5c825f48a..d667f49a9a1d 100644
+--- a/drivers/iommu/vsi-iommu.c
++++ b/drivers/iommu/vsi-iommu.c
+@@ -576,12 +576,13 @@ static int vsi_iommu_attach_device(struct iommu_domain *domain,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	vsi_iommu_list_del(iommu);
++
+ 	spin_lock_irqsave(&vsi_domain->lock, flags);
+ 	spin_lock(&iommu->lock);
+ 
+ 	vsi_iommu_enable(iommu, domain);
+ 
+-	list_del_init(&iommu->node);
+ 	list_add_tail(&iommu->node, &vsi_domain->iommus);
+ 
+ 	iommu->domain = domain;

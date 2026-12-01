@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 20 Nov 2026 08:34:22 +0000
+Subject: [PATCH 761/824] media: rockchip: iep2: ratelimit "reset failed",
+ domain-neutral comment (b4/iep2 v3)
+
+
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/iep2/iep2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/iep2/iep2.c b/drivers/media/platform/rockchip/iep2/iep2.c
+index d6ca8c3342e5..83b7e46a9191 100644
+--- a/drivers/media/platform/rockchip/iep2/iep2.c
++++ b/drivers/media/platform/rockchip/iep2/iep2.c
+@@ -143,7 +143,7 @@ static void iep_reset(struct iep_dev *iep)
+ 	ret = iep_iommu_restore(iep);
+ 	enable_irq(iep->irq);
+ 	if (ret)
+-		dev_err(iep->dev, "reset failed: %d\n", ret);
++		dev_err_ratelimited(iep->dev, "reset failed: %d\n", ret);
+ 	iep->iommu_lost = ret;
+ }
+ 
+@@ -258,7 +258,7 @@ static void iep_hw_config(struct iep_ctx *ctx, u32 mode, u32 field_order,
+ 
+ static void iep_pm_put(struct iep_dev *iep)
+ {
+-	/* Only a PD_VDPU power cycle restores a lost IOMMU: don't wait */
++	/* A power cycle of the domain restores a lost IOMMU: don't wait */
+ 	if (iep->iommu_lost)
+ 		pm_runtime_put_sync_suspend(iep->dev);
+ 	else

@@ -1,0 +1,132 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:31:35 +0000
+Subject: [PATCH] v4l2transform: Let a deinterlacing device change the
+ interlace mode
+
+A device that takes interlaced input but only outputs progressive frames
+(e.g. the Rockchip IEP2) deinterlaces, but the interlace mode was kept
+from sink to src caps, so negotiation failed ("Device wants progressive
+interlacing"). For such a device drop interlace-mode and field-order
+from the transformed caps and clear the interlace buffer flags of its
+output.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ sys/v4l2/gstv4l2transform.c | 52 +++++++++++++++++++++++++++++++++++--
+ sys/v4l2/gstv4l2transform.h |  1 +
+ 2 files changed, 51 insertions(+), 2 deletions(-)
+
+diff --git a/sys/v4l2/gstv4l2transform.c b/sys/v4l2/gstv4l2transform.c
+index 9bdfada..e9da363 100644
+--- a/sys/v4l2/gstv4l2transform.c
++++ b/sys/v4l2/gstv4l2transform.c
+@@ -114,6 +114,36 @@ gst_v4l2_transform_get_property (GObject * object,
+   }
+ }
+ 
++static gboolean
++gst_v4l2_transform_caps_have_interlaced (GstCaps * caps)
++{
++  guint i, j;
++
++  for (i = 0; i < gst_caps_get_size (caps); i++) {
++    const GValue *v = gst_structure_get_value (gst_caps_get_structure (caps,
++            i), "interlace-mode");
++
++    if (!v)
++      continue;
++    if (G_VALUE_HOLDS_STRING (v)) {
++      if (g_strcmp0 (g_value_get_string (v), "progressive"))
++        return TRUE;
++      continue;
++    }
++    if (GST_VALUE_HOLDS_LIST (v)) {
++      for (j = 0; j < gst_value_list_get_size (v); j++) {
++        const GValue *m = gst_value_list_get_value (v, j);
++
++        if (G_VALUE_HOLDS_STRING (m) &&
++            g_strcmp0 (g_value_get_string (m), "progressive"))
++          return TRUE;
++      }
++    }
++  }
++
++  return FALSE;
++}
++
+ static gboolean
+ gst_v4l2_transform_open (GstV4l2Transform * self)
+ {
+@@ -139,6 +169,13 @@ gst_v4l2_transform_open (GstV4l2Transform * self)
+   if (gst_caps_is_empty (self->probed_srccaps))
+     goto no_output_format;
+ 
++  /* Interlaced in, only progressive out: the device deinterlaces (e.g. the
++   * Rockchip IEP2), so the interlace mode may change. */
++  self->deinterlaces =
++      gst_v4l2_transform_caps_have_interlaced (self->probed_sinkcaps) &&
++      !gst_v4l2_transform_caps_have_interlaced (self->probed_srccaps);
++  GST_DEBUG_OBJECT (self, "deinterlaces: %d", self->deinterlaces);
++
+   return TRUE;
+ 
+ no_input_format:
+@@ -368,7 +405,8 @@ gst_v4l2_transform_propose_allocation (GstBaseTransform * trans,
+ 
+ /* copies the given caps */
+ static GstCaps *
+-gst_v4l2_transform_caps_remove_format_info (GstCaps * caps)
++gst_v4l2_transform_caps_remove_format_info (GstV4l2Transform * self,
++    GstCaps * caps)
+ {
+   GstStructure *st;
+   GstCapsFeatures *f;
+@@ -398,6 +436,9 @@ gst_v4l2_transform_caps_remove_format_info (GstCaps * caps)
+         && (gst_caps_features_get_size (alt_f) == 0)) {
+       gst_structure_remove_fields (st, "format", "drm-format", "colorimetry",
+           "chroma-site", "width", "height", "pixel-aspect-ratio", NULL);
++      if (self->deinterlaces)
++        gst_structure_remove_fields (st, "interlace-mode", "field-order",
++            NULL);
+ 
+       /* create an alternate feature, so that we allow converting between system
+        * memory and dmabuf */
+@@ -434,7 +475,8 @@ gst_v4l2_transform_transform_caps (GstBaseTransform * btrans,
+   GstCaps *result;
+ 
+   /* Get all possible caps that we can transform to */
+-  tmp = gst_v4l2_transform_caps_remove_format_info (caps);
++  tmp = gst_v4l2_transform_caps_remove_format_info (GST_V4L2_TRANSFORM
++      (btrans), caps);
+ 
+   if (filter) {
+     tmp2 = gst_caps_intersect_full (filter, tmp, GST_CAPS_INTERSECT_FIRST);
+@@ -1106,6 +1148,12 @@ gst_v4l2_transform_prepare_output_buffer (GstBaseTransform * trans,
+           ("could not copy metadata"), (NULL));
+     }
+ 
++  /* deinterlaced frames are progressive */
++  if (*outbuf && self->deinterlaces)
++    GST_BUFFER_FLAG_UNSET (*outbuf, GST_VIDEO_BUFFER_FLAG_INTERLACED |
++        GST_VIDEO_BUFFER_FLAG_TFF | GST_VIDEO_BUFFER_FLAG_RFF |
++        GST_VIDEO_BUFFER_FLAG_ONEFIELD);
++
+ beach:
+   g_object_unref (pool);
+   return ret;
+diff --git a/sys/v4l2/gstv4l2transform.h b/sys/v4l2/gstv4l2transform.h
+index 29f3f3c..42e2466 100644
+--- a/sys/v4l2/gstv4l2transform.h
++++ b/sys/v4l2/gstv4l2transform.h
+@@ -57,6 +57,7 @@ struct _GstV4l2Transform
+   /* pads */
+   GstCaps *probed_srccaps;
+   GstCaps *probed_sinkcaps;
++  gboolean deinterlaces;
+ 
+   /* Selected caps */
+   GstCaps *incaps;
+-- 
+2.55.0
+

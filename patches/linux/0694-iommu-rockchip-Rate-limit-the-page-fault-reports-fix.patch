@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 19:44:23 +0000
+Subject: [PATCH 694/824] iommu/rockchip: Rate-limit the page fault reports
+ (fix)
+
+iommu-rockchip-faults v2 comment/message cuts.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/iommu/rockchip-iommu.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+index 8a95c37ba059..045473e8118c 100644
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -667,15 +667,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+ 			flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
+ 					IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
+ 
+-			/*
+-			 * PAGE_FAULT_DONE below lets the master go on, and a
+-			 * master that keeps accessing unmapped addresses faults
+-			 * again at once, until its own driver stops it. Printing
+-			 * every one of those faults from this handler keeps the
+-			 * CPU in hard interrupt context for as long as the
+-			 * console takes to print them. The trace event of
+-			 * report_iommu_fault() still records every fault.
+-			 */
++			/* A faulting master faults again at once; don't print every time */
+ 			print = __ratelimit(&iommu->fault_rs);
+ 			if (print) {
+ 				dev_err(iommu->dev, "Page fault at %pad of type %s\n",
