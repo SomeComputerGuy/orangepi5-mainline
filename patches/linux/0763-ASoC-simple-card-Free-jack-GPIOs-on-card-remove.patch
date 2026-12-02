@@ -1,4 +1,4 @@
-From 8715f8dafe90ebd8d4bdbe460bdce8824f5941f1 Mon Sep 17 00:00:00 2001
+From f524ac9874d26e8bbf454990c08f9d0bebd109cf Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:25:00 +0900
 Subject: [PATCH 763/780] ASoC: simple-card: Free jack GPIOs on card remove

@@ -1,4 +1,4 @@
-From ff157db322895428f463d47f4e889473bf8039a0 Mon Sep 17 00:00:00 2001
+From b51a153329c3a2da83978ee9c6d50f2d977c7d4d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 04:32:57 +0000
 Subject: [PATCH 741/780] media: verisilicon: av1: Check the BWD, ALT2 and ALT

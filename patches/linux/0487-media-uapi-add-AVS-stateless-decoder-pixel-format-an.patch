@@ -1,4 +1,4 @@
-From 8f0b4d4c9e6dcbe34821e8ecd6cd8319da49bb93 Mon Sep 17 00:00:00 2001
+From 5e75669010bc6e21cb9740e124db355a0c73ed22 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:52:21 +0000
 Subject: [PATCH 487/780] media: uapi: add AVS stateless decoder pixel format

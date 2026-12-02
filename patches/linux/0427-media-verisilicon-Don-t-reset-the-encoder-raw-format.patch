@@ -1,4 +1,4 @@
-From 98a55d987b560792e8bec139237fce4ba080eaf8 Mon Sep 17 00:00:00 2001
+From 2fb8d54885e14416dcb606c01c25ed969590235c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 22:50:00 +0000
 Subject: [PATCH 427/780] media: verisilicon: Don't reset the encoder raw

@@ -1,4 +1,4 @@
-From 71bd6aaaad41056d32eae026ca3157dc3c70ab48 Mon Sep 17 00:00:00 2001
+From d2f42258ec2b100f5da31d26584062fb5c73cff7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:23:00 +0000
 Subject: [PATCH 542/780] drm/edid: Parse the ALLM support of HDMI sinks

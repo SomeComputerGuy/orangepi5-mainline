@@ -1,4 +1,4 @@
-From 6ffb487018c9cc56067dccb3e7aee0f774ba2110 Mon Sep 17 00:00:00 2001
+From f34b91c21a367e02a6ee32684e22992f70de63ba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 16:42:36 +0000
 Subject: [PATCH 699/780] media: verisilicon: Don't report VDPU2 decoder errors

@@ -1,4 +1,4 @@
-From e004d007fb69a2d64bcf4166f413400f101466b8 Mon Sep 17 00:00:00 2001
+From 23f0b482115d2aa584eab6dde6261a21c570cf94 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 19:45:30 +0000
 Subject: [PATCH 425/780] phy: rockchip: samsung-hdptx: Power down the lanes on
@@ -37,14 +37,14 @@ the lanes are torn down by rk_hdptx_dp_reset() from the usage count.
 Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider support")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-index 2aa0691b461d..7ef15d23ce50 100644
+index 2aa0691b461d..785a98c79170 100644
 --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
 +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-@@ -1768,10 +1768,25 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
+@@ -1768,10 +1768,24 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
  	return ret;
  }
  
@@ -64,8 +64,7 @@ index 2aa0691b461d..7ef15d23ce50 100644
 +	 * down right away.  The PLL is shared with the clock consumers, so
 +	 * leave its fate to the usage count.
 +	 */
-+	if (phy_get_mode(phy) != PHY_MODE_DP)
-+		rk_hdptx_lane_disable(hdptx);
++	rk_hdptx_lane_disable(hdptx);
 +
  	return rk_hdptx_phy_consumer_put(hdptx, false);
  }

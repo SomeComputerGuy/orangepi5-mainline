@@ -1,4 +1,4 @@
-From 6686f1560f080306cac4a34d182c7b8df0ef989c Mon Sep 17 00:00:00 2001
+From 62ddfe2a42ec59a8032802e46c3bfc9bf50d4ead Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:31:17 +0000
 Subject: [PATCH 530/780] drm/display: hdmi: Fix the VTEM M_CONST and stale

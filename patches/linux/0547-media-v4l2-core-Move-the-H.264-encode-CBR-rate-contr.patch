@@ -1,4 +1,4 @@
-From b724afb1048163b3de128ec04852b165ae67c086 Mon Sep 17 00:00:00 2001
+From cb6d2d05231e8e53899b5e5cb56d7ecd4de1ddff Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 19:48:33 +0000
 Subject: [PATCH 547/780] media: v4l2-core: Move the H.264 encode CBR rate

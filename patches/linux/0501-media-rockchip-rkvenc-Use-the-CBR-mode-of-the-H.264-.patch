@@ -1,4 +1,4 @@
-From 9b48f22a9cbc0993468f7d540f035023be2e5b39 Mon Sep 17 00:00:00 2001
+From abbdb84791200566f3190b8a3fe1c79523873e9f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:15:18 +0000
 Subject: [PATCH 501/780] media: rockchip: rkvenc: Use the CBR mode of the

@@ -1,4 +1,4 @@
-From c0bc7e61fd6906e3bd26757b63efec6688c06b3e Mon Sep 17 00:00:00 2001
+From b2c379a9ce26f737373c1e2504afbf7e38c7524d Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
 Subject: [PATCH 522/780] drm/connector: hdmi: Add VTEM EMP generation

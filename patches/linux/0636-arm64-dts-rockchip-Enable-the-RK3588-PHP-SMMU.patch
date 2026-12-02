@@ -1,4 +1,4 @@
-From cf1dc0711fc9a041cda4c9b8715db79a0b61992e Mon Sep 17 00:00:00 2001
+From 2cf5cbb155fc9923770450db92416586f17c8884 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:07 +0000
 Subject: [PATCH 636/780] arm64: dts: rockchip: Enable the RK3588 PHP SMMU

@@ -1,4 +1,4 @@
-From 68192ab8ab7c2497c74d07e6f8952c140bafc36f Mon Sep 17 00:00:00 2001
+From c7e3254f85d2703ac74499a0fd9d30c4dc32f48a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:30:17 +0000
 Subject: [PATCH 529/780] drm/edid: Keep the HDMI VRR range apart from the

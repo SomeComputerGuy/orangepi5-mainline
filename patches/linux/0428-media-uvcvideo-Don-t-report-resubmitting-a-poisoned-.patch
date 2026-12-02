@@ -1,4 +1,4 @@
-From ee296d8dc83dd73a55589926611084898daa0fff Mon Sep 17 00:00:00 2001
+From f3232e6ab4cb17a7e8bffc378d6bdd6f174528ec Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 03:00:00 +0000
 Subject: [PATCH 428/780] media: uvcvideo: Don't report resubmitting a poisoned

@@ -1,4 +1,4 @@
-From 182ed4619fba4ac4d5f9b957a653d2e93a00f338 Mon Sep 17 00:00:00 2001
+From 22ed04c9bc3a12b4c043b1c0e5d21de8387d8a78 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:00:02 +0000
 Subject: [PATCH 498/780] media: rockchip: rkvenc: Don't enable adaptive QP

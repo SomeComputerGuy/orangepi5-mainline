@@ -1,4 +1,4 @@
-From 7b5ec7ba44539aadf65281e47502790f2b6a71e0 Mon Sep 17 00:00:00 2001
+From b4418d7ed77cb6fe8b86bace66b0529f8bc6adf8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:01:16 +0000
 Subject: [PATCH 446/780] media: rockchip: rga: Drop the runtime PM reference

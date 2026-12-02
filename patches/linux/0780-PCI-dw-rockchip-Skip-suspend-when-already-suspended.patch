@@ -1,4 +1,4 @@
-From e55c663d4ef1977fcf0bc649e56dab75cbf41155 Mon Sep 17 00:00:00 2001
+From 88cf336777818f759e7d58194d0feda068c68626 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 1 Dec 2026 23:40:40 +0000
 Subject: [PATCH 780/780] PCI: dw-rockchip: Skip suspend when already suspended

@@ -1,4 +1,4 @@
-From 7f467283eef0c55dfe61817782c6f052e603ef9d Mon Sep 17 00:00:00 2001
+From 7ffce637c8c0921e22cf03fd9f7b38c395986d7c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:45:16 +0000
 Subject: [PATCH 587/780] media: v4l2-core: Add a peak bitrate to the encode

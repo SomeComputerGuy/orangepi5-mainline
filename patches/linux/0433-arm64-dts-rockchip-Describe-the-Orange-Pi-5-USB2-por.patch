@@ -1,4 +1,4 @@
-From e353659689063d35cca7c3b1962fb2549395ff92 Mon Sep 17 00:00:00 2001
+From fc544a0b74f2d90d065fbb9034fb6ef2221974f4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:05:19 +0000
 Subject: [PATCH 433/780] arm64: dts: rockchip: Describe the Orange Pi 5 USB2

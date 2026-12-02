@@ -1,4 +1,4 @@
-From f2e9685b54a33e00c8575a24d8a70751a7e9089a Mon Sep 17 00:00:00 2001
+From 68bff65a11fa648eab35e6ded2cc07edef26a6d2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:43:51 +0000
 Subject: [PATCH 600/780] media: verisilicon: Keep the encoder CAPTURE format

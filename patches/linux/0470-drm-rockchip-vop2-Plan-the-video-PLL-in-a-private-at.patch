@@ -1,4 +1,4 @@
-From c0247055ab5c3fe7294d2bac7bd32045db300828 Mon Sep 17 00:00:00 2001
+From 0ebd47c4f80b6233801e4663a6265d687c58dc06 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 19:05:35 +0000
 Subject: [PATCH 470/780] drm/rockchip: vop2: Plan the video PLL in a private

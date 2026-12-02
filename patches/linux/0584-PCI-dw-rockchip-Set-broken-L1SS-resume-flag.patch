@@ -1,4 +1,4 @@
-From 7ad3289cf709e041e74f78d893707eff5ea3cc68 Mon Sep 17 00:00:00 2001
+From c01757601b19450c449bdcda6e9604eefb805884 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:16 +0100
 Subject: [PATCH 584/780] PCI: dw-rockchip: Set broken L1SS resume flag

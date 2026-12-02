@@ -1,4 +1,4 @@
-From 06b4aad942b2d32877212910899a5e9c98af9096 Mon Sep 17 00:00:00 2001
+From a6e698001633b5c4149fedc84ec62e2431a97fd2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 11:49:13 +0000
 Subject: [PATCH 514/780] drm/bridge: synopsys: dw-hdmi-qp: Always apply the

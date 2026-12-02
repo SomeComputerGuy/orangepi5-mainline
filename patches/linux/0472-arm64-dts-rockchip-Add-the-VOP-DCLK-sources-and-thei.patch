@@ -1,4 +1,4 @@
-From d2645a11bdc6d79ddc0b53872813076687eff131 Mon Sep 17 00:00:00 2001
+From 3f18dde6c090b6c670475a8968469583f8ba88c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 19:05:40 +0000
 Subject: [PATCH 472/780] arm64: dts: rockchip: Add the VOP DCLK sources and

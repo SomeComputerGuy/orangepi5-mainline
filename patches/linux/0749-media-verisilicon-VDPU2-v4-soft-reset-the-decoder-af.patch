@@ -1,4 +1,4 @@
-From 5e49bf7ab6a6b232ea11bbb9fb3e5f5b920ce598 Mon Sep 17 00:00:00 2001
+From b31ebd8ab654d809e41f5659a09c5f075baf130d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 09:53:02 +0000
 Subject: [PATCH 749/780] media: verisilicon: VDPU2 v4: soft-reset the decoder

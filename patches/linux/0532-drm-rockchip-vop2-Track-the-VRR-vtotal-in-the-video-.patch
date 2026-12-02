@@ -1,4 +1,4 @@
-From 6470333a22e002dbb91a3602eb4b6095797d5731 Mon Sep 17 00:00:00 2001
+From 8cc498ebbcfe98d50d89d203fa14765ff8f63b13 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:32:48 +0000
 Subject: [PATCH 532/780] drm/rockchip: vop2: Track the VRR vtotal in the video

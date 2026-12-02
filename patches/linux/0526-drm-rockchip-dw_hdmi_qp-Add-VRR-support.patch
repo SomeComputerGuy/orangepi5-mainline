@@ -1,4 +1,4 @@
-From a9169156090fbf09327250fcd986665f640dd2d9 Mon Sep 17 00:00:00 2001
+From 4d889fd09a49d6d7b7c5dbb8cd8f961a60d01260 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:28:04 +0000
 Subject: [PATCH 526/780] drm/rockchip: dw_hdmi_qp: Add VRR support

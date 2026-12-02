@@ -1,4 +1,4 @@
-From e83840b801a0ff824833cce1e079a01e5f18705a Mon Sep 17 00:00:00 2001
+From 0b06d6d8fcc2d12c93befda8ea18f80acb3b268a Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:44:59 +0000
 Subject: [PATCH 641/780] iommu/arm-smmu-v3: Add a helper to drain cmd queues

@@ -1,4 +1,4 @@
-From 51d4909758b4367f10f490023c05cf849abffb81 Mon Sep 17 00:00:00 2001
+From 7a7694c9105096bc77214fd46dc7179ae2f67905 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 22:45:29 +0000
 Subject: [PATCH 535/780] drm/rockchip: vop2: Report the line of a

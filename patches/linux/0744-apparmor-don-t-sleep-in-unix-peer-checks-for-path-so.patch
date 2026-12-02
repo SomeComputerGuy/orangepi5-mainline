@@ -1,4 +1,4 @@
-From 6e7ae54854169f389f078c8fa9beaf1cedcb751b Mon Sep 17 00:00:00 2001
+From a4388f6dfd9e11b3a4786492be75943b806a8a8f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 05:55:04 +0000
 Subject: [PATCH 744/780] apparmor: don't sleep in unix peer checks for path

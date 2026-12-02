@@ -1,4 +1,4 @@
-From dc9e10ce8182fac3d724cbb5802eae18db460c05 Mon Sep 17 00:00:00 2001
+From a81d6bb33a870a177eb384588e1b36ec2a790529 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:43:52 +0000
 Subject: [PATCH 555/780] media: rkvdec: vdpu381: Keep the buffer layout of

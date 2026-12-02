@@ -1,4 +1,4 @@
-From 55aa5a6fc2dec104f28b18be9b6f141e7e3e9068 Mon Sep 17 00:00:00 2001
+From 2c026e1204f88b3ec2002c2a4bd81a2846911a3e Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Wed, 5 Aug 2026 17:33:55 +0200
 Subject: [PATCH 452/780] drm/rockchip: dw_hdmi_qp: attach the HDMI Colorspace

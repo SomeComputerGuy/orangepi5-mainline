@@ -1,4 +1,4 @@
-From cf3e6253b4b5439b47cda7bb860aa7357a0e55fc Mon Sep 17 00:00:00 2001
+From decfd6422d926d38bab263caef87334886571fe6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:59:37 +0000
 Subject: [PATCH 625/780] media: verisilicon: add VC-1 decoding on the Rockchip

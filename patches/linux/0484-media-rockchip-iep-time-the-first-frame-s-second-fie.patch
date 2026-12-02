@@ -1,4 +1,4 @@
-From 1a3ed352e18dd234dbb97e582d2aea66a0442bfe Mon Sep 17 00:00:00 2001
+From ab3f75c1d9889a47ad00a41249bb134b4e7606f6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:40:39 +0000
 Subject: [PATCH 484/780] media: rockchip: iep: time the first frame's second

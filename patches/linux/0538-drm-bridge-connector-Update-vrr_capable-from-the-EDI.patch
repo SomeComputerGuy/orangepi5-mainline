@@ -1,4 +1,4 @@
-From b7e33620738fdcb9f2069dca295cb1103e8af691 Mon Sep 17 00:00:00 2001
+From 2a040bae6d870fa3669ea0b99875206e6eeee56d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:20:19 +0000
 Subject: [PATCH 538/780] drm/bridge-connector: Update vrr_capable from the

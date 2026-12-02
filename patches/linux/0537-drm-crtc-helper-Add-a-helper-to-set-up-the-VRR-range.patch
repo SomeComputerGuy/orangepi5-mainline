@@ -1,4 +1,4 @@
-From 33f475e42347d6160f1f157dd0161ac5595e5dbd Mon Sep 17 00:00:00 2001
+From 7541800b2b225482343e5e018a4cc5f46cadc6c2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:19:53 +0000
 Subject: [PATCH 537/780] drm/crtc-helper: Add a helper to set up the VRR range

@@ -1,4 +1,4 @@
-From c36685f9eec944c80f044bc8bb8e3b1d960823e2 Mon Sep 17 00:00:00 2001
+From 2c95739458a3f1e9462f1f9e82459e4342b788db Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 18:53:17 +0000
 Subject: [PATCH 450/780] drm/bridge: synopsys: dw-dp: Ignore controller plug

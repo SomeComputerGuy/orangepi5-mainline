@@ -1,4 +1,4 @@
-From 3f9b904660b639c6e019a45f6d6f9eaf35003b1a Mon Sep 17 00:00:00 2001
+From 05f9f1c93e4b0e878e067fd609edd4a811343229 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 07:23:26 +0000
 Subject: [PATCH 725/780] media: rockchip: rkjpegd: Signal EOS after the last

@@ -1,4 +1,4 @@
-From 5ac4a3979da8d318627914833c988e792b81b298 Mon Sep 17 00:00:00 2001
+From 639afdebb20259ca704b261378e4443a2d690853 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:34:19 +0000
 Subject: [PATCH 481/780] drm/bridge: Fail an unsatisfiable bus format

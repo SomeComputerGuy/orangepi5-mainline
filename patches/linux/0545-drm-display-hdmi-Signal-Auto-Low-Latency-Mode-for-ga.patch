@@ -1,4 +1,4 @@
-From c3a2f7e365c7a3211db74c2ac6a45ee3d18b24a5 Mon Sep 17 00:00:00 2001
+From 80c053d77dbf432a0594fbbd3046d8cd7a24f756 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:24:36 +0000
 Subject: [PATCH 545/780] drm/display: hdmi: Signal Auto Low Latency Mode for

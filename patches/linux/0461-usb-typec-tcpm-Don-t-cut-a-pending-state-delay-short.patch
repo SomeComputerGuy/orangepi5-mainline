@@ -1,4 +1,4 @@
-From 2b7a6d6bd2b8f9ee9b9950cbaa5dee4fe8dc0ea7 Mon Sep 17 00:00:00 2001
+From 850c3b04aeddefef1711b7fcb4cffc307276856b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 16:31:49 +0000
 Subject: [PATCH 461/780] usb: typec: tcpm: Don't cut a pending state delay

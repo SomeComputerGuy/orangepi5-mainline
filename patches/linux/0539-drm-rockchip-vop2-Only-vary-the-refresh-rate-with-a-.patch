@@ -1,4 +1,4 @@
-From 8e7d77c0680b8fc5a47fee072b9b47ea37c38af0 Mon Sep 17 00:00:00 2001
+From 88dfced3250403ab743721539a94e9233ca82dc5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:21:19 +0000
 Subject: [PATCH 539/780] drm/rockchip: vop2: Only vary the refresh rate with a

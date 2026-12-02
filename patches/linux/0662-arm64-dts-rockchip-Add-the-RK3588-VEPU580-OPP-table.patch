@@ -1,4 +1,4 @@
-From d2706b836ef770bc312018a78bdacbee2f3bde4b Mon Sep 17 00:00:00 2001
+From 0be98e8a39d981399663459ea6e96fbc82131c40 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:50 +0000
 Subject: [PATCH 662/780] arm64: dts: rockchip: Add the RK3588 VEPU580 OPP

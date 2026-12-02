@@ -1,4 +1,4 @@
-From 281c814c00faa4cc1a7eddabc6a309b8daebb086 Mon Sep 17 00:00:00 2001
+From 1b27385ed5f9cd4daa16cfe6dec65d2d7b0c3c05 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 06:54:53 +0000
 Subject: [PATCH 468/780] drm/rockchip: dw_hdmi_qp: Encode SD and BT.601 YCbCr

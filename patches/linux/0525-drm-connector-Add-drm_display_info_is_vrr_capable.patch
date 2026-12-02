@@ -1,4 +1,4 @@
-From c9e809219f34ce204a321043214cf40c91db4213 Mon Sep 17 00:00:00 2001
+From e9382c9b2425cf7cf033d981cf76ef650eed340b Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:27:13 +0000
 Subject: [PATCH 525/780] drm/connector: Add drm_display_info_is_vrr_capable

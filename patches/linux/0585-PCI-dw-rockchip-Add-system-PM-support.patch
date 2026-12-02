@@ -1,4 +1,4 @@
-From 873b9ad1e7d5fc8e509971d2540aab8df94c758d Mon Sep 17 00:00:00 2001
+From 3fe268e7bae2dba1c7a250c36e2349641c087f70 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:17 +0100
 Subject: [PATCH 585/780] PCI: dw-rockchip: Add system PM support

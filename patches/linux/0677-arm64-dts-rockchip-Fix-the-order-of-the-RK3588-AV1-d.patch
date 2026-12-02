@@ -1,4 +1,4 @@
-From d9a7aca288f77b4517e2485e48e0f7b59f8d77e8 Mon Sep 17 00:00:00 2001
+From 0411576ddb86f16483d922c8608b6a70526a90ff Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:25:43 +0000
 Subject: [PATCH 677/780] arm64: dts: rockchip: Fix the order of the RK3588 AV1

@@ -1,4 +1,4 @@
-From ab2ee9652dbb883c9f1c10fd2e1ca66b0dfd5bed Mon Sep 17 00:00:00 2001
+From c7e0749a49d11c13fe82ffd47059985055232cc1 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:25 +0000
 Subject: [PATCH 523/780] drm/crtc-helper: Add VRR helper functions

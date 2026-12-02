@@ -1,4 +1,4 @@
-From 8387d0e807db591602442347d3e2d6a547430823 Mon Sep 17 00:00:00 2001
+From 0c26e69a2ea50991ba016ad9ba92ac66e9a00b05 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:03 +0000
 Subject: [PATCH 573/780] media: rockchip: rkvenc: Limit the QP of the HEVC I

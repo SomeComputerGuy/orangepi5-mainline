@@ -1,4 +1,4 @@
-From 2d57c4d1a6f9dcadc736598affb62abf62c4db82 Mon Sep 17 00:00:00 2001
+From c6dbbd9ecdc53a1dc2797e50ce32380d213eb330 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:03 +0000
 Subject: [PATCH 575/780] media: v4l2-hevc-enc: Re-encode oversized pictures

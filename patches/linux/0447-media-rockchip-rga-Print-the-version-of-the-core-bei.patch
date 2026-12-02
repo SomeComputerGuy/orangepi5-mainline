@@ -1,4 +1,4 @@
-From 40b3422eccfbbc2401a2f47d1eea7ba6d01a997d Mon Sep 17 00:00:00 2001
+From 9d08d0a902c3a0589a38275c55a93baf909b67a6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:01:16 +0000
 Subject: [PATCH 447/780] media: rockchip: rga: Print the version of the core

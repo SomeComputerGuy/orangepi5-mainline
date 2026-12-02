@@ -1,4 +1,4 @@
-From 773bf9fb64505e34561c8b0006dff2f77ec0c0e7 Mon Sep 17 00:00:00 2001
+From 5530c0695ae3f5263470459ea1b29256ad189752 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:07 +0000
 Subject: [PATCH 634/780] arm64: dts: rockchip: Attach the RK3588 GMACs to the

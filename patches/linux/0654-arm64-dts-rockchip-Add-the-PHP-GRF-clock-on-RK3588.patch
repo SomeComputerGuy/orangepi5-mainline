@@ -1,4 +1,4 @@
-From 6c15163d90f2087fb12efa3397a1aa41fb77acd0 Mon Sep 17 00:00:00 2001
+From 1b2f2ab56932aebdf8404b806c0e4f1564b279c8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:41:06 +0000
 Subject: [PATCH 654/780] arm64: dts: rockchip: Add the PHP GRF clock on RK3588

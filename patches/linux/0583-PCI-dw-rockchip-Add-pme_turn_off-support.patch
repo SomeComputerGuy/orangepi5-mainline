@@ -1,4 +1,4 @@
-From 562566f7c965e767025cfd3d986aebd03abfff6b Mon Sep 17 00:00:00 2001
+From ce23c9b64863a8054e8db305027dd48bd082e7c4 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:15 +0100
 Subject: [PATCH 583/780] PCI: dw-rockchip: Add pme_turn_off support

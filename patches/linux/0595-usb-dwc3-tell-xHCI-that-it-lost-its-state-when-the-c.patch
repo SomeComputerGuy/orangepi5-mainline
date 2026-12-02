@@ -1,4 +1,4 @@
-From 35066520213a6547e1870d2cdb4979e5f4983c26 Mon Sep 17 00:00:00 2001
+From 2d81c186bed0bdeb7dba4b9497163d4e1f8ba1aa Mon Sep 17 00:00:00 2001
 From: Joonhoe Kim <26rote@gmail.com>
 Date: Tue, 29 Sep 2026 22:02:52 +0900
 Subject: [PATCH 595/780] usb: dwc3: tell xHCI that it lost its state when the

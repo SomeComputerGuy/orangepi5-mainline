@@ -1,4 +1,4 @@
-From 81bed8a7f25de873c7614453979226c6ea569eff Mon Sep 17 00:00:00 2001
+From 6a8665afb0e2121f520a8cd9f9c45926afca2938 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:15:35 +0000
 Subject: [PATCH 430/780] drm/debugfs: Accept "reset" with a trailing newline

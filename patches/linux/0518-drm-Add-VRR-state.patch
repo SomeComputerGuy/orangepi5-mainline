@@ -1,4 +1,4 @@
-From a908089b19949a21c0e1363433758e659fc968ac Mon Sep 17 00:00:00 2001
+From 87b42b8860216d6748bedab76bb27e1ebcf84b29 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
 Subject: [PATCH 518/780] drm: Add VRR state

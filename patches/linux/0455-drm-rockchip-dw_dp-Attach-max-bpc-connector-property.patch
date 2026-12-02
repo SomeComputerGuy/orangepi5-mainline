@@ -1,4 +1,4 @@
-From 59ceabc191ad36e533aa5a8535caf910b645fe18 Mon Sep 17 00:00:00 2001
+From b87563bff7bc5079b768cc24ca62c2c3081d8cb4 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:22 +0200
 Subject: [PATCH 455/780] drm/rockchip: dw_dp: Attach "max bpc" connector

@@ -1,4 +1,4 @@
-From 77e9a786704b90749bb0a4bacf085a3dbf8bdb10 Mon Sep 17 00:00:00 2001
+From 0aa5374bbab2dbc280fba0a8b4275a9877770c77 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 19:17:50 +0000
 Subject: [PATCH 516/780] drm/edid: Add the modes of CTA Type VII video timing

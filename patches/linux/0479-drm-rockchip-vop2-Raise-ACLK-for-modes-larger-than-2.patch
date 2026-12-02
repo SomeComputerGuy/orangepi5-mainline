@@ -1,4 +1,4 @@
-From 9530acece1ddab47bd05870fb79fd36656fd2fc4 Mon Sep 17 00:00:00 2001
+From c71fd8bfbed3d54917332ecddb261d2de262816e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:06:26 +0000
 Subject: [PATCH 479/780] drm/rockchip: vop2: Raise ACLK for modes larger than

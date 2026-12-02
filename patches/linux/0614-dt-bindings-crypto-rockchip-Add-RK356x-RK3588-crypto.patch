@@ -1,4 +1,4 @@
-From 76413e90fadbfd377e421e497690e64027724f2e Mon Sep 17 00:00:00 2001
+From 6987882fe75f47ceccfd77da9573406cda4be882 Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:44 +0100
 Subject: [PATCH 614/780] dt-bindings: crypto: rockchip: Add RK356x/RK3588

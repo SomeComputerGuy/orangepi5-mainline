@@ -1,4 +1,4 @@
-From d96825a1b378a30901603c3e1e7974bbd64c6e67 Mon Sep 17 00:00:00 2001
+From 6e6a6bb93be22bc11e647a4cea8940c7955c6aec Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 22 Nov 2026 09:14:22 +0000
 Subject: [PATCH 748/780] drm/rockchip: vop2: Clean up after a failed

@@ -1,4 +1,4 @@
-From dc23331dafd31d4f27730628207c688073e979ac Mon Sep 17 00:00:00 2001
+From 718fac6579531eb67660e79aabe74c2fd80f6e81 Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:25:02 +0900
 Subject: [PATCH 765/780] ASoC: audio-graph-card2: Free jack GPIOs on card

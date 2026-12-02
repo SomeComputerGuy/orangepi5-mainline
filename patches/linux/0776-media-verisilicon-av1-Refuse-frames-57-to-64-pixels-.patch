@@ -1,4 +1,4 @@
-From 8e3c534b58102fb3280f0d0ed84643ce127f6643 Mon Sep 17 00:00:00 2001
+From 0d2f5726620ba4687938e8b57fbfd16623d45da7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 09:41:07 +0000
 Subject: [PATCH 776/780] media: verisilicon: av1: Refuse frames 57 to 64

@@ -1,4 +1,4 @@
-From 2a9c5b2772680496df322a8b3077ecf3800e692e Mon Sep 17 00:00:00 2001
+From 71fc3e8328241284db16ba5719fed902114d255e Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sat, 14 Nov 2026 16:05:21 +1300
 Subject: [PATCH 734/780] accel/rocket: let the core suspend after a reset

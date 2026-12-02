@@ -1,4 +1,4 @@
-From 2c2ec8ba744f203852589430c58dbe182903daf8 Mon Sep 17 00:00:00 2001
+From 5ae1379535b3fd3ee602ffd65e696e7f8e408b3a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:44:50 +0000
 Subject: [PATCH 561/780] media: rockchip: rga: Support NV20 on the RGA3

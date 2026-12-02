@@ -1,4 +1,4 @@
-From 82927935e74b51eb8ac1be675fb369f29ece3146 Mon Sep 17 00:00:00 2001
+From 5d6684e9618a4098b86686c25ac85ab56099cb6c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:04:36 +0000
 Subject: [PATCH 669/780] iommu/vsi: Don't leak a runtime PM reference in the

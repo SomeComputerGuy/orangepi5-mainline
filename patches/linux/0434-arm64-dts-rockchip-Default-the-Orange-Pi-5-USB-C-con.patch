@@ -1,4 +1,4 @@
-From 0cae7b96fc6636956857b33c43a595693edb2940 Mon Sep 17 00:00:00 2001
+From c0d177f793a00f45bd71c7c72d233eb1ea7e808a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:05:20 +0000
 Subject: [PATCH 434/780] arm64: dts: rockchip: Default the Orange Pi 5 USB-C

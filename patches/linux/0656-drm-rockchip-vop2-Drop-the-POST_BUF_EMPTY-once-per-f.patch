@@ -1,4 +1,4 @@
-From ca2a350afe638631e3d50369e5b3525d6e9a252d Mon Sep 17 00:00:00 2001
+From 25699a3031151553df7479f13786c2099bdf4c15 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 05:09:08 +0000
 Subject: [PATCH 656/780] drm/rockchip: vop2: Drop the POST_BUF_EMPTY once per

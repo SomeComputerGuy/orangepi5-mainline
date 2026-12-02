@@ -1,4 +1,4 @@
-From 53d2008b956e1d89ab1866f6fc002762f14edcec Mon Sep 17 00:00:00 2001
+From d4989b90ada0109d2a1465aec37ddc961eb35027 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 05:04:01 +0000
 Subject: [PATCH 773/780] accel/rocket: Reset the core before detaching its

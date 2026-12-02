@@ -1,4 +1,4 @@
-From a58981006f6500751352b3fd4f0717b0b4e1c3bd Mon Sep 17 00:00:00 2001
+From e405c7080fb069cf4ce4b7ca2947aa9853e5a563 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:43 +0000
 Subject: [PATCH 612/780] drm/rockchip: vop2: Reject double clocked modes on

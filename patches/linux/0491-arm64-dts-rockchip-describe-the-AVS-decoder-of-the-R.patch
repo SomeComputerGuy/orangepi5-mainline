@@ -1,4 +1,4 @@
-From 1d4cd47ddddc115ca5dcad3a7ed057b264855ffb Mon Sep 17 00:00:00 2001
+From fde90d83bca2327d67ff30311556ff1dfb48646e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:53:49 +0000
 Subject: [PATCH 491/780] arm64: dts: rockchip: describe the AVS+ decoder of

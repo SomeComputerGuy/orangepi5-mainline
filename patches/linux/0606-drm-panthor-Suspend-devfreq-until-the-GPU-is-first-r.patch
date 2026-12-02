@@ -1,4 +1,4 @@
-From 899df925a4e807dab12cb89a84ab6d7eec1b3294 Mon Sep 17 00:00:00 2001
+From c1df69aa6ec97bb7a904197db646e99fe81e9ed7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 05:18:51 +0000
 Subject: [PATCH 606/780] drm/panthor: Suspend devfreq until the GPU is first

@@ -1,4 +1,4 @@
-From acfe9f02488fe9f09e8a39c439dcbe4b6e079881 Mon Sep 17 00:00:00 2001
+From e6f39b58dfa8b7be99910aea1ede6d49e25a5cb5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:43:36 +0000
 Subject: [PATCH 559/780] media: rockchip: rga: Honour the crop and compose

@@ -1,4 +1,4 @@
-From 56e0ca4c944de68f3b5f438f644c9e3799407c1b Mon Sep 17 00:00:00 2001
+From b817837e8a3f54581b97d7bfd8ec6ed6ab7747fb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 12:48:11 +0000
 Subject: [PATCH 488/780] media: v4l2-ctrls: give the AVS sequence control a

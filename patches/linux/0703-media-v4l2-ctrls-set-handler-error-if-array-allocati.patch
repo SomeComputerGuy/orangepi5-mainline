@@ -1,4 +1,4 @@
-From 85aedafa6648344666d796b6e6b2cd2ddf157d8d Mon Sep 17 00:00:00 2001
+From 190858974b445406477eda5545a4f2a0f82216c3 Mon Sep 17 00:00:00 2001
 From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 Date: Tue, 24 Nov 2026 21:17:30 +0900
 Subject: [PATCH 703/780] media: v4l2-ctrls: set handler error if array

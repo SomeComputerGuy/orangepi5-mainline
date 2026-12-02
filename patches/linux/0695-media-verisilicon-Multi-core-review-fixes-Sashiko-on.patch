@@ -1,4 +1,4 @@
-From 0df8da15916923206655609d4a37164fcf690ea4 Mon Sep 17 00:00:00 2001
+From a75c68b29265cd0e5fec512989a540fd13d9d4ce Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:49:28 +0000
 Subject: [PATCH 695/780] media: verisilicon: Multi-core review fixes (Sashiko

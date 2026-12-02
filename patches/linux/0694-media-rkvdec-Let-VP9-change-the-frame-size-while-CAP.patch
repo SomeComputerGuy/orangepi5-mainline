@@ -1,4 +1,4 @@
-From dbccfc3803203c1b57c00f6b3955436c6e1bdb10 Mon Sep 17 00:00:00 2001
+From 7103aeab494e21650d42cdf2c170fbf280924fd8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:23:32 +0000
 Subject: [PATCH 694/780] media: rkvdec: Let VP9 change the frame size while

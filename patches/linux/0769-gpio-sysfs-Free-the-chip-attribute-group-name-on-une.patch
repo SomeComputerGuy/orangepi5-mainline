@@ -1,4 +1,4 @@
-From a832bb6fe0b39690cb9caf306889803baf254e91 Mon Sep 17 00:00:00 2001
+From 05664cccd0f9c1cc7eda6e519233f1a43296e242 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 18:03:55 +0000
 Subject: [PATCH 769/780] gpio: sysfs: Free the chip attribute group name on

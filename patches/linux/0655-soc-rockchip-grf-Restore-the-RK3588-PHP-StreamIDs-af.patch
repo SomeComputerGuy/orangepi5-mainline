@@ -1,4 +1,4 @@
-From b98e6c83ccdcbdce614564aa4dde44b7a2f07160 Mon Sep 17 00:00:00 2001
+From 517c9ff58e535ef75783860db1e982a281fec6e2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:56:31 +0000
 Subject: [PATCH 655/780] soc: rockchip: grf: Restore the RK3588 PHP StreamIDs

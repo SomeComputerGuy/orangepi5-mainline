@@ -1,4 +1,4 @@
-From 2f6d832f23a438edba132b0085399d4346d2570c Mon Sep 17 00:00:00 2001
+From e403091f51decca872fe1d2a26c7eb59071e2b04 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:16:32 +0000
 Subject: [PATCH 632/780] arm64: dts: rockchip: Add the clock of the RK3588 PHP

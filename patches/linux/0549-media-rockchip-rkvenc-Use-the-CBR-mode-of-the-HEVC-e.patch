@@ -1,4 +1,4 @@
-From ccbd2b478ae7f29f990034aa729e4ba6dc1f06ab Mon Sep 17 00:00:00 2001
+From 0cc0c032de461f0991d1d053c4d0dd446c2bdc5f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 19:48:33 +0000
 Subject: [PATCH 549/780] media: rockchip: rkvenc: Use the CBR mode of the HEVC

@@ -1,4 +1,4 @@
-From c8686e7df2bf5df5e759175574869760e50a22aa Mon Sep 17 00:00:00 2001
+From 9cf558b1f31221559f69cbae6780eb5f804cd341 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 17:44:07 +0000
 Subject: [PATCH 768/780] media: verisilicon: Align the VPU981 reference line

@@ -1,4 +1,4 @@
-From 3e5881a22589124a2d250a398e4b293e79ca937c Mon Sep 17 00:00:00 2001
+From cb13967cae0115de0470ca6abb614635046acab4 Mon Sep 17 00:00:00 2001
 From: Sergei Khomenkov <shomenkow@gmail.com>
 Date: Tue, 10 Nov 2026 15:41:45 +0300
 Subject: [PATCH 668/780] media: verisilicon: program the H1 JPEG stream limit

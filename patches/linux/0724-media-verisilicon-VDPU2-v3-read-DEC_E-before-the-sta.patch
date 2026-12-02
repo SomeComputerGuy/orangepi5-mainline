@@ -1,4 +1,4 @@
-From 7c78f7effc13d8421e46f544ee67c0dfbbee824d Mon Sep 17 00:00:00 2001
+From 2964c2982011de14cb6632d4976b4d40e65ec9e9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 04:50:18 +0000
 Subject: [PATCH 724/780] media: verisilicon: VDPU2 v3: read DEC_E before the

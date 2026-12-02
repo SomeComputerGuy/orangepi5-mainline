@@ -1,4 +1,4 @@
-From 2a31acf52d4adcc8461dfc0d085ce2adb1f19114 Mon Sep 17 00:00:00 2001
+From a9114062e4faa54bc853cf536da70fd7428a6b2e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 01:08:10 +0000
 Subject: [PATCH 721/780] media: rockchip: iep2: no PMU idle in the reset,

@@ -1,4 +1,4 @@
-From ce924212774c7318830602c59d27fe627b96d341 Mon Sep 17 00:00:00 2001
+From 3af70ab73a07b46602dcb292a40b2a1ed16add9d Mon Sep 17 00:00:00 2001
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Date: Fri, 14 Aug 2026 10:24:52 +0800
 Subject: [PATCH 730/780] accel/rocket: Fix the extra iommu_group_get call in
