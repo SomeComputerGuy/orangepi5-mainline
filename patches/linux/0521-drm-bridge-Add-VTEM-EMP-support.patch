@@ -1,4 +1,4 @@
-From ad1e33d5e64e241b2ea561be6f58741129f53994 Mon Sep 17 00:00:00 2001
+From 8229d639c8831f97c193dff8152020daf4e0e036 Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
 Subject: [PATCH 521/780] drm/bridge: Add VTEM EMP support

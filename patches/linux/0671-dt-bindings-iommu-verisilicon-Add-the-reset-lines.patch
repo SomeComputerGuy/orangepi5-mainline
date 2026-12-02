@@ -1,4 +1,4 @@
-From caba94f0ab758b8f2f645b58034a40aaea7867c3 Mon Sep 17 00:00:00 2001
+From 3980c3dfe4face414993fe78db5ecf830b3f2dc7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:18:45 +0000
 Subject: [PATCH 671/780] dt-bindings: iommu: verisilicon: Add the reset lines

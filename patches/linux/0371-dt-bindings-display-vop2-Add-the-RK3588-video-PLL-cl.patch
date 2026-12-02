@@ -1,4 +1,4 @@
-From 6e05cbca061469a2d91be4893636559dae9d328a Mon Sep 17 00:00:00 2001
+From 800940e419a36ac647ba445a41e2239afff8fd41 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:35:55 +0000
 Subject: [PATCH 371/780] dt-bindings: display: vop2: Add the RK3588 video PLL

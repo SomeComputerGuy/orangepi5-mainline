@@ -1,4 +1,4 @@
-From a00fa23312b9c0ed1e42fa44671b00ed2d841bea Mon Sep 17 00:00:00 2001
+From a8634fb0fb7bca4cd2b8cdcef334e2988dd98689 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:07 +0200
 Subject: [PATCH 053/780] phy: rockchip: usbdp: Factor out lane_mux_sel setup

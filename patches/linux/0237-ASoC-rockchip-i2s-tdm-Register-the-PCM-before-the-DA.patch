@@ -1,4 +1,4 @@
-From 0dad8d087b403971d19d23a1f3c4ef0cf11a08f3 Mon Sep 17 00:00:00 2001
+From 1b02455079eadb2b11cc59446f357a5eb34762bd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:16:58 +0000
 Subject: [PATCH 237/780] ASoC: rockchip: i2s-tdm: Register the PCM before the

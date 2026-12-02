@@ -1,4 +1,4 @@
-From 07bc8da29ea763b5a0ed2640f9da2588c8012d8e Mon Sep 17 00:00:00 2001
+From b0290179367ae46c2d7a8ba83c2b71f8fbace2d0 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:28:35 +0000
 Subject: [PATCH 527/780] drm/rockchip: vop2: Enable VRR

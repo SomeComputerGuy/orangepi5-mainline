@@ -1,4 +1,4 @@
-From 5c3941f913ef84ce455cdecb8ed08c6c40af125a Mon Sep 17 00:00:00 2001
+From 531c832065e7514a29687499b661179494f25ef2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 19:48:33 +0000
 Subject: [PATCH 548/780] media: v4l2-hevc-enc: Add a constant bitrate mode

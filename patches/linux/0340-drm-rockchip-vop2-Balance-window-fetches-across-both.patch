@@ -1,4 +1,4 @@
-From c6dab56a76196cc45a41f974b30eef1dc846e65b Mon Sep 17 00:00:00 2001
+From 56d7dda191f371e0366fc96b0d15da9e9ab2f096 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:25:50 +0000
 Subject: [PATCH 340/780] drm/rockchip: vop2: Balance window fetches across

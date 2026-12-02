@@ -1,4 +1,4 @@
-From 708ce77ca4676e70f3bbcfc5a44d3da2583ef6af Mon Sep 17 00:00:00 2001
+From 3fa5a02089bfc4891735c63271261aa39a067aee Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 09:25:42 +0000
 Subject: [PATCH 659/780] drm/rockchip: vop2: Fix the HDMI sync polarity bit

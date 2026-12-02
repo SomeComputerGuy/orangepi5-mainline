@@ -1,4 +1,4 @@
-From 5ec143ff2503a65dc8baf1fd44e32200e9f3b9a2 Mon Sep 17 00:00:00 2001
+From db1f041588b352771ee215880b83e24fd2604d96 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:08:45 +0000
 Subject: [PATCH 366/780] drm/rockchip: vop2: Reject states that overload an

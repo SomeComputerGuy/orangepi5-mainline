@@ -1,4 +1,4 @@
-From 2818afd05bed4c2042c284116bb8d507f6afcc40 Mon Sep 17 00:00:00 2001
+From f2b756f42b0d289b3f657e319f9fc9759fabc3a4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 00:54:26 +0000
 Subject: [PATCH 443/780] pmdomain: rockchip: remove subdomain links before the

@@ -1,4 +1,4 @@
-From df6d545838079bb2fc5ba1dc8d187a738059c278 Mon Sep 17 00:00:00 2001
+From 440a7959296ea99fb6cd7c98a001d77a176ee074 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
 Subject: [PATCH 336/780] drm/display: hdmi: Set the link status bad when FRL

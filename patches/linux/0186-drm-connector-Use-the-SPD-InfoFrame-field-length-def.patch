@@ -1,4 +1,4 @@
-From 73575c5bf445d0a640f369ee72e40f30ef8734ff Mon Sep 17 00:00:00 2001
+From cb9de0caa6ff710c3f6d843de8a4aa750e5d5811 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 12:01:56 +0000
 Subject: [PATCH 186/780] drm/connector: Use the SPD InfoFrame field length

@@ -1,4 +1,4 @@
-From f7e3972a73cfeea49401b00f957bd0a819b1a69b Mon Sep 17 00:00:00 2001
+From a2b6e876cad5fdb9177dcb39a5128d496cd364ea Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 21 Jul 2026 22:27:40 +0300
 Subject: [PATCH 175/780] drm/tests: connector: Convert to

@@ -1,4 +1,4 @@
-From f96607fad8c032dad92eee454810cf029081f3ef Mon Sep 17 00:00:00 2001
+From 3d21b125553df28a7663d8ab7fa4923a39e70636 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:21 +0200
 Subject: [PATCH 454/780] drm/display: bridge-connector: Preserve max bpc

@@ -1,4 +1,4 @@
-From a59e14b82d91d12a4196b7659f74fea839621cd4 Mon Sep 17 00:00:00 2001
+From 72cbc58a9e081d3d32e472f83a4924a38121a59c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:46:30 +0000
 Subject: [PATCH 437/780] iommu/rockchip: Don't skip a bank whose state differs

@@ -1,4 +1,4 @@
-From 02d8dfb5cef34124a4b40aab6cd1ce649d2d175e Mon Sep 17 00:00:00 2001
+From 45c00433a3c6ef82a903a018c27729745ba2b4b8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 14:08:59 +0000
 Subject: [PATCH 760/780] media: rockchip: rkjpegd: Serialize DEC_CMD_STOP with

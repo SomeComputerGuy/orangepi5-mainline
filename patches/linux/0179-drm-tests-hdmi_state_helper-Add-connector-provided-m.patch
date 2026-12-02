@@ -1,4 +1,4 @@
-From 09f99593442d5fdf64fceb0ca48766291d665700 Mon Sep 17 00:00:00 2001
+From 160aa1ceaf1ca0a7fd5fe4a02ef6af82f6551a4b Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 29 Jun 2026 16:37:29 +0000
 Subject: [PATCH 179/780] drm/tests: hdmi_state_helper: Add connector-provided

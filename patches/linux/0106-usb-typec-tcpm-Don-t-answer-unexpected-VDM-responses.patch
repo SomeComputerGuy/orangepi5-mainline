@@ -1,4 +1,4 @@
-From 8f1a7dedd39cab3e13b65aac4ab5abbc5aebe455 Mon Sep 17 00:00:00 2001
+From 40b9876da45138c02ea1a4a6c984a2a1df99619c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 05:11:18 +0000
 Subject: [PATCH 106/780] usb: typec: tcpm: Don't answer unexpected VDM

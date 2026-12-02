@@ -1,4 +1,4 @@
-From 1bb7cbf4b166ba202d38b6be333ec6cda3968a5c Mon Sep 17 00:00:00 2001
+From 87c15aa09d13509cfe5ff4f0eb9995d75062ff15 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:34 +0300
 Subject: [PATCH 125/780] drm/display: hdmi: Add HDMI 2.0 scrambling management

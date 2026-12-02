@@ -1,4 +1,4 @@
-From 0d60fb229f040dce19a48db00a8bce4d743c5426 Mon Sep 17 00:00:00 2001
+From 87ae9fe04b237d0e0461431df51db97c15ef61f7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:08:35 +0000
 Subject: [PATCH 682/780] media: verisilicon: Don't use a reference smaller

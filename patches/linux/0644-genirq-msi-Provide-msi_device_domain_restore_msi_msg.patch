@@ -1,4 +1,4 @@
-From 39cfd9a243d5036edf7e9dd3b86039b03e2dc209 Mon Sep 17 00:00:00 2001
+From d9795b7af45911ec9f1bbf64d036184fd5245086 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@kernel.org>
 Date: Tue, 29 Sep 2026 03:45:02 +0000
 Subject: [PATCH 644/780] genirq/msi: Provide

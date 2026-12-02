@@ -1,4 +1,4 @@
-From 2d5e72b703111b7d315fdd929b16b9ed2ecad947 Mon Sep 17 00:00:00 2001
+From dce2b37a1ffc3d13349553eb7a3326aad18ab392 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:52:49 +0000
 Subject: [PATCH 493/780] media: v4l2-h264: Leave MVC inter-view references out

@@ -1,4 +1,4 @@
-From 2361e2e0314c7c0934c000630d220e597aa23def Mon Sep 17 00:00:00 2001
+From 7cb0483efbf1569cbe4681297a67bf502cd24e4b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:04:44 +0000
 Subject: [PATCH 262/780] media: verisilicon: Pick the hardware core for each

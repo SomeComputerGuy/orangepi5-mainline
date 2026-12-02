@@ -1,4 +1,4 @@
-From 502ff156c3def09d1cf593f9623f6088e41fd694 Mon Sep 17 00:00:00 2001
+From 2e4d58870b4dc361b1b8183e998a9e50e5ef947f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:52 +0000
 Subject: [PATCH 373/780] drm/rockchip: vop2: Refuse a DCLK outside the pixel

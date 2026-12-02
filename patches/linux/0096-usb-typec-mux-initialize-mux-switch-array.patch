@@ -1,4 +1,4 @@
-From f3d9c31ac5112ab64952f8c316bacae1884398ce Mon Sep 17 00:00:00 2001
+From 31fa3b34ebc8023bd9152ec0c6c2b6c1570141d7 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 13 Aug 2026 19:37:03 +0200
 Subject: [PATCH 096/780] usb: typec: mux: initialize mux switch array

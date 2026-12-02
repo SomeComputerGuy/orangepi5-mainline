@@ -1,4 +1,4 @@
-From 4faf626c44bf6468ea2c70ff8cf0d7bb9ec45c60 Mon Sep 17 00:00:00 2001
+From 57aefd41a895bec212b9774f76529f1487fdbb83 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:21:36 +0000
 Subject: [PATCH 541/780] drm/rockchip: dw_dp: Enable Adaptive-Sync on RK3588

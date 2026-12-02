@@ -1,4 +1,4 @@
-From 8a2f379a94b99f66d9ffb052d3a510f8e13d2578 Mon Sep 17 00:00:00 2001
+From e92a53e78665e270e5f9202a468e96f9f4ae7119 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:21:26 +0000
 Subject: [PATCH 291/780] media: docs: Document the HEVC stateless encode uAPI

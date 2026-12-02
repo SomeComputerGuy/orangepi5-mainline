@@ -1,4 +1,4 @@
-From 30bf8fd9740e5ce371a8cabf4cb3b01676415cc5 Mon Sep 17 00:00:00 2001
+From ce973e00a2cabb74b531c88043a9d1a9f1d6a1d8 Mon Sep 17 00:00:00 2001
 From: Venkata Atchuta Bheemeswara Sarma Darbha <vdarbha0473@gmail.com>
 Date: Sun, 26 Jul 2026 15:25:36 -0500
 Subject: [PATCH 254/780] media: rkvdec: Add VP9 support for VDPU381 variant

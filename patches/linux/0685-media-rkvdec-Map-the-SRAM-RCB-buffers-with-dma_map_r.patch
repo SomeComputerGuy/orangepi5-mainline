@@ -1,4 +1,4 @@
-From 166355009ee99c59f94a7a56041827237987e9fe Mon Sep 17 00:00:00 2001
+From b2a73ea9ac742472585de50aa4f28cfef5eb3876 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:21:55 +0000
 Subject: [PATCH 685/780] media: rkvdec: Map the SRAM RCB buffers with

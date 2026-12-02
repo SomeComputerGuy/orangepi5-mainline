@@ -1,4 +1,4 @@
-From df1c3d2683526453a0bb37b6881541754da192c7 Mon Sep 17 00:00:00 2001
+From 75a7266f0cbb3e60b4b6a0343c4d0d3c112020d4 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:50 +0200
 Subject: [PATCH 016/780] media: rockchip: rga: adjust get_version to return

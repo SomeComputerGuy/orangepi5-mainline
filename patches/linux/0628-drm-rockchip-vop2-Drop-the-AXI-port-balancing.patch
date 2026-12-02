@@ -1,4 +1,4 @@
-From 5c9042bddea83475db2f3d83f230bc65290c554a Mon Sep 17 00:00:00 2001
+From eca8ff415e9dcab57ca96425b58846ef3b76ca7d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 01:49:52 +0000
 Subject: [PATCH 628/780] drm/rockchip: vop2: Drop the AXI port balancing

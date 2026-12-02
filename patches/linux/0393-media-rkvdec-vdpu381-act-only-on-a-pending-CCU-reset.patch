@@ -1,4 +1,4 @@
-From 750b1bc361809f2cf90508f17ccd4e36712ef735 Mon Sep 17 00:00:00 2001
+From e0aaaf6de4ad87b6055fa1415d59a3b949170682 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 08:22:38 +0000
 Subject: [PATCH 393/780] media: rkvdec: vdpu381: act only on a pending CCU

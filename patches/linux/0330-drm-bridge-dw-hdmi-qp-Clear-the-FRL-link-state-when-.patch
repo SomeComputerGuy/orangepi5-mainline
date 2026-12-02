@@ -1,4 +1,4 @@
-From a07925d73493a096ab5c8d5f996c150f001da63c Mon Sep 17 00:00:00 2001
+From ee9bf2dd642fad2ec48d07835ab99bfab7959008 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 20:37:20 +0000
 Subject: [PATCH 330/780] drm/bridge: dw-hdmi-qp: Clear the FRL link state when

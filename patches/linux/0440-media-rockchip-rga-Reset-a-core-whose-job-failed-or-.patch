@@ -1,4 +1,4 @@
-From 38a25e2fc2e5f568dfc3bfe2ad2af6a699655796 Mon Sep 17 00:00:00 2001
+From 52eb401620e3ec0f138af3a78fb4a7a707aaa7cd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 09:10:11 +0000
 Subject: [PATCH 440/780] media: rockchip: rga: Reset a core whose job failed

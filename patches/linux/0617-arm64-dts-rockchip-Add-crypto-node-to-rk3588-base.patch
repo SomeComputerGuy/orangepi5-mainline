@@ -1,4 +1,4 @@
-From 109664bc3bbfbb5ab04d85171e7c3b77b0c7977a Mon Sep 17 00:00:00 2001
+From 2b0abc4404f46d689411a2582009e19abe8e6825 Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:47 +0100
 Subject: [PATCH 617/780] arm64: dts: rockchip: Add crypto node to rk3588-base

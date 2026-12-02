@@ -1,4 +1,4 @@
-From 08919992ffeafe5fd263c03ac475a818b4991556 Mon Sep 17 00:00:00 2001
+From 550d77d4b167b26748a9a97703412cf01cd1baa4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:04:42 +0000
 Subject: [PATCH 379/780] media: rkvdec: vdpu381: give every job its own

@@ -1,4 +1,4 @@
-From 0ba42e3c5a831e3438eb53aecb828469dae62f61 Mon Sep 17 00:00:00 2001
+From f151d85fd99226c22b8d2d390137114648cbae67 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:13:55 +0000
 Subject: [PATCH 235/780] net: stmmac: dwmac-rk: only read the delays the MAC

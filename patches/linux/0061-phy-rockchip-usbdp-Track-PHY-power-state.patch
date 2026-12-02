@@ -1,4 +1,4 @@
-From b775146cdda4c64c7d703453fdcca712139cf1ec Mon Sep 17 00:00:00 2001
+From 3aa8f1e6f6f893b3267699e28de467f6b821d52f Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:26 +0200
 Subject: [PATCH 061/780] phy: rockchip: usbdp: Track PHY power state

@@ -1,4 +1,4 @@
-From 11b4f5c5673a740e679e27057b39964eb65249a9 Mon Sep 17 00:00:00 2001
+From 0c51d9903f59eb4bf6a9a0386d5e08b5c55e8282 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 18 Feb 2026 00:04:44 +0200
 Subject: [PATCH 223/780] drm/rockchip: vop2: Avoid DCLK source switch for

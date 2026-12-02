@@ -1,4 +1,4 @@
-From de3c9bffc361764d548b50622bd9c86b85386dce Mon Sep 17 00:00:00 2001
+From 716f01c6cf3e26b056d5e9969e682762793142e7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 21:51:26 +0000
 Subject: [PATCH 357/780] media: rkvdec: Let a timed-out core finish its job

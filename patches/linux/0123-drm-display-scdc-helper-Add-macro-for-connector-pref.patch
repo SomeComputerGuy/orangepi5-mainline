@@ -1,4 +1,4 @@
-From 496f0858740348741a2f4a854469085ccd6f9c58 Mon Sep 17 00:00:00 2001
+From 0937584e55263cb4d064f868fb0365597c516b81 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:32 +0300
 Subject: [PATCH 123/780] drm/display: scdc-helper: Add macro for

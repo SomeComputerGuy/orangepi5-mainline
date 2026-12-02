@@ -1,4 +1,4 @@
-From 3daedee4131f10dbe5cf0d58c0226fb8b6aa4d01 Mon Sep 17 00:00:00 2001
+From 4cef270b98cac7a745332131bd65d072bc841a41 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:27:00 +0000
 Subject: [PATCH 692/780] media: verisilicon: Set the bit depth again when its

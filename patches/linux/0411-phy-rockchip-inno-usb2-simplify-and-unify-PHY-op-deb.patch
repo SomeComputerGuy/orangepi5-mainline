@@ -1,4 +1,4 @@
-From ba3baf5c4c31212f079e4944dec090206af73b00 Mon Sep 17 00:00:00 2001
+From cd86b9b065dd82eb0526d9461358970cb7f994b4 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 10 Nov 2026 18:19:14 +0100
 Subject: [PATCH 411/780] phy: rockchip: inno-usb2: simplify and unify PHY op

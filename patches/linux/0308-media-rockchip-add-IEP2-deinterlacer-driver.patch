@@ -1,4 +1,4 @@
-From ac23dda44e53114ec4b2bb9ac1ec911aa2c9e351 Mon Sep 17 00:00:00 2001
+From fce7d3915180f5c3affad83d038f8fdc7b01bc5e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:18 +0000
 Subject: [PATCH 308/780] media: rockchip: add IEP2 deinterlacer driver

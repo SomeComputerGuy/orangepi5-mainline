@@ -1,4 +1,4 @@
-From 9d5c6e2b2e6ee57fdc4e6f03cb257a97ebd32dad Mon Sep 17 00:00:00 2001
+From 2b0a0ab0e3d8c8b7bf21075c9544080b5ab67bac Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:43:48 +0000
 Subject: [PATCH 458/780] drm/display: hdmi-state-helper: Force a modeset on

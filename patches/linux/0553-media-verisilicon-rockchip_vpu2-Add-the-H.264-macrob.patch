@@ -1,4 +1,4 @@
-From 8a105b80152baa126da37a8bd14dccb9a31ab04d Mon Sep 17 00:00:00 2001
+From dfed20e425b66043e01f13415883ad69c087599d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:22:07 +0000
 Subject: [PATCH 553/780] media: verisilicon: rockchip_vpu2: Add the H.264

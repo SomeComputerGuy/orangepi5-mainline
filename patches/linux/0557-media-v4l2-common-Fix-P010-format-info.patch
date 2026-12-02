@@ -1,4 +1,4 @@
-From 17d984cb864ec34b1db7ef642ddab30b68eab7bf Mon Sep 17 00:00:00 2001
+From 4f959d034e38d4ab3f1544af53f3ec27c676cbbd Mon Sep 17 00:00:00 2001
 From: Nas Chung <nas.chung@chipsnmedia.com>
 Date: Fri, 4 Sep 2026 15:46:27 +0900
 Subject: [PATCH 557/780] media: v4l2-common: Fix P010 format info

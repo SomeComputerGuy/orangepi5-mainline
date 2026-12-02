@@ -1,4 +1,4 @@
-From 4c2292460e80c9df3a2bd073c553c15e85917508 Mon Sep 17 00:00:00 2001
+From fbb0ceb3d56af2454130ebedbc6aa48811b878ae Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:14:58 +0000
 Subject: [PATCH 299/780] media: rockchip: Add a VEPU580 stateless video

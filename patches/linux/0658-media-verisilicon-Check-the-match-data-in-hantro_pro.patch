@@ -1,4 +1,4 @@
-From 19ed81ec7d9821395ead7e842b44c08220ef70d7 Mon Sep 17 00:00:00 2001
+From cb129aebb4f0afafdf85123b861638a8a4f91f04 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 08:44:19 +0000
 Subject: [PATCH 658/780] media: verisilicon: Check the match data in

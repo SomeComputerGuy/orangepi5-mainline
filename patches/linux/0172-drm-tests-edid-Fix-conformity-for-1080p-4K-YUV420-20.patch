@@ -1,4 +1,4 @@
-From 2303e598680068c50df2c7b10b305e377001cd43 Mon Sep 17 00:00:00 2001
+From 8cd75fd7cbdf2fbbb626a544de4225b3f98ac17a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 27 May 2026 16:43:44 +0000
 Subject: [PATCH 172/780] drm/tests: edid: Fix conformity for 1080p+4K YUV420

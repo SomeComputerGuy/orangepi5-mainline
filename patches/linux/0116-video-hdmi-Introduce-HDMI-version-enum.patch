@@ -1,4 +1,4 @@
-From 7ab032df3b6fd16fd3d6a526a8ba5050d8895975 Mon Sep 17 00:00:00 2001
+From f1bad318bb1e9edf813bcd8e198fec35117d5a76 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:25 +0300
 Subject: [PATCH 116/780] video/hdmi: Introduce HDMI version enum

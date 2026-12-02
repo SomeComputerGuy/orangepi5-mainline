@@ -1,4 +1,4 @@
-From 54e6b744ff6c522003c174acbc76bf70a93b7cc5 Mon Sep 17 00:00:00 2001
+From 935c785ff809260ef77785270bf0b03a69e1d29a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:29 +0300
 Subject: [PATCH 120/780] drm/display: bridge_connector: Convert to

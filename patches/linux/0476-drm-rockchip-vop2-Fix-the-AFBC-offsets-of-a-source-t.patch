@@ -1,4 +1,4 @@
-From 48fc22495d81bf926efd7b024427ed57f037df73 Mon Sep 17 00:00:00 2001
+From 56c8036d570bad966b21aaffc0ea8e74a82700a0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:45:43 +0000
 Subject: [PATCH 476/780] drm/rockchip: vop2: Fix the AFBC offsets of a source

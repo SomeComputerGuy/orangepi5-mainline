@@ -1,4 +1,4 @@
-From 0302a6739c3355c9814477aa6d81777040ead538 Mon Sep 17 00:00:00 2001
+From 05213569d342ae6b3a97dc5cbfc76f0293a614a6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 19:50:43 +0000
 Subject: [PATCH 326/780] drm/rockchip: dw_hdmi_qp: Let the controller see DCLK

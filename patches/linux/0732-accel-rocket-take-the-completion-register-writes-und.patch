@@ -1,4 +1,4 @@
-From d0b3548e96a79fc602e465c35fae09e8982659ed Mon Sep 17 00:00:00 2001
+From 0e83378e27d703dd604c476b88ae1a77ee157892 Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sat, 14 Nov 2026 16:05:19 +1300
 Subject: [PATCH 732/780] accel/rocket: take the completion register writes

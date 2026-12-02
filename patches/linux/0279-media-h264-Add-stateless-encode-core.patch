@@ -1,4 +1,4 @@
-From 0822072577665e96977bad4e91b096284e414067 Mon Sep 17 00:00:00 2001
+From af36214be2818788b047e3f1ee961c0f43470974 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:43 +0200
 Subject: [PATCH 279/780] media: h264: Add stateless encode core

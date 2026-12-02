@@ -1,4 +1,4 @@
-From d88bf5a56a5ca22b874bfb783142224e0e3d0b9c Mon Sep 17 00:00:00 2001
+From ab10a6e3f2adc82f217ead8fec20a94454ee2cda Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 16:45:58 +0000
 Subject: [PATCH 310/780] arm64: dts: rockchip: use rgmii-id for the Orange Pi

@@ -1,4 +1,4 @@
-From a043f4f1e238887c892b63ffc2e87f72afa00454 Mon Sep 17 00:00:00 2001
+From bb57a01879334a3a17fdc99e0499575f2825ab57 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:14 +0200
 Subject: [PATCH 060/780] phy: rockchip: usbdp: Only enable USB3 when not in

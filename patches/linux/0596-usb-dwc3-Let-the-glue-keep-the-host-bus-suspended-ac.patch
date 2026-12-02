@@ -1,4 +1,4 @@
-From 03ba2389a844994197c687eef110c6da1abbc8ca Mon Sep 17 00:00:00 2001
+From e9ce2b860d246a2ef683721a7581dd95ee900cbf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:09:20 +0000
 Subject: [PATCH 596/780] usb: dwc3: Let the glue keep the host bus suspended

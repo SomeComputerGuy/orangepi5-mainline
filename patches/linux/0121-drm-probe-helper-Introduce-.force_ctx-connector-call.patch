@@ -1,4 +1,4 @@
-From d89720dae0f1893cc01912ebb1ab86a1e70e4313 Mon Sep 17 00:00:00 2001
+From 0d3b0bbdf0b41bbe54147d036021f598cc14ba73 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:30 +0300
 Subject: [PATCH 121/780] drm/probe-helper: Introduce .force_ctx() connector

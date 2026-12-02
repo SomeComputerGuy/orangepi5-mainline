@@ -1,4 +1,4 @@
-From 645d77a6a01335c1e59b902a39d3705d4abd812a Mon Sep 17 00:00:00 2001
+From 6f7eca73b834956a5fedef38250a672bf9180ab0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:15:27 +0000
 Subject: [PATCH 382/780] arm64: dts: rockchip: add the RK3588 video decoder

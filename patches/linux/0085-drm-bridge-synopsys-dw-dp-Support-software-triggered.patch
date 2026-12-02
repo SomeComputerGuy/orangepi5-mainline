@@ -1,4 +1,4 @@
-From d09e9cce42d8c2f88d80b721bb78ebbd61613822 Mon Sep 17 00:00:00 2001
+From d7bc334394ae0d344cba9ca30552d6cf766c5a4c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:18 +0200
 Subject: [PATCH 085/780] drm/bridge: synopsys: dw-dp: Support software

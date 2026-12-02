@@ -1,4 +1,4 @@
-From b0e84d010eaebf0d3151b92b5a2ecce527473e72 Mon Sep 17 00:00:00 2001
+From e7a6fa511a76e0a363dc7fc2fef734699271edc7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 06:12:46 +0000
 Subject: [PATCH 351/780] usb: core: Pair ports of different hubs through their

@@ -1,4 +1,4 @@
-From 4cc460f94beb244cce154d2cb12a469921a84a2e Mon Sep 17 00:00:00 2001
+From 7eb567000d6fbf72d28e9d00d5e8ac9d00249bcc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 9 Jun 2026 21:30:24 +0000
 Subject: [PATCH 201/780] drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support

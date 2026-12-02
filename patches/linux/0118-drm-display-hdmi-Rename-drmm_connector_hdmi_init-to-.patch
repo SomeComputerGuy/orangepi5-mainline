@@ -1,4 +1,4 @@
-From 9f242f4ebd581a9b523bb363f8a62097b9c98d85 Mon Sep 17 00:00:00 2001
+From cd93c3168e6f95fd1f76129f4c379cc57d3b11fe Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:27 +0300
 Subject: [PATCH 118/780] drm/display: hdmi: Rename drmm_connector_hdmi_init()

@@ -1,4 +1,4 @@
-From 69d965d800b03b165ce18372f8354372be2fdf4a Mon Sep 17 00:00:00 2001
+From cb9b5975f18cf1c8b443ff850eedc162e670459d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:25 +0200
 Subject: [PATCH 092/780] drm/bridge: synopsys: dw-dp: Use regmap_set_bits in

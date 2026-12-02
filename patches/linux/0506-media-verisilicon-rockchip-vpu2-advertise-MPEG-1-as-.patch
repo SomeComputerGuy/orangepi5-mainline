@@ -1,4 +1,4 @@
-From fe70c76b730dd274436ddce06ac504ae31aa1f41 Mon Sep 17 00:00:00 2001
+From 63c6598c319f38f567884a0d4a102f439f1192cd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 18:34:38 +0000
 Subject: [PATCH 506/780] media: verisilicon: rockchip: vpu2: advertise MPEG-1

@@ -1,4 +1,4 @@
-From 17829232becbe3608c88ea33da726eda16493aeb Mon Sep 17 00:00:00 2001
+From a3de41d48f4ed0b1e20062cea2b3d68120b95c54 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:00 +0200
 Subject: [PATCH 046/780] phy: rockchip: usbdp: Rename DP lane functions

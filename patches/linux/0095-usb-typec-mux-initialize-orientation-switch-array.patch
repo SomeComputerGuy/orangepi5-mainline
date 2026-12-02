@@ -1,4 +1,4 @@
-From c97cee8f0e6f3a021bc49d54057c2c61e256f944 Mon Sep 17 00:00:00 2001
+From a0a45dd26afb1b65a18e94abfceed8ebdb45887f Mon Sep 17 00:00:00 2001
 From: Haobo Cheng <i@4t.pw>
 Date: Tue, 4 Aug 2026 16:34:34 +0800
 Subject: [PATCH 095/780] usb: typec: mux: initialize orientation switch array

@@ -1,4 +1,4 @@
-From e0464d7754dc06cb41463786d41a784d26764d1b Mon Sep 17 00:00:00 2001
+From f89eca337b2a98cad21a6234dcdaa29ef0ed44d3 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:20 +0200
 Subject: [PATCH 453/780] drm/dp: Add drm_dp_hdr_metadata_infoframe_sdp_pack()

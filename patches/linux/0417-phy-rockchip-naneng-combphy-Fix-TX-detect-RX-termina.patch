@@ -1,4 +1,4 @@
-From def557ead4ec500c56425b62dc19d79b981867fb Mon Sep 17 00:00:00 2001
+From 912e35c5fa68cf7cefc99b8c21d50c7e04e16bd0 Mon Sep 17 00:00:00 2001
 From: Shawn Lin <shawn.lin@rock-chips.com>
 Date: Mon, 31 Aug 2026 14:36:44 +0800
 Subject: [PATCH 417/780] phy: rockchip: naneng-combphy: Fix TX detect RX

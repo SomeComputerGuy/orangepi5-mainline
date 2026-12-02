@@ -1,4 +1,4 @@
-From 1cb33467c2fb78d9d800786dd3a9e09714bea895 Mon Sep 17 00:00:00 2001
+From 3833a4d8571d761733391402456e607bb24e6722 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 23:37:32 +0200
 Subject: [PATCH 072/780] phy: rockchip: usbdp: Re-init PHY on mux change

@@ -1,4 +1,4 @@
-From 970c2e137b72be6509b6f1251e3dceee0da50354 Mon Sep 17 00:00:00 2001
+From 43ef271591b36e19e9fa90c99458038a71e5aa2e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 11:49:35 +0000
 Subject: [PATCH 515/780] drm/bridge: synopsys: dw-hdmi-qp: Update the CEC

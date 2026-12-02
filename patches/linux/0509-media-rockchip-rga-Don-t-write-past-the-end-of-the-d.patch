@@ -1,4 +1,4 @@
-From aaa76cb70cce560afe7841f830a4b39196f6fb0a Mon Sep 17 00:00:00 2001
+From e745fc34068f67ab91a2bed7808bee56ac2e52d3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:02:13 +0000
 Subject: [PATCH 509/780] media: rockchip: rga: Don't write past the end of the

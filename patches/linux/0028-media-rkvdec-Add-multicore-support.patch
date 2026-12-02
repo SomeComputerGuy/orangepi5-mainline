@@ -1,4 +1,4 @@
-From cb610405ab449c5f39feabddcede7cabc29ef347 Mon Sep 17 00:00:00 2001
+From fc92f312f3202e55695222d3ee90bd833aefb8cd Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:15 -0400
 Subject: [PATCH 028/780] media: rkvdec: Add multicore support

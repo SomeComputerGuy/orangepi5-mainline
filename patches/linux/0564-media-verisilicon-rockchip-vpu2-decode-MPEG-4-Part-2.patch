@@ -1,4 +1,4 @@
-From 50504c9476fe1d97bb0be825c0523938249e4207 Mon Sep 17 00:00:00 2001
+From 546d82b76adbbee2be0ed6aab98fe3f3f4a707d5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:50:42 +0000
 Subject: [PATCH 564/780] media: verisilicon: rockchip: vpu2: decode MPEG-4

@@ -1,4 +1,4 @@
-From 95c47d962fa7367d60efa308b8f97f22bc40af97 Mon Sep 17 00:00:00 2001
+From d9434058c1da09ce49d64205678f08c7fce76238 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:55:00 +0000
 Subject: [PATCH 602/780] media: verisilicon: Reject AV1 frames larger than the

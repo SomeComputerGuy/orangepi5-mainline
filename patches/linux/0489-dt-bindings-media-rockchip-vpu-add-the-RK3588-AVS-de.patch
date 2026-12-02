@@ -1,4 +1,4 @@
-From 2cd5a6a8e7c78f42b2deaf788c40bb916a5e3139 Mon Sep 17 00:00:00 2001
+From c830b98e060dcee70ee88b93630ce3f72a8c2228 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:53:49 +0000
 Subject: [PATCH 489/780] dt-bindings: media: rockchip-vpu: add the RK3588 AVS+

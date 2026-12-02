@@ -1,4 +1,4 @@
-From e6948ea079d04f008758e1d14d2c94715eacbde3 Mon Sep 17 00:00:00 2001
+From 0c0e4b1cb69519603117927e7011e75bbe18df3f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:54:57 +0000
 Subject: [PATCH 349/780] media: verisilicon: Don't offer VP8 above 1080p on

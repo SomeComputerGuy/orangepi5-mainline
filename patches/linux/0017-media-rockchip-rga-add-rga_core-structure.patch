@@ -1,4 +1,4 @@
-From a059781f263ccf38e800f403da7e52ad6c776fd4 Mon Sep 17 00:00:00 2001
+From 9a7f49c5e4667e3e279f208a495bec2241ea4b9d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:51 +0200
 Subject: [PATCH 017/780] media: rockchip: rga: add rga_core structure

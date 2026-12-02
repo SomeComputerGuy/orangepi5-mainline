@@ -1,4 +1,4 @@
-From 363803e0a728a407dce333a946af09472912af0c Mon Sep 17 00:00:00 2001
+From 47e94b99d9ed1112755057e4c1ebbb99f076ba61 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:01:14 +0000
 Subject: [PATCH 499/780] media: rockchip: rkvenc: Use MPP's moving-scene H.264

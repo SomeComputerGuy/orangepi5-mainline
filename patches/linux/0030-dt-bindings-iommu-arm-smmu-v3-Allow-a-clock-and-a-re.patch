@@ -1,4 +1,4 @@
-From c0bb1cb00edddcdb6bccaddd801dacaea87d1abc Mon Sep 17 00:00:00 2001
+From 9b651d541895ff7d586bfc338086a027155855e5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:34:04 +0000
 Subject: [PATCH 030/780] dt-bindings: iommu: arm,smmu-v3: Allow a clock and a

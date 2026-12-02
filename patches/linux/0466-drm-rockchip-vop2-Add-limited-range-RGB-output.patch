@@ -1,4 +1,4 @@
-From aaf66c6d21393aeb0fd2e4cd22572ba51641bee6 Mon Sep 17 00:00:00 2001
+From ef4411c12e86dd13eb2b809db74264f2a37eac42 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 05:33:55 +0000
 Subject: [PATCH 466/780] drm/rockchip: vop2: Add limited range RGB output

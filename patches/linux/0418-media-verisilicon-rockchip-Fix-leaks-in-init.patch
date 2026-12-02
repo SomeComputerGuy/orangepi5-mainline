@@ -1,4 +1,4 @@
-From 0670b38821a32ef59f305b8ea7a3f4d36e2e20d4 Mon Sep 17 00:00:00 2001
+From a46b3a3a2481b544c62fa46402866a7d9291f6dc Mon Sep 17 00:00:00 2001
 From: Michail Tatas <michail.tatas@gmail.com>
 Date: Wed, 19 Aug 2026 12:28:12 +0300
 Subject: [PATCH 418/780] media: verisilicon: rockchip: Fix leaks in init

@@ -1,4 +1,4 @@
-From 92bdefe8fb9e5655eb8ab179dba8925a37ad32ab Mon Sep 17 00:00:00 2001
+From 66b140c8c395965efddd2a9fb94b35b98d4bfdd6 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:05 +0200
 Subject: [PATCH 051/780] phy: rockchip: usbdp: Rename mode_change to

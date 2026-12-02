@@ -1,4 +1,4 @@
-From 1f06d53f9c1259db06715a02cf9ad98e14b63f40 Mon Sep 17 00:00:00 2001
+From 144ab4e9a03d81378ecdbdce514069ff9a341b71 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:14 +0300
 Subject: [PATCH 151/780] drm/rockchip: dw_hdmi_qp: Factor out HPD interrupt

@@ -1,4 +1,4 @@
-From 56d26ea5f548cf9148e35c03bb0a7276a65f0738 Mon Sep 17 00:00:00 2001
+From 54aae35ccb46cb2862dd4683f39ec961cc3e2d1b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 19:52:38 +0000
 Subject: [PATCH 680/780] media: v4l2-common: Refuse formats whose size

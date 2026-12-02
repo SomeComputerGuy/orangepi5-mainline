@@ -1,4 +1,4 @@
-From cf3c1475d0704445286c2b6bccf52fb8b1e430d1 Mon Sep 17 00:00:00 2001
+From 6aced9ac60513a305b5e5a986d3f3296ce37629a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 13:24:54 +0000
 Subject: [PATCH 759/780] ASoC: rockchip: i2s-tdm: Mark the device active

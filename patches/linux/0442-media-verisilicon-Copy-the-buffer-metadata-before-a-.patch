@@ -1,4 +1,4 @@
-From ce294f00c34b42d1311eab22f3ddee31b9b552c3 Mon Sep 17 00:00:00 2001
+From df6353fae61966af5e380d4cc62471a623fd88d0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:07:44 +0000
 Subject: [PATCH 442/780] media: verisilicon: Copy the buffer metadata before a

@@ -1,4 +1,4 @@
-From e7541fd32ad6e6d0285b084bfe55af76036f23a2 Mon Sep 17 00:00:00 2001
+From d72ce38b338064729d59409cb68bf48ce4ff0aa3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 01:51:25 +0000
 Subject: [PATCH 736/780] drm/rockchip: vop2: Give each RK3588 video port its

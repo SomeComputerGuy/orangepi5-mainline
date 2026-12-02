@@ -1,4 +1,4 @@
-From ef83f97b07c14a53a8e3fff1f42101cd1cd65f46 Mon Sep 17 00:00:00 2001
+From c77212c94f69792b7d2d31c711926e50c7c79b33 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 14:09:01 +0000
 Subject: [PATCH 761/780] media: rockchip: rkjpegd: Signal EOS when STOP finds

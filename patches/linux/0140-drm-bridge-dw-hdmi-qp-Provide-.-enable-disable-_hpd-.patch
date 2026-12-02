@@ -1,4 +1,4 @@
-From e15cd7946da682e17db2eb7bf2d3a926c91308e0 Mon Sep 17 00:00:00 2001
+From 458f474e62a1af508c749bc04be6194f59943293 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:03 +0300
 Subject: [PATCH 140/780] drm/bridge: dw-hdmi-qp: Provide

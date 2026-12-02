@@ -1,4 +1,4 @@
-From c96d6ed2136a83056eac290ede349e553e204b12 Mon Sep 17 00:00:00 2001
+From 0db67cba709ae626175f41bbc10becdf190cbc49 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:12 +0100
 Subject: [PATCH 580/780] PCI: dw-rockchip: Add helper function for enhanced

@@ -1,4 +1,4 @@
-From 6ab31df6be2dc9f60cbc64ea5759e9f5a8915286 Mon Sep 17 00:00:00 2001
+From e0ebc7371a6b038a16404db97e9e5901b79888a9 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 11 Aug 2026 01:02:46 +0300
 Subject: [PATCH 188/780] video/hdmi: Add HDMI 2.1+ FRL constants and helpers

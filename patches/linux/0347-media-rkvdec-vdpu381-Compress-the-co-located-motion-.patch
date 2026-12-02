@@ -1,4 +1,4 @@
-From 0c45539b81f754a7357523f8602c2458b73fa960 Mon Sep 17 00:00:00 2001
+From 65d7ae32424e3ddae9b5758debd44f28a672878e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:42:52 +0000
 Subject: [PATCH 347/780] media: rkvdec: vdpu381: Compress the co-located

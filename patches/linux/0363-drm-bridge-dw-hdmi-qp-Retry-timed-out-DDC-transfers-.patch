@@ -1,4 +1,4 @@
-From 4ff926b9c1ad462219dbc915af35e9e6d71dcaf1 Mon Sep 17 00:00:00 2001
+From b969bb4fdaa3591b3241dfc404688f391320f64f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:17:09 +0000
 Subject: [PATCH 363/780] drm/bridge: dw-hdmi-qp: Retry timed out DDC transfers

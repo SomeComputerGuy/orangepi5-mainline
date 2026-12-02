@@ -1,4 +1,4 @@
-From 66813c1a5d4bb4b3cf6455c4adb78eacc1ca8303 Mon Sep 17 00:00:00 2001
+From 143b9369e3ab86647ea64908f17c526c66c7e53c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 21:29:47 +0000
 Subject: [PATCH 627/780] crypto: rockchip: rk2 - register the algorithms below

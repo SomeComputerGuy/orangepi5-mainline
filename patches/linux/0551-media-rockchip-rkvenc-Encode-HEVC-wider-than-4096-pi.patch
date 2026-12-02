@@ -1,4 +1,4 @@
-From cf2f85cf2b56e4bb88faaf39745141d204b0deb8 Mon Sep 17 00:00:00 2001
+From 83321b9892b60ae1c304fd0427a7ae8384a80637 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 12:59:31 +0000
 Subject: [PATCH 551/780] media: rockchip: rkvenc: Encode HEVC wider than 4096

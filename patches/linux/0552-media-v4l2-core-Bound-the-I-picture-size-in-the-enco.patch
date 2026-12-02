@@ -1,4 +1,4 @@
-From 3daab252430e48ab18a09f92b3c787424d1053f8 Mon Sep 17 00:00:00 2001
+From 4c21aca30737ef5763767f0aac22ef8c798a82f0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 13:15:46 +0000
 Subject: [PATCH 552/780] media: v4l2-core: Bound the I picture size in the

@@ -1,4 +1,4 @@
-From afcd7e66db2e877801e0a49aba570c9ecdab3210 Mon Sep 17 00:00:00 2001
+From e8bf714269617d7d7b069e97f40f5b7000ad7187 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 2 Mar 2026 22:37:40 +0100
 Subject: [PATCH 423/780] usb: typec: tcpm: Also use

@@ -1,4 +1,4 @@
-From a80dbb98ad5bbaff660dc5f2dd136cbc99f189e6 Mon Sep 17 00:00:00 2001
+From 648c2f6af109b34bf5c7824f9db8a117842671dc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:26 +0300
 Subject: [PATCH 117/780] drm/connector: hdmi: Handle reset() state allocation

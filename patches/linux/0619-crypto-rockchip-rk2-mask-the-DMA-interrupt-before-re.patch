@@ -1,4 +1,4 @@
-From f5975cde8a6a5a800f108f408f4fbf96310a866a Mon Sep 17 00:00:00 2001
+From 6b1f0f4a9cb8d6907f353e8583068e24ef88b62d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:58 +0000
 Subject: [PATCH 619/780] crypto: rockchip: rk2 - mask the DMA interrupt before

@@ -1,4 +1,4 @@
-From 2d49eea34faf3eb28a5a580c5841e3a30d6f8fdc Mon Sep 17 00:00:00 2001
+From 0157d69fe3d40e45a08f0b06bf3f2a1cb190c5cc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:39 +0300
 Subject: [PATCH 170/780] drm/sun4i: hdmi: Convert to

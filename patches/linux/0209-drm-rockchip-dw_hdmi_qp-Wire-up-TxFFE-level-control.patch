@@ -1,4 +1,4 @@
-From 10dd1be35110aa3aa4761004bb3b6554abad6647 Mon Sep 17 00:00:00 2001
+From a3b475401b9f873493bfced6f12f1e22d4742792 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 7 Apr 2026 00:33:45 +0300
 Subject: [PATCH 209/780] drm/rockchip: dw_hdmi_qp: Wire up TxFFE level control

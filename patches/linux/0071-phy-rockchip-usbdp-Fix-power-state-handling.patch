@@ -1,4 +1,4 @@
-From 77bf771469559bcee53bd335e588688603f2ab31 Mon Sep 17 00:00:00 2001
+From 853cfe1281da58a26be58fab5a58845c8746f3ab Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 23:15:23 +0200
 Subject: [PATCH 071/780] phy: rockchip: usbdp: Fix power state handling

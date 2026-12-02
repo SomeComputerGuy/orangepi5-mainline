@@ -1,4 +1,4 @@
-From cdd2dc3b9ad1774d81daeedac89dcfb8ec1b42f1 Mon Sep 17 00:00:00 2001
+From 8fb8fe436eaa77ef21fee51f424cd1883b4640c1 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:11 +0100
 Subject: [PATCH 579/780] PCI: dw-rockchip: Move devm_phy_get out of phy_init

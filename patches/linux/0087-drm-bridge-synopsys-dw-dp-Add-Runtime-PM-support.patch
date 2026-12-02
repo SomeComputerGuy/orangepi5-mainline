@@ -1,4 +1,4 @@
-From 228f6223965275774a28c17bedf58b98a73eb8f9 Mon Sep 17 00:00:00 2001
+From 7ed0a29e32796fbdbf13014c2c9b3903dea1ef57 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:20 +0200
 Subject: [PATCH 087/780] drm/bridge: synopsys: dw-dp: Add Runtime PM support

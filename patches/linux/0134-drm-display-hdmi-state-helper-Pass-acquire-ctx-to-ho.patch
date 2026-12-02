@@ -1,4 +1,4 @@
-From 25ed36ad67805d999aabb6f5feb4fcff6bbc6022 Mon Sep 17 00:00:00 2001
+From 40c7a6cfb76caab525156902bff17e6092f4ce42 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:45 +0300
 Subject: [PATCH 134/780] drm/display: hdmi-state-helper: Pass acquire ctx to

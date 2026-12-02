@@ -1,4 +1,4 @@
-From 895975d70756174aca42a6f218d13bdfde2ff7b6 Mon Sep 17 00:00:00 2001
+From 5308aad4179060648d833dcfd80a7fdb9cde6fd4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 18:26:15 +0000
 Subject: [PATCH 356/780] iommu/rockchip: Don't walk a page table that a reset

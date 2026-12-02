@@ -1,4 +1,4 @@
-From 73c2d2b52979c2e9c966803b5b969d28aedc8bc7 Mon Sep 17 00:00:00 2001
+From 353022df20dc6e881abf9afa024b3be6a3bfb8a8 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:11 -0400
 Subject: [PATCH 025/780] media: rkvdec: Keep RCB to the correct size

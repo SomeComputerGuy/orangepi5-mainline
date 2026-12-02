@@ -1,4 +1,4 @@
-From a32994de721b549edd63c9e3217e0d7c08f9202c Mon Sep 17 00:00:00 2001
+From 09d44392019b8bc2a4827d18ad03af93a4444931 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:02 +0200
 Subject: [PATCH 048/780] phy: rockchip: usbdp: Cleanup DP lane selection

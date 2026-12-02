@@ -1,4 +1,4 @@
-From 24ec6d227bc46cb6b5889ab4694bc2f7b0515547 Mon Sep 17 00:00:00 2001
+From c756c6392c2c05d6d33bd2f773cc373f3a4a6d8e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:18:30 +0000
 Subject: [PATCH 670/780] media: verisilicon: Acquire the reset lines only

@@ -1,4 +1,4 @@
-From 1506d7987a74266c1ebdb09e481368a84aa07555 Mon Sep 17 00:00:00 2001
+From 3c07bba4ede87f20048c9c6521380a3f1905ab1d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:10 +0200
 Subject: [PATCH 056/780] phy: rockchip: usbdp: Hold mutex in DP PHY configure

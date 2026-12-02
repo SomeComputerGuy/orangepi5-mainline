@@ -1,4 +1,4 @@
-From 170b6724623f78be4345c944896456cc70d0cdb4 Mon Sep 17 00:00:00 2001
+From 3488e5e575e9b5ae4a70b7ab1238d073486af47c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 19:21:36 +0000
 Subject: [PATCH 755/780] media: rockchip: iep2: v5d: watchdog waits for a late

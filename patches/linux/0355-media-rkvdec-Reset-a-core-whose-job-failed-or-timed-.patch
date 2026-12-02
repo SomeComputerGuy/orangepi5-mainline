@@ -1,4 +1,4 @@
-From 9d43481eb478a48bd21e2a789c729b64da0b4b3b Mon Sep 17 00:00:00 2001
+From 54cd25d1bff32a955cbecf54d39555b1da0cb70f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 09:41:58 +0000
 Subject: [PATCH 355/780] media: rkvdec: Reset a core whose job failed or timed

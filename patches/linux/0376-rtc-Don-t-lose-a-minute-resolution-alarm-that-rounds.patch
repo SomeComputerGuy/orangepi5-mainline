@@ -1,4 +1,4 @@
-From 82b6a6711e89736d2614dc6a0ea760ab3d75517a Mon Sep 17 00:00:00 2001
+From 6a307922b19d8124e383b5819c743c130fca99a4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 17:58:17 +0000
 Subject: [PATCH 376/780] rtc: Don't lose a minute-resolution alarm that rounds

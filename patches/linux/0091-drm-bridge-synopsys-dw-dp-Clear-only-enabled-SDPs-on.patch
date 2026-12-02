@@ -1,4 +1,4 @@
-From c51ff71e2a616fb2ebfc85157e3280b2e1b9308d Mon Sep 17 00:00:00 2001
+From a2b7ae9f58c219728ec73a60a8050f58abd5537d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:24 +0200
 Subject: [PATCH 091/780] drm/bridge: synopsys: dw-dp: Clear only enabled SDPs

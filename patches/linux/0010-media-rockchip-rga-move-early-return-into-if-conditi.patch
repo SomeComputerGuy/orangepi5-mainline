@@ -1,4 +1,4 @@
-From 6dcb276c5db2eb3c18a5e8bea6fccc203ab08870 Mon Sep 17 00:00:00 2001
+From 97bb2315e5d5e6fddcc4db9b54049a9839407978 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:44 +0200
 Subject: [PATCH 010/780] media: rockchip: rga: move early return into if

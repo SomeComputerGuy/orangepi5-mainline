@@ -1,4 +1,4 @@
-From f07f771399d4cdbd32deaa77893fb2681c3168ec Mon Sep 17 00:00:00 2001
+From afefba8b0e56e20069c1adacb931596a67aca46c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:16:06 +0000
 Subject: [PATCH 383/780] media: rkvdec: vdpu381: enable and flush the read

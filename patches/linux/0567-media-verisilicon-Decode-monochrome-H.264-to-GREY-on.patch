@@ -1,4 +1,4 @@
-From 71295ce7e38e8c0572e32813e6651049ace469dc Mon Sep 17 00:00:00 2001
+From 072c446ee8dec7239a8f6528fb793bd88eb0ed44 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 10:39:13 +0000
 Subject: [PATCH 567/780] media: verisilicon: Decode monochrome H.264 to GREY

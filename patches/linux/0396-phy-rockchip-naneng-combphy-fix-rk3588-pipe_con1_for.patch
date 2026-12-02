@@ -1,4 +1,4 @@
-From 75ed29ee86c7562516a2fa3fc86b9bd282257644 Mon Sep 17 00:00:00 2001
+From cc8e9582266642dd307ac52ebad7b09fe2b42d12 Mon Sep 17 00:00:00 2001
 From: Ricardo Pardini <ricardo@pardini.net>
 Date: Sat, 24 Oct 2026 00:55:51 +0200
 Subject: [PATCH 396/780] phy: rockchip: naneng-combphy: fix rk3588

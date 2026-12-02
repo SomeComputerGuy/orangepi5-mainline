@@ -1,4 +1,4 @@
-From 0425480452969a3e18b2c48f2ece572e3f08ca3c Mon Sep 17 00:00:00 2001
+From 479e6e3ec68dbac933e31bd10b8909c96feceabc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 18 Nov 2026 04:32:30 +0000
 Subject: [PATCH 710/780] media: rockchip: iep2: Sashiko v2 review fix,

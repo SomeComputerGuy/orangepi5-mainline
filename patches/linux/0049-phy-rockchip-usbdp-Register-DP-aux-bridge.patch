@@ -1,4 +1,4 @@
-From 65190416a49fd20cad088900be314979e7a1000d Mon Sep 17 00:00:00 2001
+From b088431442bca4db304c54f65f70e9ed0aaaf975 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:03 +0200
 Subject: [PATCH 049/780] phy: rockchip: usbdp: Register DP aux bridge

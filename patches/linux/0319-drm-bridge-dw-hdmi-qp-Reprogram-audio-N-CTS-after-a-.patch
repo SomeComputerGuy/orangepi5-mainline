@@ -1,4 +1,4 @@
-From 7994ab536a6361139b86981185cbc7b1810ce143 Mon Sep 17 00:00:00 2001
+From 06e58cbc08ded59b04f81bfad37fb2d40b21c686 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:02:25 +0000
 Subject: [PATCH 319/780] drm/bridge: dw-hdmi-qp: Reprogram audio N/CTS after a

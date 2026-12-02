@@ -1,4 +1,4 @@
-From cc2f5575211a93125dc3265ff831ef452b778eaa Mon Sep 17 00:00:00 2001
+From 4840bdfa93028e271d287a9e09f298b4eae2dcb8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:12:27 +0000
 Subject: [PATCH 431/780] phy: rockchip: inno-usb2: Follow the controller's

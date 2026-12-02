@@ -1,4 +1,4 @@
-From d715c1ad8e8117560a143df147cf33c836d4bcb8 Mon Sep 17 00:00:00 2001
+From b89f00ceb5ddb205f3407dbc5ef0bf919d3bbd18 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:13 +0100
 Subject: [PATCH 581/780] PCI: dw-rockchip: Add helper function for controller

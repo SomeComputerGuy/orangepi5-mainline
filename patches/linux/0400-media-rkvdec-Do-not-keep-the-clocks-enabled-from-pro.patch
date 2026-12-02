@@ -1,4 +1,4 @@
-From b35c72e7add0c606b12b9e78dff08f8808f42a19 Mon Sep 17 00:00:00 2001
+From e618afcdb789e91cbebf0abcb50ffcca7c14e686 Mon Sep 17 00:00:00 2001
 From: Igor Velkov <iav@iav.lv>
 Date: Fri, 30 Oct 2026 18:02:04 +0000
 Subject: [PATCH 400/780] media: rkvdec: Do not keep the clocks enabled from

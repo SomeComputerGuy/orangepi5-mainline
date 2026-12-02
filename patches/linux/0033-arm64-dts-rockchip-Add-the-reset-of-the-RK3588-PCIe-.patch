@@ -1,4 +1,4 @@
-From 34f71852b9ff75f015d4d68f9a8a176302435180 Mon Sep 17 00:00:00 2001
+From 1f41f79e14c0bfc71a8969d456cc22e6c1271431 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:02:41 +0000
 Subject: [PATCH 033/780] arm64: dts: rockchip: Add the reset of the RK3588

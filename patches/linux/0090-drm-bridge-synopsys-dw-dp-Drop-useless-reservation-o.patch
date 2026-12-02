@@ -1,4 +1,4 @@
-From e9853b5e391d5f8baec6c9b2441be6f0a6f6fff8 Mon Sep 17 00:00:00 2001
+From fc1f6def0a08321801c6a152e3b249569a2053d3 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:23 +0200
 Subject: [PATCH 090/780] drm/bridge: synopsys: dw-dp: Drop useless reservation

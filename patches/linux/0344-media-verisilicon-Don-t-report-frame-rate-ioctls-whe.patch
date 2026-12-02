@@ -1,4 +1,4 @@
-From bf6fa80c128bb1b888ade02adf2710bca10d969e Mon Sep 17 00:00:00 2001
+From f93d69d81ef2b3962aca3c4f4407b5a35bf52244 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:27:25 +0000
 Subject: [PATCH 344/780] media: verisilicon: Don't report frame rate ioctls

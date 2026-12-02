@@ -1,4 +1,4 @@
-From 294f93d6a525280ba05cb51b11fd761e574dbc8c Mon Sep 17 00:00:00 2001
+From 1ac30d7cf355c02aefe2427a8d20b3e7d8e4b0dd Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:31 +0200
 Subject: [PATCH 066/780] usb: gadget: define stub for usb_udc_vbus_handler

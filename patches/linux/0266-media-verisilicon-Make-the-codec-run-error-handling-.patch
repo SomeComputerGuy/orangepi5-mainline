@@ -1,4 +1,4 @@
-From 6f2f48fa0aafc348ad096f00ec0da9d4d52b8e64 Mon Sep 17 00:00:00 2001
+From 0a2ba8d604777828a7bf816bec2b76cf570813f6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:16:39 +0000
 Subject: [PATCH 266/780] media: verisilicon: Make the codec run error handling

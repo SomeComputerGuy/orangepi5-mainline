@@ -1,4 +1,4 @@
-From 577c7682665f7880d0926ef5d271949cb4a2051a Mon Sep 17 00:00:00 2001
+From 9618febbefa08f7b6052460cae54cf638399f0f3 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Sun, 22 Feb 2026 23:50:12 +0200
 Subject: [PATCH 224/780] drm/rockchip: vop2: Consolidate HDMI PHY PLL clock

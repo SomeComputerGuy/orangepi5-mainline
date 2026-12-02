@@ -1,4 +1,4 @@
-From d0f70b25a2062ddb6767c6e10b85c2f951934967 Mon Sep 17 00:00:00 2001
+From cabf96ff0d225fba8d48402a901f96ef5dc9d5e6 Mon Sep 17 00:00:00 2001
 From: Fan Wu <fanwu01@zju.edu.cn>
 Date: Sat, 4 Jul 2026 08:46:59 +0000
 Subject: [PATCH 002/780] media: rockchip: rga: quiesce IRQ before releasing

@@ -1,4 +1,4 @@
-From f1ce3fd380250a7c67186d7886b21d31f08b3f42 Mon Sep 17 00:00:00 2001
+From 39f834928c56aeadbf7b0dffb74e2f2d3f6fbfcc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 16:58:31 +0000
 Subject: [PATCH 451/780] drm/rockchip: vop2: Plan the video PLL for all video

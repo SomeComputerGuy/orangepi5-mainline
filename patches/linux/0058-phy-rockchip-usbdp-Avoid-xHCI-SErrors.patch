@@ -1,4 +1,4 @@
-From 8c74b265f7025cff5abfdc9b0d94fed88916282f Mon Sep 17 00:00:00 2001
+From 39bbaf68836c0f0e37cbe52d5fed9a2c1dee90d9 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:12 +0200
 Subject: [PATCH 058/780] phy: rockchip: usbdp: Avoid xHCI SErrors

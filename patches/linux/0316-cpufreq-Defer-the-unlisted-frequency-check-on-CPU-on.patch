@@ -1,4 +1,4 @@
-From f41a8fc7e186831923fed7d756539d7ffe12c0fd Mon Sep 17 00:00:00 2001
+From 05e3413dc480d5b2565a231bca1f54e089cf160e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 21:51:14 +0000
 Subject: [PATCH 316/780] cpufreq: Defer the unlisted frequency check on CPU

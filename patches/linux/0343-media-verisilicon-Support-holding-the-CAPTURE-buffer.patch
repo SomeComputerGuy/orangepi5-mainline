@@ -1,4 +1,4 @@
-From cac3288618ff1a8aac0e2f82b559735c7def59c9 Mon Sep 17 00:00:00 2001
+From 0ee90f1d4f132e8a83546b269b257b8702095bcb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:54:55 +0000
 Subject: [PATCH 343/780] media: verisilicon: Support holding the CAPTURE

@@ -1,4 +1,4 @@
-From 1e2eace103e5319e66807b581c9a055120381124 Mon Sep 17 00:00:00 2001
+From 6122513547bf89e4546bab4979fd8e5a84baa7dd Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 28 Sep 2026 18:42:25 +0200
 Subject: [PATCH 068/780] phy: rockchip: usbdp: Disable USB3 port during normal

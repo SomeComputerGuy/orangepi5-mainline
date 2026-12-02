@@ -1,4 +1,4 @@
-From ce29faf8fb0c09c452e62f65bb0bf12d9cba7561 Mon Sep 17 00:00:00 2001
+From 38b18fb263b0d5ef055cc6e2cd162b782b3a48a5 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Thu, 29 Oct 2026 17:07:53 +0000
 Subject: [PATCH 250/780] arm64: dts: rockchip: rk3588: Use SCMI GPU clock as

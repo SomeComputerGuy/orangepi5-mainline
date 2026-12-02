@@ -1,4 +1,4 @@
-From 16c7c39ebb2d631391fb02fb822c085003172673 Mon Sep 17 00:00:00 2001
+From 4676f8bde261b22a17dde0c142a31398b141ddc4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:24:49 +0000
 Subject: [PATCH 546/780] drm/rockchip: dw_hdmi_qp: Attach the "content type"

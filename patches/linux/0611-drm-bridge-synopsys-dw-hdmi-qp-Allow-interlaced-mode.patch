@@ -1,4 +1,4 @@
-From f430a0a7e85c85a9333cdf9e5a154d9dc0e652e1 Mon Sep 17 00:00:00 2001
+From c12107c6e3aefe38c9863c78a3ed15ad94adc9b6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:26 +0000
 Subject: [PATCH 611/780] drm/bridge: synopsys: dw-hdmi-qp: Allow interlaced

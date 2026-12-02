@@ -1,4 +1,4 @@
-From 2fe33d643c22aa5df62d0f386d72bf62f870cb31 Mon Sep 17 00:00:00 2001
+From a2cd24566b9659d4de64bb4104678627ee74835a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:32:49 +0000
 Subject: [PATCH 480/780] drm/bridge: synopsys: dw-dp: Offer YCbCr 4:2:0 only

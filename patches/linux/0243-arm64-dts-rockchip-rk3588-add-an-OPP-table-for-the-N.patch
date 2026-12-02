@@ -1,4 +1,4 @@
-From a6d4725b12e2077521ff31a6cbf763fc3320c8bd Mon Sep 17 00:00:00 2001
+From 3521fc97e1a8b9d2bcff6aae18944c3668042145 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:10 +0200
 Subject: [PATCH 243/780] arm64: dts: rockchip: rk3588: add an OPP table for

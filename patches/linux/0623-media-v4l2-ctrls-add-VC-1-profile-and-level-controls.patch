@@ -1,4 +1,4 @@
-From c5dcfb0b66555eba23917e37715fdd06225d5851 Mon Sep 17 00:00:00 2001
+From 1324fe8b282cb29fb67be631723b762c25bc57a5 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:16 +0200
 Subject: [PATCH 623/780] media: v4l2-ctrls: add VC-1 profile and level

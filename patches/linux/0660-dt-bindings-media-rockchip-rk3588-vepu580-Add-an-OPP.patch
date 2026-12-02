@@ -1,4 +1,4 @@
-From c143bb57e3d2def3e7e0cd91bd079768ee67df29 Mon Sep 17 00:00:00 2001
+From ffb5fc8680d8aa0080fcf3684a6b71bfe52bc044 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:09 +0000
 Subject: [PATCH 660/780] dt-bindings: media: rockchip,rk3588-vepu580: Add an

@@ -1,4 +1,4 @@
-From 9496374db2a6ce1bb81a61bf7b1f8497992d959e Mon Sep 17 00:00:00 2001
+From 1a7ed1aebbbcfd7473017bb9b82c0f28b9fef834 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 3 Feb 2026 12:28:22 +0200
 Subject: [PATCH 226/780] drm/rockchip: dw_hdmi_qp: Support 10-bit YUV422

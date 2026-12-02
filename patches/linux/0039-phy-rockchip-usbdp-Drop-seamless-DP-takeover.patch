@@ -1,4 +1,4 @@
-From 6cc971eb0a1bee8927a22cd6ed072a52291ed44f Mon Sep 17 00:00:00 2001
+From 35da0a08db6f4c5f975ae292954d12451bb18b53 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:53 +0200
 Subject: [PATCH 039/780] phy: rockchip: usbdp: Drop seamless DP takeover

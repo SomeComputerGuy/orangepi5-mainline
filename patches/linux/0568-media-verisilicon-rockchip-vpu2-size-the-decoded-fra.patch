@@ -1,4 +1,4 @@
-From 3df579914a5b1ceff1a4445d2d14df1cbdb33c62 Mon Sep 17 00:00:00 2001
+From 9da4ddcb42afd730de6ab8b95a911815b8d50d90 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:14:29 +0000
 Subject: [PATCH 568/780] media: verisilicon: rockchip: vpu2: size the decoded

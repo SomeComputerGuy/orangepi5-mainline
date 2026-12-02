@@ -1,4 +1,4 @@
-From 6e63eb3c0eef7758a019f48d0f9020c2d8525f51 Mon Sep 17 00:00:00 2001
+From 3b806143b06517f3b65ae985940bf58d4dcaa235 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 09:15:08 +0000
 Subject: [PATCH 392/780] media: rkvdec: vdpu381: sync H.264 field and frame

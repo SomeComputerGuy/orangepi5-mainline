@@ -1,4 +1,4 @@
-From 9e55b6a8e37b85e207afd82d90ce5eba6f3e1061 Mon Sep 17 00:00:00 2001
+From 8af74fc0c777704a940a893b2f8ed1942d4dbe47 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:52:55 +0000
 Subject: [PATCH 603/780] media: verisilicon: Refuse jobs on a core that lost

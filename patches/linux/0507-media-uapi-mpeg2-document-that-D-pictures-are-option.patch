@@ -1,4 +1,4 @@
-From 6b21c787519894ae677603269c411f0c1236cf65 Mon Sep 17 00:00:00 2001
+From c384caea51339d2211bb358a06e8e84f16179dc2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:44:25 +0000
 Subject: [PATCH 507/780] media: uapi: mpeg2: document that D-pictures are

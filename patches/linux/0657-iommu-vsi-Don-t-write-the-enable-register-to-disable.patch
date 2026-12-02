@@ -1,4 +1,4 @@
-From beebe96be73d5165e382d88882c44111549736c1 Mon Sep 17 00:00:00 2001
+From 63ce18f5e5a63ef7194a20902e2fd52971ac0684 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 08:11:10 +0000
 Subject: [PATCH 657/780] iommu/vsi: Don't write the enable register to disable

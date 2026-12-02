@@ -1,4 +1,4 @@
-From 9ac4d262e397361833ae9d1c10949a489502f05e Mon Sep 17 00:00:00 2001
+From 8e8dcc158abfb2d936ef6b8882771777e2147dbc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 20:50:01 +0000
 Subject: [PATCH 317/780] usb: ohci-platform: Power the root hub PHYs up before

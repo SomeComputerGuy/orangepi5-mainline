@@ -1,4 +1,4 @@
-From 197ff842e954d02fe4daff1a29c8f5a3350ecb6a Mon Sep 17 00:00:00 2001
+From 2921c09df955a3e04d5de9bffd54a4556fd79700 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:20:32 +0000
 Subject: [PATCH 264/780] media: verisilicon: Don't hold the VPU in reset after

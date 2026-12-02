@@ -1,4 +1,4 @@
-From 4f1e70dc25bc810b2dcdc6521a63a38f48db496a Mon Sep 17 00:00:00 2001
+From b4390434640564655da0aafb55c28738155cb90a Mon Sep 17 00:00:00 2001
 From: Nicolin Chen <nicolinc@nvidia.com>
 Date: Tue, 15 Sep 2026 09:38:15 -0700
 Subject: [PATCH 638/780] iommu/arm-smmu-v3: Add Q_POS() macro

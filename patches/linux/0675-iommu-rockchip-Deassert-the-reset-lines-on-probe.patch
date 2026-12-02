@@ -1,4 +1,4 @@
-From 25bb2d042bc712c14c9e660cc0ec69016dd9c1ca Mon Sep 17 00:00:00 2001
+From 668d935a200ac2913d55bb999bea512f01e86d66 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:14:58 +0000
 Subject: [PATCH 675/780] iommu/rockchip: Deassert the reset lines on probe

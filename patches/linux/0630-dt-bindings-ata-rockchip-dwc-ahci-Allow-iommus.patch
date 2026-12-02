@@ -1,4 +1,4 @@
-From b68efd30340ffb09bfad846442dc46e1952fe563 Mon Sep 17 00:00:00 2001
+From 742fa0185148acfc935b8d78b709eebb49e90ed8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:15:58 +0000
 Subject: [PATCH 630/780] dt-bindings: ata: rockchip,dwc-ahci: Allow iommus

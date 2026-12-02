@@ -1,4 +1,4 @@
-From dabd500b0014ac88d71db53453024a00b8ae10f4 Mon Sep 17 00:00:00 2001
+From f20061e3d2375fbbdf1203a6f01b27cf852f00e4 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 10 Nov 2026 02:13:40 +0200
 Subject: [PATCH 157/780] drm/vc4: hdmi: Switch to .force_ctx() connector

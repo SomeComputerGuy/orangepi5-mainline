@@ -1,4 +1,4 @@
-From 8db0668672b50df430e3a356238b6387c85bf07b Mon Sep 17 00:00:00 2001
+From 4bf5f8c0798e8fee8089fad785c3161ca32ce004 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:11 +0200
 Subject: [PATCH 078/780] drm/bridge: synopsys: dw-dp: Add missing mutex

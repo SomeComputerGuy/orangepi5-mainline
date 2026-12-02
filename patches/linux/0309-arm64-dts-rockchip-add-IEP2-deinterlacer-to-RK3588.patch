@@ -1,4 +1,4 @@
-From 9814825f9d7eb9ee64d2b9ae0689d3b3a2a69859 Mon Sep 17 00:00:00 2001
+From 8ccd11b87b9989ecf1f72e09ba1032394b9aeee2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:18 +0000
 Subject: [PATCH 309/780] arm64: dts: rockchip: add IEP2 deinterlacer to RK3588

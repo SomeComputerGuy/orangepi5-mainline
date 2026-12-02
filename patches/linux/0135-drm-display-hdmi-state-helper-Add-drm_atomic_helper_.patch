@@ -1,4 +1,4 @@
-From 245795dbc21ef9a6c71e4ee13826eee068a28990 Mon Sep 17 00:00:00 2001
+From 390360b76c9310eb4313caaf7e1d4591238bc9f0 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:46 +0300
 Subject: [PATCH 135/780] drm/display: hdmi-state-helper: Add

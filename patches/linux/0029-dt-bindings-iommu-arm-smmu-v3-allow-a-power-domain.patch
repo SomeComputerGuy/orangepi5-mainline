@@ -1,4 +1,4 @@
-From 1b23eaf3e405c55160e82a11eb109a7925166e46 Mon Sep 17 00:00:00 2001
+From 0e10be4ebc29113ee9bc8998febf00d4ff87cfc0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:10:29 +0000
 Subject: [PATCH 029/780] dt-bindings: iommu: arm,smmu-v3: allow a power domain

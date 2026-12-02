@@ -1,4 +1,4 @@
-From 45c5230dda25b2297658365c0e83a2a3ca3e9404 Mon Sep 17 00:00:00 2001
+From 5d09420e11ad6413d5e1be1e12658eddd3d01df4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 05:50:08 +0000
 Subject: [PATCH 713/780] tee: optee: check for the supplicant under

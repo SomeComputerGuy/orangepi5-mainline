@@ -1,4 +1,4 @@
-From 2bbca14540c08b417e81e8d1dfe722f2b50a500b Mon Sep 17 00:00:00 2001
+From 5dc2ff3dacada892fda935964d5b0f4b52d09499 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:35:34 +0000
 Subject: [PATCH 267/780] media: verisilicon: Enable the Rockchip encoder

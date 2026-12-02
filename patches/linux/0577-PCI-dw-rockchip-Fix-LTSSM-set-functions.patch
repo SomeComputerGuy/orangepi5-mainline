@@ -1,4 +1,4 @@
-From c4f83af023993c65604c5a5f5af2a97dc92f4ba7 Mon Sep 17 00:00:00 2001
+From 46f15a6467e47d4aec59bf884f587b8fa75663ed Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:09 +0100
 Subject: [PATCH 577/780] PCI: dw-rockchip: Fix LTSSM set functions

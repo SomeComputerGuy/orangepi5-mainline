@@ -1,4 +1,4 @@
-From 15a1348ecc121b145eb844c7341dc3d3ebcb9dbe Mon Sep 17 00:00:00 2001
+From 3f9078c7031d133d8363f6d885308eb1993fab34 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 08:31:23 +0000
 Subject: [PATCH 337/780] drm/display: hdmi: Force a modeset when the FRL

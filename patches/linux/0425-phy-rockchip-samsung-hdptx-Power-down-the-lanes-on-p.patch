@@ -1,4 +1,4 @@
-From b1287aca644dc0393f89099b066969cd6de1c7b1 Mon Sep 17 00:00:00 2001
+From e004d007fb69a2d64bcf4166f413400f101466b8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 19:45:30 +0000
 Subject: [PATCH 425/780] phy: rockchip: samsung-hdptx: Power down the lanes on

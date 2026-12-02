@@ -1,4 +1,4 @@
-From 7c55d6f7d09e19b2e43564c2b8b310ffbaa72efc Mon Sep 17 00:00:00 2001
+From 1f73d8ba6b8db74c9f9133e934d438799e21029f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 08:31:10 +0000
 Subject: [PATCH 339/780] drm/rockchip: dw_hdmi_qp: Program the PHY in the

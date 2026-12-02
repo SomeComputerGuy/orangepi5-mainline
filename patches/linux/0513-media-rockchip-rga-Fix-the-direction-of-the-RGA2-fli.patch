@@ -1,4 +1,4 @@
-From d14cdf7af108de1597a8d557ef802e54a9a7ce1b Mon Sep 17 00:00:00 2001
+From 1badc84c349d2fb42b2b89a8ad43db01a8794aa1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:42:04 +0000
 Subject: [PATCH 513/780] media: rockchip: rga: Fix the direction of the RGA2

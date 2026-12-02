@@ -1,4 +1,4 @@
-From f04b448f6a28eb3f1fdb68f8889f292ec794f6eb Mon Sep 17 00:00:00 2001
+From 970c72e1c7ef8cf4ebf3ae0b48ed2b43607bda79 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:00 +0000
 Subject: [PATCH 571/780] media: v4l2-core: Halve the I picture QP increase of

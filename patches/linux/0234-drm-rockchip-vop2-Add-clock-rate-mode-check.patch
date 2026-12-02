@@ -1,4 +1,4 @@
-From abeb2e5a3836dd75de85bf5a2c15f26980a8111d Mon Sep 17 00:00:00 2001
+From 04594dd8829de2b5019764547f7020927e7b0061 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 29 Jan 2026 23:57:28 +0100
 Subject: [PATCH 234/780] drm/rockchip: vop2: Add clock rate mode check

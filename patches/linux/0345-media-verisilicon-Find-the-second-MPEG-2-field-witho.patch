@@ -1,4 +1,4 @@
-From 5c9d55cf7f678f8300709be8b118e938eaaafd46 Mon Sep 17 00:00:00 2001
+From a8c95d7802fd36891613379f56aba9562a0fcc30 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:54:56 +0000
 Subject: [PATCH 345/780] media: verisilicon: Find the second MPEG-2 field

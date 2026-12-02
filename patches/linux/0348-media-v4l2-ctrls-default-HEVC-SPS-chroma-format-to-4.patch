@@ -1,4 +1,4 @@
-From 9a7a2d01eea62f525e4c88c1de0398c9a844e3ba Mon Sep 17 00:00:00 2001
+From d084f4c9b239ad62191d4aac732d073709347b70 Mon Sep 17 00:00:00 2001
 From: Tharit Tangkijwanichakul <tharitt97@gmail.com>
 Date: Tue, 11 Aug 2026 17:04:14 +0000
 Subject: [PATCH 348/780] media: v4l2-ctrls: default HEVC SPS chroma format to

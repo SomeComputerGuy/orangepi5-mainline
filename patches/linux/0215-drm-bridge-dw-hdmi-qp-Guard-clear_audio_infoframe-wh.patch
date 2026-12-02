@@ -1,4 +1,4 @@
-From 69a9ddcd00f54e48d0cd0ef3d7367a4d863775ae Mon Sep 17 00:00:00 2001
+From d223c6a2c157a8e072e3b52fb04fd13d26a1d0f7 Mon Sep 17 00:00:00 2001
 From: Frank Zhang <rmxpzlb@gmail.com>
 Date: Tue, 12 May 2026 18:31:53 +0800
 Subject: [PATCH 215/780] drm/bridge: dw-hdmi-qp: Guard clear_audio_infoframe

@@ -1,4 +1,4 @@
-From 469dbcad10fc2fc4fa3c9f000d8484444b390a67 Mon Sep 17 00:00:00 2001
+From 62d981ef64ae5978df5ecddb457a633078dd9f15 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 06:12:46 +0000
 Subject: [PATCH 350/780] dt-bindings: usb: generic-ehci: Allow describing the

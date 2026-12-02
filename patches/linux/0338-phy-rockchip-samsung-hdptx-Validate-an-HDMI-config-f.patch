@@ -1,4 +1,4 @@
-From a432a71362ef0c8f7e002944e67c36688dc9bc37 Mon Sep 17 00:00:00 2001
+From a0420ac31f0390a70b400638f6daa3d38d85e607 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 08:30:28 +0000
 Subject: [PATCH 338/780] phy: rockchip: samsung-hdptx: Validate an HDMI config

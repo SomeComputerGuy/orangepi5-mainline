@@ -1,4 +1,4 @@
-From e36b497708c9ffad5105209d364aa3c9ace90ab5 Mon Sep 17 00:00:00 2001
+From 2f89a45c4622fc12595bca1e13496adc43bfa95a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 17 Aug 2026 15:33:18 +0300
 Subject: [PATCH 205/780] drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support

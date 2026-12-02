@@ -1,4 +1,4 @@
-From 43dc35e6ae56c85739ffa67d50c419671e91a1a0 Mon Sep 17 00:00:00 2001
+From 8877227fa012369ebf39ed9b42bda88945633bfb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:44:37 +0000
 Subject: [PATCH 560/780] media: rockchip: rga: Keep a larger bytesperline of

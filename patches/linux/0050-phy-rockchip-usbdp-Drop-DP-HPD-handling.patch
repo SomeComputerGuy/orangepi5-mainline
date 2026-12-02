@@ -1,4 +1,4 @@
-From 345f684d40e7901b682bc6d0dcc1f64e80ef8fbd Mon Sep 17 00:00:00 2001
+From 06ed7b68bdfcfe65466d9cc40d8d57a8cb31ce07 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:04 +0200
 Subject: [PATCH 050/780] phy: rockchip: usbdp: Drop DP HPD handling

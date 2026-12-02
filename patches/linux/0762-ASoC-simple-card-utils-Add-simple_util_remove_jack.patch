@@ -1,4 +1,4 @@
-From 3e39168b5cd0919340e3b62437f459f2418c9491 Mon Sep 17 00:00:00 2001
+From ca27834d5f383ab5ac6a3de8dcd176b3a7cffb44 Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:24:59 +0900
 Subject: [PATCH 762/780] ASoC: simple-card-utils: Add

@@ -1,4 +1,4 @@
-From e03aaa0823711cca5067cdde6a148fd68c3fe357 Mon Sep 17 00:00:00 2001
+From 4de4dfc72a8bcd62f79fc61865e305b1ff28bd7a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:03:24 +0000
 Subject: [PATCH 511/780] media: rockchip: rga: Support NV15 and P010 on the

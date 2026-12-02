@@ -1,4 +1,4 @@
-From c9a3bc69c6402638583fa5c1daa0a5f405cdb301 Mon Sep 17 00:00:00 2001
+From d52126ed6eafc1e158fbfccdcf4b9b04a87adab8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:45:58 +0000
 Subject: [PATCH 589/780] media: verisilicon: Offer VBR for H.264 encoding

@@ -1,4 +1,4 @@
-From 48804bd8b1745e6b0613e22f43640d32ccea8fa8 Mon Sep 17 00:00:00 2001
+From 3c35fbe1ccf66cb81b1a42c2ed9e53553e60ddd5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:49 +0200
 Subject: [PATCH 035/780] phy: rockchip: usbdp: Update mode_change after error

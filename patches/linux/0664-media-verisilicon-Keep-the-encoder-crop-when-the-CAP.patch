@@ -1,4 +1,4 @@
-From f2014639dea219988b5eaaca6cf87f0638701ec8 Mon Sep 17 00:00:00 2001
+From 826a41ded4a9f2225d6f275353c92d3f33473319 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:12:35 +0000
 Subject: [PATCH 664/780] media: verisilicon: Keep the encoder crop when the

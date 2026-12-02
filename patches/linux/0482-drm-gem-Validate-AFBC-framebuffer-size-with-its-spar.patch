@@ -1,4 +1,4 @@
-From 33657786dc9ef6407e9a7426aeeb6e9559efcbf4 Mon Sep 17 00:00:00 2001
+From 982e0e9d4ff45a1b430229b97fae7af8d1594112 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Sun, 12 Jul 2026 23:18:55 +0200
 Subject: [PATCH 482/780] drm/gem: Validate AFBC framebuffer size with its

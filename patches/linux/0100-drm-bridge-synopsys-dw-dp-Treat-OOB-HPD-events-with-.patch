@@ -1,4 +1,4 @@
-From 3048cc9a77bbc0a4946ee439938e77b098abfbeb Mon Sep 17 00:00:00 2001
+From 9354a2358e803e76372deaa6fdc453386b08996f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:17:26 +0000
 Subject: [PATCH 100/780] drm/bridge: synopsys: dw-dp: Treat OOB HPD events

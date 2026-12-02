@@ -1,4 +1,4 @@
-From 403737731e2516ad03e5b40998c2cfdd25b02fe9 Mon Sep 17 00:00:00 2001
+From bfef2b3a296d1b3f2e46e9fc00936aed6db0d32e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 19:05:39 +0000
 Subject: [PATCH 471/780] clk: rockchip: rk3588: Don't reparent the VOP DCLK

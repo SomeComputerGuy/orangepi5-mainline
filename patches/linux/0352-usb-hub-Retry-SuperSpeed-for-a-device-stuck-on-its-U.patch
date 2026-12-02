@@ -1,4 +1,4 @@
-From c920f08276a891d5fbbc2ed541832531098b126e Mon Sep 17 00:00:00 2001
+From d8d7bbc0c1a230d99fdc467caad8d3b2e6934e37 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 06:12:47 +0000
 Subject: [PATCH 352/780] usb: hub: Retry SuperSpeed for a device stuck on its

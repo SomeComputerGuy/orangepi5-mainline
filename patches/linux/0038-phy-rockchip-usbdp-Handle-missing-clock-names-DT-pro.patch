@@ -1,4 +1,4 @@
-From ffa2bce536aae926fc58045e59580a5412265ea2 Mon Sep 17 00:00:00 2001
+From 77d5dfc218580fefa6f88609b7780db41b97c1ac Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:52 +0200
 Subject: [PATCH 038/780] phy: rockchip: usbdp: Handle missing clock-names DT

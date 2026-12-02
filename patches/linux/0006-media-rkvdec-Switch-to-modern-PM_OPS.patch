@@ -1,4 +1,4 @@
-From c85ea2994f65a17900ae3b0db56e2c4214eb66e4 Mon Sep 17 00:00:00 2001
+From 05fcdf2d6740c4c46b4c7bf53c5c58d7524fe377 Mon Sep 17 00:00:00 2001
 From: Diederik de Haas <diederik@cknow-tech.com>
 Date: Thu, 1 Oct 2026 19:34:51 +0200
 Subject: [PATCH 006/780] media: rkvdec: Switch to modern PM_OPS

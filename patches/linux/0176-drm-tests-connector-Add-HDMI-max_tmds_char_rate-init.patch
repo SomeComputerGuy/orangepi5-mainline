@@ -1,4 +1,4 @@
-From 20baf3ddfc7d53e89cd5f2603f462fd33eb1b328 Mon Sep 17 00:00:00 2001
+From a5fed4d46c2d0c234559f5ce27ff429fac86c6a1 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 29 Jun 2026 16:23:30 +0000
 Subject: [PATCH 176/780] drm/tests: connector: Add HDMI max_tmds_char_rate

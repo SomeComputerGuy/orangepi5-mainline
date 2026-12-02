@@ -1,4 +1,4 @@
-From a5c21a5ab5068b6d9fbf00dbe4caf5dfb81ab352 Mon Sep 17 00:00:00 2001
+From 998c9d77c427b00f8a1b7bdedf91c0b4500cd087 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
 Subject: [PATCH 333/780] drm/rockchip: dw_hdmi_qp: Always derive the link

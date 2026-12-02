@@ -1,4 +1,4 @@
-From 1d4e8470a17eb18c1db349a4c220de0bd7b8de19 Mon Sep 17 00:00:00 2001
+From 5288edcfb13caae8430735c1f29ca038a967b02e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 10:31:34 +0000
 Subject: [PATCH 752/780] media: rockchip: iep2: v5 motion table comment

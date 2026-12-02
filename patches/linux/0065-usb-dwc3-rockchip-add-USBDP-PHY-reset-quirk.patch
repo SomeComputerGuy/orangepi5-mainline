@@ -1,4 +1,4 @@
-From d2a5d47465b48dfb66180b62dc1a19bfdbe0d2e9 Mon Sep 17 00:00:00 2001
+From 9df8179ab0e894afbcdd219ca40c645d8c175aed Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:30 +0200
 Subject: [PATCH 065/780] usb: dwc3: rockchip: add USBDP PHY reset quirk

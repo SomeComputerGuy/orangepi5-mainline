@@ -1,4 +1,4 @@
-From a181374593a0773836f357bbfb098bebc25e1f69 Mon Sep 17 00:00:00 2001
+From 7be41b6cc58d01b333faaf35f2119cc7d83f73ed Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:19:05 +0000
 Subject: [PATCH 672/780] iommu/vsi: Deassert the reset lines on probe

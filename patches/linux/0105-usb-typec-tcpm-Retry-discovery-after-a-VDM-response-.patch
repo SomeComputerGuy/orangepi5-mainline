@@ -1,4 +1,4 @@
-From d604aa3f1a756df98f952069562af1dea4216eae Mon Sep 17 00:00:00 2001
+From 6ec64f1ae41a706b289d849456961b072245f79e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 05:11:06 +0000
 Subject: [PATCH 105/780] usb: typec: tcpm: Retry discovery after a VDM

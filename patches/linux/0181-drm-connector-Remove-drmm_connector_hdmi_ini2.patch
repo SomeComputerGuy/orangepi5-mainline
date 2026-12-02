@@ -1,4 +1,4 @@
-From f1965d74f9853b387ef09024773dd4fedec614e9 Mon Sep 17 00:00:00 2001
+From d12dc176e482606c27374d32a95d3c3950d77bac Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 22 Jul 2026 02:36:06 +0300
 Subject: [PATCH 181/780] drm/connector: Remove drmm_connector_hdmi_ini2()

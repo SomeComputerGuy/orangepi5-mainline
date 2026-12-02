@@ -1,4 +1,4 @@
-From 1fbbe26439816c29e1a1a46311a2b6f70278516c Mon Sep 17 00:00:00 2001
+From 9805aa1c6e2b6adb9c6c6ed9d8ccfab84b529428 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:06 +0200
 Subject: [PATCH 052/780] phy: rockchip: usbdp: Re-init the PHY on orientation

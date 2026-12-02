@@ -1,4 +1,4 @@
-From facfd06521b1d1152ad155a809ed8b08d07c80a8 Mon Sep 17 00:00:00 2001
+From 4e05ff0365561e97a581fa881cdd7b6686fed0c7 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:13 +0200
 Subject: [PATCH 059/780] phy: rockchip: usbdp: Handle rk_udphy_reset_deassert

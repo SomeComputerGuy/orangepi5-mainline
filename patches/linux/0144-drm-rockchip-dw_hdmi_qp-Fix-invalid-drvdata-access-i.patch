@@ -1,4 +1,4 @@
-From 12062f6981c27500f5507af1246317c0967ab3b1 Mon Sep 17 00:00:00 2001
+From 79d1503002fd27c693863911557445a47c32b26a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:07 +0300
 Subject: [PATCH 144/780] drm/rockchip: dw_hdmi_qp: Fix invalid drvdata access

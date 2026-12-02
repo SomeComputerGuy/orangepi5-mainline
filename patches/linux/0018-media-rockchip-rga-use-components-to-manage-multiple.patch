@@ -1,4 +1,4 @@
-From 54f420ab1a56715abaa6f954d63c260a9c18a4b8 Mon Sep 17 00:00:00 2001
+From ebb7a7ab79e506bf126e4c0bbdd4ccfe56a45936 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:52 +0200
 Subject: [PATCH 018/780] media: rockchip: rga: use components to manage

@@ -1,4 +1,4 @@
-From e39c6aa900a0295e6888bd486fddf0a1fb2ef78c Mon Sep 17 00:00:00 2001
+From df55dd3c89eac4f0444432be7641a1ff187d729f Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:12 +0200
 Subject: [PATCH 245/780] accel/rocket: add devfreq support

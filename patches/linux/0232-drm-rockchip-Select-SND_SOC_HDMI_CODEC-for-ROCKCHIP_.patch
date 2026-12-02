@@ -1,4 +1,4 @@
-From e1862c47bafa0773c8006c735f60b8b3119b762c Mon Sep 17 00:00:00 2001
+From e39041f5264b07e400b647d4a3023286e416351f Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 1 Jun 2026 15:42:59 +0200
 Subject: [PATCH 232/780] drm/rockchip: Select SND_SOC_HDMI_CODEC for

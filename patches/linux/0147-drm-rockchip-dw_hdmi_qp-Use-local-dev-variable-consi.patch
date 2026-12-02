@@ -1,4 +1,4 @@
-From 8087660699ef8cfb8953610a173a7d1ec2fb917a Mon Sep 17 00:00:00 2001
+From c019860d9885dc6c1e0e406b21e5228013217c84 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:10 +0300
 Subject: [PATCH 147/780] drm/rockchip: dw_hdmi_qp: Use local dev variable

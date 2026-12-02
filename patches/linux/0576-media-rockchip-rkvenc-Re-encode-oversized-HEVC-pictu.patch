@@ -1,4 +1,4 @@
-From 473a164512d762ee9e6b0982fa5c1afcdf968e18 Mon Sep 17 00:00:00 2001
+From bcf73d0dee9c3b06d23ba9da931096c58bb90ed9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:04 +0000
 Subject: [PATCH 576/780] media: rockchip: rkvenc: Re-encode oversized HEVC

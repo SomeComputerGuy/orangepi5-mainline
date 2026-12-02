@@ -1,4 +1,4 @@
-From 5a61b64c80cb4b33d4caedfcfe4d0177991b4b28 Mon Sep 17 00:00:00 2001
+From ab3f9d13725d07b17f0029c2d9c414b0ccba93d0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 18:12:54 +0000
 Subject: [PATCH 301/780] media: rockchip: rkvenc: Prepare the VEPU580 helpers

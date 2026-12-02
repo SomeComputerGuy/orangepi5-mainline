@@ -1,4 +1,4 @@
-From cde1081a2b438fdd06be35b95b6d68ba7f0633c0 Mon Sep 17 00:00:00 2001
+From 5a2f0f7d8199cebe4cf902b2b3418cd5930b6993 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
 Subject: [PATCH 519/780] drm/atomic-helper: Set mode_changed on vrr_enabled

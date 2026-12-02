@@ -1,4 +1,4 @@
-From 5ff49ffe2860ef764d64c588862ac54ed6cd1d74 Mon Sep 17 00:00:00 2001
+From 5bfa07839da3ffdbf535a1a1bb9ca09849cf1562 Mon Sep 17 00:00:00 2001
 From: Sergey Shtylyov <s.shtylyov@auroraos.dev>
 Date: Sun, 20 Sep 2026 20:59:27 +0300
 Subject: [PATCH 409/780] pmdomain: rockchip: Fix domain check in

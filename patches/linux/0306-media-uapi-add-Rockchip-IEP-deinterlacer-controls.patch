@@ -1,4 +1,4 @@
-From 4c1d86e6f5c88a8b1351f56f26fe4f5bfca69b69 Mon Sep 17 00:00:00 2001
+From 80b4f14472ef67b4fa2d3b65e7b9590346e6ef4a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:04 +0000
 Subject: [PATCH 306/780] media: uapi: add Rockchip IEP deinterlacer controls

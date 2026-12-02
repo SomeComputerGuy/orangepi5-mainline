@@ -1,4 +1,4 @@
-From ecdf0dab90de8ff0697fd97d20541f82ffdfa205 Mon Sep 17 00:00:00 2001
+From 4923b7ddf95ae9e78ca01f0b79de3f6715527759 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:14:48 +0000
 Subject: [PATCH 674/780] dt-bindings: iommu: rockchip: Add the reset lines

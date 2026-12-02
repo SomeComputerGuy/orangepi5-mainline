@@ -1,4 +1,4 @@
-From 35a287666db27a69a1f7c48f1ae20f9d6de056d7 Mon Sep 17 00:00:00 2001
+From b9a97348b0b3dc7b511b089e5e0036560b8be219 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:44:14 +0000
 Subject: [PATCH 474/780] drm/rockchip: vop2: Keep the other LUT_PORT_SEL

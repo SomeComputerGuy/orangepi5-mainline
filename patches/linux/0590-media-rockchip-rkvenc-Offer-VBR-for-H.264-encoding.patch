@@ -1,4 +1,4 @@
-From fe14c13530518157264088d531469826eff13cd2 Mon Sep 17 00:00:00 2001
+From 484af12d71a24809254442fde8f0529954336773 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:46:18 +0000
 Subject: [PATCH 590/780] media: rockchip: rkvenc: Offer VBR for H.264 encoding

@@ -1,4 +1,4 @@
-From 449821107c5d6dcdf8a89e807f6e9853bbfdb78b Mon Sep 17 00:00:00 2001
+From 9fae0a9d88f40ca8f85d650fab8cc0409de2e663 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 21:51:14 +0000
 Subject: [PATCH 315/780] drm/rockchip: dw_dp: Add system sleep PM ops

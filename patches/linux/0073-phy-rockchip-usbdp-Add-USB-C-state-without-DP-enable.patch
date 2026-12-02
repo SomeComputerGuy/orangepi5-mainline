@@ -1,4 +1,4 @@
-From 53301e51dadaff00287e969961908c1cc9ec3088 Mon Sep 17 00:00:00 2001
+From cfd9f2e6f53b7ea56fc40aba195ae51e4479914c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 2 Jul 2026 20:38:36 +0200
 Subject: [PATCH 073/780] phy: rockchip: usbdp: Add USB-C state without DP

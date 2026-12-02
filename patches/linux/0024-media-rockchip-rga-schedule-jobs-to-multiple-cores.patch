@@ -1,4 +1,4 @@
-From 10725179aa15469b54a782f4c4e6be60b2ada015 Mon Sep 17 00:00:00 2001
+From 4cc115886db18fcf5eeed262343c650efa26bf4b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:58 +0200
 Subject: [PATCH 024/780] media: rockchip: rga: schedule jobs to multiple cores

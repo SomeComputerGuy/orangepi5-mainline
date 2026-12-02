@@ -1,4 +1,4 @@
-From 559553a9a8f92c5f3bc5f95a8b562fa121b82e0e Mon Sep 17 00:00:00 2001
+From 851c33744f650f687f403d3e2ce77f832a6d8e42 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 07:51:28 +0000
 Subject: [PATCH 321/780] drm/bridge: synopsys: dw-dp: Configure DP protocol

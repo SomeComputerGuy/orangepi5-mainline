@@ -1,4 +1,4 @@
-From c37ab113253662f69baf6c162c5c565cffff69c7 Mon Sep 17 00:00:00 2001
+From cf616091bf23e44d9c4b51d1ee03fdb655512fb6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:13:58 +0000
 Subject: [PATCH 381/780] media: rkvdec: decode one stream on both RK3588 cores

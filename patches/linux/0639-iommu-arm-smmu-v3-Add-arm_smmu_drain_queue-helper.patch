@@ -1,4 +1,4 @@
-From f8886078173ef16fbefc261650a9b42b7d18cb70 Mon Sep 17 00:00:00 2001
+From d27066cca3fb5da2e8f0673d54803f1d6ff2af14 Mon Sep 17 00:00:00 2001
 From: Nicolin Chen <nicolinc@nvidia.com>
 Date: Tue, 29 Sep 2026 03:44:57 +0000
 Subject: [PATCH 639/780] iommu/arm-smmu-v3: Add arm_smmu_drain_queue() helper

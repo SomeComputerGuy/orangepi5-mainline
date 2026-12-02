@@ -1,4 +1,4 @@
-From 48de9fcedfbcd82a077dd28d02e17fa85585e198 Mon Sep 17 00:00:00 2001
+From a8025118feebdc36eb5bf4b5295c3ceb3cb3ee12 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:49:24 +0000
 Subject: [PATCH 503/780] media: verisilicon: mpeg2: reject the MPEG-1

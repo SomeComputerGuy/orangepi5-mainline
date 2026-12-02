@@ -1,4 +1,4 @@
-From 37a5d674ae3f1afa2bf5ce61180688297fd17e75 Mon Sep 17 00:00:00 2001
+From f922ae1978c56052b5ce5670bf7027369967c205 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 14 Nov 2026 16:05:18 +1300
 Subject: [PATCH 241/780] accel/rocket: request the core clocks by name

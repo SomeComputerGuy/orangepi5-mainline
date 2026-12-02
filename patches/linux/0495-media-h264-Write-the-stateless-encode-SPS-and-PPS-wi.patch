@@ -1,4 +1,4 @@
-From 98719cdcf2e52855546d96047740e3cdf1cc0c3e Mon Sep 17 00:00:00 2001
+From aac5d18c4898fb4b5d8e639f9c9073d2e6ff4862 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:37:55 +0000
 Subject: [PATCH 495/780] media: h264: Write the stateless encode SPS and PPS

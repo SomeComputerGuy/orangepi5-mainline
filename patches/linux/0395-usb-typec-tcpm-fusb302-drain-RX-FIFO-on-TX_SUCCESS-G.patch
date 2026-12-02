@@ -1,4 +1,4 @@
-From 858a12c2574c0c601f556ca9e91b4da85b835cfa Mon Sep 17 00:00:00 2001
+From e00e1c4e89d05781ac47b2c38abf2117b332c841 Mon Sep 17 00:00:00 2001
 From: Ricardo Pardini <ricardo@pardini.net>
 Date: Thu, 22 Oct 2026 20:56:52 +0200
 Subject: [PATCH 395/780] usb: typec: tcpm: fusb302: drain RX FIFO on

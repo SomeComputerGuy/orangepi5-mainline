@@ -1,4 +1,4 @@
-From 81a44c9544edd94440644e9c3110cd5158034279 Mon Sep 17 00:00:00 2001
+From 03ee5689c4525556b672f9be2e64c99d172de2e7 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 7 Jul 2026 19:44:51 +0000
 Subject: [PATCH 219/780] drm/rockchip: vop2: Send pending event when

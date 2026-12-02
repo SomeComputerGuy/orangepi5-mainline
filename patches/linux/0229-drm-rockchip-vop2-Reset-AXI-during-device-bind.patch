@@ -1,4 +1,4 @@
-From d4b93991db6e4101dbb6aed1f1c9281bf4466b6f Mon Sep 17 00:00:00 2001
+From 6cbe8f59d6a2cc6b54e08e20f65de06b0ee05d7c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Fri, 4 Sep 2026 18:17:20 +0200
 Subject: [PATCH 229/780] drm/rockchip: vop2: Reset AXI during device bind

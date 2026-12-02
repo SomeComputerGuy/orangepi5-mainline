@@ -1,4 +1,4 @@
-From 77346f20f6d3a6cf89c3578512b56dc56253e5a4 Mon Sep 17 00:00:00 2001
+From ec530737c8bd6aede898570ea5e1741586e4e44b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 17:32:36 +0000
 Subject: [PATCH 297/780] arm64: dts: rockchip: Add the encoder interrupt of

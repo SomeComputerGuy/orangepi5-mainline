@@ -1,4 +1,4 @@
-From 4345eeab8ed0f8d51acd4c798c32cca4a235115a Mon Sep 17 00:00:00 2001
+From 451c94e0040ee6399bafba213bf16dcce1e0567d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 12 Mar 2026 17:55:32 +0200
 Subject: [PATCH 191/780] drm/display: scdc: Add missing HDMI 2.1 FRL register

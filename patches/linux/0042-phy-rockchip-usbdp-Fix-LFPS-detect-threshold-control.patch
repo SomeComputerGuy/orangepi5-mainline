@@ -1,4 +1,4 @@
-From af38c8469512b9446cbb168aec82e58088d1b40d Mon Sep 17 00:00:00 2001
+From d149e20d3a373d09154651ae7085b462da5dc5d0 Mon Sep 17 00:00:00 2001
 From: William Wu <william.wu@rock-chips.com>
 Date: Tue, 15 Sep 2026 15:49:56 +0200
 Subject: [PATCH 042/780] phy: rockchip: usbdp: Fix LFPS detect threshold

@@ -1,4 +1,4 @@
-From d99ce9d9ed301c0baab5a15e8e1c76b23a54ee5b Mon Sep 17 00:00:00 2001
+From 35cfd3c77322ad16ed0210db34491ad70bcf0d21 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 18:04:09 +0000
 Subject: [PATCH 238/780] ASoC: rockchip: i2s: Register the PCM before the DAI

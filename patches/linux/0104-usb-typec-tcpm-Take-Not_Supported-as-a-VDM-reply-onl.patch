@@ -1,4 +1,4 @@
-From b8f5598fb71f7257720dc67eb9d421ea7eff317c Mon Sep 17 00:00:00 2001
+From 6620b2a0ea48b854f4a44dbffb113316bd8dfce9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 05:10:21 +0000
 Subject: [PATCH 104/780] usb: typec: tcpm: Take Not_Supported as a VDM reply

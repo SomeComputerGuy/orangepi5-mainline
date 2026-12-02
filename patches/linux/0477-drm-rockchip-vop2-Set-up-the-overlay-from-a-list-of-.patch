@@ -1,4 +1,4 @@
-From aeac087e1dd6bafa6ffd9f7f866d0eb730804430 Mon Sep 17 00:00:00 2001
+From 9e998dea45605374f4424ed5ad404f06f7286ed4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:48:01 +0000
 Subject: [PATCH 477/780] drm/rockchip: vop2: Set up the overlay from a list of

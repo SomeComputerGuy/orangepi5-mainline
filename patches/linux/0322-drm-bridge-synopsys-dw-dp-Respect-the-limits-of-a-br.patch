@@ -1,4 +1,4 @@
-From 18d5a742cdc5be302ce01bb38eb85e3a46ca7c45 Mon Sep 17 00:00:00 2001
+From 30191fbb2885a478a901ec49c6340d090054e7b0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 07:52:14 +0000
 Subject: [PATCH 322/780] drm/bridge: synopsys: dw-dp: Respect the limits of a

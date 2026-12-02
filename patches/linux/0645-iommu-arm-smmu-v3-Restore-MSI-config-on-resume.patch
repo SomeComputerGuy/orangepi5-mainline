@@ -1,4 +1,4 @@
-From b24177bdee299214a6433a1dec55331b008ef39b Mon Sep 17 00:00:00 2001
+From a911f248ba2c0cf743127ead15f146559fffe66c Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:03 +0000
 Subject: [PATCH 645/780] iommu/arm-smmu-v3: Restore MSI config on resume

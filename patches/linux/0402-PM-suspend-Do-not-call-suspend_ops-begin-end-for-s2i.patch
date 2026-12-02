@@ -1,4 +1,4 @@
-From edff9e41ee45d7db7aec91ef5a21a1abc454173b Mon Sep 17 00:00:00 2001
+From 6ff0a5967186d0da07734e47dfb772afd869ca0c Mon Sep 17 00:00:00 2001
 From: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
 Date: Mon, 5 Oct 2026 11:11:57 +0000
 Subject: [PATCH 402/780] PM: suspend: Do not call suspend_ops->begin()/end()

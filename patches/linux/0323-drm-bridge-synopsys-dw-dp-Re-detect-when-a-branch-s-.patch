@@ -1,4 +1,4 @@
-From 96d791849f460684b9621b3c2010ffc6be6ff4ca Mon Sep 17 00:00:00 2001
+From 9371d75c0ed1fb8529895bc3544c16c4c9a12e9e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 07:52:43 +0000
 Subject: [PATCH 323/780] drm/bridge: synopsys: dw-dp: Re-detect when a

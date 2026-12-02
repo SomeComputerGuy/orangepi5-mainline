@@ -1,4 +1,4 @@
-From 8c30432ba117b7d35f60e9b12c13ccdaa9529d9f Mon Sep 17 00:00:00 2001
+From 69dfb4dcb445a7f62b11c1fb403ca104c3cf3526 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:23 +0200
 Subject: [PATCH 456/780] drm/bridge: synopsys: dw-dp: Add HDR static metadata

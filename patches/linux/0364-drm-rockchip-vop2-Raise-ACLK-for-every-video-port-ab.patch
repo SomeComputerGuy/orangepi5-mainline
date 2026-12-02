@@ -1,4 +1,4 @@
-From 094a40077319508deeaf454b7e7c5def4a38f067 Mon Sep 17 00:00:00 2001
+From d4dbf21abdc1e9d6f1ccacaf4d6b664155a8ac5c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:05:37 +0000
 Subject: [PATCH 364/780] drm/rockchip: vop2: Raise ACLK for every video port

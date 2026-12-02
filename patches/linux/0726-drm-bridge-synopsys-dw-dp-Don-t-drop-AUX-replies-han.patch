@@ -1,4 +1,4 @@
-From f65da4874619669d136df4effed95ea37e9e65c2 Mon Sep 17 00:00:00 2001
+From 5ebe943cbdaa48f0b24cfe0db90885c06aa340e5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 07:38:15 +0000
 Subject: [PATCH 726/780] drm/bridge: synopsys: dw-dp: Don't drop AUX replies

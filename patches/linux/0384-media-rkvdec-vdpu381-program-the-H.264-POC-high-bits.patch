@@ -1,4 +1,4 @@
-From ea25cd7e4ae577f95aaf2fd33e2f0f9a4e6ef91d Mon Sep 17 00:00:00 2001
+From 19224ea08f31bd75b0a6529a8e9fa4b06c1bce93 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 02:35:37 +0000
 Subject: [PATCH 384/780] media: rkvdec: vdpu381: program the H.264 POC high

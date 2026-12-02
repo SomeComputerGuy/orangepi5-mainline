@@ -1,4 +1,4 @@
-From a555c2ebdab5ad9986f927440f4960783166968e Mon Sep 17 00:00:00 2001
+From 594ca2188c67182d36ba05355c9d90cc97266ef1 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 14 Aug 2026 19:38:25 +0300
 Subject: [PATCH 203/780] drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable()

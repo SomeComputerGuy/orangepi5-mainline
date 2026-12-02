@@ -1,4 +1,4 @@
-From 0af3f3610a0af5a791a08aebd7032da804abe365 Mon Sep 17 00:00:00 2001
+From 57740c51ab35d5f8a35d7df43765a73a59eb375c Mon Sep 17 00:00:00 2001
 From: Sascha Hauer <s.hauer@pengutronix.de>
 Date: Mon, 24 Aug 2026 08:39:36 +0200
 Subject: [PATCH 420/780] media: verisilicon: Allow the EOS event to be

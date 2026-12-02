@@ -1,4 +1,4 @@
-From 849d396c54fcec76166e7f2141803b03e5e88fe0 Mon Sep 17 00:00:00 2001
+From 1f88d57c706bbd0b887098969a86e23099fb8630 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:51 +0200
 Subject: [PATCH 037/780] phy: rockchip: usbdp: Fix devm_clk_bulk_get_all check

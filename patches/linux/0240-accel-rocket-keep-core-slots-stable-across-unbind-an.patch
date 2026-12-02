@@ -1,4 +1,4 @@
-From 829a692725991c1e0ee6afbcb1d3de35d942285c Mon Sep 17 00:00:00 2001
+From e62aeafab81ca5bfb78a4ff7383e85de081004b0 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:07 +0200
 Subject: [PATCH 240/780] accel/rocket: keep core slots stable across unbind

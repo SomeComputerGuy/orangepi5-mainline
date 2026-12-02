@@ -1,4 +1,4 @@
-From 3d572129c4abbea2c6ecddf14249ff057d7df083 Mon Sep 17 00:00:00 2001
+From 208dedb715530fd16550715846068207f75f5ea6 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:35 +0200
 Subject: [PATCH 216/780] dt-bindings: display: vop2: Add missing reset

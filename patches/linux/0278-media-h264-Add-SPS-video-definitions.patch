@@ -1,4 +1,4 @@
-From 77691061cebb63b0d8ad16a0545826155d8baffd Mon Sep 17 00:00:00 2001
+From 3369f0490a1a1acd04d0469a8b3fe404f24201aa Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:42 +0200
 Subject: [PATCH 278/780] media: h264: Add SPS video definitions

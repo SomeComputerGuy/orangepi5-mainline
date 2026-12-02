@@ -1,4 +1,4 @@
-From 40fde84cf910659293daad4793309984310dce7f Mon Sep 17 00:00:00 2001
+From 22edabec99adccaab2f54786ec48ef6a37fac375 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 16:59:33 +0000
 Subject: [PATCH 497/780] media: rockchip: rkvenc: Add a CBR frame rate control

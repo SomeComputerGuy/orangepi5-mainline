@@ -1,4 +1,4 @@
-From 3bf36281dea6c7a932395c3e541e6804abd85f00 Mon Sep 17 00:00:00 2001
+From a85e198c5dbc1aa227a1f5f5a04a6ceef427a10e Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:37 +0200
 Subject: [PATCH 111/780] drm/scdc-helper: Add scdc_status debugfs entry

@@ -1,4 +1,4 @@
-From 09652a322578983ccf6e59f7fcbda8ae000b9cd8 Mon Sep 17 00:00:00 2001
+From 83acdb837518ffe3bca2c896adb2139c99ecf0c5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:03:03 +0000
 Subject: [PATCH 274/780] media: verisilicon: Refuse JPEG encode jobs with

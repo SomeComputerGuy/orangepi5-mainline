@@ -1,4 +1,4 @@
-From 8e8b7a3f3bbbc71a8143fe208773c214036c95fb Mon Sep 17 00:00:00 2001
+From aafa632e40f83013d468cb682c154ff8b12c4fd5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 1 Oct 2026 15:12:41 +0200
 Subject: [PATCH 413/780] phy: rockchip: inno-usb2: move suspend handling into

@@ -1,4 +1,4 @@
-From b2f44d360b1b14f3d02cd80749a5a2312ae04e84 Mon Sep 17 00:00:00 2001
+From d6f1b5f63ab079e45056d278ce6bddb70e049b25 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:54 +0200
 Subject: [PATCH 040/780] phy: rockchip: usbdp: Keep clocks running on PHY

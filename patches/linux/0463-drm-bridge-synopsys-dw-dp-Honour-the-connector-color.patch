@@ -1,4 +1,4 @@
-From c52be97d9580e116280bed4b142e7077bb13ba2e Mon Sep 17 00:00:00 2001
+From d4323bdd76774e9cda515dc493fa862e0b6315a5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:33:15 +0000
 Subject: [PATCH 463/780] drm/bridge: synopsys: dw-dp: Honour the connector

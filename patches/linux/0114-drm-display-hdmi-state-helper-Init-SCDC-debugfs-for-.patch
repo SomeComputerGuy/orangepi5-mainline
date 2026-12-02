@@ -1,4 +1,4 @@
-From 8d0ea1b24d8c37c3b4f4675e881a7ca3f9f5de07 Mon Sep 17 00:00:00 2001
+From 826d5dad4892868bd2136a9dc44ab350eddaf3b6 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:40 +0200
 Subject: [PATCH 114/780] drm/display: hdmi-state-helper: Init SCDC debugfs for

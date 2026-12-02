@@ -1,4 +1,4 @@
-From 0a6c761a609e7a59c9ce275806e32ab92cf1c5f5 Mon Sep 17 00:00:00 2001
+From 5ae8a4fd12a93bbc0e0a5c94911547b0783c6d90 Mon Sep 17 00:00:00 2001
 From: Sugar Zhang <sugar.zhang@rock-chips.com>
 Date: Sat, 26 Mar 2022 18:01:21 +0800
 Subject: [PATCH 398/780] dmaengine: pl330: Fix unbalanced runtime PM

@@ -1,4 +1,4 @@
-From f0c298e1072b5feb3894d47f59187e80f01fc665 Mon Sep 17 00:00:00 2001
+From 71354604da08198f858fc91a1aee240317ab8416 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:47 +0200
 Subject: [PATCH 292/780] media: verisilicon: Report default pixel coding for

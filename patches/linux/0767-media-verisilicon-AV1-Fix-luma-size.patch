@@ -1,4 +1,4 @@
-From 96477ed54f2206d104169f565ad1b0e7f93a7e91 Mon Sep 17 00:00:00 2001
+From 84933dc9306f9768862bd3054b58939b0aaca487 Mon Sep 17 00:00:00 2001
 From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Date: Wed, 25 Nov 2026 13:28:24 +0100
 Subject: [PATCH 767/780] media: verisilicon: AV1: Fix luma size

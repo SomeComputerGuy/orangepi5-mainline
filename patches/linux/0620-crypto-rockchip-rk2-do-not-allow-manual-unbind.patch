@@ -1,4 +1,4 @@
-From 6aa5f3c092b21e63276159e4a8cc35aa7471c9f0 Mon Sep 17 00:00:00 2001
+From fb79403e72a8b2ccc2d09e264a00c47c1af38c58 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:13:06 +0000
 Subject: [PATCH 620/780] crypto: rockchip: rk2 - do not allow manual unbind

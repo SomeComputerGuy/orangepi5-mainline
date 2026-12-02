@@ -1,4 +1,4 @@
-From a05da79639b5305ba399c1188ea39400ba66b036 Mon Sep 17 00:00:00 2001
+From a58800d0486c05e0b7b6553ddf3af4f477ba1a79 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
 Subject: [PATCH 335/780] drm/bridge: dw-hdmi-qp: Stop the link training

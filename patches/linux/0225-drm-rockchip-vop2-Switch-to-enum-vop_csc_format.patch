@@ -1,4 +1,4 @@
-From fb500da192b6cf3f809c4ab657a241d4a5759b3b Mon Sep 17 00:00:00 2001
+From 01ea05ec71aaacb684aa1169fdd69042cee58d34 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:44 +0200
 Subject: [PATCH 225/780] drm/rockchip: vop2: Switch to enum vop_csc_format

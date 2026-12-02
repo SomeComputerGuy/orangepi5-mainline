@@ -1,4 +1,4 @@
-From 5739985a28be83b45ec8499443c24b508a64580a Mon Sep 17 00:00:00 2001
+From 0f6e8d1f8daa2d9571fe1ac52157cbf46185d73b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:52:51 +0000
 Subject: [PATCH 494/780] media: rkvdec: vdpu381: Add H.264 MVC (Stereo High)

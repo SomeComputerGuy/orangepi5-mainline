@@ -1,4 +1,4 @@
-From 4ebc93125b5ae744c314efa2f061f82225b544ab Mon Sep 17 00:00:00 2001
+From bdfb0fbb9d01c6afa621f7c534bb2a4e2ea1475a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 25 Mar 2026 01:34:26 +0200
 Subject: [PATCH 194/780] drm/display: hdmi: Provide hook for extending FRL

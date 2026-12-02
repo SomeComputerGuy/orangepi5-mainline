@@ -1,4 +1,4 @@
-From 18d36b368e9eace925f1db9e9730e9cf6ce60478 Mon Sep 17 00:00:00 2001
+From b2ecb1578926865e66817e30115dba5c553b7388 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 16 Nov 2026 07:29:29 +0000
 Subject: [PATCH 709/780] usb: core: usb-port-pairing v5 (b4/usb-port-pairing

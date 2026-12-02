@@ -1,4 +1,4 @@
-From a83719463ba51509ca618a1d0219b34348fb10a1 Mon Sep 17 00:00:00 2001
+From fa4649a2446064b1930f742e509cbe4289e5f53d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:35 +0300
 Subject: [PATCH 166/780] drm/bridge: ite-it6263: Advertise HDMI 1.3

@@ -1,4 +1,4 @@
-From 549d3b9463be19a936ace8b1540474d66f4bca26 Mon Sep 17 00:00:00 2001
+From 02f6473b366091ea2ecf7830b052dae89f571575 Mon Sep 17 00:00:00 2001
 From: Igor Velkov <iav@iav.lv>
 Date: Wed, 30 Sep 2026 03:25:14 +0000
 Subject: [PATCH 399/780] net: stmmac: dwmac-rk: keep the GMAC powered when the

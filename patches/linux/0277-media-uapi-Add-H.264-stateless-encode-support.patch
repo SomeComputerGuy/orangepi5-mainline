@@ -1,4 +1,4 @@
-From 2f1d5e5cfc72f0065633c21f81cd4c123f198149 Mon Sep 17 00:00:00 2001
+From 5feb167d405ca4c615dd9151f768ab977f5fd596 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:41 +0200
 Subject: [PATCH 277/780] media: uapi: Add H.264 stateless encode support

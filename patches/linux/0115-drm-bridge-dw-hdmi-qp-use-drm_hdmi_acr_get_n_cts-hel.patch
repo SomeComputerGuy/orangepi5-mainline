@@ -1,4 +1,4 @@
-From 6a8e975db432c8d43f340ab0e14e2b04a89dda7d Mon Sep 17 00:00:00 2001
+From ce9460a75ebc5e7975852ee5b14cb06a75d7a364 Mon Sep 17 00:00:00 2001
 From: Simon Wright <simon@symple.nz>
 Date: Thu, 21 May 2026 19:36:47 +1200
 Subject: [PATCH 115/780] drm/bridge: dw-hdmi-qp: use drm_hdmi_acr_get_n_cts()

@@ -1,4 +1,4 @@
-From eda1c911844d1926f8d7a234f428a5313b92214f Mon Sep 17 00:00:00 2001
+From 169ae82a348809de4b8a5d8683c9efdb251313f7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:17:56 +0000
 Subject: [PATCH 550/780] media: rockchip: rkvenc: Encode pictures wider than

@@ -1,4 +1,4 @@
-From 4fbd117693c48ae13bae209b0426736b0bd30b5b Mon Sep 17 00:00:00 2001
+From 2be23ae88a9b2f0b9ea18264e9786003867c4791 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 03:45:50 +0000
 Subject: [PATCH 102/780] phy: rockchip: usbdp: Keep USB3 running when entering

@@ -1,4 +1,4 @@
-From bb678418f5b04753123a55bad46bfa575f614640 Mon Sep 17 00:00:00 2001
+From 0ffb52827c1edc2abc74bef467742af3a3939da6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 10:11:14 +0000
 Subject: [PATCH 439/780] media: rockchip: rga: Don't access a suspended core

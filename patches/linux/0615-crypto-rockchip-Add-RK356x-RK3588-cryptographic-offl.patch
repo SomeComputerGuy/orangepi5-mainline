@@ -1,4 +1,4 @@
-From 2cb44fb29878d2af91954b5c71219e95ab0518aa Mon Sep 17 00:00:00 2001
+From 1e509d5661a630b285dd98edaa0743d5d0d04039 Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:45 +0100
 Subject: [PATCH 615/780] crypto: rockchip: Add RK356x/RK3588 cryptographic

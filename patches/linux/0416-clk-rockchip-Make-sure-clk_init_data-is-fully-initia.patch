@@ -1,4 +1,4 @@
-From adbe5b80e54e84fbb8061bea8b573b07bd218627 Mon Sep 17 00:00:00 2001
+From 10c4d64988868ea0c2aaaf334c5fe5b2c436841b Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 21 Aug 2026 10:53:38 +0200
 Subject: [PATCH 416/780] clk: rockchip: Make sure clk_init_data is fully

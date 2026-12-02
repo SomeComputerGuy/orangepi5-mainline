@@ -1,4 +1,4 @@
-From 3cb52afacde135a08f1b06a3d384e6edefd87dce Mon Sep 17 00:00:00 2001
+From 1459c5f289c4fe251c4d0852ced37f60bee7f1db Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:10 +0200
 Subject: [PATCH 077/780] drm/bridge: synopsys: dw-dp: Document missing reset

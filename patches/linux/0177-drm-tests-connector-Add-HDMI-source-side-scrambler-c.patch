@@ -1,4 +1,4 @@
-From 91eb881bbe6f14e1cd3139cc19ad0b05f34b842e Mon Sep 17 00:00:00 2001
+From 243f3c87d86b3bf072d460a83b6b449f1dc8a12e Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 22 May 2026 09:27:27 +0000
 Subject: [PATCH 177/780] drm/tests: connector: Add HDMI source-side scrambler

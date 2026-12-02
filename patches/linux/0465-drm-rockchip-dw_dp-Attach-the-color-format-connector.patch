@@ -1,4 +1,4 @@
-From cd394a42734d03733c607025cefbb6b9fc6a3597 Mon Sep 17 00:00:00 2001
+From 7916a0b4387541c37e9c9a7ea06a823c983d8e21 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 05:27:26 +0000
 Subject: [PATCH 465/780] drm/rockchip: dw_dp: Attach the "color format"

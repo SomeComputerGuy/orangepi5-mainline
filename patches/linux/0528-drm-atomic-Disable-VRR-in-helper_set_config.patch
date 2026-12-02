@@ -1,4 +1,4 @@
-From 33c35f46bdf7884bc9ebf4667ddd887e520b8f45 Mon Sep 17 00:00:00 2001
+From 2597bbe46d8811485e80fe48e75583f2131ad4f4 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:28:35 +0000
 Subject: [PATCH 528/780] drm/atomic: Disable VRR in helper_set_config

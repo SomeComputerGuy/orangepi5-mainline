@@ -1,4 +1,4 @@
-From 9f99b5f0e7118915e943d46963d546d8e0fb06a2 Mon Sep 17 00:00:00 2001
+From b79283923adff2d9ce6efc68da6c1133eaa17244 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:24 +0200
 Subject: [PATCH 457/780] drm/bridge: synopsys: dw-dp: Add BT.2020 colorimetry

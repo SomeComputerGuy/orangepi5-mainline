@@ -1,4 +1,4 @@
-From 76bec8a2001368c923478864cc1e91a9e9e48a9c Mon Sep 17 00:00:00 2001
+From 78c7fe4aca84ffdc82f8205a0474c10d9b286bc1 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:50 +0200
 Subject: [PATCH 036/780] phy: rockchip: usbdp: Do not lose USB3 PHY status

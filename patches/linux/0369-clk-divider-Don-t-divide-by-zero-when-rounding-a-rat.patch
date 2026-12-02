@@ -1,4 +1,4 @@
-From c368d1f29db9eb3d95b8af0c9b35643053726174 Mon Sep 17 00:00:00 2001
+From eba76f2d5e127168668a463593159839f5e16cd8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:51 +0000
 Subject: [PATCH 369/780] clk: divider: Don't divide by zero when rounding a

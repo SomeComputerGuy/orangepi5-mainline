@@ -1,4 +1,4 @@
-From 2bfaa5888a6633e1b5c318082145c3781bcf4f9f Mon Sep 17 00:00:00 2001
+From 7baa35faeac08f0b748a8b32dc450c1777e6f9b0 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:12 -0400
 Subject: [PATCH 026/780] media: rkvdec: Remove unused need_reset

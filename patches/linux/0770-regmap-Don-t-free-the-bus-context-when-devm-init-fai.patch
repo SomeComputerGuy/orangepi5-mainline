@@ -1,6 +1,6 @@
-From 97fd088b28731fd0b7c278e5f195c2786e66689d Mon Sep 17 00:00:00 2001
+From 3653790696441372f2b15b6f14a48c52d75bfa3d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
-Date: Sun, 29 Nov 2026 18:40:47 +0000
+Date: Mon, 30 Nov 2026 20:21:21 +0000
 Subject: [PATCH 770/780] regmap: Don't free the bus context when devm init
  fails
 
@@ -12,6 +12,11 @@ free it twice.
 Allocate the devres before __regmap_init() again.
 
 Fixes: b1ef855c6260 ("regmap: Simplify devres handling")
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Link: https://patch.msgid.link/20261130-regmap-devm-ctx-v1-1-cfabbeaadee8@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+(cherry picked from commit e648012fd3211f6a07c43fa96bda6f89ad6efbc1)
+
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
  drivers/base/regmap/regmap.c | 20 ++++++++++++--------

@@ -1,4 +1,4 @@
-From 93a3a364659733c40c647c8e5f5de64f62a7e2ff Mon Sep 17 00:00:00 2001
+From da791f88f7680b2f86681d8312ba84b4d23e2d72 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:35:56 +0000
 Subject: [PATCH 374/780] arm64: dts: rockchip: Add the video PLL to the RK3588

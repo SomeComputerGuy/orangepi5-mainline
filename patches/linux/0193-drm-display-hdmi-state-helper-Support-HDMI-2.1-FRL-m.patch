@@ -1,4 +1,4 @@
-From be1766322b7b8be0dc9d807eae424573d0cb401b Mon Sep 17 00:00:00 2001
+From 4aaa2efbbe2e5ebbc4dd24c6f62da04328aae675 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 25 Mar 2026 01:34:26 +0200
 Subject: [PATCH 193/780] drm/display: hdmi-state-helper: Support HDMI 2.1 FRL

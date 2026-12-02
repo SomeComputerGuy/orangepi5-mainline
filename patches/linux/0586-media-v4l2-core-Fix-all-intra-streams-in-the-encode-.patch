@@ -1,4 +1,4 @@
-From 61d0c0d22bd701b3346c0c27287c7f8e272537a5 Mon Sep 17 00:00:00 2001
+From 9a8ef45d4b4b3936a602d599b0e231d29e9b04f2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:41:30 +0000
 Subject: [PATCH 586/780] media: v4l2-core: Fix all-intra streams in the encode

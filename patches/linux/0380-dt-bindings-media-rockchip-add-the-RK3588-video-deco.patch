@@ -1,4 +1,4 @@
-From 1d6806b4482cc0c7dc6dd3d4b40500ee14940476 Mon Sep 17 00:00:00 2001
+From 78418f43ab831deaa9f2ac2b8a07941bb0ecd774 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:08:05 +0000
 Subject: [PATCH 380/780] dt-bindings: media: rockchip: add the RK3588 video

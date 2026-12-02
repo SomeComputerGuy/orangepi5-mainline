@@ -1,4 +1,4 @@
-From 7bc70e7dac25188aae81914ac3dcc5d7e778ce42 Mon Sep 17 00:00:00 2001
+From 4e7d4a03ac0eca5f581963962237f0d7c9f7b23c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 10 Nov 2026 01:41:58 +0100
 Subject: [PATCH 407/780] spi: Fix runtime PM imbalance on pump transfer

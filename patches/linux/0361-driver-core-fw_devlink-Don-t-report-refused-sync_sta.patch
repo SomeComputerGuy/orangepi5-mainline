@@ -1,4 +1,4 @@
-From 8355923145cf1c67f8e38d4030477f64ee3e9c5e Mon Sep 17 00:00:00 2001
+From 66120f5df3ac0351a1837e4acfa3d0923af17910 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 05:54:13 +0000
 Subject: [PATCH 361/780] driver core: fw_devlink: Don't report refused

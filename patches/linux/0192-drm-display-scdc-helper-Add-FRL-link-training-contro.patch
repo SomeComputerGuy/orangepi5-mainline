@@ -1,4 +1,4 @@
-From 256a3c1e9359e512b26e8cf211345c6605dd6b42 Mon Sep 17 00:00:00 2001
+From c59ef6ac930c7834c937488a064573083aabfbb5 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Sat, 28 Mar 2026 22:08:28 +0200
 Subject: [PATCH 192/780] drm/display: scdc-helper: Add FRL link training

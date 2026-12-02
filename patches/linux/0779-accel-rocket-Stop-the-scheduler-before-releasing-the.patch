@@ -1,4 +1,4 @@
-From be916b6d9e0eb400f66d3934c9d885ae31b33828 Mon Sep 17 00:00:00 2001
+From a07e806d7e7225a4152d81e526d8d40a34eec65f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 1 Dec 2026 07:52:27 +0000
 Subject: [PATCH 779/780] accel/rocket: Stop the scheduler before releasing the

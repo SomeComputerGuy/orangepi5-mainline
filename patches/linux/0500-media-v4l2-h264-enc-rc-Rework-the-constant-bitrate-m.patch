@@ -1,4 +1,4 @@
-From 752eab9117058034481b81e6f34198db4debabad Mon Sep 17 00:00:00 2001
+From 39f5422ad9f3a92055715507b2d0be3edba67376 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:14:33 +0000
 Subject: [PATCH 500/780] media: v4l2-h264-enc-rc: Rework the constant bitrate

@@ -1,4 +1,4 @@
-From 2208d958c63ca8b781c0060b2c8db2cce93dda51 Mon Sep 17 00:00:00 2001
+From af92a6d56734ba20ab1f84519bd57df39e9a7dc2 Mon Sep 17 00:00:00 2001
 From: Diederik de Haas <diederik@cknow-tech.com>
 Date: Sat, 19 Sep 2026 11:34:43 +0200
 Subject: [PATCH 004/780] media: rkvdec: Remove redundant dev_err()

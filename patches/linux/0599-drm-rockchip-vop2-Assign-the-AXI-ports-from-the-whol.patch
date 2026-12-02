@@ -1,4 +1,4 @@
-From 0dfb5745ababcd1d1051ae6a3030b36e2e2fd6ce Mon Sep 17 00:00:00 2001
+From 50db0227371dbe4343768a5cb7f78134b34daa6e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:39:30 +0000
 Subject: [PATCH 599/780] drm/rockchip: vop2: Assign the AXI ports from the

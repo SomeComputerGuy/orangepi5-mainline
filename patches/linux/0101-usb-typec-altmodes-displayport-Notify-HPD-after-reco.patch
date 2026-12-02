@@ -1,4 +1,4 @@
-From 198d762f303b120a55731ece9a4cf69012e1dc12 Mon Sep 17 00:00:00 2001
+From 9c9e76db8923733b42f3369fd6bcf30008e8a514 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:17:27 +0000
 Subject: [PATCH 101/780] usb: typec: altmodes/displayport: Notify HPD after

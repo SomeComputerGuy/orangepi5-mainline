@@ -1,4 +1,4 @@
-From 95b1630664c812f4cbfeddda9e564a8ec8efc938 Mon Sep 17 00:00:00 2001
+From 63af7065daf2c5618ef0dd6c17a8862d4527d597 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:44:21 +0000
 Subject: [PATCH 534/780] drm/rockchip: vop2: Re-stretch VRR frames after

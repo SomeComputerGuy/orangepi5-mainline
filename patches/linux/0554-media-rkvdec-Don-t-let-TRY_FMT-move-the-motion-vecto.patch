@@ -1,4 +1,4 @@
-From 81ed95b694b4b657e4b3c19399c17d4c3bd82e81 Mon Sep 17 00:00:00 2001
+From b499de122f501fe36d83e1d4a67a262d1847c7c5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:43:19 +0000
 Subject: [PATCH 554/780] media: rkvdec: Don't let TRY_FMT move the motion

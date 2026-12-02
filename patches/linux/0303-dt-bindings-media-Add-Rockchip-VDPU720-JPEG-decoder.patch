@@ -1,4 +1,4 @@
-From 4b2b51cd14cfdb22103b05cc3fae135644c17cf0 Mon Sep 17 00:00:00 2001
+From c07e402a7f7c1317bd42e0575f5ca8c096fd189e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:38:55 +0000
 Subject: [PATCH 303/780] dt-bindings: media: Add Rockchip VDPU720 JPEG decoder

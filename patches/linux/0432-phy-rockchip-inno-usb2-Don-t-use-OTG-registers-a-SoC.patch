@@ -1,4 +1,4 @@
-From 9bfe2ddbf3c03c99a9c0ef115d350329a9857447 Mon Sep 17 00:00:00 2001
+From d724a1b522381d056b21922f638b0f430dec73c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:12:28 +0000
 Subject: [PATCH 432/780] phy: rockchip: inno-usb2: Don't use OTG registers a

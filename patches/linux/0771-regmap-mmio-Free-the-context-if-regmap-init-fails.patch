@@ -1,13 +1,21 @@
-From 75d63cc1a7a96f0446fd4a6f6ff727ca36449d17 Mon Sep 17 00:00:00 2001
+From 75abdf22fdc28c81a83bf22510116ffb63acc5ba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
-Date: Sun, 29 Nov 2026 18:40:57 +0000
+Date: Mon, 30 Nov 2026 20:21:22 +0000
 Subject: [PATCH 771/780] regmap: mmio: Free the context if regmap init fails
 
 The MMIO context is freed only by regmap_exit(), so it leaks, together
 with its prepared clock, when __regmap_init() or __devm_regmap_init()
 fails. Free it on that error.
 
+The devm part needs the previous patch: without it a failed devres
+add has already freed the context.
+
 Fixes: 45f5ff8107a8 ("regmap: add MMIO bus support")
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Link: https://patch.msgid.link/20261130-regmap-devm-ctx-v1-2-cfabbeaadee8@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+(cherry picked from commit a0ca2536454a1b4af16d388993e3278ed7089f04)
+
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
  drivers/base/regmap/regmap-mmio.c | 18 ++++++++++++++----

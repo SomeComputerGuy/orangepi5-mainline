@@ -1,4 +1,4 @@
-From eafa194acae1c7216526f0eedc4241f47c4d6c5d Mon Sep 17 00:00:00 2001
+From d269dfe96a0ea177c3b7422ca34ab74695c8f889 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:15:58 +0000
 Subject: [PATCH 629/780] dt-bindings: net: rockchip-dwmac: Allow iommus

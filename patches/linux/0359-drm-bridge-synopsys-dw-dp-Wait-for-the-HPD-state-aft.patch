@@ -1,4 +1,4 @@
-From e458e5ee5ef99e1109907414a75cdbb64b314a80 Mon Sep 17 00:00:00 2001
+From eeb1b980cd0b157612953329682f38ac9b4ad1ae Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:01:40 +0000
 Subject: [PATCH 359/780] drm/bridge: synopsys: dw-dp: Wait for the HPD state

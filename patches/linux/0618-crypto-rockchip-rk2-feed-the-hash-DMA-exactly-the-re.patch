@@ -1,4 +1,4 @@
-From 82edf9c163f04cc14eb9ad13e1e4ee616d4f915f Mon Sep 17 00:00:00 2001
+From b5acb5b31bb59103a4f1138a17178588f1ecb439 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:28 +0000
 Subject: [PATCH 618/780] crypto: rockchip: rk2 - feed the hash DMA exactly the

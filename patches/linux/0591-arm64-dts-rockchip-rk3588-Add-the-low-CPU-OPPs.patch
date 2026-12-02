@@ -1,4 +1,4 @@
-From 7349e44014b35778c6b55de6f46bc4a159af4e84 Mon Sep 17 00:00:00 2001
+From 52629826e161a1680a8f80c143b091e6464b0976 Mon Sep 17 00:00:00 2001
 From: SuperKali <hello@superkali.me>
 Date: Thu, 3 Apr 2025 05:59:12 +0000
 Subject: [PATCH 591/780] arm64: dts: rockchip: rk3588: Add the low CPU OPPs

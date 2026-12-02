@@ -1,4 +1,4 @@
-From 2f60b47295067ef32b5fc759495bd6a137a07e81 Mon Sep 17 00:00:00 2001
+From 9168124be37f39949898690d198294afc472bd14 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:09 +0200
 Subject: [PATCH 055/780] phy: rockchip: usbdp: Use guard functions for mutex

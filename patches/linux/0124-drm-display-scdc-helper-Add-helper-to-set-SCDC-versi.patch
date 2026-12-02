@@ -1,4 +1,4 @@
-From e84acd4293eaf55e8445c794ea40c0c562fa2a99 Mon Sep 17 00:00:00 2001
+From a4ef7b330982d7b6c9b787de5c411d370a627f59 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:33 +0300
 Subject: [PATCH 124/780] drm/display: scdc-helper: Add helper to set SCDC

@@ -1,4 +1,4 @@
-From 6ccc4c274d6ebd060c60d9e415f321e3ef1c6c56 Mon Sep 17 00:00:00 2001
+From 7ce0fbf226476f7b5c38ad82aeb0e4fe7bf078ba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 21:55:08 +0000
 Subject: [PATCH 342/780] media: rockchip: rkjpegd: Return a CAPTURE buffer for

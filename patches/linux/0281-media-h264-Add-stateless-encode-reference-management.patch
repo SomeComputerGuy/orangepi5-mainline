@@ -1,4 +1,4 @@
-From ff297c40d8ffdbf107f213e410131aeb3b225074 Mon Sep 17 00:00:00 2001
+From b4f595d76ff82ea8d58accb5b1c4b3d41ac78bea Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:45 +0200
 Subject: [PATCH 281/780] media: h264: Add stateless encode reference

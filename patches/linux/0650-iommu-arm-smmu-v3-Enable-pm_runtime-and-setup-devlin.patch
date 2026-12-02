@@ -1,4 +1,4 @@
-From 411f23f9751901e376d3446461634d4d03c9afa6 Mon Sep 17 00:00:00 2001
+From 268976b1e5badf112762e4ada8cd0f49abef7e47 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:08 +0000
 Subject: [PATCH 650/780] iommu/arm-smmu-v3: Enable pm_runtime and setup

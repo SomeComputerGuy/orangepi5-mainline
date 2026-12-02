@@ -1,4 +1,4 @@
-From 876560914f02c3668813178e2332cddbae0722d4 Mon Sep 17 00:00:00 2001
+From be883fb0d9c7b4e0cfef80b670632e3021ff8d65 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 06:12:47 +0000
 Subject: [PATCH 353/780] arm64: dts: rockchip: Describe the USB3 Type-A

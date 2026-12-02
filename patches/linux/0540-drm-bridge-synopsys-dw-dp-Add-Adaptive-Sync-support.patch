@@ -1,4 +1,4 @@
-From a2908872eac683f4e451c518b2ced9a187a10dce Mon Sep 17 00:00:00 2001
+From 947b5ba8a2d7052ea754b8887f4c64bfea6366be Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:21:27 +0000
 Subject: [PATCH 540/780] drm/bridge: synopsys: dw-dp: Add Adaptive-Sync

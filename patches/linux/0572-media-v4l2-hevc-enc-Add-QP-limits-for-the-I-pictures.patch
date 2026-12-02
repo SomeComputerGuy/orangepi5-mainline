@@ -1,4 +1,4 @@
-From 2bdde1578e12a8b5cfc933775ddac00475d07c35 Mon Sep 17 00:00:00 2001
+From 5c002467cc18a49857211d47d2f30235ce701629 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:02 +0000
 Subject: [PATCH 572/780] media: v4l2-hevc-enc: Add QP limits for the I

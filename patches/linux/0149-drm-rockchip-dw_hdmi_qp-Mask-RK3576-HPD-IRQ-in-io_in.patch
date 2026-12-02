@@ -1,4 +1,4 @@
-From 862e06c8ddb5a44979681316b3e484a256bd6002 Mon Sep 17 00:00:00 2001
+From f83c91185535562c2ed2f902ed2bfcecaf8fbdd8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:12 +0300
 Subject: [PATCH 149/780] drm/rockchip: dw_hdmi_qp: Mask RK3576 HPD IRQ in

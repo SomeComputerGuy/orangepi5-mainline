@@ -1,4 +1,4 @@
-From 3878915f466a89cde3a7cc7362970715c5aa069b Mon Sep 17 00:00:00 2001
+From 8a136ba61f523a0c717e35c94cb6008cc2d0741a Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:11 +0200
 Subject: [PATCH 244/780] accel/rocket: restore the NPU clock boot rate before

@@ -1,4 +1,4 @@
-From 0ce4e57ec52b7798d44ac56c019eca34f2f5ef40 Mon Sep 17 00:00:00 2001
+From aad6eb7e2364e6781fef2c770ff040bad1622f65 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:13 +0200
 Subject: [PATCH 246/780] accel/rocket: register a devfreq cooling device

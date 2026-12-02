@@ -1,4 +1,4 @@
-From a97391c98fb1d91daaac5a49b0e1c212574560ba Mon Sep 17 00:00:00 2001
+From 0060b572848b495f66017c56e890d1baddedc407 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 10 Nov 2026 02:13:41 +0200
 Subject: [PATCH 158/780] drm/vc4: hdmi: Propagate -EDEADLK to the top level

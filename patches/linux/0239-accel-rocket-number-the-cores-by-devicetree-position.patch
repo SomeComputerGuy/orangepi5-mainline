@@ -1,4 +1,4 @@
-From d389cb9a48c3c1552a728181ede5849eb58b96d0 Mon Sep 17 00:00:00 2001
+From 20e4e111745fe6186c4ebff8edb27115673f3c77 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:05 +0200
 Subject: [PATCH 239/780] accel/rocket: number the cores by devicetree

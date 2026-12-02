@@ -1,4 +1,4 @@
-From 20a0d5024a83f2f3e5dd968b5218dc33d74d26d6 Mon Sep 17 00:00:00 2001
+From 3e398ff7e683fb255a347aa1f89b187cfa796e41 Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sat, 14 Nov 2026 16:05:20 +1300
 Subject: [PATCH 733/780] accel/rocket: wait for a running IRQ handler before

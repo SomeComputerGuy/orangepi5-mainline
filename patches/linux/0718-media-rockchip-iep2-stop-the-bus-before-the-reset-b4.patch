@@ -1,4 +1,4 @@
-From 5147d4d96067f62b75e2fd5263e16462b3477e68 Mon Sep 17 00:00:00 2001
+From 008d4068eb43500215714aa157645916fa4cb3db Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 08:20:17 +0000
 Subject: [PATCH 718/780] media: rockchip: iep2: stop the bus before the reset

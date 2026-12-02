@@ -1,4 +1,4 @@
-From fff2ca117ffa71318b09efe40a66a7acd66148c7 Mon Sep 17 00:00:00 2001
+From 5ddaa31d1787edc74efc82d35443f6ce9f567c7d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:48 +0200
 Subject: [PATCH 227/780] drm/rockchip: dw_hdmi_qp: Enable YUV420 output format

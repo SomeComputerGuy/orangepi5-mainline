@@ -1,4 +1,4 @@
-From 672864718bfa51faaf1ccbaf5672d3c5e45177ef Mon Sep 17 00:00:00 2001
+From 2dd99d0da4331f6b4bfd5c3c98a9ca25d9e003b5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 1 Oct 2026 15:12:40 +0200
 Subject: [PATCH 412/780] phy: rockchip: inno-usb2: drop duplicated update of

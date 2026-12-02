@@ -1,4 +1,4 @@
-From 5751a523f2a7a12dadbd2a3df30cddb6751f7f85 Mon Sep 17 00:00:00 2001
+From 1f4a8291ad168e781a7078d93d3ec89ffa047bb2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 11:21:30 +0000
 Subject: [PATCH 508/780] media: verisilicon: rockchip: list MPEG-1 on the

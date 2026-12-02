@@ -1,4 +1,4 @@
-From f70d7cf51bff10da900b76fbdd482b01ae8c52ec Mon Sep 17 00:00:00 2001
+From 25c74061793c5366d48867e98196d7792a567b59 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:02:34 +0000
 Subject: [PATCH 510/780] media: rockchip: rga: Accept imported DMA-BUFs larger

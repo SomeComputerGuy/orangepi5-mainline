@@ -1,4 +1,4 @@
-From 30e7fe9604062d314d7211bf5694e73a9362d49a Mon Sep 17 00:00:00 2001
+From cab3d08de0c7cb21ada8ba2f285b58ce54fbc4e9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:14:54 +0000
 Subject: [PATCH 032/780] arm64: dts: rockchip: Add the clock of the RK3588

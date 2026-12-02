@@ -1,4 +1,4 @@
-From 37e4b7e49f4f724e47cb911e15e1270e9a9f9ebe Mon Sep 17 00:00:00 2001
+From 0956ff4a9d3e109851ae474aaeba0384f88a5ba8 Mon Sep 17 00:00:00 2001
 From: Eric Anderson <ejona86@gmail.com>
 Date: Tue, 8 Sep 2026 12:20:39 -0700
 Subject: [PATCH 404/780] mfd: rk8xx: Register poweroff handler in atomic phase

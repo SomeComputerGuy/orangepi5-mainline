@@ -1,4 +1,4 @@
-From 874a37e3b9d2bce194f6ddd2d4081746b0872866 Mon Sep 17 00:00:00 2001
+From d9bb309bfa2be2113759fa83fa4b28adb309dce8 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:14 -0400
 Subject: [PATCH 027/780] media: rkvdec: Split into core and master platform

@@ -1,4 +1,4 @@
-From 74014cb2e16f60f76d17e3adcef7f576a6b5703b Mon Sep 17 00:00:00 2001
+From 7415da15635c394f76eb88b6c283a89145987be8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 19:49:39 +0000
 Subject: [PATCH 211/780] drm/tests: connector: Add HDMI 2.1 FRL init coverage

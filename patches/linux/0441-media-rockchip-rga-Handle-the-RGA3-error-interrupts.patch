@@ -1,4 +1,4 @@
-From e2a19c76cedc08a6a7ef66799993bd19e2984880 Mon Sep 17 00:00:00 2001
+From c16e4819a897626ac90a5e3164bdd413d1d2c96c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 09:10:28 +0000
 Subject: [PATCH 441/780] media: rockchip: rga: Handle the RGA3 error

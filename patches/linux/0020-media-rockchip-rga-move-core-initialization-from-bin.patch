@@ -1,4 +1,4 @@
-From ee1152598065e97fa4792059555726e770c2fe7a Mon Sep 17 00:00:00 2001
+From a8f6487b185b63561c9ab89e4d488a07c26ac236 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:54 +0200
 Subject: [PATCH 020/780] media: rockchip: rga: move core initialization from

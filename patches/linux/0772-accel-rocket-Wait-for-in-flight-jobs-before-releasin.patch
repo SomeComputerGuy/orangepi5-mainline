@@ -1,4 +1,4 @@
-From c3b47ffaaecf34d49f8e810ca46f65e95567ddfc Mon Sep 17 00:00:00 2001
+From 8f10f6d809448430d781de449d7f1b98c9bacfd1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 05:04:01 +0000
 Subject: [PATCH 772/780] accel/rocket: Wait for in-flight jobs before

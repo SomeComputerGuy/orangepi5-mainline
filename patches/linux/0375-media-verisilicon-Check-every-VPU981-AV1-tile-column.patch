@@ -1,4 +1,4 @@
-From e340d1707f74b7b1965ae4f1f382aecd60640f79 Mon Sep 17 00:00:00 2001
+From dcef44d823c479f98bbe2a5d101c604fb3ac004d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:54:58 +0000
 Subject: [PATCH 375/780] media: verisilicon: Check every VPU981 AV1 tile

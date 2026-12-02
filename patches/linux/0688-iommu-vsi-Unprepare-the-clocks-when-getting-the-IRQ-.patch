@@ -1,4 +1,4 @@
-From 6a9cdf9033318400e48ba94d92a1125fe2511448 Mon Sep 17 00:00:00 2001
+From c91061c659a34a5b342862eb4b3814314ff13ea2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:14:27 +0000
 Subject: [PATCH 688/780] iommu/vsi: Unprepare the clocks when getting the IRQ

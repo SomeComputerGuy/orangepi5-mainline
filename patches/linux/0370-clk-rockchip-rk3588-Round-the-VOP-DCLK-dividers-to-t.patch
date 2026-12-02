@@ -1,4 +1,4 @@
-From e135a4fb533cd62bbfba20abf13c7c8b2a131884 Mon Sep 17 00:00:00 2001
+From 1a06df49909e9e8f246ec3eff717e90ef3242337 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:51 +0000
 Subject: [PATCH 370/780] clk: rockchip: rk3588: Round the VOP DCLK dividers to

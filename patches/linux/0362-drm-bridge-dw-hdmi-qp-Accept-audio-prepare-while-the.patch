@@ -1,4 +1,4 @@
-From b8a0c9619acf15cfe7ac2a6e9e57b92fab0dea13 Mon Sep 17 00:00:00 2001
+From 7a194ba0fa1d898dc82e1a27b22af65498183385 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 05:54:13 +0000
 Subject: [PATCH 362/780] drm/bridge: dw-hdmi-qp: Accept audio prepare while

@@ -1,4 +1,4 @@
-From 84169a535ab005c96b97c14d9ec39d512f31c691 Mon Sep 17 00:00:00 2001
+From b593c20d2073346811c8b692f6c46e7ba00646f1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:23:44 +0000
 Subject: [PATCH 543/780] video/hdmi: Add the HDMI Forum vendor specific

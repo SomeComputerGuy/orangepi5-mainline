@@ -1,4 +1,4 @@
-From 3d4ca2c8822a361e268ea0fed450329910baa3ad Mon Sep 17 00:00:00 2001
+From 70b10fa1c9caad4e323dfff1805a1a299c090a9a Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sun, 26 Jul 2026 15:25:37 -0500
 Subject: [PATCH 255/780] media: rkvdec: align bytesperline to 64 bytes in

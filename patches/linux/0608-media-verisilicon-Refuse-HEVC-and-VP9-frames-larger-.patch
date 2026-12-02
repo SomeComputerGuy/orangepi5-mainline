@@ -1,4 +1,4 @@
-From 0cab747df4b7b8be7172c52bf0873f16b4b4c081 Mon Sep 17 00:00:00 2001
+From e6ed648e062ae04e9be5867c8cd7729c13e0e060 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 07:46:24 +0000
 Subject: [PATCH 608/780] media: verisilicon: Refuse HEVC and VP9 frames larger

@@ -1,4 +1,4 @@
-From a0965786cef3d849781bff32161ed2166f181139 Mon Sep 17 00:00:00 2001
+From 5df387c6bdabefa27ed8d5295407ed79e730dd1f Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 23 Jul 2026 01:24:47 +0300
 Subject: [PATCH 182/780] drm/connector: Drop redundant hdmi vendor/product

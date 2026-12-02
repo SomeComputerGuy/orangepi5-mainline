@@ -1,4 +1,4 @@
-From 970ad0c6eb75f0b96a1ffb52dd8f515925be8328 Mon Sep 17 00:00:00 2001
+From dd63dab73ae4a7faf40b0ea7e62f5a8c0ca63b7e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:16:59 +0000
 Subject: [PATCH 236/780] ASoC: rockchip: i2s-tdm: add the reset value of XFER

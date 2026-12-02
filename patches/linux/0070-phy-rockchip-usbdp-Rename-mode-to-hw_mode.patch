@@ -1,4 +1,4 @@
-From 2c4916bfeba7ddfdd37375f95c830e28790e7277 Mon Sep 17 00:00:00 2001
+From aa60c501eaf7165aac6ccf53647a1da1b70ef556 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 22:48:25 +0200
 Subject: [PATCH 070/780] phy: rockchip: usbdp: Rename mode to hw_mode

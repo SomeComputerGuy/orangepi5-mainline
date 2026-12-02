@@ -1,4 +1,4 @@
-From 6c608f384ce07d0a9fed17219a19f1c372e0f665 Mon Sep 17 00:00:00 2001
+From a7818515ec06ad47a11cdbb753018b995edb0966 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 7 Apr 2026 00:31:24 +0300
 Subject: [PATCH 204/780] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode

@@ -1,4 +1,4 @@
-From f7406fbd3b2d4165e451693ece87164d214e73aa Mon Sep 17 00:00:00 2001
+From f3238258cb04146cb4505d9b0c0ef7e84ecfa72a Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:59 +0200
 Subject: [PATCH 045/780] phy: rockchip: usbdp: Limit DP lane count to muxed

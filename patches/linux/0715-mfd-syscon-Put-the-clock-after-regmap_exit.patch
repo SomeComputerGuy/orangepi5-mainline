@@ -1,4 +1,4 @@
-From 338cbf9bb903d816308b0d1a104a502569e80096 Mon Sep 17 00:00:00 2001
+From 01d318966f8dc86338a24549d3887d6feb348981 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 16:49:56 +0000
 Subject: [PATCH 715/780] mfd: syscon: Put the clock after regmap_exit()

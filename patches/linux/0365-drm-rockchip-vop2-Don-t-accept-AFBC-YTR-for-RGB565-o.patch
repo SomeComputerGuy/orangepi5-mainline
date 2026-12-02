@@ -1,4 +1,4 @@
-From 2e8fcf84218616cc9520d900fa47c12d8b8e560d Mon Sep 17 00:00:00 2001
+From 94b3718efe1f5b016f4df7fa56a4df049d5890f1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:06:09 +0000
 Subject: [PATCH 365/780] drm/rockchip: vop2: Don't accept AFBC YTR for RGB565

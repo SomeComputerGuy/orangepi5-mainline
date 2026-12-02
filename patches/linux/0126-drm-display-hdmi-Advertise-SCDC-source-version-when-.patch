@@ -1,4 +1,4 @@
-From 87f2b0f1a0c4744588d57bf5faed05e450d28cce Mon Sep 17 00:00:00 2001
+From 32dfccc6725a455144d5079e343ed276ca64aa13 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:35 +0300
 Subject: [PATCH 126/780] drm/display: hdmi: Advertise SCDC source version when

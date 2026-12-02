@@ -1,4 +1,4 @@
-From f65058437c50e008feb79760b432cc9f820376ff Mon Sep 17 00:00:00 2001
+From 84623cd1734a82bd0ca305dffd386f4bf84ea367 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 12:45:24 +0000
 Subject: [PATCH 496/780] media: verisilicon: Crop H.264 encodes to 2 pixel

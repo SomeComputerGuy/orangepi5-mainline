@@ -1,4 +1,4 @@
-From e7d5d9be2c32c5d62af7d3280ab769cf35cc7537 Mon Sep 17 00:00:00 2001
+From 5515646c38543f662464ab09dedf90d4142e0ce3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:19:09 +0000
 Subject: [PATCH 536/780] drm/rockchip: vop2: Never end a VRR frame behind the

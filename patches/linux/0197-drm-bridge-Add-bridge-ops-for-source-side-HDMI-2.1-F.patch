@@ -1,4 +1,4 @@
-From c5bd2e810e6c031fb5c21207d85ab7c381d91bae Mon Sep 17 00:00:00 2001
+From 622d9613305a63ea2240b978626d6737a1075fb9 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 7 Aug 2026 22:31:33 +0300
 Subject: [PATCH 197/780] drm/bridge: Add bridge ops for source-side HDMI 2.1

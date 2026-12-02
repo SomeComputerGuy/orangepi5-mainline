@@ -1,4 +1,4 @@
-From aa465e602cfc1dc168d58608c06b190cd8a241da Mon Sep 17 00:00:00 2001
+From 241d272039a6398b7301c311878cfdf05fe3d65d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 12 Feb 2026 22:22:54 +0100
 Subject: [PATCH 098/780] arm64: dts: rockchip: Fix DP sound-dai-cells on

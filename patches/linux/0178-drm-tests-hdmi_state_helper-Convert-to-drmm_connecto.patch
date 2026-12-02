@@ -1,4 +1,4 @@
-From 99bec6802eb53725c9a83a82374158b9374a8cf3 Mon Sep 17 00:00:00 2001
+From a4fd8f081999b5114aebd51129a8050ecf44a37c Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 29 Jun 2026 23:23:32 +0300
 Subject: [PATCH 178/780] drm/tests: hdmi_state_helper: Convert to

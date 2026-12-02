@@ -1,4 +1,4 @@
-From 0e78a7ec637201504ee7cfb83d81361d0dfa09a6 Mon Sep 17 00:00:00 2001
+From 723bcd62604d5d0bbb4494a2e4da5183e5ac191a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 21:16:22 +0000
 Subject: [PATCH 251/780] PM / devfreq: Resume at the frequency from before

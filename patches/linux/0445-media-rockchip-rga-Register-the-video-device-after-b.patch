@@ -1,4 +1,4 @@
-From acb7f8a438e24ea1f946cc27df37baa6927a7d5f Mon Sep 17 00:00:00 2001
+From a9eaee2d0e9f2150fdf70392524ed593f6a3d535 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:01:16 +0000
 Subject: [PATCH 445/780] media: rockchip: rga: Register the video device after

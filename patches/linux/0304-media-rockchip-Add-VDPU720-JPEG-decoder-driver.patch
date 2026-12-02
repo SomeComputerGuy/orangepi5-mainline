@@ -1,4 +1,4 @@
-From 50611667c7a2aaeae3568f60d3f3dc4283f92341 Mon Sep 17 00:00:00 2001
+From bf730bb4791170038278b92bb923a53f4f38e887 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:39:15 +0000
 Subject: [PATCH 304/780] media: rockchip: Add VDPU720 JPEG decoder driver

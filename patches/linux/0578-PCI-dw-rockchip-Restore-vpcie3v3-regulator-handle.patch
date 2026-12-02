@@ -1,4 +1,4 @@
-From e322433c6da9500333eb95a00aa0f1d137f7910b Mon Sep 17 00:00:00 2001
+From 31b3726281fabaace1be15f3c4d1f7a468d399dd Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:10 +0100
 Subject: [PATCH 578/780] PCI: dw-rockchip: Restore vpcie3v3 regulator handle

@@ -1,4 +1,4 @@
-From 12dc167647c137d23fc171f0b4d830787633a592 Mon Sep 17 00:00:00 2001
+From 8494620f64c8f967c8b39f986d156c3ad19339c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:06:52 +0000
 Subject: [PATCH 263/780] media: verisilicon: Add multi-core support

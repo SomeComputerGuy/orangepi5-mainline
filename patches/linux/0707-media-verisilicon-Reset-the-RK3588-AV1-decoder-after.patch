@@ -1,4 +1,4 @@
-From c0c4167c8dad137ccc91a10197d98883cb995a53 Mon Sep 17 00:00:00 2001
+From f97ddf7ac4807cb72f76e861f5c43741deb7e9d2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 06:05:14 +0000
 Subject: [PATCH 707/780] media: verisilicon: Reset the RK3588 AV1 decoder

@@ -1,4 +1,4 @@
-From c1a6cb5d0468ce9a502928b570825d60d2626d21 Mon Sep 17 00:00:00 2001
+From b9990f0bd88e08600b656ca1e1320727594c1c78 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 15:31:43 +0000
 Subject: [PATCH 698/780] pmdomain: rockchip: Release the idle request when it

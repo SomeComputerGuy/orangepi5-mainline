@@ -1,4 +1,4 @@
-From 1440745a0aa91fff47fe1d39c4a684f025b0ef56 Mon Sep 17 00:00:00 2001
+From e6aeaf70dbf75a04e4d0ce3659c66493fa6d4fb5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:10:27 +0000
 Subject: [PATCH 597/780] usb: dwc3: rockchip: Keep the host bus across

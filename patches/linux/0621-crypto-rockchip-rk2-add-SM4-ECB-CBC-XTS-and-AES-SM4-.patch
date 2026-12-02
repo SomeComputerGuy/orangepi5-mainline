@@ -1,4 +1,4 @@
-From 615eb4f1259f32011811ad57ccb0fb7e2e0edb21 Mon Sep 17 00:00:00 2001
+From a8532e9bbbf77f2eaab093148afedbdbcfa00336 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:15:15 +0000
 Subject: [PATCH 621/780] crypto: rockchip: rk2 - add SM4 ECB/CBC/XTS and

@@ -1,4 +1,4 @@
-From 0706c9038489d6c533540d0f8ecac0e1923fd8ec Mon Sep 17 00:00:00 2001
+From 4d1018b8f010d13c1577bb0172814c586fae39d8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 12 Mar 2026 18:16:54 +0200
 Subject: [PATCH 190/780] drm/display: scdc: Convert bit-field macros to use
