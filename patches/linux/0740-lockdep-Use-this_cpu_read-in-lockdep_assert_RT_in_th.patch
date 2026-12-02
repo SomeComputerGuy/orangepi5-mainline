@@ -1,0 +1,33 @@
+From f75b02f03daa2532b583a4e503bc7a569e19d591 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 21 Nov 2026 04:30:52 +0000
+Subject: [PATCH 740/780] lockdep: Use this_cpu_read() in
+ lockdep_assert_RT_in_threaded_ctx()
+
+lockdep_hardirq_context() is raw_cpu_read(). In preemptible code the
+task can migrate between computing the per-CPU address and the load,
+and read another CPU's hardirq_context. complete_all() from a kworker
+then warns "Not in threaded context on PREEMPT_RT as expected" while
+the old CPU handles an interrupt. KASAN widens the window.
+
+Use this_cpu_read() like the other lockdep_assert_*() helpers.
+
+Fixes: fddf9055a60d ("lockdep: Use raw_cpu_*() for per-cpu variables")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ include/linux/lockdep.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
+index a6451ecbbe9a..d2a6840d03e8 100644
+--- a/include/linux/lockdep.h
++++ b/include/linux/lockdep.h
+@@ -644,7 +644,7 @@ extern void lockdep_assert_in_softirq_func(void);
+ 
+ # define lockdep_assert_RT_in_threaded_ctx() do {			\
+ 		WARN_ONCE(debug_locks && !current->lockdep_recursion &&	\
+-			  lockdep_hardirq_context() &&			\
++			  this_cpu_read(hardirq_context) &&		\
+ 			  !(current->hardirq_threaded || current->irq_config),	\
+ 			  "Not in threaded context on PREEMPT_RT as expected\n");	\
+ } while (0)

@@ -1,0 +1,30 @@
+From 4084abc666c762b0bee2da26272a2d0c2b7276cd Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 21 Nov 2026 19:55:05 +0000
+Subject: [PATCH 746/780] media: verisilicon: av1: Fill the film grain scaling
+ LUT below the first point
+
+The scaling function is constant below the first scaling point, but
+the loop starts at that point and leaves the lower LUT entries stale
+from an earlier frame.
+
+Fixes: d8ebe59e7b36 ("media: verisilicon: Add film grain feature to AV1 driver")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ .../media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c    | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index 2e3c6b263cb3..81a2009739c8 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -1350,6 +1350,9 @@ rockchip_vpu981_av1_dec_init_scaling_function(const u8 *values, const u8 *scalin
+ 		return;
+ 	}
+ 
++	for (i = 0; i < values[0]; i++)
++		scaling_lut[i] = scaling[0];
++
+ 	for (point = 0; point < num_points - 1; point++) {
+ 		int x;
+ 		s32 delta_y = scaling[point + 1] - scaling[point];

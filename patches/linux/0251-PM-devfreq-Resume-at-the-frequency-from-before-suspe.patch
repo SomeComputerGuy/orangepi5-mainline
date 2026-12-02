@@ -1,0 +1,49 @@
+From 0e78a7ec637201504ee7cfb83d81361d0dfa09a6 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 21:16:22 +0000
+Subject: [PATCH 251/780] PM / devfreq: Resume at the frequency from before
+ suspend
+
+Since commit 62453f1ba5d5 ("PM / devfreq: Use more accurate returned
+new_freq as resume_freq"), devfreq_set_target() records the frequency it
+sets as resume_freq, so the suspend transition in
+devfreq_suspend_device() overwrites it with the suspend frequency. The
+device then resumes at its suspend frequency and stays there until the
+governor's next update; with runtime PM (e.g. lima on RK3528) that is
+after every idle period.
+
+Keep the frequency from before the suspend transition as resume_freq.
+
+Fixes: 62453f1ba5d5 ("PM / devfreq: Use more accurate returned new_freq as resume_freq")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chanwoo Choi <cw00.choi@samsung.com>
+(cherry picked from commit b935dea2d6f51be9a95a2da9d5680dc83382ff9d)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/devfreq/devfreq.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
+index 82dd9a43dc62..05a8e7fe5470 100644
+--- a/drivers/devfreq/devfreq.c
++++ b/drivers/devfreq/devfreq.c
+@@ -1146,6 +1146,7 @@ EXPORT_SYMBOL(devm_devfreq_remove_device);
+  */
+ int devfreq_suspend_device(struct devfreq *devfreq)
+ {
++	unsigned long resume_freq;
+ 	int ret;
+ 
+ 	if (!devfreq)
+@@ -1163,7 +1164,10 @@ int devfreq_suspend_device(struct devfreq *devfreq)
+ 
+ 	if (devfreq->suspend_freq) {
+ 		mutex_lock(&devfreq->lock);
++		/* devfreq_set_target() overwrites resume_freq; keep the pre-suspend one */
++		resume_freq = devfreq->previous_freq;
+ 		ret = devfreq_set_target(devfreq, devfreq->suspend_freq, 0);
++		devfreq->resume_freq = resume_freq;
+ 		mutex_unlock(&devfreq->lock);
+ 		if (ret)
+ 			return ret;

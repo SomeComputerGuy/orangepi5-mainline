@@ -1,0 +1,49 @@
+From 4568593effe90190a1aacaebc419437e885d81f3 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 20 Nov 2026 07:23:26 +0000
+Subject: [PATCH 725/780] media: rockchip: rkjpegd: Signal EOS after the last
+ CAPTURE buffer
+
+The EOS event was queued before the last CAPTURE buffer was returned.
+A client that stops on EOS (FFmpeg v4l2_m2m) could wake on the event
+alone and lose the last frame. dev-decoder.rst signals EOS once all
+frames are ready to be dequeued.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/rkjpegd/rkjpegd.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c b/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c
+index 7feda4a8bd88..51cc70d73027 100644
+--- a/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c
++++ b/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c
+@@ -654,6 +654,7 @@ static void rkjpegd_buf_done(struct rkjpegd_ctx *ctx,
+ {
+ 	struct v4l2_m2m_ctx *m2m_ctx = ctx->fh.m2m_ctx;
+ 	struct vb2_v4l2_buffer *src, *dst;
++	bool last;
+ 
+ 	src = v4l2_m2m_src_buf_remove(m2m_ctx);
+ 	dst = v4l2_m2m_dst_buf_remove(m2m_ctx);
+@@ -664,14 +665,18 @@ static void rkjpegd_buf_done(struct rkjpegd_ctx *ctx,
+ 	dst->field = V4L2_FIELD_NONE;
+ 	vb2_set_plane_payload(&dst->vb2_buf, 0, payload);
+ 
+-	if (v4l2_m2m_is_last_draining_src_buf(m2m_ctx, src)) {
++	last = v4l2_m2m_is_last_draining_src_buf(m2m_ctx, src);
++	if (last) {
+ 		dst->flags |= V4L2_BUF_FLAG_LAST;
+-		rkjpegd_queue_eos(ctx);
+ 		v4l2_m2m_mark_stopped(m2m_ctx);
+ 	}
+ 
+ 	v4l2_m2m_buf_done(src, state);
+ 	v4l2_m2m_buf_done(dst, state);
++
++	/* EOS only once the last frame can be dequeued */
++	if (last)
++		rkjpegd_queue_eos(ctx);
+ }
+ 
+ static void rkjpegd_job_done(struct rkjpegd_dev *jpegd,

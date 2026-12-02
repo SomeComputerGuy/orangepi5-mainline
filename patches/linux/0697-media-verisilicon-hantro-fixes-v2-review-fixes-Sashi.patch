@@ -1,0 +1,43 @@
+From ef4cc39c9c5646a80b1825219838511d16a33570 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 14 Nov 2026 01:32:23 +0000
+Subject: [PATCH 697/780] media: verisilicon: hantro-fixes v2 review fixes
+ (Sashiko on v1)
+
+try_fmt refuses native CAPTURE formats while need_postproc; NULL check
+on the new control in hantro_ctrls_setup().
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c  | 3 ++-
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index e8be310a4cfe..60cb8f3232f7 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -1085,7 +1085,8 @@ static int hantro_ctrls_setup(struct hantro_dev *vpu,
+ 		 * Standard controls get their flags from the core. S_FMT on
+ 		 * OUTPUT resets the bit depth: set it again on every write.
+ 		 */
+-		ctrl->flags |= controls[i].cfg.flags & V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
++		if (ctrl)
++			ctrl->flags |= controls[i].cfg.flags & V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
+ 	}
+ 	return v4l2_ctrl_handler_setup(&ctx->ctrl_handler);
+ }
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 2c2330fba82c..620eb693ce68 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -410,7 +410,8 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
+ 	}
+ 
+ 	if (!coded && !ctx->is_encoder &&
+-	    !hantro_check_depth_match(fmt, ctx->bit_depth)) {
++	    (!hantro_check_depth_match(fmt, ctx->bit_depth) ||
++	     (ctx->need_postproc && !fmt->postprocessed))) {
+ 		fmt = hantro_get_default_fmt(ctx, false, ctx->bit_depth, ctx->need_postproc);
+ 		if (!fmt)
+ 			return -EINVAL;

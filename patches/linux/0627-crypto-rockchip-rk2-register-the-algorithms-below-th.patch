@@ -1,0 +1,188 @@
+From 66813c1a5d4bb4b3cf6455c4adb78eacc1ca8303 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 21:29:47 +0000
+Subject: [PATCH 627/780] crypto: rockchip: rk2 - register the algorithms below
+ the CPU implementations
+
+All algorithms were registered at priority 300, the same as the ARMv8 CE
+drivers and the library-backed hashes. On a tie the newest registration
+wins, so with the module loaded "sha1", "sha256", "sha512", "md5" and all
+SM4 modes resolved to this engine.
+
+Measured on RK3588 with tcrypt, the engine is slower than the CPU code for
+every algorithm it offers: 0.8-1.1 MB/s for 16-byte and 28-156 MB/s for
+4 KiB skcipher requests (ARMv8 CE / NEON: 20-150 and 64-3000 MB/s) and
+0.2-46 MB/s for one-shot digests up to 4 KiB (library code: 35-1250 MB/s).
+Register everything at priority 0 so the engine is only used when asked
+for by driver name.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/crypto/rockchip/rk2_crypto.c | 30 ++++++++++++++--------------
+ drivers/crypto/rockchip/rk2_crypto.h | 14 +++++++++++++
+ 2 files changed, 29 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/crypto/rockchip/rk2_crypto.c b/drivers/crypto/rockchip/rk2_crypto.c
+index 193414bef826..6d497e84c5f6 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.c
++++ b/drivers/crypto/rockchip/rk2_crypto.c
+@@ -172,7 +172,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "ecb(aes)",
+ 			.base.cra_driver_name = "ecb-aes-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = AES_BLOCK_SIZE,
+@@ -197,7 +197,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	 .alg.skcipher.base = {
+ 			.base.cra_name = "cbc(aes)",
+ 			.base.cra_driver_name = "cbc-aes-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = AES_BLOCK_SIZE,
+@@ -224,7 +224,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "xts(aes)",
+ 			.base.cra_driver_name = "xts-aes-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = AES_BLOCK_SIZE,
+@@ -251,7 +251,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "ctr(aes)",
+ 			.base.cra_driver_name = "ctr-aes-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = 1,
+@@ -278,7 +278,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "ecb(sm4)",
+ 			.base.cra_driver_name = "ecb-sm4-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = SM4_BLOCK_SIZE,
+@@ -303,7 +303,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "cbc(sm4)",
+ 			.base.cra_driver_name = "cbc-sm4-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = SM4_BLOCK_SIZE,
+@@ -329,7 +329,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "xts(sm4)",
+ 			.base.cra_driver_name = "xts-sm4-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = SM4_BLOCK_SIZE,
+@@ -355,7 +355,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	.alg.skcipher.base = {
+ 			.base.cra_name = "ctr(sm4)",
+ 			.base.cra_driver_name = "ctr-sm4-rk2",
+-			.base.cra_priority = 300,
++			.base.cra_priority = RK2_CRYPTO_PRIORITY,
+ 			.base.cra_flags =
+ 			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
+ 			.base.cra_blocksize = 1,
+@@ -395,7 +395,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "md5",
+ 					.cra_driver_name = "rk2-md5",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags =
+ 					CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+@@ -430,7 +430,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "sha1",
+ 					.cra_driver_name = "rk2-sha1",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags =
+ 					CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+@@ -464,7 +464,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "sha224",
+ 					.cra_driver_name = "rk2-sha224",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags =
+ 					CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+@@ -498,7 +498,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "sha256",
+ 					.cra_driver_name = "rk2-sha256",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags =
+ 					CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+@@ -532,7 +532,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "sha384",
+ 					.cra_driver_name = "rk2-sha384",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags = CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+ 					.cra_blocksize = SHA384_BLOCK_SIZE,
+@@ -565,7 +565,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "sha512",
+ 					.cra_driver_name = "rk2-sha512",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags =
+ 					CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+@@ -599,7 +599,7 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 				.base = {
+ 					.cra_name = "sm3",
+ 					.cra_driver_name = "rk2-sm3",
+-					.cra_priority = 300,
++					.cra_priority = RK2_CRYPTO_PRIORITY,
+ 					.cra_flags =
+ 					CRYPTO_ALG_ASYNC |
+ 					CRYPTO_ALG_NEED_FALLBACK,
+diff --git a/drivers/crypto/rockchip/rk2_crypto.h b/drivers/crypto/rockchip/rk2_crypto.h
+index 68e3648fa1d6..5aab9640a00f 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.h
++++ b/drivers/crypto/rockchip/rk2_crypto.h
+@@ -25,6 +25,20 @@
+ #include <linux/reset.h>
+ #include <linux/types.h>
+ 
++/*
++ * Measured on RK3588 (tcrypt, sec=1), this engine is slower than the CPU
++ * code the kernel already has for every algorithm it offers (ARMv8 CE for
++ * AES, NEON for SM4, the library code for the hashes): 0.8-1.1 MB/s for
++ * 16-byte and 28-156 MB/s for 4 KiB skcipher requests against 20-150 and
++ * 64-3000 MB/s, and 0.2-46 MB/s for one-shot digests of 16 bytes to 4 KiB
++ * against 35-1250 MB/s.  Most of the cost is per request (about 16 us for a
++ * 16-byte skcipher request, 50 us for a 16-byte digest), so register
++ * everything at the lowest priority:
++ * the engine is never picked by algorithm name and only serves users that
++ * ask for its driver names, e.g. to take bulk work off the CPU.
++ */
++#define RK2_CRYPTO_PRIORITY		0
++
+ #define RK2_CRYPTO_CLK_CTL		0x0000
+ #define RK2_CRYPTO_RST_CTL		0x0004
+ 

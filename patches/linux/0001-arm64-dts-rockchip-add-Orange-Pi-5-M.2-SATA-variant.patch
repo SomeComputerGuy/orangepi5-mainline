@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From ccd66f20b4985c6060165e0820046bdc2eb22b5a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:21:09 +0000
-Subject: [PATCH 001/824] arm64: dts: rockchip: add Orange Pi 5 M.2 SATA
+Subject: [PATCH 001/780] arm64: dts: rockchip: add Orange Pi 5 M.2 SATA
  variant
 
 Local board patch (patches/linux/0001), carried here so the branch builds

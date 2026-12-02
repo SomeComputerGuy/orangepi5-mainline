@@ -1,0 +1,67 @@
+From 0e924783816cdd1d8510cc1fcea28129899e5386 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:10:20 +0000
+Subject: [PATCH 665/780] media: v4l2-jpeg: Add 4:4:0 chroma subsampling
+
+4:4:0 JPEGs (luma sampling factors 1x2) fail to parse. Add the
+subsampling value and parse it; decoders that do not handle it
+reject it as before (coda, imx-jpeg).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ Documentation/userspace-api/media/v4l/ext-ctrls-jpeg.rst | 2 ++
+ drivers/media/v4l2-core/v4l2-ctrls-defs.c                | 1 +
+ drivers/media/v4l2-core/v4l2-jpeg.c                      | 2 ++
+ include/uapi/linux/v4l2-controls.h                       | 1 +
+ 4 files changed, 6 insertions(+)
+
+diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-jpeg.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-jpeg.rst
+index b114650bca5b..d1a246389e24 100644
+--- a/Documentation/userspace-api/media/v4l/ext-ctrls-jpeg.rst
++++ b/Documentation/userspace-api/media/v4l/ext-ctrls-jpeg.rst
+@@ -49,6 +49,8 @@ JPEG Control IDs
+       - Subsample Cr, Cb components horizontally by 4 and vertically by 2.
+     * - ``V4L2_JPEG_CHROMA_SUBSAMPLING_GRAY``
+       - Use only luminance component.
++    * - ``V4L2_JPEG_CHROMA_SUBSAMPLING_440``
++      - Vertically subsample Cr, Cb components by a factor of 2.
+ 
+ 
+ 
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+index 7635e917c757..2b9659f782a9 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+@@ -487,6 +487,7 @@ const char * const *v4l2_ctrl_get_menu(u32 id)
+ 		"4:1:1",
+ 		"4:1:0",
+ 		"Gray",
++		"4:4:0",
+ 		NULL,
+ 	};
+ 	static const char * const dv_tx_mode[] = {
+diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-core/v4l2-jpeg.c
+index 36a0f1a1b0d9..ef7cac21ac2c 100644
+--- a/drivers/media/v4l2-core/v4l2-jpeg.c
++++ b/drivers/media/v4l2-core/v4l2-jpeg.c
+@@ -263,6 +263,8 @@ static int v4l2_jpeg_decode_subsampling(u8 nf, u8 h_v)
+ 		return V4L2_JPEG_CHROMA_SUBSAMPLING_420;
+ 	case 0x41:
+ 		return V4L2_JPEG_CHROMA_SUBSAMPLING_411;
++	case 0x12:
++		return V4L2_JPEG_CHROMA_SUBSAMPLING_440;
+ 	default:
+ 		return -EINVAL;
+ 	}
+diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
+index aa48d2174077..b0ae1b7d6a4b 100644
+--- a/include/uapi/linux/v4l2-controls.h
++++ b/include/uapi/linux/v4l2-controls.h
+@@ -1230,6 +1230,7 @@ enum v4l2_jpeg_chroma_subsampling {
+ 	V4L2_JPEG_CHROMA_SUBSAMPLING_411	= 3,
+ 	V4L2_JPEG_CHROMA_SUBSAMPLING_410	= 4,
+ 	V4L2_JPEG_CHROMA_SUBSAMPLING_GRAY	= 5,
++	V4L2_JPEG_CHROMA_SUBSAMPLING_440	= 6,
+ };
+ #define V4L2_CID_JPEG_RESTART_INTERVAL		(V4L2_CID_JPEG_CLASS_BASE + 2)
+ #define V4L2_CID_JPEG_COMPRESSION_QUALITY	(V4L2_CID_JPEG_CLASS_BASE + 3)

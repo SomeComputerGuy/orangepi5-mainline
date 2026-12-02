@@ -1,0 +1,62 @@
+From b799af75e740728ba543eb16a82a14de81ef594c Mon Sep 17 00:00:00 2001
+From: Diederik de Haas <diederik@cknow-tech.com>
+Date: Thu, 1 Oct 2026 19:34:52 +0200
+Subject: [PATCH 007/780] media: rockchip: rga: Switch to modern PM_OPS
+
+A new set of modern PM_OPS macros got defined in commit
+1a3c7bb08826 ("PM: core: Add new *_PM_OPS macros, deprecate old ones")
+
+Switch to those new macros so that the PM callbacks are always seen by the
+compiler, but discarded if not used. This lets us drop the __maybe_unused
+annotation from the callback functions.
+
+Signed-off-by: Diederik de Haas <diederik@cknow-tech.com>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Signed-off-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+(cherry picked from commit 1c15d0a83d90e86059dd941b721e0736a292f7dc)
+---
+ drivers/media/platform/rockchip/rga/rga.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rga/rga.c b/drivers/media/platform/rockchip/rga/rga.c
+index fbc99462dce2..543a0da75572 100644
+--- a/drivers/media/platform/rockchip/rga/rga.c
++++ b/drivers/media/platform/rockchip/rga/rga.c
+@@ -885,7 +885,7 @@ static void rga_remove(struct platform_device *pdev)
+ 	pm_runtime_disable(rga->dev);
+ }
+ 
+-static int __maybe_unused rga_runtime_suspend(struct device *dev)
++static int rga_runtime_suspend(struct device *dev)
+ {
+ 	struct rockchip_rga *rga = dev_get_drvdata(dev);
+ 
+@@ -894,7 +894,7 @@ static int __maybe_unused rga_runtime_suspend(struct device *dev)
+ 	return 0;
+ }
+ 
+-static int __maybe_unused rga_runtime_resume(struct device *dev)
++static int rga_runtime_resume(struct device *dev)
+ {
+ 	struct rockchip_rga *rga = dev_get_drvdata(dev);
+ 
+@@ -902,8 +902,7 @@ static int __maybe_unused rga_runtime_resume(struct device *dev)
+ }
+ 
+ static const struct dev_pm_ops rga_pm = {
+-	SET_RUNTIME_PM_OPS(rga_runtime_suspend,
+-			   rga_runtime_resume, NULL)
++	RUNTIME_PM_OPS(rga_runtime_suspend, rga_runtime_resume, NULL)
+ };
+ 
+ static const struct of_device_id rockchip_rga_match[] = {
+@@ -929,7 +928,7 @@ static struct platform_driver rga_pdrv = {
+ 	.remove = rga_remove,
+ 	.driver = {
+ 		.name = RGA_NAME,
+-		.pm = &rga_pm,
++		.pm = pm_ptr(&rga_pm),
+ 		.of_match_table = rockchip_rga_match,
+ 	},
+ };

@@ -1,0 +1,228 @@
+From 1892e8cfc1deac136e09af02aba99e942e69eb33 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sun, 29 Nov 2026 14:31:57 +0000
+Subject: [PATCH 766/780] crypto: rockchip: rk2 - add HMAC
+
+The engine computes HMAC of MD5, SHA-1, SHA-256, SHA-512 and SM3 when
+HASH_CTL bit 3 is set, with the key zero padded in the key registers.
+HMAC-SM3 uses hash_cipher_sel 6, not the plain SM3 value 4 (TRM).
+Keys longer than a block and empty messages go to the fallback.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/crypto/Kconfig                     |  1 +
+ drivers/crypto/rockchip/rk2_crypto.c       | 46 ++++++++++++++++++++++
+ drivers/crypto/rockchip/rk2_crypto.h       |  8 ++++
+ drivers/crypto/rockchip/rk2_crypto_ahash.c | 44 +++++++++++++++++++--
+ 4 files changed, 95 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
+index b092ba967173..cec054c98d44 100644
+--- a/drivers/crypto/Kconfig
++++ b/drivers/crypto/Kconfig
+@@ -692,6 +692,7 @@ config CRYPTO_DEV_ROCKCHIP2
+ 	select CRYPTO_ECB
+ 	select CRYPTO_ENGINE
+ 	select CRYPTO_HASH
++	select CRYPTO_HMAC
+ 	select CRYPTO_MD5
+ 	select CRYPTO_SHA1
+ 	select CRYPTO_SHA256
+diff --git a/drivers/crypto/rockchip/rk2_crypto.c b/drivers/crypto/rockchip/rk2_crypto.c
+index 6d497e84c5f6..0797447d1b5f 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.c
++++ b/drivers/crypto/rockchip/rk2_crypto.c
+@@ -165,6 +165,42 @@ static irqreturn_t rk2_crypto_irq_handle(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++#define RK2_HMAC_TEMPLATE(_mode, _name, _dsize, _ssize, _bsize)	\
++	{								\
++	.type = CRYPTO_ALG_TYPE_AHASH,					\
++	.rk2_mode = RK2_CRYPTO_##_mode | RK2_CRYPTO_HMAC,		\
++	.alg.hash.base = {						\
++		.init = rk2_ahash_init,					\
++		.update = rk2_ahash_update,				\
++		.final = rk2_ahash_final,				\
++		.finup = rk2_ahash_finup,				\
++		.export = rk2_ahash_export,				\
++		.import = rk2_ahash_import,				\
++		.digest = rk2_ahash_digest,				\
++		.setkey = rk2_ahash_hmac_setkey,			\
++		.init_tfm = rk2_hash_init_tfm,				\
++		.exit_tfm = rk2_hash_exit_tfm,				\
++		.halg = {						\
++			.digestsize = _dsize,				\
++			.statesize = _ssize,				\
++			.base = {					\
++				.cra_name = "hmac(" _name ")",		\
++				.cra_driver_name = "rk2-hmac-" _name,	\
++				.cra_priority = RK2_CRYPTO_PRIORITY,	\
++				.cra_flags = CRYPTO_ALG_ASYNC |		\
++					     CRYPTO_ALG_NEED_FALLBACK,	\
++				.cra_blocksize = _bsize,		\
++				.cra_ctxsize =				\
++					sizeof(struct rk2_ahash_ctx),	\
++				.cra_module = THIS_MODULE,		\
++			}						\
++		}							\
++	},								\
++	.alg.hash.op = {						\
++		.do_one_request = rk2_hash_run,				\
++	},								\
++	}
++
+ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 	{
+ 	.type = CRYPTO_ALG_TYPE_SKCIPHER,
+@@ -614,6 +650,16 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 			.do_one_request = rk2_hash_run,
+ 			},
+ 	},
++	RK2_HMAC_TEMPLATE(MD5, "md5", MD5_DIGEST_SIZE, sizeof(struct md5_state),
++			  MD5_HMAC_BLOCK_SIZE),
++	RK2_HMAC_TEMPLATE(SHA1, "sha1", SHA1_DIGEST_SIZE,
++			  sizeof(struct sha1_state), SHA1_BLOCK_SIZE),
++	RK2_HMAC_TEMPLATE(SHA256, "sha256", SHA256_DIGEST_SIZE,
++			  sizeof(struct sha256_state), SHA256_BLOCK_SIZE),
++	RK2_HMAC_TEMPLATE(SHA512, "sha512", SHA512_DIGEST_SIZE,
++			  sizeof(struct sha512_state), SHA512_BLOCK_SIZE),
++	RK2_HMAC_TEMPLATE(HMAC_SM3, "sm3", SM3_DIGEST_SIZE,
++			  sizeof(struct sm3_ctx), SM3_BLOCK_SIZE),
+ };
+ 
+ #ifdef CONFIG_CRYPTO_DEV_ROCKCHIP2_DEBUG
+diff --git a/drivers/crypto/rockchip/rk2_crypto.h b/drivers/crypto/rockchip/rk2_crypto.h
+index 5aab9640a00f..0f81cce68033 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.h
++++ b/drivers/crypto/rockchip/rk2_crypto.h
+@@ -93,6 +93,7 @@
+ 
+ #define RK2_CRYPTO_HASH_CTL		0x0048
+ #define RK2_CRYPTO_HW_PAD		BIT(2)
++#define RK2_CRYPTO_HMAC			BIT(3)
+ #define RK2_CRYPTO_SHA1			(0 << 4)
+ #define RK2_CRYPTO_MD5			(1 << 4)
+ #define RK2_CRYPTO_SHA224		(3 << 4)
+@@ -100,6 +101,8 @@
+ #define RK2_CRYPTO_SHA384		(9 << 4)
+ #define RK2_CRYPTO_SHA512		(8 << 4)
+ #define RK2_CRYPTO_SM3			(4 << 4)
++/* HMAC-SM3 needs its own hash_cipher_sel value */
++#define RK2_CRYPTO_HMAC_SM3		(6 << 4)
+ 
+ #define RK2_CRYPTO_AES_ECB		(RK2_CRYPTO_AES | RK2_CRYPTO_MODE_ECB)
+ #define RK2_CRYPTO_AES_CBC		(RK2_CRYPTO_AES | RK2_CRYPTO_MODE_CBC)
+@@ -212,6 +215,9 @@ struct rk2_crypto_dev {
+ struct rk2_ahash_ctx {
+ 	/* for fallback */
+ 	struct crypto_ahash *fallback_tfm;
++	/* HMAC key, zero padded to the largest block size */
++	u8 key[SHA512_BLOCK_SIZE];
++	unsigned int keylen;
+ };
+ 
+ /* the private variable of hash for fallback */
+@@ -278,6 +284,8 @@ int rk2_ahash_finup(struct ahash_request *req);
+ int rk2_ahash_import(struct ahash_request *req, const void *in);
+ int rk2_ahash_export(struct ahash_request *req, void *out);
+ int rk2_ahash_digest(struct ahash_request *req);
++int rk2_ahash_hmac_setkey(struct crypto_ahash *tfm, const u8 *key,
++			  unsigned int keylen);
+ int rk2_hash_init_tfm(struct crypto_ahash *tfm);
+ void rk2_hash_exit_tfm(struct crypto_ahash *tfm);
+ 
+diff --git a/drivers/crypto/rockchip/rk2_crypto_ahash.c b/drivers/crypto/rockchip/rk2_crypto_ahash.c
+index 74df62dd2d58..898aa7590c49 100644
+--- a/drivers/crypto/rockchip/rk2_crypto_ahash.c
++++ b/drivers/crypto/rockchip/rk2_crypto_ahash.c
+@@ -22,6 +22,7 @@
+ static bool rk2_ahash_need_fallback(struct ahash_request *areq)
+ {
+ 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(areq);
++	struct rk2_ahash_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	struct ahash_alg *alg = crypto_ahash_alg(tfm);
+ 	struct rk2_crypto_template *algt =
+ 	    container_of(alg, struct rk2_crypto_template, alg.hash.base);
+@@ -30,6 +31,10 @@ static bool rk2_ahash_need_fallback(struct ahash_request *areq)
+ 	struct scatterlist *sg;
+ 	int nents = sg_nents_for_len(areq->src, areq->nbytes);
+ 
++	/* Keys longer than a block are hashed first: leave them to software. */
++	if ((algt->rk2_mode & RK2_CRYPTO_HMAC) && ctx->keylen > bs)
++		return true;
++
+ 	if (nents < 0) {
+ 		dev_err(algt->dev->dev, "Invalid SG list: length mismatch\n");
+ 		return true;	/* force fallback safely */
+@@ -276,14 +281,14 @@ int rk2_ahash_digest(struct ahash_request *req)
+ 	struct rk2_crypto_dev *rkc;
+ 	struct crypto_engine *engine;
+ 
+-	if (!req->nbytes)
++	algt = container_of(alg, struct rk2_crypto_template, alg.hash.base);
++
++	if (!req->nbytes && !(algt->rk2_mode & RK2_CRYPTO_HMAC))
+ 		return zero_message_process(req);
+ 
+-	if (rk2_ahash_need_fallback(req))
++	if (!req->nbytes || rk2_ahash_need_fallback(req))
+ 		return rk2_ahash_digest_fb(req);
+ 
+-	/* Extract the device pointer from the algorithm template! */
+-	algt = container_of(alg, struct rk2_crypto_template, alg.hash.base);
+ 	rkc = algt->dev;
+ 	if (!rkc)
+ 		return -ENODEV;
+@@ -294,6 +299,32 @@ int rk2_ahash_digest(struct ahash_request *req)
+ 	return crypto_transfer_hash_request_to_engine(engine, req);
+ }
+ 
++/**
++ * rk2_ahash_hmac_setkey() - Set the HMAC key
++ * @tfm: The crypto ahash handle.
++ * @key: The key.
++ * @keylen: Length of @key in bytes.
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rk2_ahash_hmac_setkey(struct crypto_ahash *tfm, const u8 *key,
++			  unsigned int keylen)
++{
++	struct rk2_ahash_ctx *ctx = crypto_ahash_ctx(tfm);
++	int err;
++
++	err = crypto_ahash_setkey(ctx->fallback_tfm, key, keylen);
++	if (err)
++		return err;
++
++	memset(ctx->key, 0, sizeof(ctx->key));
++	ctx->keylen = keylen;
++	if (keylen <= crypto_ahash_blocksize(tfm))
++		memcpy(ctx->key, key, keylen);
++
++	return 0;
++}
++
+ static int rk2_hash_prepare(struct crypto_engine *engine, void *breq)
+ {
+ 	struct ahash_request *areq =
+@@ -347,6 +378,7 @@ int rk2_hash_run(struct crypto_engine *engine, void *breq)
+ 	    container_of(breq, struct ahash_request, base);
+ 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(areq);
+ 	struct rk2_ahash_rctx *rctx = ahash_request_ctx(areq);
++	struct rk2_ahash_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	struct ahash_alg *alg = crypto_ahash_alg(tfm);
+ 	struct rk2_crypto_template *algt =
+ 	    container_of(alg, struct rk2_crypto_template, alg.hash.base);
+@@ -380,6 +412,10 @@ int rk2_hash_run(struct crypto_engine *engine, void *breq)
+ 	rctx->mode = algt->rk2_mode;
+ 	rctx->mode |= 0xffff0000;
+ 	rctx->mode |= RK2_CRYPTO_ENABLE | RK2_CRYPTO_HW_PAD;
++	if (algt->rk2_mode & RK2_CRYPTO_HMAC)
++		for (i = 0; i < sizeof(ctx->key) / 4; i++)
++			writel(get_unaligned_be32(ctx->key + i * 4),
++			       rkc->reg + RK2_CRYPTO_KEY0 + i * 4);
+ 	writel(rctx->mode, rkc->reg + RK2_CRYPTO_HASH_CTL);
+ 
+ 	/*

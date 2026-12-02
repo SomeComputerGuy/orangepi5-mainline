@@ -1,0 +1,45 @@
+From c9a3bc69c6402638583fa5c1daa0a5f405cdb301 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Tue, 10 Nov 2026 01:45:58 +0000
+Subject: [PATCH 589/780] media: verisilicon: Offer VBR for H.264 encoding
+
+The H.264 encode core has a variable bitrate mode now. Offer it in
+V4L2_CID_MPEG_VIDEO_BITRATE_MODE and add V4L2_CID_MPEG_VIDEO_BITRATE_PEAK,
+which the core reads for it (default 4 Mbit/s, twice the default
+bitrate). The macroblock rate control of the VEPU2 already takes the size
+target of the variable bitrate pictures as it does for constant bitrate.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 92497434a14b..c289ba34e99d 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -732,7 +732,7 @@ static const struct hantro_ctrl controls[] = {
+ 		.codec = HANTRO_H264_ENCODER,
+ 		.cfg = {
+ 			.id = V4L2_CID_MPEG_VIDEO_BITRATE_MODE,
+-			.min = V4L2_MPEG_VIDEO_BITRATE_MODE_CBR,
++			.min = V4L2_MPEG_VIDEO_BITRATE_MODE_VBR,
+ 			.max = V4L2_MPEG_VIDEO_BITRATE_MODE_CQ,
+ 			.def = V4L2_MPEG_VIDEO_BITRATE_MODE_CBR,
+ 		},
+@@ -754,6 +754,15 @@ static const struct hantro_ctrl controls[] = {
+ 			.def = 2000000,
+ 			.step = 1,
+ 		},
++	}, {
++		.codec = HANTRO_H264_ENCODER,
++		.cfg = {
++			.id = V4L2_CID_MPEG_VIDEO_BITRATE_PEAK,
++			.min = 1000,
++			.max = 100000000,
++			.def = 4000000,
++			.step = 1,
++		},
+ 	}, {
+ 		.codec = HANTRO_MPEG2_DECODER,
+ 		.cfg = {

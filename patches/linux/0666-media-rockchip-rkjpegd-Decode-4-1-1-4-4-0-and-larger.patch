@@ -1,0 +1,160 @@
+From 8a9dd36b808a3217ba7773a2841803c0c43aa680 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:10:25 +0000
+Subject: [PATCH 666/780] media: rockchip: rkjpegd: Decode 4:1:1, 4:4:0 and
+ larger frames
+
+The VDPU720 decodes 4:1:1 and 4:4:0 too. Neither native layout has a
+V4L2 format, so offer the hardware NV12 conversion only.
+
+Its size fields take 65536 x 65536; allow any JPEG size up to the
+16384 x 16384 area, which keeps the CAPTURE buffer within the IOVA space.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ .../platform/rockchip/rkjpegd/rkjpegd-hw.c    | 29 +++++++++++++++----
+ .../media/platform/rockchip/rkjpegd/rkjpegd.c | 19 ++++++++----
+ .../media/platform/rockchip/rkjpegd/rkjpegd.h |  4 ++-
+ 3 files changed, 40 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rkjpegd/rkjpegd-hw.c b/drivers/media/platform/rockchip/rkjpegd/rkjpegd-hw.c
+index 1c30bb6921dc..42322512c654 100644
+--- a/drivers/media/platform/rockchip/rkjpegd/rkjpegd-hw.c
++++ b/drivers/media/platform/rockchip/rkjpegd/rkjpegd-hw.c
+@@ -26,6 +26,10 @@ bool rkjpegd_cap_fourcc_valid(u32 fourcc,
+ 		return fourcc == V4L2_PIX_FMT_NV16 || fourcc == V4L2_PIX_FMT_NV12;
+ 	case V4L2_JPEG_CHROMA_SUBSAMPLING_444:
+ 		return fourcc == V4L2_PIX_FMT_NV24 || fourcc == V4L2_PIX_FMT_NV12;
++	/* no V4L2 format for their native layouts: NV12 conversion only */
++	case V4L2_JPEG_CHROMA_SUBSAMPLING_411:
++	case V4L2_JPEG_CHROMA_SUBSAMPLING_440:
++		return fourcc == V4L2_PIX_FMT_NV12;
+ 	default:
+ 		return false;
+ 	}
+@@ -99,7 +103,7 @@ int rkjpegd_parse_header(void *buf, size_t len, struct rkjpegd_hdr *hdr)
+ 	/* SOF0 or SOF1, 8-bit, and a scan with all components interleaved */
+ 	if (!header.sof.start || frame->precision != 8 ||
+ 	    !frame->width || !frame->height ||
+-	    frame->width > RKJPEGD_MAX_SIZE || frame->height > RKJPEGD_MAX_SIZE)
++	    (u32)frame->width * frame->height > RKJPEGD_MAX_AREA)
+ 		return -EINVAL;
+ 
+ 	if (header.ecs_offset >= len)
+@@ -115,6 +119,8 @@ int rkjpegd_parse_header(void *buf, size_t len, struct rkjpegd_hdr *hdr)
+ 	case V4L2_JPEG_CHROMA_SUBSAMPLING_420:
+ 	case V4L2_JPEG_CHROMA_SUBSAMPLING_422:
+ 	case V4L2_JPEG_CHROMA_SUBSAMPLING_444:
++	case V4L2_JPEG_CHROMA_SUBSAMPLING_411:
++	case V4L2_JPEG_CHROMA_SUBSAMPLING_440:
+ 		if (frame->num_components != 3)
+ 			return -EINVAL;
+ 		/* Adobe APP14 transform 0 means RGB components */
+@@ -287,6 +293,18 @@ void rkjpegd_hw_run(struct rkjpegd_dev *jpegd, struct rkjpegd_ctx *ctx,
+ 		mcu_h = 8;
+ 		uv_stride = stride;
+ 		break;
++	case V4L2_JPEG_CHROMA_SUBSAMPLING_411:
++		mode = RKJPEGD_MODE_411;
++		mcu_w = 32;
++		mcu_h = 8;
++		uv_stride = stride / 2;
++		break;
++	case V4L2_JPEG_CHROMA_SUBSAMPLING_440:
++		mode = RKJPEGD_MODE_440;
++		mcu_w = 8;
++		mcu_h = 16;
++		uv_stride = stride * 2;
++		break;
+ 	case V4L2_JPEG_CHROMA_SUBSAMPLING_444:
+ 	default:
+ 		mode = RKJPEGD_MODE_444;
+@@ -296,14 +314,13 @@ void rkjpegd_hw_run(struct rkjpegd_dev *jpegd, struct rkjpegd_ctx *ctx,
+ 		break;
+ 	}
+ 
+-	if (fmt->pixelformat == rkjpegd_native_fourcc(hdr->subsampling)) {
+-		out_fmt = RKJPEGD_OUT_FMT_NATIVE;
+-		fill_down = mode == RKJPEGD_MODE_420;
+-	} else {
+-		/* NV12 conversion of 4:2:2 and 4:4:4 */
++	if (fmt->pixelformat == V4L2_PIX_FMT_NV12 && mode != RKJPEGD_MODE_420) {
+ 		out_fmt = RKJPEGD_OUT_FMT_NV12;
+ 		uv_stride = stride;
+ 		fill_down = true;
++	} else {
++		out_fmt = RKJPEGD_OUT_FMT_NATIVE;
++		fill_down = mode == RKJPEGD_MODE_420;
+ 	}
+ 
+ 	/*
+diff --git a/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c b/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c
+index 83891bf0f198..7feda4a8bd88 100644
+--- a/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c
++++ b/drivers/media/platform/rockchip/rkjpegd/rkjpegd.c
+@@ -56,17 +56,25 @@ static void rkjpegd_set_out_colorimetry(struct v4l2_pix_format_mplane *pix)
+ 	}
+ }
+ 
+-/* The hardware writes whole 16x16 blocks: pad the frame accordingly */
++/*
++ * The hardware writes whole 16x16 blocks, and whole 32 pixel wide MCUs for
++ * 4:1:1: pad the frame accordingly.
++ */
+ static void rkjpegd_fill_cap_fmt(struct rkjpegd_ctx *ctx,
+ 				 struct v4l2_pix_format_mplane *pix,
+ 				 u32 fourcc, u32 width, u32 height)
+ {
+ 	const struct v4l2_pix_format_mplane *out = &ctx->out_fmt;
++	u32 align = RKJPEGD_ALIGN;
++
++	if (ctx->subsampling == V4L2_JPEG_CHROMA_SUBSAMPLING_411)
++		align = 32;
+ 
+ 	width = clamp(width, RKJPEGD_MIN_SIZE, RKJPEGD_MAX_SIZE);
+-	height = clamp(height, RKJPEGD_MIN_SIZE, RKJPEGD_MAX_SIZE);
++	height = clamp(height, RKJPEGD_MIN_SIZE,
++		       min(RKJPEGD_MAX_SIZE, RKJPEGD_MAX_AREA / width));
+ 
+-	v4l2_fill_pixfmt_mp(pix, fourcc, ALIGN(width, RKJPEGD_ALIGN),
++	v4l2_fill_pixfmt_mp(pix, fourcc, ALIGN(width, align),
+ 			    ALIGN(height, RKJPEGD_ALIGN));
+ 	pix->field = V4L2_FIELD_NONE;
+ 	pix->colorspace = out->colorspace;
+@@ -82,7 +90,8 @@ static void rkjpegd_fill_out_fmt(struct v4l2_pix_format_mplane *pix)
+ 
+ 	pix->pixelformat = V4L2_PIX_FMT_JPEG;
+ 	pix->width = clamp(pix->width, RKJPEGD_MIN_SIZE, RKJPEGD_MAX_SIZE);
+-	pix->height = clamp(pix->height, RKJPEGD_MIN_SIZE, RKJPEGD_MAX_SIZE);
++	pix->height = clamp(pix->height, RKJPEGD_MIN_SIZE,
++			    min(RKJPEGD_MAX_SIZE, RKJPEGD_MAX_AREA / pix->width));
+ 	pix->num_planes = 1;
+ 	pix->flags = 0;
+ 	rkjpegd_set_out_colorimetry(pix);
+@@ -111,10 +120,10 @@ static void rkjpegd_apply_header(struct rkjpegd_ctx *ctx,
+ 	    !rkjpegd_cap_fourcc_valid(fourcc, hdr->subsampling))
+ 		fourcc = rkjpegd_native_fourcc(hdr->subsampling);
+ 
++	ctx->subsampling = hdr->subsampling;
+ 	rkjpegd_fill_cap_fmt(ctx, &ctx->cap_fmt, fourcc, hdr->width, hdr->height);
+ 	ctx->visible_width = hdr->width;
+ 	ctx->visible_height = hdr->height;
+-	ctx->subsampling = hdr->subsampling;
+ 	ctx->header_known = true;
+ }
+ 
+diff --git a/drivers/media/platform/rockchip/rkjpegd/rkjpegd.h b/drivers/media/platform/rockchip/rkjpegd/rkjpegd.h
+index 1b27163336e4..f24d2993d395 100644
+--- a/drivers/media/platform/rockchip/rkjpegd/rkjpegd.h
++++ b/drivers/media/platform/rockchip/rkjpegd/rkjpegd.h
+@@ -136,7 +136,9 @@
+ 					 RKJPEGD_HTBL_VALUE_SIZE)
+ 
+ #define RKJPEGD_MIN_SIZE		1
+-#define RKJPEGD_MAX_SIZE		16384
++#define RKJPEGD_MAX_SIZE		65535
++/* frame area limit: keeps the CAPTURE buffer within the 32-bit IOVA space */
++#define RKJPEGD_MAX_AREA		(16384 * 16384)
+ #define RKJPEGD_DEF_WIDTH		1920
+ #define RKJPEGD_DEF_HEIGHT		1080
+ #define RKJPEGD_ALIGN			16

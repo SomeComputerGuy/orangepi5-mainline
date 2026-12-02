@@ -1,0 +1,37 @@
+From e285512a0a11404b79c228c8597e8a6b394ffb53 Mon Sep 17 00:00:00 2001
+From: Marco Felsch <m.felsch@pengutronix.de>
+Date: Fri, 22 May 2026 12:16:49 +0200
+Subject: [PATCH 293/780] media: hantro: use hantro_decoded_buffer only for
+ dst_vq
+
+The dst_vq buffer size for encoders should not use the size of the
+'hantro_decoded_buffer'. Make use of 'v4l2_m2m_buffer' instead till some
+encoder requires pre buffer extra data.
+
+Fixes: e2da465455ce4 ("media: hantro: Support VP9 on the G2 core")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Signed-off-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+(cherry picked from commit 1baf1bf25f9f50dcb7714e6395edd42ca26c821a)
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index e0622d2560e9..db60e1b61f5a 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -349,7 +349,10 @@ queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
+ 	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
+ 	dst_vq->drv_priv = ctx;
+ 	dst_vq->ops = &hantro_queue_ops;
+-	dst_vq->buf_struct_size = sizeof(struct hantro_decoded_buffer);
++	if (ctx->is_encoder)
++		dst_vq->buf_struct_size = sizeof(struct v4l2_m2m_buffer);
++	else
++		dst_vq->buf_struct_size = sizeof(struct hantro_decoded_buffer);
+ 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
+ 	dst_vq->lock = &ctx->dev->vpu_mutex;
+ 	dst_vq->dev = ctx->dev->v4l2_dev.dev;

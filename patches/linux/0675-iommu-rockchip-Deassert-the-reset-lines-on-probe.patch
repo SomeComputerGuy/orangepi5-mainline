@@ -1,0 +1,57 @@
+From 25bb2d042bc712c14c9e660cc0ec69016dd9c1ca Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 12:14:58 +0000
+Subject: [PATCH 675/780] iommu/rockchip: Deassert the reset lines on probe
+
+The RK3588 VEPU121 IOMMUs share the AXI and AHB resets of their encoder
+core, so they can't be used while those are asserted.
+
+Deassert the resets on probe. They are released exclusive controls,
+acquired only for that, so the encoder driver can still pulse them.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/iommu/rockchip-iommu.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+index 35e6444a7096..016cbaf9acf3 100644
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -24,6 +24,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/ratelimit.h>
++#include <linux/reset.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/string_choices.h>
+@@ -1260,6 +1261,7 @@ static const struct iommu_ops rk_iommu_ops = {
+ static int rk_iommu_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	struct reset_control *resets;
+ 	struct rk_iommu *iommu;
+ 	struct resource *res;
+ 	int num_res = pdev->num_resources;
+@@ -1320,6 +1322,20 @@ static int rk_iommu_probe(struct platform_device *pdev)
+ 	else
+ 		iommu->num_clocks = err;
+ 
++	/* Shared with the master. */
++	resets = devm_reset_control_array_get(dev, RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
++	if (IS_ERR(resets))
++		return PTR_ERR(resets);
++
++	err = reset_control_acquire(resets);
++	if (err)
++		return err;
++
++	err = reset_control_deassert(resets);
++	reset_control_release(resets);
++	if (err)
++		return err;
++
+ 	err = clk_bulk_prepare(iommu->num_clocks, iommu->clocks);
+ 	if (err)
+ 		return err;

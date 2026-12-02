@@ -1,0 +1,29 @@
+From c143bb57e3d2def3e7e0cd91bd079768ee67df29 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 10:10:09 +0000
+Subject: [PATCH 660/780] dt-bindings: media: rockchip,rk3588-vepu580: Add an
+ OPP table and supply
+
+The core clock rate sets the minimum voltage of the VD_VENC supply.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ .../devicetree/bindings/media/rockchip,rk3588-vepu580.yaml   | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/rockchip,rk3588-vepu580.yaml b/Documentation/devicetree/bindings/media/rockchip,rk3588-vepu580.yaml
+index 2b52b17de93d..076385e8f737 100644
+--- a/Documentation/devicetree/bindings/media/rockchip,rk3588-vepu580.yaml
++++ b/Documentation/devicetree/bindings/media/rockchip,rk3588-vepu580.yaml
+@@ -56,6 +56,11 @@ properties:
+   iommus:
+     maxItems: 1
+ 
++  operating-points-v2: true
++
++  venc-supply:
++    description: Supply of the encoder cores (VD_VENC).
++
+ required:
+   - compatible
+   - reg

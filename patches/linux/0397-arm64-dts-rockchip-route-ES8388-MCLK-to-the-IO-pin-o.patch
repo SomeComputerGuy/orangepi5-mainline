@@ -1,0 +1,43 @@
+From 21629046fef805dc4673a0090f45239b261dbbbc Mon Sep 17 00:00:00 2001
+From: Richard DeFrese <richard.defrese@proton.me>
+Date: Sat, 22 Aug 2026 19:47:58 +0000
+Subject: [PATCH 397/780] arm64: dts: rockchip: route ES8388 MCLK to the IO pin
+ on Orange Pi 5/5B
+
+The on-board ES8388 codec on the Orange Pi 5 and 5B has no analog output:
+the codec's master clock (MCLK) never reaches its pin.
+
+RK3588 gates the I2S MCLK-to-IO routing in SYS_GRF SOC_CON6 (bit 1 for
+I2S1), exposed as I2S1_8CH_MCLKOUT_TO_IO. The codec references the internal
+mux (I2S1_8CH_MCLKOUT) instead, so nothing enables the IO gate: the
+12.288 MHz MCLK is generated inside the SoC but never driven out to the
+codec. With the ES8388 as I2S bit/frame master, the SoC I2S controller then
+never receives a valid clock and aborts:
+
+  rockchip-i2s-tdm fe480000.i2s: clear failed, reset txrx
+
+Point the codec's "clocks" at I2S1_8CH_MCLKOUT_TO_IO so the ES8388 driver
+enables the gate in clk_prepare_enable() at probe; "assigned-clocks" stays
+on I2S1_8CH_MCLKOUT to keep the 12.288 MHz rate.
+
+Signed-off-by: Richard DeFrese <richard.defrese@proton.me>
+Link: https://patch.msgid.link/20260822194730.526392-1-richard.defrese@proton.me
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+(cherry picked from commit 27bb79d40d4890814cacde534e9b3d9cd8ad7435)
+---
+ arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-5b.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-5b.dtsi b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-5b.dtsi
+index 466195f808b4..f9ffc38fcfd1 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-5b.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-5b.dtsi
+@@ -138,7 +138,7 @@ &i2c6 {
+ 	es8388: audio-codec@10 {
+ 		compatible = "everest,es8388", "everest,es8328";
+ 		reg = <0x10>;
+-		clocks = <&cru I2S1_8CH_MCLKOUT>;
++		clocks = <&cru I2S1_8CH_MCLKOUT_TO_IO>;
+ 		AVDD-supply = <&vcca_3v3_s0>;
+ 		DVDD-supply = <&vcca_1v8_s0>;
+ 		HPVDD-supply = <&vcca_3v3_s0>;

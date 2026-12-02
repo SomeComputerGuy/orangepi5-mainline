@@ -1,0 +1,59 @@
+From 338cbf9bb903d816308b0d1a104a502569e80096 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 16:49:56 +0000
+Subject: [PATCH 715/780] mfd: syscon: Put the clock after regmap_exit()
+
+On the error path, of_syscon_register() puts the clock before
+regmap_exit(), which then unprepares the freed clock. This happens
+when the reset lookup fails, e.g. with -EPROBE_DEFER.
+
+Put the clock after regmap_exit().
+
+Fixes: a00406b71c5f ("mfd: syscon: Add optional clock support")
+Fixes: 7d1e3bd94828 ("mfd: syscon: Allow reset control for syscon devices")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/179493691305.3136.16311404541139130213@kernel.org
+Link: https://patch.msgid.link/20261119-syscon-clk-uaf-v1-1-dc4a4c1be353@gmail.com
+Signed-off-by: Lee Jones <lee@kernel.org>
+(cherry picked from commit ac1af49ac0558702da4ae3073feed5259902b703)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/mfd/syscon.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
+index e0d5558b3382..b868ff61aa47 100644
+--- a/drivers/mfd/syscon.c
++++ b/drivers/mfd/syscon.c
+@@ -137,13 +137,13 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+ 		} else {
+ 			ret = regmap_mmio_attach_clk(regmap, clk);
+ 			if (ret)
+-				goto err_attach_clk;
++				goto err_clk;
+ 		}
+ 
+ 		reset = of_reset_control_get_optional_exclusive(np, NULL);
+ 		if (IS_ERR(reset)) {
+ 			ret = PTR_ERR(reset);
+-			goto err_attach_clk;
++			goto err_clk;
+ 		}
+ 
+ 		ret = reset_control_deassert(reset);
+@@ -160,11 +160,10 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+ 
+ err_reset:
+ 	reset_control_put(reset);
+-err_attach_clk:
+-	if (!IS_ERR(clk))
+-		clk_put(clk);
+ err_clk:
+ 	regmap_exit(regmap);
++	if (!IS_ERR(clk))
++		clk_put(clk);
+ err_regmap:
+ 	iounmap(base);
+ 	lockdep_unregister_key(&syscon->lock_key);
