@@ -1,4 +1,4 @@
-From 591d192b49c7875c8526436fa40e89dadbd10d8c Mon Sep 17 00:00:00 2001
+From c52282bf4154b395871286a75aca7e053f26f928 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 02:37:05 +0000
 Subject: [PATCH 723/781] media: rockchip: iep2: mask interrupts on completion,

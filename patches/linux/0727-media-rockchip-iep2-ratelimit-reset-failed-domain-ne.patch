@@ -1,4 +1,4 @@
-From 957e5c91d02d14a6162e87a32962979c4316e614 Mon Sep 17 00:00:00 2001
+From 69e723a10ce584550143d7e688ec5d843fdebaec Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 08:34:22 +0000
 Subject: [PATCH 727/781] media: rockchip: iep2: ratelimit "reset failed",

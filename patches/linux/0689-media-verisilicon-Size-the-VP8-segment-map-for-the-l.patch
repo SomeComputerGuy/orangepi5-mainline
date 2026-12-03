@@ -1,4 +1,4 @@
-From c63ff43fb4868904952e7b3678e4fa0a83b5ccbd Mon Sep 17 00:00:00 2001
+From 4f05561d969ec12b6bc17682e99325750f5461ac Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:09:39 +0000
 Subject: [PATCH 689/781] media: verisilicon: Size the VP8 segment map for the

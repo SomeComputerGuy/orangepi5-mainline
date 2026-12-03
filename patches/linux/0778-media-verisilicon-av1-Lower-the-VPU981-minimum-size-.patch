@@ -1,4 +1,4 @@
-From 111ca40abb785d48a99bc4bd4ecc6029a4156d28 Mon Sep 17 00:00:00 2001
+From 9dd2f49a4e82ec39a3d2ef9072f6dd68466445bd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 11:01:49 +0000
 Subject: [PATCH 778/781] media: verisilicon: av1: Lower the VPU981 minimum

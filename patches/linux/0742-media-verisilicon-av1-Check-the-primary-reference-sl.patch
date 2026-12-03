@@ -1,4 +1,4 @@
-From 4c9ff1fdbc1fad91e3289a979fad68f439cd891b Mon Sep 17 00:00:00 2001
+From d62838bf86744bcfbb2272de60bcb9b58920aee7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 12:18:58 +0000
 Subject: [PATCH 742/781] media: verisilicon: av1: Check the primary reference

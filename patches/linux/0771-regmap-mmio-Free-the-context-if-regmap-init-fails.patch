@@ -1,4 +1,4 @@
-From d967b55bdd02cd1349674a1f7ee60536fe4f1d43 Mon Sep 17 00:00:00 2001
+From b6831880fe8e6b5d08784c5df4ddcfc7e217f329 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 20:21:22 +0000
 Subject: [PATCH 771/781] regmap: mmio: Free the context if regmap init fails

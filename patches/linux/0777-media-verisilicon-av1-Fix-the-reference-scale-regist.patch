@@ -1,4 +1,4 @@
-From feeee4a2d47103288aae64a4879bcdaea472de45 Mon Sep 17 00:00:00 2001
+From b54bb3a76858342fd5edcc590ba1ed5e84fc2f19 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 11:01:33 +0000
 Subject: [PATCH 777/781] media: verisilicon: av1: Fix the reference scale

@@ -1,4 +1,4 @@
-From e34f478a2bf7d5154582c12055a9c1619fbc0c4e Mon Sep 17 00:00:00 2001
+From bf15d43f36f38171b7c1c948d3ba864fdcc627aa Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:17:35 +0000
 Subject: [PATCH 758/781] media: rockchip: rkvenc: Re-encode oversized H.264

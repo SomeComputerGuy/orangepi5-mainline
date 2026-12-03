@@ -1,4 +1,4 @@
-From 8d9b3b2abc4116b04c3a52160b96d59ea9298cfd Mon Sep 17 00:00:00 2001
+From fa4996fd5c9dc06ffce45467300101c614bd55c0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:07 +0000
 Subject: [PATCH 635/781] arm64: dts: rockchip: Attach the RK3588 SATA

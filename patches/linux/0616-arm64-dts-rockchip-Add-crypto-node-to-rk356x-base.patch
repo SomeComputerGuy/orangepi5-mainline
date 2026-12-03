@@ -1,4 +1,4 @@
-From 1f06bfa9d92000a6c723574c646bad144e9ddc38 Mon Sep 17 00:00:00 2001
+From 21d9372a31e6eb7667101a4cae3dc4cd200d88fc Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:46 +0100
 Subject: [PATCH 616/781] arm64: dts: rockchip: Add crypto node to rk356x-base

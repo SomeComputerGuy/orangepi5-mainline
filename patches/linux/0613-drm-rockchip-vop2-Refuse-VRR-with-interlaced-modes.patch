@@ -1,4 +1,4 @@
-From 66a6cd41877a9ef1e47ab2751d7bc9c7bcf8247a Mon Sep 17 00:00:00 2001
+From 3235c37fc62d1ced78031a2d902bbe1f1f2e3c8e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:13:04 +0000
 Subject: [PATCH 613/781] drm/rockchip: vop2: Refuse VRR with interlaced modes

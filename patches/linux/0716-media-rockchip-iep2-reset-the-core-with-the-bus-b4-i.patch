@@ -1,4 +1,4 @@
-From 8e9353f83eeaa3c66c03bf9699aaa149da6c0780 Mon Sep 17 00:00:00 2001
+From b76a88b4382b7eaba966b0987cb74622c60badb1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 06:23:15 +0000
 Subject: [PATCH 716/781] media: rockchip: iep2: reset the core with the bus

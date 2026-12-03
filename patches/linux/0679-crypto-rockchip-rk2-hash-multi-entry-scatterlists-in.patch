@@ -1,4 +1,4 @@
-From d47afc2fe57f3646929fd55b25f41b9c1ee1ca0e Mon Sep 17 00:00:00 2001
+From 051a5e1aa4bbb59d016ef5752b0b3f91c8a161c0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 13:33:30 +0000
 Subject: [PATCH 679/781] crypto: rockchip: rk2 - hash multi-entry scatterlists

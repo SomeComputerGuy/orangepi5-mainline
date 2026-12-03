@@ -1,4 +1,4 @@
-From 0f7500373c078731f987cd5f7e90c5e28aed24dd Mon Sep 17 00:00:00 2001
+From 4fb74cb5e91c31e9da37caa59752eccb17533f72 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 01:36:10 +0000
 Subject: [PATCH 702/781] media: verisilicon: Reset the VDPU2 decoder after an

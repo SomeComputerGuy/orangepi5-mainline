@@ -1,4 +1,4 @@
-From 077593c594dfdbc537160e6a2776a87ee549675d Mon Sep 17 00:00:00 2001
+From cb940c51eee5e22708bc07a46b3c95c694e0ff8e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 14:31:57 +0000
 Subject: [PATCH 766/781] crypto: rockchip: rk2 - add HMAC

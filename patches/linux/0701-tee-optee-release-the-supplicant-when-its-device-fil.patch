@@ -1,4 +1,4 @@
-From 09d997fd0b52e8afa043812c5433f1ab52f7b8e9 Mon Sep 17 00:00:00 2001
+From f1f7534a992d76872671af70cfea5fa8b031d1cd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 00:17:22 +0000
 Subject: [PATCH 701/781] tee: optee: release the supplicant when its device

@@ -1,4 +1,4 @@
-From 62e9d7d1605bd04cd5cbeed98bd67958af6eef51 Mon Sep 17 00:00:00 2001
+From 35028b54b2133f1c99f2d967d2d7b19994f5c663 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:25 +0000
 Subject: [PATCH 666/781] media: rockchip: rkjpegd: Decode 4:1:1, 4:4:0 and

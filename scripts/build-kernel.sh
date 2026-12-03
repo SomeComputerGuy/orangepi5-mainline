@@ -14,7 +14,7 @@ SRC=$OPI5_SRC/linux BUILD=$TOP/build/linux
 #   OPI5_OUT=<dir>              output directory (default out; tests: out/test)
 #   OPI5_CONFIG=<file>          extra config fragment for a test kernel (with OPI5_REF)
 OUT=${OPI5_OUT:-$TOP/out}
-OPI5_REF=${OPI5_REF:-} OPI5_PKGREV=${OPI5_PKGREV:-21}
+OPI5_REF=${OPI5_REF:-} OPI5_PKGREV=${OPI5_PKGREV:-23}
 export ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-
 # Two builds in the same O= directory corrupt each other's objects
 mkdir -p "$TOP/build"

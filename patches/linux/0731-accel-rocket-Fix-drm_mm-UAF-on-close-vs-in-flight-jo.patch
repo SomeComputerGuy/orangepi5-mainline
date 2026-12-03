@@ -1,4 +1,4 @@
-From 9024afbb6fbee02eb46b4322b7a82119240ea168 Mon Sep 17 00:00:00 2001
+From 3e6077243f33b5f75b12e5a052bdbe6d56b66910 Mon Sep 17 00:00:00 2001
 From: Gyeyoung Baek <gye976@gmail.com>
 Date: Sun, 1 Nov 2026 16:37:00 +0900
 Subject: [PATCH 731/781] accel/rocket: Fix drm_mm UAF on close vs in-flight

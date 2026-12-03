@@ -1,4 +1,4 @@
-From 378757c5e9e2c682fb307cfafb5c091c6d139ca3 Mon Sep 17 00:00:00 2001
+From 41943db8dd2754537556ba62be0d6ae5f1e71cb5 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:09 +0000
 Subject: [PATCH 651/781] iommu/arm-smmu-v3: Invoke pm_runtime before hw access

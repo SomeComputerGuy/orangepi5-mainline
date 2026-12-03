@@ -1,4 +1,4 @@
-From f66cfcfe546b79bcbd5ceecb2bb910f7f493b3ca Mon Sep 17 00:00:00 2001
+From 4fb35dde20c0ed9e7413fc8561a35939e0f1e0c4 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Thu, 5 Nov 2026 19:51:02 +0200
 Subject: [PATCH 739/781] xhci: keep port link_inactive and connected flags in

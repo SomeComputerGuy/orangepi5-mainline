@@ -1,4 +1,4 @@
-From 600827658765343cd7c7c6e4d3a5cb9d8207f7c5 Mon Sep 17 00:00:00 2001
+From b7d1af153da6e1075695e62f2dba15df671a9128 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 22:25:04 +0000
 Subject: [PATCH 693/781] media: rkvdec: Fixes from the RFC pre-send review

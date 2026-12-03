@@ -1,4 +1,4 @@
-From 484738fad683dadee16a20deb9989c1831ffa8f2 Mon Sep 17 00:00:00 2001
+From 71b7ff93166cd96bd94d6cf7a9b2e5d417c53f94 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 21:10:02 +0000
 Subject: [PATCH 720/781] media: rockchip: iep2: disable the IRQ during the

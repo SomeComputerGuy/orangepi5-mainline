@@ -1,4 +1,4 @@
-From dedf0c26a580804a94831ea54d12a7eba6237f73 Mon Sep 17 00:00:00 2001
+From 9ee70844a7da6728093291fc6bb9366f077ab8ba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 28 Nov 2026 17:30:18 +0000
 Subject: [PATCH 756/781] regmap: Add an optional lockdep class to struct

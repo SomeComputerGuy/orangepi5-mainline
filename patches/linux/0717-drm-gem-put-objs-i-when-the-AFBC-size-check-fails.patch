@@ -1,4 +1,4 @@
-From 7b8a7b12fef90476403fb5d98975fe4d8b0d4759 Mon Sep 17 00:00:00 2001
+From e255833880ca101c19ce9cae8164837f9d62a623 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 06:35:53 +0000
 Subject: [PATCH 717/781] drm/gem: put objs[i] when the AFBC size check fails

@@ -1,4 +1,4 @@
-From 25f4d48bad92cb6ce09f8f67efadbeb4a40d03a2 Mon Sep 17 00:00:00 2001
+From eba7d85bf70e6628362863adc6d85f5b85e4fb1b Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:04 +0000
 Subject: [PATCH 646/781] iommu/arm-smmu-v3: Factor out

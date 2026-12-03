@@ -1,4 +1,4 @@
-From b4bfbe5d865ddcde5975a36cb890d8bd37c6e566 Mon Sep 17 00:00:00 2001
+From de0add32ddc11e1c9d68ae6803c304b9fb0986bf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 08:48:06 +0000
 Subject: [PATCH 708/781] pmdomain: rockchip: Add rockchip_pmu_idle_request()

@@ -1,4 +1,4 @@
-From 0be144f33fdf53a82343beef76336147da7ff45f Mon Sep 17 00:00:00 2001
+From 76548056966c2192a1beb1c48b76521bd6db4446 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 21:08:17 +0000
 Subject: [PATCH 747/781] apparmor: don't take chroot root refs in

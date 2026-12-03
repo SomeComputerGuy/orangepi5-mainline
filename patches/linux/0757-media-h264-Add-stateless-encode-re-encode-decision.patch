@@ -1,4 +1,4 @@
-From e354b5c5cf30f2e2f6b4bbc32f9bfa30a64447f9 Mon Sep 17 00:00:00 2001
+From 76cf01d6abb0cbc04a5e0fac64bdc71bde2b4f2d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:17:09 +0000
 Subject: [PATCH 757/781] media: h264: Add stateless encode re-encode decision

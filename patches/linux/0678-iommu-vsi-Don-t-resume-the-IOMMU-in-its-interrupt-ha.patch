@@ -1,4 +1,4 @@
-From e0f7251a2fc07022a362b62fa20141cc09ad491a Mon Sep 17 00:00:00 2001
+From 56c93d3632c7e4412aa44b6c2f9cae2b9462ad58 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:04:37 +0000
 Subject: [PATCH 678/781] iommu/vsi: Don't resume the IOMMU in its interrupt

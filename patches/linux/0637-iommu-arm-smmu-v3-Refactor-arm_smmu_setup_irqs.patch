@@ -1,4 +1,4 @@
-From 0963a35e291645d40dcec285829a275831cc97bd Mon Sep 17 00:00:00 2001
+From 5ef003d5ee33898a3cc67fa78d8887716b7f2875 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:44:55 +0000
 Subject: [PATCH 637/781] iommu/arm-smmu-v3: Refactor arm_smmu_setup_irqs

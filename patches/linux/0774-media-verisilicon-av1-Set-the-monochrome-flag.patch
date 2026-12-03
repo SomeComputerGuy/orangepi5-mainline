@@ -1,4 +1,4 @@
-From 6088c8b048e58183423fd60a2aaf4e06468bf699 Mon Sep 17 00:00:00 2001
+From ea568a63f241d8cbb66e8a8c3c4a7480826f0193 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 06:39:32 +0000
 Subject: [PATCH 774/781] media: verisilicon: av1: Set the monochrome flag

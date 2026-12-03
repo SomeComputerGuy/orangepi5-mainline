@@ -1,4 +1,4 @@
-From de04f3006058a885366dcb934b258bb1fa86edfb Mon Sep 17 00:00:00 2001
+From b9614d84eb8655205845182d2f8319a35bcaa0e8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:19:33 +0000
 Subject: [PATCH 673/781] arm64: dts: rockchip: Add the reset lines of the

@@ -1,4 +1,4 @@
-From ca1abebd5b75c84d5534bcb3fa55f704d2521a80 Mon Sep 17 00:00:00 2001
+From af02a9fb928933d13efbcd87831a2edcf66a63f7 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:01 +0000
 Subject: [PATCH 643/781] genirq/msi: Cache MSI message in

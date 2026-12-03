@@ -1,4 +1,4 @@
-From 234d36db95bb1eec436f7bfdf9feb80e9bd36bb4 Mon Sep 17 00:00:00 2001
+From c58a6522fd0768f0cb745ec5ed4d3cfd766ba3a4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:26 +0000
 Subject: [PATCH 661/781] media: rockchip: rkvenc: Set the core OPP

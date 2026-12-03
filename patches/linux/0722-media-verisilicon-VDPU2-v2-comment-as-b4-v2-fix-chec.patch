@@ -1,4 +1,4 @@
-From 93dd2b019a5a01d67571098ddea1b08387c57aca Mon Sep 17 00:00:00 2001
+From 0e91fb8a9a54d5f7cac10a90878a46affc3467ca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 01:19:33 +0000
 Subject: [PATCH 722/781] media: verisilicon: VDPU2 v2: comment as b4 v2 (fix

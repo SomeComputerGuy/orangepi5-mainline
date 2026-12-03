@@ -1,4 +1,4 @@
-From 0974329f29f3b9bf8e163e694ec80de98eb20b83 Mon Sep 17 00:00:00 2001
+From 5b0be6c4da07d9ae6bc0a2db5c93714a495180c1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:16:32 +0000
 Subject: [PATCH 631/781] soc: rockchip: grf: Assign the StreamIDs of the

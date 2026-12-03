@@ -1,4 +1,4 @@
-From a985fc5ece615a22290cf07e3fbbd3321abbd4ab Mon Sep 17 00:00:00 2001
+From c94a866b6bc863ee8dc6d8eada6e19107f7013fc Mon Sep 17 00:00:00 2001
 From: Sergei Khomenkov <shomenkow@gmail.com>
 Date: Tue, 10 Nov 2026 15:41:44 +0300
 Subject: [PATCH 667/781] media: verisilicon: stop the VEPU1 JPEG encoder after

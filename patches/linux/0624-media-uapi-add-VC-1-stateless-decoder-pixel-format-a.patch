@@ -1,4 +1,4 @@
-From 73b99abe71054f1ffec51d84639d435cc6ee217f Mon Sep 17 00:00:00 2001
+From 3e472806e3b92046960f6543344aadd5dc0c25b9 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:28 +0200
 Subject: [PATCH 624/781] media: uapi: add VC-1 stateless decoder pixel format

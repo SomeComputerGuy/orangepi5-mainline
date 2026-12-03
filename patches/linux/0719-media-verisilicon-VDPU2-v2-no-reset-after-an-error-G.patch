@@ -1,4 +1,4 @@
-From 0a0f182de521b7cfee1a630cb47a0a48f7a8b71d Mon Sep 17 00:00:00 2001
+From b52a56524046b85cb02f277024c0e857f85f5ecb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 21:09:10 +0000
 Subject: [PATCH 719/781] media: verisilicon: VDPU2 v2: no reset after an

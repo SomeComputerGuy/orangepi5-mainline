@@ -1,4 +1,4 @@
-From 9c0ffe77b6ceafb261531752a6bf3ffec711c41a Mon Sep 17 00:00:00 2001
+From 3f973784827309aa3d271c1687f746fdbc3f8274 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 07:46:23 +0000
 Subject: [PATCH 607/781] media: verisilicon: Check the CAPTURE buffer size

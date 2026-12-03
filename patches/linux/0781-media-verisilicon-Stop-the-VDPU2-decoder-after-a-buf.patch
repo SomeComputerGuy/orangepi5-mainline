@@ -1,4 +1,4 @@
-From 81acb448301d61805ec889a96e837923ae863d5a Mon Sep 17 00:00:00 2001
+From 320434b1dc0d0e08331a98aba5c1c94845f87255 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 3 Dec 2026 04:04:50 +0000
 Subject: [PATCH 781/781] media: verisilicon: Stop the VDPU2 decoder after a

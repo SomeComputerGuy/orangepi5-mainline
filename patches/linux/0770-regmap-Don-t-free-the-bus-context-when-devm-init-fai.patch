@@ -1,4 +1,4 @@
-From b11fb81f8c542410c621f06d0d15109af766d986 Mon Sep 17 00:00:00 2001
+From 879f8e1cd1413b722cc1daa555ad372f3313a827 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 20:21:21 +0000
 Subject: [PATCH 770/781] regmap: Don't free the bus context when devm init

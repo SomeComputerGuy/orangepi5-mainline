@@ -1,4 +1,4 @@
-From 553551ef1f5460bfa507c339d07f1d8e5b7d4210 Mon Sep 17 00:00:00 2001
+From 63443cad165a2a0b5bd0ae0d516c5e8425692bf3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 16 Nov 2026 06:17:19 +0000
 Subject: [PATCH 700/781] mfd: syscon: Give each syscon its own lockdep class

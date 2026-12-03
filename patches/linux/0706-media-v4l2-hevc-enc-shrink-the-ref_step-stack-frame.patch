@@ -1,4 +1,4 @@
-From 57075fd414b60d689e325020330d87cc1373281b Mon Sep 17 00:00:00 2001
+From 63937fb9111f1263acccf722c21ccfcd37a52d3c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 03:25:41 +0000
 Subject: [PATCH 706/781] media: v4l2-hevc-enc: shrink the ref_step() stack

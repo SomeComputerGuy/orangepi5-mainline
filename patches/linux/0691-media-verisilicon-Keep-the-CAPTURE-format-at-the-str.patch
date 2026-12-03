@@ -1,4 +1,4 @@
-From 4d0b665ab392ab8f64cc14a7ccfe0d5e1cad843e Mon Sep 17 00:00:00 2001
+From 10588c63ba333ad527b9f3d554a73442f3e249c1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:26:35 +0000
 Subject: [PATCH 691/781] media: verisilicon: Keep the CAPTURE format at the

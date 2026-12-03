@@ -1,4 +1,4 @@
-From 43c17f3670cc0dbc0f05372ca682c6c8b30ae9d3 Mon Sep 17 00:00:00 2001
+From 7e2c158f35158e801497b8770c918275b32fd6c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 03:15:43 +0000
 Subject: [PATCH 738/781] media: verisilicon: GREY for High profile 4:0:0 only,

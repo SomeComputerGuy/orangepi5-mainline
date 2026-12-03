@@ -1,4 +1,4 @@
-From c4f10ccd35da8965f310d02e32909d84b29bfe60 Mon Sep 17 00:00:00 2001
+From 5e48741288c94a1bcdeecc98da52f74cde60deac Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:21:41 +0000
 Subject: [PATCH 684/781] media: verisilicon: av1: Read the segmentation map at

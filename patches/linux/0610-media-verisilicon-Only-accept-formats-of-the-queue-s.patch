@@ -1,4 +1,4 @@
-From 78f7e90da73cd5fb86f4976c945e3c7d7dfb07af Mon Sep 17 00:00:00 2001
+From e23634ab6d3cc29df5e6e9989a59c721fa94dd45 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:33:49 +0000
 Subject: [PATCH 610/781] media: verisilicon: Only accept formats of the
