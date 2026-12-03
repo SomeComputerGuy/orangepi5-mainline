@@ -1,7 +1,7 @@
 From 927146d8373e47d58ac1fa9b763ea22d8737c310 Mon Sep 17 00:00:00 2001
 From: Mayank Rungta <mrungta@google.com>
 Date: Wed, 9 Sep 2026 15:48:18 -0700
-Subject: [PATCH 403/781] PM: sleep: Add DPM watchdog to
+Subject: [PATCH 403/782] PM: sleep: Add DPM watchdog to
  prepare/late/early/noirq/complete phases
 
 Extend the DPM watchdog to wrap device_prepare, device_suspend_late,

@@ -1,7 +1,7 @@
 From 37b825d1bc407eefd21513896aaa0d2f12707d7c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:49:09 +0000
-Subject: [PATCH 285/781] media: hevc: Add H.265 syntax definitions
+Subject: [PATCH 285/782] media: hevc: Add H.265 syntax definitions
 
 Add the ITU-T Rec. H.265 constants that a stateless HEVC encoder needs
 to produce a bitstream: NAL unit type codes (Table 7-1), profile IDCs

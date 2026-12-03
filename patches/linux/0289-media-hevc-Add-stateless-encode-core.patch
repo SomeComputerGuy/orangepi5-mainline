@@ -1,7 +1,7 @@
 From 3448ff70fdc146bfc7cf68f14d842fd9dbc6827a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:17:20 +0000
-Subject: [PATCH 289/781] media: hevc: Add stateless encode core
+Subject: [PATCH 289/782] media: hevc: Add stateless encode core
 
 Add the kernel side of the stateless HEVC encode uAPI, with the same
 driver interface as the H.264 stateless encode core: drivers call

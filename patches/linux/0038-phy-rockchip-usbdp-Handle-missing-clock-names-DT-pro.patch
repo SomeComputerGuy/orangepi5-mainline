@@ -1,7 +1,7 @@
 From 77d5dfc218580fefa6f88609b7780db41b97c1ac Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:52 +0200
-Subject: [PATCH 038/781] phy: rockchip: usbdp: Handle missing clock-names DT
+Subject: [PATCH 038/782] phy: rockchip: usbdp: Handle missing clock-names DT
  property gracefully
 
 The rk_udphy_clk_init() function would currently try to do a strncmp for

@@ -1,7 +1,7 @@
 From 8ae240a8e99a829e49abef774108e8b9d7b7e591 Mon Sep 17 00:00:00 2001
 From: Diederik de Haas <diederik@cknow-tech.com>
 Date: Thu, 1 Oct 2026 19:34:52 +0200
-Subject: [PATCH 007/781] media: rockchip: rga: Switch to modern PM_OPS
+Subject: [PATCH 007/782] media: rockchip: rga: Switch to modern PM_OPS
 
 A new set of modern PM_OPS macros got defined in commit
 1a3c7bb08826 ("PM: core: Add new *_PM_OPS macros, deprecate old ones")

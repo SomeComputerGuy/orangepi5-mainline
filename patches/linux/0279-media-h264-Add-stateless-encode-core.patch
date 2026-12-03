@@ -1,7 +1,7 @@
 From af36214be2818788b047e3f1ee961c0f43470974 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:43 +0200
-Subject: [PATCH 279/781] media: h264: Add stateless encode core
+Subject: [PATCH 279/782] media: h264: Add stateless encode core
 
 The H.264 stateless encode core is the common implementation called by
 drivers to coordinate stateless encoding. It provides all the relevant

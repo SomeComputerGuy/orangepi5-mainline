@@ -1,7 +1,7 @@
 From cb76f0aa9c9bf43f478cec2b5222ecb2cdb95d71 Mon Sep 17 00:00:00 2001
 From: Venkata Atchuta Bheemeswara Sarma Darbha <vdarbha0473@gmail.com>
 Date: Sun, 26 Jul 2026 15:25:35 -0500
-Subject: [PATCH 253/781] media: rkvdec: Move vp9 functions to common file
+Subject: [PATCH 253/782] media: rkvdec: Move vp9 functions to common file
 
 Refactor common VP9 functions in preparation for adding the VDPU381
 variant

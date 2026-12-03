@@ -1,7 +1,7 @@
 From 5896375168476f85add7dede4e7cc38870c9456b Mon Sep 17 00:00:00 2001
 From: Tharit Tangkijwanichakul <tharitt97@gmail.com>
 Date: Fri, 31 Jul 2026 14:07:51 +0000
-Subject: [PATCH 419/781] media: hantro: Harden MPEG-2 control access against
+Subject: [PATCH 419/782] media: hantro: Harden MPEG-2 control access against
  NULL
 
 The MPEG-2 sequence and picture controls are validated

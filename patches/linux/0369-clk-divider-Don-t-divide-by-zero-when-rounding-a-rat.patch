@@ -1,7 +1,7 @@
 From eba76f2d5e127168668a463593159839f5e16cd8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:51 +0000
-Subject: [PATCH 369/781] clk: divider: Don't divide by zero when rounding a
+Subject: [PATCH 369/782] clk: divider: Don't divide by zero when rounding a
  rate above the parent to closest
 
 _div_round_closest() computes the dividers just above and just below

@@ -1,7 +1,7 @@
 From b21ccad4c1464c17f8dd95b461f9f4ce86a4e7a3 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Thu, 29 Oct 2026 17:06:45 +0000
-Subject: [PATCH 249/781] drm/panthor: Add support for a bus clk
+Subject: [PATCH 249/782] drm/panthor: Add support for a bus clk
 
 On RK3588 the GPU clock is exposed both as the CRU gate CLK_GPU and as
 the firmware-managed SCMI_CLK_GPU. The SCMI clock is the one whose rate

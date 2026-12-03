@@ -1,7 +1,7 @@
 From 8494620f64c8f967c8b39f986d156c3ad19339c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:06:52 +0000
-Subject: [PATCH 263/781] media: verisilicon: Add multi-core support
+Subject: [PATCH 263/782] media: verisilicon: Add multi-core support
 
 The RK3588 has four identical VEPU121 JPEG encoder cores, each with its
 own IOMMU and power domain. So far only the first one is used, and the

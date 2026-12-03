@@ -1,7 +1,7 @@
 From d5cdcec3331db360b43a31df6197e2a420cd6def Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:55 +0200
-Subject: [PATCH 021/781] media: rockchip: rga: move video device to the master
+Subject: [PATCH 021/782] media: rockchip: rga: move video device to the master
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

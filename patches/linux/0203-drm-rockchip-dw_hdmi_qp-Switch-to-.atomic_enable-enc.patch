@@ -1,7 +1,7 @@
 From 594ca2188c67182d36ba05355c9d90cc97266ef1 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 14 Aug 2026 19:38:25 +0300
-Subject: [PATCH 203/781] drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable()
+Subject: [PATCH 203/782] drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable()
  encoder hook
 
 In preparation to introduce support for HDMI 2.1 FRL which requires

@@ -1,7 +1,7 @@
 From 78418f43ab831deaa9f2ac2b8a07941bb0ecd774 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:08:05 +0000
-Subject: [PATCH 380/781] dt-bindings: media: rockchip: add the RK3588 video
+Subject: [PATCH 380/782] dt-bindings: media: rockchip: add the RK3588 video
  decoder CCU
 
 The RK3588 video decoder has two cores and a core coordination unit

@@ -1,0 +1,226 @@
+From 7fc2292cc460d8ea115fd8d449225710031ab09f Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sun, 15 Nov 2026 06:05:14 +0000
+Subject: [PATCH 708/782] media: verisilicon: Reset the RK3588 AV1 decoder
+ after an error
+
+After an error interrupt the AV1 core can still access the buffers of the
+failed picture, and nothing resets it: not even the watchdog, as it has
+no reset op.
+
+Pulse its reset lines, as the vendor driver does, before the job ends.
+The reset sleeps, so the watchdog work does it for the interrupt.
+
+Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro.h   |  8 ++-
+ .../media/platform/verisilicon/hantro_drv.c   | 16 ++++-
+ .../media/platform/verisilicon/hantro_hw.h    |  3 +-
+ .../platform/verisilicon/rockchip_vpu_hw.c    | 67 ++++++++++++++++++-
+ 4 files changed, 90 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 129569fc4d5c..75597b349b5a 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -220,6 +220,8 @@ enum hantro_core_role {
+  *			dev_ macros.
+  * @clocks:		Array of clock handles.
+  * @resets:		Array of reset handles.
++ * @core_resets:	Resets of the core without its bus interfaces, if
++ *			they differ from @resets.
+  * @reg_bases:		Mapped addresses of VPU registers.
+  * @enc_base:		Mapped address of VPU encoder register for convenience.
+  * @dec_base:		Mapped address of VPU decoder register for convenience.
+@@ -244,7 +246,9 @@ enum hantro_core_role {
+  *			encoder is not exposed.
+  * @empty_domain:	Empty IOMMU domain, used to reinitialize the IOMMU after
+  *			a reset of the core. NULL if not needed.
+- * @iommu_lost:		The IOMMU couldn't be reinitialized, no job can run.
++ * @iommu_lost:		The IOMMU couldn't be reinitialized, or the bus of the
++ *			core hangs: no job can run.
++ * @error_reset:	The watchdog was queued by hantro_irq_reset().
+  * @avsd_base:		Mapped address of the AVS+ decoder registers, NULL if
+  *			the device has no AVS+ decoder.
+  * @avsd_id:		Identification register of the AVS+ decoder, 0 until
+@@ -260,6 +264,7 @@ struct hantro_dev {
+ 	struct device *dev;
+ 	struct clk_bulk_data *clocks;
+ 	struct reset_control *resets;
++	struct reset_control_bulk_data core_resets[2];
+ 	void __iomem **reg_bases;
+ 	void __iomem *enc_base;
+ 	void __iomem *dec_base;
+@@ -279,6 +284,7 @@ struct hantro_dev {
+ 	bool no_encoder;
+ 	struct iommu_domain *empty_domain;
+ 	bool iommu_lost;
++	bool error_reset;
+ 	void __iomem *avsd_base;
+ 	u32 avsd_id;
+ };
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index d23d59b2f6a0..6c0f43dd99b3 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -230,13 +230,27 @@ void hantro_watchdog(struct work_struct *work)
+ 			   struct hantro_dev, watchdog_work);
+ 	ctx = vpu->curr_ctx;
+ 	if (ctx) {
+-		vpu_err("frame processing timed out!\n");
++		if (!vpu->error_reset)
++			vpu_err("frame processing timed out!\n");
++		vpu->error_reset = false;
+ 		if (ctx->codec_ops->reset)
+ 			ctx->codec_ops->reset(ctx);
+ 		hantro_job_finish(vpu, ctx, VB2_BUF_STATE_ERROR);
+ 	}
+ }
+ 
++/*
++ * Called by the interrupt handler instead of hantro_irq_done() for a failed
++ * job whose core must be reset first: the watchdog resets it and ends the job.
++ */
++void hantro_irq_reset(struct hantro_dev *vpu)
++{
++	if (cancel_delayed_work(&vpu->watchdog_work)) {
++		vpu->error_reset = true;
++		schedule_delayed_work(&vpu->watchdog_work, 0);
++	}
++}
++
+ void hantro_start_prepare_run(struct hantro_ctx *ctx)
+ {
+ 	if (!ctx->is_encoder && !ctx->dev->variant->late_postproc) {
+diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
+index ba13b1c6a65e..dd958a115c87 100644
+--- a/drivers/media/platform/verisilicon/hantro_hw.h
++++ b/drivers/media/platform/verisilicon/hantro_hw.h
+@@ -474,7 +474,7 @@ struct hantro_postproc_ops {
+  *		completes the request controls, releases the clocks and the
+  *		runtime PM reference, and finishes the job with an error.
+  * @done:	Read back processing results and additional data from hardware.
+- * @reset:	Reset the hardware in case of a timeout.
++ * @reset:	Reset the hardware in case of a timeout or hantro_irq_reset().
+  */
+ struct hantro_codec_ops {
+ 	int (*init)(struct hantro_ctx *ctx);
+@@ -531,6 +531,7 @@ void hantro_irq_done(struct hantro_dev *vpu,
+ 		     enum vb2_buffer_state result);
+ void hantro_start_prepare_run(struct hantro_ctx *ctx);
+ void hantro_end_prepare_run(struct hantro_ctx *ctx);
++void hantro_irq_reset(struct hantro_dev *vpu);
+ 
+ irqreturn_t hantro_g1_irq(int irq, void *dev_id);
+ void hantro_g1_reset(struct hantro_ctx *ctx);
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index b2f3bf489d77..c16f7c8257a4 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -9,6 +9,7 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/iopoll.h>
++#include <soc/rockchip/pm_domains.h>
+ 
+ #include "hantro.h"
+ #include "hantro_jpeg.h"
+@@ -850,11 +851,32 @@ static irqreturn_t rk3588_vpu981_irq(int irq, void *dev_id)
+ 	vdpu_write(vpu, 0, AV1_REG_INTERRUPT);
+ 	vdpu_write(vpu, AV1_REG_CONFIG_DEC_CLK_GATE_E, AV1_REG_CONFIG);
+ 
+-	hantro_irq_done(vpu, state);
++	/* The core can still be on the bus after an error: reset it first. */
++	if (state == VB2_BUF_STATE_DONE)
++		hantro_irq_done(vpu, state);
++	else
++		hantro_irq_reset(vpu);
+ 
+ 	return IRQ_HANDLED;
+ }
+ 
++static int rk3588_vpu981_hw_init(struct hantro_dev *vpu)
++{
++	struct reset_control *rstc;
++	int i;
++
++	/* AXI and APB resets: items 0 and 2, 1 and 3 are their bus interfaces */
++	for (i = 0; i < ARRAY_SIZE(vpu->core_resets); i++) {
++		rstc = __devm_reset_control_get(vpu->dev, NULL, 2 * i,
++						RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
++		if (IS_ERR(rstc))
++			return PTR_ERR(rstc);
++		vpu->core_resets[i].rstc = rstc;
++	}
++
++	return 0;
++}
++
+ static int rk3036_vpu_hw_init(struct hantro_dev *vpu)
+ {
+ 	/* Bump ACLK to max. possible freq. to improve performance. */
+@@ -988,6 +1010,47 @@ static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
+ 	vepu_write(vpu, 0, VEPU_REG_INTERRUPT);
+ }
+ 
++/*
++ * As the vendor driver: stop the bus first and leave the bus interfaces out
++ * of the reset. A reset during a transfer, or of them, hangs the bus.
++ */
++static void rockchip_vpu981_av1_dec_reset(struct hantro_ctx *ctx)
++{
++	struct hantro_dev *vpu = ctx->core;
++	struct reset_control_bulk_data *rst = vpu->core_resets;
++	int n = ARRAY_SIZE(vpu->core_resets);
++	int ret;
++
++	if (!rst[0].rstc || hantro_test_no_hw_reset)
++		return;
++
++	ret = rockchip_pmu_idle_request(vpu->dev, true);
++	if (ret) {
++		dev_err(vpu->dev, "Failed to stop the bus (%d), refusing further jobs\n", ret);
++		vpu->iommu_lost = true;
++		return;
++	}
++
++	ret = reset_control_bulk_acquire(n, rst);
++	if (!ret) {
++		ret = reset_control_bulk_assert(n, rst);
++		udelay(5);
++		ret = reset_control_bulk_deassert(n, rst) ?: ret;
++		reset_control_bulk_release(n, rst);
++	}
++	if (ret)
++		dev_err(vpu->dev, "Failed to reset the core: %d\n", ret);
++
++	ret = rockchip_pmu_idle_request(vpu->dev, false);
++	if (ret) {
++		dev_err(vpu->dev, "Failed to restart the bus (%d), refusing further jobs\n", ret);
++		vpu->iommu_lost = true;
++		return;
++	}
++
++	hantro_iommu_restore(vpu);
++}
++
+ /*
+  * Supported codec ops.
+  */
+@@ -1170,6 +1233,7 @@ static const struct hantro_codec_ops rk3588_vpu981_codec_ops[] = {
+ 		.init = rockchip_vpu981_av1_dec_init,
+ 		.exit = rockchip_vpu981_av1_dec_exit,
+ 		.done = rockchip_vpu981_av1_dec_done,
++		.reset = rockchip_vpu981_av1_dec_reset,
+ 	},
+ };
+ /*
+@@ -1444,6 +1508,7 @@ const struct hantro_variant rk3588_vpu981_variant = {
+ 	.postproc_ops = &rockchip_vpu981_postproc_ops,
+ 	.codec = HANTRO_AV1_DECODER,
+ 	.codec_ops = rk3588_vpu981_codec_ops,
++	.init = rk3588_vpu981_hw_init,
+ 	.irqs = rk3588_vpu981_irqs,
+ 	.num_irqs = ARRAY_SIZE(rk3588_vpu981_irqs),
+ 	.clk_names = rk3588_vpu981_vpu_clk_names,

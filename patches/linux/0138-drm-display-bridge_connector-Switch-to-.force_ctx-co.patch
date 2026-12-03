@@ -1,7 +1,7 @@
 From 4e0e612a35c20b8d13f2886e6817e621b32e2aa0 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:49 +0300
-Subject: [PATCH 138/781] drm/display: bridge_connector: Switch to .force_ctx()
+Subject: [PATCH 138/782] drm/display: bridge_connector: Switch to .force_ctx()
  connector helper
 
 Turn drm_bridge_connector_force() into a .force_ctx() implementation and

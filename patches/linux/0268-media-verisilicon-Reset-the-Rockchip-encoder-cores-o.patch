@@ -1,7 +1,7 @@
 From f4f499452a1e232e7de77a289913e8829a99d60f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:19:02 +0000
-Subject: [PATCH 268/781] media: verisilicon: Reset the Rockchip encoder cores
+Subject: [PATCH 268/782] media: verisilicon: Reset the Rockchip encoder cores
  on timeout
 
 On a job timeout, the Rockchip VEPU1 and VEPU2 reset operations mask the

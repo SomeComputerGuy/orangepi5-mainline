@@ -1,0 +1,154 @@
+From b2c3821a8effd1258325e93a7e5aa2709ba0b54e Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 18:12:58 +0000
+Subject: [PATCH 620/782] crypto: rockchip: rk2 - mask the DMA interrupt before
+ resetting the block
+
+On a DMA timeout or DMA error the request paths pulsed the reset line
+while the DMA interrupt was still enabled, and only then waited for the
+handler. A late interrupt of the failed request could run the handler
+against a block held in reset, or complete the completion of the next
+request.
+
+Add rk2_crypto_reset_engine(): mask the interrupt, synchronize_irq(),
+pulse the reset, clear stale status. The next request enables the
+interrupt again, as before. Both the hash and the skcipher paths use it,
+in the skcipher timeout path still before the scatterlists are unmapped.
+
+While at it, write DMA_INT_EN as a plain register. It has no
+write-enable mask in its upper half (bits 31:7 are reserved), so the
+<< 16 the driver used did not do what its comment said; enabling and
+masking happened to work only because the reserved bits are ignored.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/crypto/rockchip/rk2_crypto.c          | 23 +++++++++++++++++--
+ drivers/crypto/rockchip/rk2_crypto.h          | 10 ++++----
+ drivers/crypto/rockchip/rk2_crypto_ahash.c    |  9 ++------
+ drivers/crypto/rockchip/rk2_crypto_skcipher.c |  9 ++------
+ 4 files changed, 31 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/crypto/rockchip/rk2_crypto.c b/drivers/crypto/rockchip/rk2_crypto.c
+index e818aaaa2401..d66c9eab48dc 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.c
++++ b/drivers/crypto/rockchip/rk2_crypto.c
+@@ -42,8 +42,7 @@ static void rk2_crypto_enable_irq(struct rk2_crypto_dev *rkc)
+ 
+ static void rk2_crypto_disable_irq(struct rk2_crypto_dev *rkc)
+ {
+-	/* write-enable the mask bits, set enable bits to 0 => all masked */
+-	writel(RK2_CRYPTO_DMA_INT_ALL_MASK << 16, rkc->reg + RK2_CRYPTO_DMA_INT_EN);
++	writel(0, rkc->reg + RK2_CRYPTO_DMA_INT_EN);
+ }
+ 
+ static void rk2_crypto_clear_irq(struct rk2_crypto_dev *rkc)
+@@ -51,6 +50,26 @@ static void rk2_crypto_clear_irq(struct rk2_crypto_dev *rkc)
+ 	writel(RK2_CRYPTO_DMA_INT_ALL_MASK, rkc->reg + RK2_CRYPTO_DMA_INT_ST);
+ }
+ 
++/**
++ * rk2_crypto_reset_engine() - Recover the block after a failed request
++ * @rkc: the device
++ *
++ * Masks the DMA interrupts and waits for a handler that may still be
++ * running before the reset line is pulsed, so the handler never touches
++ * registers of a block that is held in reset, and a late interrupt of the
++ * failed request cannot complete the next one. The next request enables
++ * the interrupts again.
++ */
++void rk2_crypto_reset_engine(struct rk2_crypto_dev *rkc)
++{
++	rk2_crypto_disable_irq(rkc);
++	synchronize_irq(rkc->irq);
++	reset_control_assert(rkc->rst);
++	usleep_range(10, 20);
++	reset_control_deassert(rkc->rst);
++	rk2_crypto_clear_irq(rkc);
++}
++
+ static int rk2_crypto_pm_suspend(struct device *dev)
+ {
+ 	struct rk2_crypto_dev *rkdev = dev_get_drvdata(dev);
+diff --git a/drivers/crypto/rockchip/rk2_crypto.h b/drivers/crypto/rockchip/rk2_crypto.h
+index 189c4557f525..4e4a2d8c8df0 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.h
++++ b/drivers/crypto/rockchip/rk2_crypto.h
+@@ -44,11 +44,11 @@
+ 
+ #define RK2_CRYPTO_DMA_INT_ALL_MASK	0x7F
+ 
+-/* The DMA interrupt enable register uses the upper 16 bits as a write-enable mask.
+- * To enable bits 0-6, we must write 1s to bits 16-22 as well.
++/*
++ * Unlike most registers of the block, DMA_INT_EN has no write-enable mask
++ * in its upper half: bits 31:7 are reserved, a plain write sets all enables.
+  */
+-#define RK2_CRYPTO_DMA_INT_ENABLE_ALL	((RK2_CRYPTO_DMA_INT_ALL_MASK << 16) | \
+-					  RK2_CRYPTO_DMA_INT_ALL_MASK)
++#define RK2_CRYPTO_DMA_INT_ENABLE_ALL	RK2_CRYPTO_DMA_INT_ALL_MASK
+ 
+ /* values in RK2_CRYPTO_DMA_INT_ST are the same as in RK2_CRYPTO_DMA_INT_EN */
+ #define RK2_CRYPTO_DMA_INT_ST		0x000C
+@@ -229,6 +229,8 @@ struct rk2_crypto_template {
+ 	atomic_long_t stat_fb_sgdiff;
+ };
+ 
++void rk2_crypto_reset_engine(struct rk2_crypto_dev *rkc);
++
+ int rk2_cipher_run(struct crypto_engine *engine, void *async_req);
+ int rk2_hash_run(struct crypto_engine *engine, void *breq);
+ 
+diff --git a/drivers/crypto/rockchip/rk2_crypto_ahash.c b/drivers/crypto/rockchip/rk2_crypto_ahash.c
+index 5024a19072e9..c92ecc689dd7 100644
+--- a/drivers/crypto/rockchip/rk2_crypto_ahash.c
++++ b/drivers/crypto/rockchip/rk2_crypto_ahash.c
+@@ -448,10 +448,7 @@ int rk2_hash_run(struct crypto_engine *engine, void *breq)
+ 	if (!timeout) {
+ 		dev_err(rkc->dev, "DMA timeout\n");
+ 		err = -ETIMEDOUT;
+-		reset_control_assert(rkc->rst);
+-		udelay(10);
+-		reset_control_deassert(rkc->rst);
+-		synchronize_irq(rkc->irq);
++		rk2_crypto_reset_engine(rkc);
+ 	}
+ 
+ 	if (err)
+@@ -460,9 +457,7 @@ int rk2_hash_run(struct crypto_engine *engine, void *breq)
+ 	if (!rkc->status) {
+ 		dev_err(rkc->dev, "DMA error\n");
+ 		err = -EIO;
+-		reset_control_assert(rkc->rst);
+-		udelay(10);
+-		reset_control_deassert(rkc->rst);
++		rk2_crypto_reset_engine(rkc);
+ 		goto exit;
+ 	}
+ 
+diff --git a/drivers/crypto/rockchip/rk2_crypto_skcipher.c b/drivers/crypto/rockchip/rk2_crypto_skcipher.c
+index d524a9d5eeb2..61cf2a276ce1 100644
+--- a/drivers/crypto/rockchip/rk2_crypto_skcipher.c
++++ b/drivers/crypto/rockchip/rk2_crypto_skcipher.c
+@@ -634,10 +634,7 @@ int rk2_cipher_run(struct crypto_engine *engine, void *async_req)
+ 		if (!timeout) {
+ 			dev_err(rkc->dev, "DMA timeout\n");
+ 			err = -ETIMEDOUT;
+-			reset_control_assert(rkc->rst);
+-			udelay(10);
+-			reset_control_deassert(rkc->rst);
+-			synchronize_irq(rkc->irq);
++			rk2_crypto_reset_engine(rkc);
+ 		}
+ 
+ 		if (sgs == sgd) {
+@@ -656,9 +653,7 @@ int rk2_cipher_run(struct crypto_engine *engine, void *async_req)
+ 			rk2_print(rkc);
+ #endif
+ 			err = -EIO;
+-			reset_control_assert(rkc->rst);
+-			udelay(10);
+-			reset_control_deassert(rkc->rst);
++			rk2_crypto_reset_engine(rkc);
+ 			goto exit;
+ 		}
+ 

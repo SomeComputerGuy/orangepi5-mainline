@@ -1,7 +1,7 @@
 From 20e4e111745fe6186c4ebff8edb27115673f3c77 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:05 +0200
-Subject: [PATCH 239/781] accel/rocket: number the cores by devicetree
+Subject: [PATCH 239/782] accel/rocket: number the cores by devicetree
  position, not bind order
 
 rocket_job_hw_submit() programs the S_POINTER registers of a core with an

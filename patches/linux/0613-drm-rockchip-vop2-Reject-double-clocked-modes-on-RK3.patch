@@ -1,0 +1,51 @@
+From 9cb0ee0120a2e149048d5c2130c92e8b9026712e Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 18:12:43 +0000
+Subject: [PATCH 613/782] drm/rockchip: vop2: Reject double clocked modes on
+ RK3588
+
+The CTA-861 modes with pixel repetition (720(1440)x480i, 720(1440)x576i,
+1440x480p, ...) carry DRM_MODE_FLAG_DBLCLK: the source sends each pixel
+twice at twice the mode clock. The video port start code handles the flag
+by setting DSP_CTRL.CORE_DCLK_DIV and doubling the dclk, which is how
+RK3568 repeats pixels; RK3576 divides dclk_core instead.
+
+RK3588 has neither: bit 4 of the RK3588 VP DSP_CTRL is reserved, and the
+dclk_core divider (VP CLK_CTRL, dclk, dclk/2 or dclk/4) is already at
+dclk/4, the four pixels per cycle of the RK3588 post-processing. With the
+doubled dclk the video port runs the mode's 858 or 864 pixel lines at twice
+the line rate, sending every pixel once, i.e. a different timing than the
+VIC in the AVI InfoFrame. The HDMI QP TX of RK3588 cannot repeat
+pixels either: its CONFIG_REG reports the pixel repetition feature as not
+present.
+
+Reject such modes on RK3588 instead of sending a wrong timing.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index ff1be22bd912..3fba8b8c810d 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -2509,6 +2509,18 @@ static enum drm_mode_status vop2_crtc_mode_valid(struct drm_crtc *crtc,
+ 	if (mode->clock > vp->data->max_pixel_clock_rate / 1000)
+ 		return MODE_CLOCK_HIGH;
+ 
++	/*
++	 * A double clocked mode (CTA-861 pixel repetition, e.g. 720(1440)x480i)
++	 * needs every pixel sent twice. RK3568 does that with
++	 * DSP_CTRL.CORE_DCLK_DIV, RK3576 by dividing dclk_core. On RK3588 that
++	 * bit is reserved and dclk_core already runs at the largest divider
++	 * (dclk / 4, four pixels per cycle), so the video port would send each
++	 * pixel once at twice the line rate.
++	 */
++	if (mode->flags & DRM_MODE_FLAG_DBLCLK &&
++	    vp->vop2->version == VOP_VERSION_RK3588)
++		return MODE_H_ILLEGAL;
++
+ 	return MODE_OK;
+ }
+ 

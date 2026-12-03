@@ -1,7 +1,7 @@
 From cf00c21c6924612ae4f0b362dbaccbfa09c0cf0b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:46:30 +0000
-Subject: [PATCH 437/781] iommu/rockchip: Don't skip a bank whose state differs
+Subject: [PATCH 437/782] iommu/rockchip: Don't skip a bank whose state differs
  from the others
 
 An IOMMU with more than one bank (MMU register set) is commanded through

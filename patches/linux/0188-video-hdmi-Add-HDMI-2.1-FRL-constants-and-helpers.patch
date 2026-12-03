@@ -1,7 +1,7 @@
 From e0ebc7371a6b038a16404db97e9e5901b79888a9 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 11 Aug 2026 01:02:46 +0300
-Subject: [PATCH 188/781] video/hdmi: Add HDMI 2.1+ FRL constants and helpers
+Subject: [PATCH 188/782] video/hdmi: Add HDMI 2.1+ FRL constants and helpers
 
 Define HDMI 2.1 & 2.2 FRL specific rate limits: min/max lane rate in
 Gbps and min/max lane count.

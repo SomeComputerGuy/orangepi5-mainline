@@ -1,7 +1,7 @@
 From 6f7eca73b834956a5fedef38250a672bf9180ab0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:15:27 +0000
-Subject: [PATCH 382/781] arm64: dts: rockchip: add the RK3588 video decoder
+Subject: [PATCH 382/782] arm64: dts: rockchip: add the RK3588 video decoder
  CCU
 
 Describe the core coordination unit between the two video decoder

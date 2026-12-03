@@ -1,7 +1,7 @@
 From c71fd8bfbed3d54917332ecddb261d2de262816e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:06:26 +0000
-Subject: [PATCH 479/781] drm/rockchip: vop2: Raise ACLK for modes larger than
+Subject: [PATCH 479/782] drm/rockchip: vop2: Raise ACLK for modes larger than
  2560 pixels
 
 The VOP2 runs ACLK at 500 MHz and only raises it to 750 MHz for FRL

@@ -1,7 +1,7 @@
 From d20a2453d9ddeb0648836b25aa3a7d6f124f586d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:38 +0300
-Subject: [PATCH 169/781] drm/rockchip: rk3066_hdmi: Advertise HDMI 1.4
+Subject: [PATCH 169/782] drm/rockchip: rk3066_hdmi: Advertise HDMI 1.4
  capabilities
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

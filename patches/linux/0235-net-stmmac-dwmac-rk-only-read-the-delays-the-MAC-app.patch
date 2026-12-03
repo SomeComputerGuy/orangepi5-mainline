@@ -1,7 +1,7 @@
 From f151d85fd99226c22b8d2d390137114648cbae67 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:13:55 +0000
-Subject: [PATCH 235/781] net: stmmac: dwmac-rk: only read the delays the MAC
+Subject: [PATCH 235/782] net: stmmac: dwmac-rk: only read the delays the MAC
  applies
 
 The tx_delay and rx_delay properties are only used for the directions in

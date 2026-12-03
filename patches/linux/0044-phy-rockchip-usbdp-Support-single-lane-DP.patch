@@ -1,7 +1,7 @@
 From b2657414d814bff90ecf2f22672b32b0f408a76d Mon Sep 17 00:00:00 2001
 From: Zhang Yubing <yubing.zhang@rock-chips.com>
 Date: Tue, 15 Sep 2026 15:49:58 +0200
-Subject: [PATCH 044/781] phy: rockchip: usbdp: Support single-lane DP
+Subject: [PATCH 044/782] phy: rockchip: usbdp: Support single-lane DP
 
 Implement support for using just a single DisplayPort line.
 

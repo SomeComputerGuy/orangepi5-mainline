@@ -1,7 +1,7 @@
 From 55746e09f410019327cc0d37e8a642f6cb80796d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:45 +0200
-Subject: [PATCH 011/781] media: rockchip: rga: removed unused regmap member
+Subject: [PATCH 011/782] media: rockchip: rga: removed unused regmap member
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

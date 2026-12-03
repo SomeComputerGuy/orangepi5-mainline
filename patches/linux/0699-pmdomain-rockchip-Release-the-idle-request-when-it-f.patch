@@ -1,0 +1,41 @@
+From fb5c48d67c80f3b898ff4d2469e35a56e33d0d1c Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 14 Nov 2026 15:31:43 +0000
+Subject: [PATCH 699/782] pmdomain: rockchip: Release the idle request when it
+ fails
+
+When a master keeps its bus busy, powering off the domain fails, but
+the idle request stays asserted. The domain stays on, and the next
+access to a device in it faults, here the IOMMU on runtime resume:
+
+  rockchip-pm-domain ...: failed to set idle on domain 'rkvdec0', val=0
+  SError Interrupt on CPU4, code 0x00000000be000011 -- SError
+  pc : rk_iommu_enable+0xb8/0x980
+  Kernel panic - not syncing: Asynchronous SError Interrupt
+
+Deassert the idle request when it fails.
+
+Fixes: 6b2690df3f03 ("pmdomain: rockchip: fix rockchip_pd_power error handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/pmdomain/rockchip/pm-domains.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 0bfcfea6ada3..bc098ce10138 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -677,8 +677,11 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
+ 
+ 		/* if powering down, idle request to NIU first */
+ 		ret = rockchip_pmu_set_idle_request(pd, true);
+-		if (ret < 0)
++		if (ret < 0) {
++			/* The domain stays on: let its bus serve accesses again. */
++			rockchip_pmu_set_idle_request(pd, false);
+ 			goto out;
++		}
+ 	}
+ 
+ 	ret = rockchip_do_pmu_set_power_domain(pd, power_on);

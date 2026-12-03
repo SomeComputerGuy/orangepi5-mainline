@@ -1,7 +1,7 @@
 From 851c33744f650f687f403d3e2ce77f832a6d8e42 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 07:51:28 +0000
-Subject: [PATCH 321/781] drm/bridge: synopsys: dw-dp: Configure DP protocol
+Subject: [PATCH 321/782] drm/bridge: synopsys: dw-dp: Configure DP protocol
  converters
 
 A DP-to-HDMI protocol converter (PCON) outputs DVI until the source sets

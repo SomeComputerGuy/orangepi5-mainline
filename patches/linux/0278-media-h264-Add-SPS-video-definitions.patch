@@ -1,7 +1,7 @@
 From 3369f0490a1a1acd04d0469a8b3fe404f24201aa Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:42 +0200
-Subject: [PATCH 278/781] media: h264: Add SPS video definitions
+Subject: [PATCH 278/782] media: h264: Add SPS video definitions
 
 These definitions are used to build the video part of the SPS,
 including important fields such as frame cropping, timing info

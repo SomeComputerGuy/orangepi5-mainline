@@ -1,7 +1,7 @@
 From 03ee5689c4525556b672f9be2e64c99d172de2e7 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 7 Jul 2026 19:44:51 +0000
-Subject: [PATCH 219/781] drm/rockchip: vop2: Send pending event when
+Subject: [PATCH 219/782] drm/rockchip: vop2: Send pending event when
  atomic_enable() fails
 
 vop2_crtc_atomic_flush() stashes the CRTC completion event in vp->event

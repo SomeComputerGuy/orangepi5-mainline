@@ -1,7 +1,7 @@
 From 3833a4d8571d761733391402456e607bb24e6722 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 23:37:32 +0200
-Subject: [PATCH 072/781] phy: rockchip: usbdp: Re-init PHY on mux change
+Subject: [PATCH 072/782] phy: rockchip: usbdp: Re-init PHY on mux change
 
 Ensure that the right part of the PHY are powered up when the
 mode changes. This ensures the PHY is re-initialized in the

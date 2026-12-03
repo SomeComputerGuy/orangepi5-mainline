@@ -1,7 +1,7 @@
 From 06dcd462f77c555f2e1376fa2627d26b89ab8005 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 6 Aug 2026 21:27:53 +0300
-Subject: [PATCH 210/781] drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
+Subject: [PATCH 210/782] drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
 
 Add a new test EDID advertising the following capabilities:
 

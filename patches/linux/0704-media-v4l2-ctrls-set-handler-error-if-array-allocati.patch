@@ -1,0 +1,57 @@
+From 5b0307a735876cd85064c1b2c51e040e274dfc7e Mon Sep 17 00:00:00 2001
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Date: Tue, 24 Nov 2026 21:17:30 +0900
+Subject: [PATCH 704/782] media: v4l2-ctrls: set handler error if array
+ allocation fails
+
+The control framework lets drivers create controls without checking
+every call: a function that fails stores the error in hdl->error and
+returns NULL, and the driver checks hdl->error once at the end.
+
+v4l2_ctrl_new() does not follow this when the allocation of
+ctrl->p_array fails. It frees the control and returns NULL, but leaves
+hdl->error untouched, so the driver sees no error and carries on with a
+NULL control pointer.
+
+vivid hits this with its pixel array control. vivid_create_controls()
+returns 0, and vivid_create_instance() goes on to call
+vivid_update_format_cap(), which passes dev->pixel_array to
+v4l2_ctrl_modify_dimensions() and dereferences it in v4l2_ctrl_lock().
+
+Reproduced with fault injection (failslab and fail-nth) by failing that
+allocation while loading vivid:
+
+  KASAN: null-ptr-deref in range [0x0000000000000020-0x0000000000000027]
+  RIP: 0010:vivid_update_format_cap+0xc83/0x1b30 [vivid]
+  vivid_probe+0x37de/0x90b0 [vivid]
+  platform_probe+0x9e/0x140
+  really_probe+0x1cb/0x6b0
+
+The allocation was first added for dynamic arrays only. Commit
+5f2c5c69a61d ("media: v4l2-ctrls: allocate space for arrays") then
+extended it to all array controls.
+
+Set hdl->error to -ENOMEM in this error path, like the other allocation
+failures in v4l2_ctrl_new() do. The vivid probe then fails with -ENOMEM.
+
+Fixes: fb582cba4492 ("media: v4l2-ctrls: add support for dynamically allocated arrays.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+(cherry picked from commit b4e3c4b6a36fd76f57bf3e48638f68ddecc54ba4)
+---
+ drivers/media/v4l2-core/v4l2-ctrls-core.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-core.c b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+index aa9d8a7baafe..847228e247b9 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-core.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-core.c
+@@ -3403,6 +3403,7 @@ static struct v4l2_ctrl *v4l2_ctrl_new(struct v4l2_ctrl_handler *hdl,
+ 		ctrl->p_array = kvzalloc(2 * elems * elem_size, GFP_KERNEL);
+ 		if (!ctrl->p_array) {
+ 			kvfree(ctrl);
++			handler_set_err(hdl, -ENOMEM);
+ 			return NULL;
+ 		}
+ 		data = ctrl->p_array;

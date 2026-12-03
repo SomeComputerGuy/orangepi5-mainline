@@ -1,7 +1,7 @@
 From badb4da993256b45681e5560dd72d33602b1a642 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 18:46:09 +0000
-Subject: [PATCH 464/781] usb: typec: fusb302: Toggle with the default Rp
+Subject: [PATCH 464/782] usb: typec: fusb302: Toggle with the default Rp
  current
 
 tcpm_start_toggling() programs the Rp current that tcpm asks for, which

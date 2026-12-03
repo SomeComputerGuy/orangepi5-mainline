@@ -1,0 +1,472 @@
+From 78bca89f95e0bb469db06de1e34a1282ab34e648 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 18:15:15 +0000
+Subject: [PATCH 622/782] crypto: rockchip: rk2 - add SM4 ECB/CBC/XTS and
+ AES/SM4 CTR
+
+The block cipher engine also runs SM4 (cipher select 1 in BC_CTL), with
+the same modes, key/IV registers and DMA path as AES, and both ciphers
+support CTR mode (mode 3). SM4 is the part of the block that the CPU
+cannot do with instructions on RK3568/RK3588 (no SM4 extension on their
+Cortex-A55/A76 cores), so it is the most useful to offload.
+
+Register ecb(sm4), cbc(sm4), xts(sm4), ctr(sm4) and ctr(aes):
+- SM4 has one key size; the BC_CTL key_size field is left at 0 for it.
+- XTS is now told apart by the mode field, so xts(sm4) uses the same
+  two-key layout (tweak key in channel 4) and single-entry restriction
+  as xts(aes).
+- CTR: the engine works on whole blocks and the counter is advanced in
+  software between the DMA runs of a multi-entry request (128-bit
+  big-endian add, as the ctr template does), which also gives the caller
+  the next counter as output IV. Requests that are not whole blocks, or
+  whose low 32 counter bits would wrap inside the request, go to the
+  software fallback.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/crypto/Kconfig                        |   2 +
+ drivers/crypto/rockchip/rk2_crypto.c          | 131 ++++++++++++++
+ drivers/crypto/rockchip/rk2_crypto.h          |  14 ++
+ drivers/crypto/rockchip/rk2_crypto_skcipher.c | 161 +++++++++++++++---
+ 4 files changed, 282 insertions(+), 26 deletions(-)
+
+diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
+index 08c97508d4ef..b092ba967173 100644
+--- a/drivers/crypto/Kconfig
++++ b/drivers/crypto/Kconfig
+@@ -688,6 +688,7 @@ config CRYPTO_DEV_ROCKCHIP2
+ 	depends on PM
+ 	select CRYPTO_AES
+ 	select CRYPTO_CBC
++	select CRYPTO_CTR
+ 	select CRYPTO_ECB
+ 	select CRYPTO_ENGINE
+ 	select CRYPTO_HASH
+@@ -697,6 +698,7 @@ config CRYPTO_DEV_ROCKCHIP2
+ 	select CRYPTO_SHA512
+ 	select CRYPTO_SKCIPHER
+ 	select CRYPTO_SM3
++	select CRYPTO_SM4_GENERIC
+ 	select CRYPTO_XTS
+ 	help
+ 	  This driver interfaces with the hardware crypto offloader present
+diff --git a/drivers/crypto/rockchip/rk2_crypto.c b/drivers/crypto/rockchip/rk2_crypto.c
+index f693b35d8584..193414bef826 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.c
++++ b/drivers/crypto/rockchip/rk2_crypto.c
+@@ -246,6 +246,137 @@ static const struct rk2_crypto_template rk2_crypto_algs_template[] = {
+ 		},
+ 	},
+ 	{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.rk2_mode = RK2_CRYPTO_AES_CTR,
++	.alg.skcipher.base = {
++			.base.cra_name = "ctr(aes)",
++			.base.cra_driver_name = "ctr-aes-rk2",
++			.base.cra_priority = 300,
++			.base.cra_flags =
++			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
++			.base.cra_blocksize = 1,
++			.base.cra_ctxsize = sizeof(struct rk2_cipher_ctx),
++			.base.cra_alignmask = 0,
++			.base.cra_module = THIS_MODULE,
++			.init = rk2_cipher_tfm_init,
++			.exit = rk2_cipher_tfm_exit,
++			.min_keysize = AES_MIN_KEY_SIZE,
++			.max_keysize = AES_MAX_KEY_SIZE,
++			.ivsize = AES_BLOCK_SIZE,
++			.chunksize = AES_BLOCK_SIZE,
++			.setkey = rk2_aes_setkey,
++			.encrypt = rk2_skcipher_encrypt,
++			.decrypt = rk2_skcipher_decrypt,
++			},
++	.alg.skcipher.op = {
++		.do_one_request = rk2_cipher_run,
++		},
++	},
++	{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.rk2_mode = RK2_CRYPTO_SM4_ECB,
++	.alg.skcipher.base = {
++			.base.cra_name = "ecb(sm4)",
++			.base.cra_driver_name = "ecb-sm4-rk2",
++			.base.cra_priority = 300,
++			.base.cra_flags =
++			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
++			.base.cra_blocksize = SM4_BLOCK_SIZE,
++			.base.cra_ctxsize = sizeof(struct rk2_cipher_ctx),
++			.base.cra_alignmask = 0,
++			.base.cra_module = THIS_MODULE,
++			.init = rk2_cipher_tfm_init,
++			.exit = rk2_cipher_tfm_exit,
++			.min_keysize = SM4_KEY_SIZE,
++			.max_keysize = SM4_KEY_SIZE,
++			.setkey = rk2_sm4_setkey,
++			.encrypt = rk2_skcipher_encrypt,
++			.decrypt = rk2_skcipher_decrypt,
++			},
++	.alg.skcipher.op = {
++		.do_one_request = rk2_cipher_run,
++		},
++	},
++	{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.rk2_mode = RK2_CRYPTO_SM4_CBC,
++	.alg.skcipher.base = {
++			.base.cra_name = "cbc(sm4)",
++			.base.cra_driver_name = "cbc-sm4-rk2",
++			.base.cra_priority = 300,
++			.base.cra_flags =
++			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
++			.base.cra_blocksize = SM4_BLOCK_SIZE,
++			.base.cra_ctxsize = sizeof(struct rk2_cipher_ctx),
++			.base.cra_alignmask = 0,
++			.base.cra_module = THIS_MODULE,
++			.init = rk2_cipher_tfm_init,
++			.exit = rk2_cipher_tfm_exit,
++			.min_keysize = SM4_KEY_SIZE,
++			.max_keysize = SM4_KEY_SIZE,
++			.ivsize = SM4_BLOCK_SIZE,
++			.setkey = rk2_sm4_setkey,
++			.encrypt = rk2_skcipher_encrypt,
++			.decrypt = rk2_skcipher_decrypt,
++			},
++	.alg.skcipher.op = {
++		.do_one_request = rk2_cipher_run,
++		},
++	},
++	{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.rk2_mode = RK2_CRYPTO_SM4_XTS,
++	.alg.skcipher.base = {
++			.base.cra_name = "xts(sm4)",
++			.base.cra_driver_name = "xts-sm4-rk2",
++			.base.cra_priority = 300,
++			.base.cra_flags =
++			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
++			.base.cra_blocksize = SM4_BLOCK_SIZE,
++			.base.cra_ctxsize = sizeof(struct rk2_cipher_ctx),
++			.base.cra_alignmask = 0,
++			.base.cra_module = THIS_MODULE,
++			.init = rk2_cipher_tfm_init,
++			.exit = rk2_cipher_tfm_exit,
++			.min_keysize = SM4_KEY_SIZE * 2,
++			.max_keysize = SM4_KEY_SIZE * 2,
++			.ivsize = SM4_BLOCK_SIZE,
++			.setkey = rk2_sm4_xts_setkey,
++			.encrypt = rk2_skcipher_encrypt,
++			.decrypt = rk2_skcipher_decrypt,
++			},
++	.alg.skcipher.op = {
++		.do_one_request = rk2_cipher_run,
++		},
++	},
++	{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.rk2_mode = RK2_CRYPTO_SM4_CTR,
++	.alg.skcipher.base = {
++			.base.cra_name = "ctr(sm4)",
++			.base.cra_driver_name = "ctr-sm4-rk2",
++			.base.cra_priority = 300,
++			.base.cra_flags =
++			CRYPTO_ALG_ASYNC | CRYPTO_ALG_NEED_FALLBACK,
++			.base.cra_blocksize = 1,
++			.base.cra_ctxsize = sizeof(struct rk2_cipher_ctx),
++			.base.cra_alignmask = 0,
++			.base.cra_module = THIS_MODULE,
++			.init = rk2_cipher_tfm_init,
++			.exit = rk2_cipher_tfm_exit,
++			.min_keysize = SM4_KEY_SIZE,
++			.max_keysize = SM4_KEY_SIZE,
++			.ivsize = SM4_BLOCK_SIZE,
++			.chunksize = SM4_BLOCK_SIZE,
++			.setkey = rk2_sm4_setkey,
++			.encrypt = rk2_skcipher_encrypt,
++			.decrypt = rk2_skcipher_decrypt,
++			},
++	.alg.skcipher.op = {
++		.do_one_request = rk2_cipher_run,
++		},
++	},
++	{
+ 	.type = CRYPTO_ALG_TYPE_AHASH,
+ 	.rk2_mode = RK2_CRYPTO_MD5,
+ 	.alg.hash.base = {
+diff --git a/drivers/crypto/rockchip/rk2_crypto.h b/drivers/crypto/rockchip/rk2_crypto.h
+index 4e4a2d8c8df0..68e3648fa1d6 100644
+--- a/drivers/crypto/rockchip/rk2_crypto.h
++++ b/drivers/crypto/rockchip/rk2_crypto.h
+@@ -16,6 +16,7 @@
+ #include <crypto/sha1.h>
+ #include <crypto/sha2.h>
+ #include <crypto/sm3.h>
++#include <crypto/sm4.h>
+ #include <linux/clk.h>
+ #include <linux/completion.h>
+ #include <linux/debugfs.h>
+@@ -68,9 +69,13 @@
+ 
+ #define RK2_CRYPTO_BC_CTL		0x0044
+ #define RK2_CRYPTO_AES			(0 << 8)
++#define RK2_CRYPTO_SM4			(1 << 8)
++#define RK2_CRYPTO_ALGO_MASK		(3 << 8)
+ #define RK2_CRYPTO_MODE_ECB		(0 << 4)
+ #define RK2_CRYPTO_MODE_CBC		(1 << 4)
++#define RK2_CRYPTO_MODE_CTR		(3 << 4)
+ #define RK2_CRYPTO_XTS			(6 << 4)
++#define RK2_CRYPTO_MODE_MASK		(0xf << 4)
+ 
+ #define RK2_CRYPTO_HASH_CTL		0x0048
+ #define RK2_CRYPTO_HW_PAD		BIT(2)
+@@ -85,6 +90,11 @@
+ #define RK2_CRYPTO_AES_ECB		(RK2_CRYPTO_AES | RK2_CRYPTO_MODE_ECB)
+ #define RK2_CRYPTO_AES_CBC		(RK2_CRYPTO_AES | RK2_CRYPTO_MODE_CBC)
+ #define RK2_CRYPTO_AES_XTS		(RK2_CRYPTO_AES | RK2_CRYPTO_XTS)
++#define RK2_CRYPTO_AES_CTR		(RK2_CRYPTO_AES | RK2_CRYPTO_MODE_CTR)
++#define RK2_CRYPTO_SM4_ECB		(RK2_CRYPTO_SM4 | RK2_CRYPTO_MODE_ECB)
++#define RK2_CRYPTO_SM4_CBC		(RK2_CRYPTO_SM4 | RK2_CRYPTO_MODE_CBC)
++#define RK2_CRYPTO_SM4_XTS		(RK2_CRYPTO_SM4 | RK2_CRYPTO_XTS)
++#define RK2_CRYPTO_SM4_CTR		(RK2_CRYPTO_SM4 | RK2_CRYPTO_MODE_CTR)
+ #define RK2_CRYPTO_AES_128BIT_key	(0 << 2)
+ #define RK2_CRYPTO_AES_192BIT_key	(1 << 2)
+ #define RK2_CRYPTO_AES_256BIT_key	(2 << 2)
+@@ -240,6 +250,10 @@ int rk2_aes_setkey(struct crypto_skcipher *cipher, const u8 *key,
+ 		   unsigned int keylen);
+ int rk2_aes_xts_setkey(struct crypto_skcipher *cipher, const u8 *key,
+ 		       unsigned int keylen);
++int rk2_sm4_setkey(struct crypto_skcipher *cipher, const u8 *key,
++		   unsigned int keylen);
++int rk2_sm4_xts_setkey(struct crypto_skcipher *cipher, const u8 *key,
++		       unsigned int keylen);
+ int rk2_skcipher_encrypt(struct skcipher_request *req);
+ int rk2_skcipher_decrypt(struct skcipher_request *req);
+ 
+diff --git a/drivers/crypto/rockchip/rk2_crypto_skcipher.c b/drivers/crypto/rockchip/rk2_crypto_skcipher.c
+index 61cf2a276ce1..17524e9c3acf 100644
+--- a/drivers/crypto/rockchip/rk2_crypto_skcipher.c
++++ b/drivers/crypto/rockchip/rk2_crypto_skcipher.c
+@@ -201,6 +201,46 @@ static void rk2_print(struct rk2_crypto_dev *rkc)
+ }
+ #endif
+ 
++static u32 rk2_bc_mode(const struct rk2_crypto_template *algt)
++{
++	return algt->rk2_mode & RK2_CRYPTO_MODE_MASK;
++}
++
++static bool rk2_is_aes(const struct rk2_crypto_template *algt)
++{
++	return (algt->rk2_mode & RK2_CRYPTO_ALGO_MASK) == RK2_CRYPTO_AES;
++}
++
++/*
++ * Add @blocks to the 128-bit big-endian counter block @ctr, the way the
++ * ctr template advances it, so a request split over several DMA runs and
++ * the IV handed back to the caller continue the same key stream.
++ */
++static void rk2_ctr_add(u8 *ctr, u32 blocks)
++{
++	u64 carry = blocks;
++	int i;
++
++	for (i = AES_BLOCK_SIZE - 4; i >= 0 && carry; i -= 4) {
++		carry += get_unaligned_be32(ctr + i);
++		put_unaligned_be32(lower_32_bits(carry), ctr + i);
++		carry >>= 32;
++	}
++}
++
++/*
++ * The hardware counter is only known to be correct while the low 32 bits
++ * do not wrap within one request; send the rare wrapping request to the
++ * fallback rather than rely on how wide the hardware increment is.
++ */
++static bool rk2_ctr_wraps(struct skcipher_request *req)
++{
++	u32 blocks = DIV_ROUND_UP(req->cryptlen, AES_BLOCK_SIZE);
++	u32 low = get_unaligned_be32(req->iv + AES_BLOCK_SIZE - 4);
++
++	return (u64)low + blocks - 1 > U32_MAX;
++}
++
+ static int rk2_cipher_need_fallback(struct skcipher_request *req)
+ {
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+@@ -214,12 +254,25 @@ static int rk2_cipher_need_fallback(struct skcipher_request *req)
+ 	if (!req->cryptlen)
+ 		return true;
+ 
++	/*
++	 * CTR is a stream mode (blocksize 1), but the engine only runs whole
++	 * blocks, and the counter is advanced in software between two DMA
++	 * runs: every run, the last one included, must be whole blocks.
++	 */
++	if (rk2_bc_mode(algt) == RK2_CRYPTO_MODE_CTR) {
++		bs = AES_BLOCK_SIZE;
++		if (req->cryptlen % bs || rk2_ctr_wraps(req)) {
++			atomic_long_inc(&algt->stat_fb_len);
++			return true;
++		}
++	}
++
+ 	/*
+ 	 * The hardware XTS implementation programs the tweak once before
+ 	 * DMA starts and cannot update it at SG boundaries. Restrict to
+ 	 * exactly one source and one destination SG entry.
+ 	 */
+-	if (algt->rk2_mode == RK2_CRYPTO_AES_XTS) {
++	if (rk2_bc_mode(algt) == RK2_CRYPTO_XTS) {
+ 		if (sg_nents_for_len(req->src, req->cryptlen) != 1)
+ 			return true;
+ 		if (sg_nents_for_len(req->dst, req->cryptlen) != 1)
+@@ -303,6 +356,7 @@ static int rk2_cipher_handle_req(struct skcipher_request *req)
+ 	struct rk2_crypto_dev *rkc;
+ 	struct crypto_engine *engine;
+ 
++	/* XTS with two AES-192 keys has no hardware key layout */
+ 	if (algt->rk2_mode == RK2_CRYPTO_AES_XTS && ctx->keylen == AES_KEYSIZE_192 * 2)
+ 		return rk2_cipher_fallback(req);
+ 
+@@ -396,6 +450,69 @@ int rk2_aes_xts_setkey(struct crypto_skcipher *cipher, const u8 *key,
+ 	return err;
+ }
+ 
++static int rk2_cipher_store_key(struct crypto_skcipher *cipher,
++				const u8 *key, unsigned int keylen)
++{
++	struct rk2_cipher_ctx *ctx = crypto_skcipher_ctx(cipher);
++	int err;
++
++	ctx->keylen = keylen;
++	memcpy(ctx->key, key, keylen);
++
++	crypto_skcipher_clear_flags(ctx->fallback_tfm, CRYPTO_TFM_REQ_MASK);
++	crypto_skcipher_set_flags(ctx->fallback_tfm,
++				  crypto_skcipher_get_flags(cipher) &
++				  CRYPTO_TFM_REQ_MASK);
++
++	err = crypto_skcipher_setkey(ctx->fallback_tfm, key, keylen);
++	if (err) {
++		memzero_explicit(ctx->key, keylen);
++		ctx->keylen = 0;
++	}
++
++	return err;
++}
++
++/**
++ * rk2_sm4_setkey() - Configure the key for SM4 ECB/CBC/CTR
++ * @cipher: The crypto skcipher handle.
++ * @key: Buffer containing the raw key material.
++ * @keylen: Length of the key in bytes, must be SM4_KEY_SIZE.
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rk2_sm4_setkey(struct crypto_skcipher *cipher, const u8 *key,
++		   unsigned int keylen)
++{
++	if (keylen != SM4_KEY_SIZE)
++		return -EINVAL;
++
++	return rk2_cipher_store_key(cipher, key, keylen);
++}
++
++/**
++ * rk2_sm4_xts_setkey() - Configure the two keys for SM4-XTS
++ * @cipher: The crypto skcipher handle.
++ * @key: Buffer containing the data key followed by the tweak key.
++ * @keylen: Total length of the key in bytes, must be 2 * SM4_KEY_SIZE.
++ *
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rk2_sm4_xts_setkey(struct crypto_skcipher *cipher, const u8 *key,
++		       unsigned int keylen)
++{
++	int err;
++
++	if (keylen != 2 * SM4_KEY_SIZE)
++		return -EINVAL;
++
++	err = xts_verify_key(cipher, key, keylen);
++	if (err)
++		return err;
++
++	return rk2_cipher_store_key(cipher, key, keylen);
++}
++
+ /**
+  * rk2_skcipher_encrypt() - General skcipher encryption entry point
+  * @req: The skcipher request structure.
+@@ -462,7 +579,10 @@ int rk2_cipher_run(struct crypto_engine *engine, void *async_req)
+ 	struct rk2_crypto_lli *dd = &rkc->tl[0];
+ 	struct scatterlist *sgs, *sgd;
+ 	int ivsize = crypto_skcipher_ivsize(tfm);
+-	bool update_iv = ivsize && areq->iv && algt->rk2_mode != RK2_CRYPTO_AES_XTS;
++	bool is_xts = rk2_bc_mode(algt) == RK2_CRYPTO_XTS;
++	bool is_ctr = rk2_bc_mode(algt) == RK2_CRYPTO_MODE_CTR;
++	/* CBC: the next IV is the last ciphertext block of this run */
++	bool update_iv = ivsize && areq->iv && !is_xts && !is_ctr;
+ 	unsigned int len = areq->cryptlen;
+ 	unsigned int this_len, todo, offset;
+ 	unsigned long timeout = 0;
+@@ -470,32 +590,18 @@ int rk2_cipher_run(struct crypto_engine *engine, void *async_req)
+ 	u32 m;
+ 
+ 	m = rctx->mode | RK2_CRYPTO_ENABLE;
+-	if (algt->rk2_mode == RK2_CRYPTO_AES_XTS) {
+-		switch (ctx->keylen) {
+-		case AES_KEYSIZE_128 * 2:
+-			m |= RK2_CRYPTO_AES_128BIT_key;
+-			break;
+-		case AES_KEYSIZE_256 * 2:
+-			m |= RK2_CRYPTO_AES_256BIT_key;
+-			break;
+-		default:
+-			dev_err(rkc->dev, "Invalid key length %u\n",
+-				ctx->keylen);
+-			err = -EINVAL;
+-			goto exit_no_pm;
+-		}
+-	} else {
+-		switch (ctx->keylen) {
+-		case AES_KEYSIZE_128:
++	/* SM4 has a single key size, the key_size field applies to AES only */
++	if (rk2_is_aes(algt)) {
++		/* XTS: two keys of this size; no AES-192 key layout for XTS */
++		unsigned int klen = is_xts ? ctx->keylen / 2 : ctx->keylen;
++
++		if (klen == AES_KEYSIZE_128) {
+ 			m |= RK2_CRYPTO_AES_128BIT_key;
+-			break;
+-		case AES_KEYSIZE_192:
++		} else if (klen == AES_KEYSIZE_192 && !is_xts) {
+ 			m |= RK2_CRYPTO_AES_192BIT_key;
+-			break;
+-		case AES_KEYSIZE_256:
++		} else if (klen == AES_KEYSIZE_256) {
+ 			m |= RK2_CRYPTO_AES_256BIT_key;
+-			break;
+-		default:
++		} else {
+ 			dev_err(rkc->dev, "Invalid key length %u\n",
+ 				ctx->keylen);
+ 			err = -EINVAL;
+@@ -566,7 +672,7 @@ int rk2_cipher_run(struct crypto_engine *engine, void *async_req)
+ 		err = 0;
+ 		writel(m, rkc->reg + RK2_CRYPTO_BC_CTL);
+ 
+-		if (algt->rk2_mode == RK2_CRYPTO_AES_XTS) {
++		if (is_xts) {
+ 			for (i = 0; i < ctx->keylen / 8; i++) {
+ 				writel(get_unaligned_be32(ctx->key + i * 4),
+ 				       rkc->reg + RK2_CRYPTO_KEY0 + i * 4);
+@@ -657,6 +763,9 @@ int rk2_cipher_run(struct crypto_engine *engine, void *async_req)
+ 			goto exit;
+ 		}
+ 
++		if (is_ctr && areq->iv)
++			rk2_ctr_add(areq->iv, todo / AES_BLOCK_SIZE);
++
+ 		if (update_iv) {
+ 			offset = this_len - ivsize;
+ 			if (rctx->mode & RK2_CRYPTO_DEC) {

@@ -1,7 +1,7 @@
 From 59ba6ed6b5949ca5c7261557daaa959b8c72554e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:12:28 +0000
-Subject: [PATCH 432/781] phy: rockchip: inno-usb2: Don't use OTG registers a
+Subject: [PATCH 432/782] phy: rockchip: inno-usb2: Don't use OTG registers a
  SoC doesn't have
 
 The register tables leave out what a SoC doesn't have, and a left-out

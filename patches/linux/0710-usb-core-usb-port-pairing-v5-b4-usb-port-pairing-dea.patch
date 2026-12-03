@@ -1,0 +1,588 @@
+From 31a2f562c412fb2daf16963ceaa5e8ec084abbca Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 16 Nov 2026 07:29:29 +0000
+Subject: [PATCH 710/782] usb: core: usb-port-pairing v5 (b4/usb-port-pairing
+ dea92dfcd9a2)
+
+Replaces the earlier versions of "usb: core: Pair ports of different hubs
+through their connector" and "usb: hub: Retry SuperSpeed for a device
+stuck on its USB 2.0 peer" with v5.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/usb/core/hub.c  | 253 +++++++++++++++++++++++-----------------
+ drivers/usb/core/hub.h  |   6 +-
+ drivers/usb/core/of.c   |  46 +++-----
+ drivers/usb/core/port.c |  68 ++++++-----
+ include/linux/usb/of.h  |   9 +-
+ 5 files changed, 214 insertions(+), 168 deletions(-)
+
+diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+index c6a7b4d13ba4..c4ea96c1b3e6 100644
+--- a/drivers/usb/core/hub.c
++++ b/drivers/usb/core/hub.c
+@@ -144,6 +144,8 @@ EXPORT_SYMBOL_GPL(ehci_cf_port_reset_rwsem);
+ 
+ static int usb_reset_and_verify_device(struct usb_device *udev);
+ static int hub_port_disable(struct usb_hub *hub, int port1, int set_state);
++static void hub_queue_peer_reset(struct usb_hub *hub);
++static void hub_peer_reset_work(struct work_struct *ws);
+ static bool hub_port_warm_reset_required(struct usb_hub *hub, int port1,
+ 		u16 portstatus);
+ 
+@@ -1076,109 +1078,6 @@ int usb_remove_device(struct usb_device *udev)
+ 	return 0;
+ }
+ 
+-/*
+- * A SuperSpeed root hub port can be paired through a connector with a USB 2.0
+- * root hub port of another host controller. With VBUS always on, a device
+- * present at boot looks for a SuperSpeed link while the SuperSpeed host is
+- * still down, gives up and connects at high speed to the USB 2.0 host. It
+- * only tries SuperSpeed again after VBUS is cycled or after a USB 2.0 bus
+- * reset, so reset it once when the SuperSpeed root hub has started.
+- */
+-static void hub_reset_peer_child(struct usb_device *peer_hdev, int peer_port1)
+-{
+-	struct usb_hub *peer_hub;
+-	struct usb_device *udev;
+-
+-	/* Wait for an enumeration in progress on the peer port to finish */
+-	usb_lock_device(peer_hdev);
+-	peer_hub = usb_hub_to_struct_hub(peer_hdev);
+-	if (!peer_hub || peer_port1 > peer_hdev->maxchild)
+-		goto out;
+-
+-	udev = peer_hub->ports[peer_port1 - 1]->child;
+-	if (!udev || udev->speed != USB_SPEED_HIGH)
+-		goto out;
+-
+-	/*
+-	 * The USB 2.0 half of a USB 3 hub stays at high speed next to its
+-	 * SuperSpeed half, and resetting it would disconnect its children.
+-	 */
+-	if (udev->descriptor.bDeviceClass == USB_CLASS_HUB)
+-		goto out;
+-
+-	usb_lock_device(udev);
+-	if (udev->state != USB_STATE_NOTATTACHED &&
+-	    udev->bos && udev->bos->ss_cap) {
+-		dev_info(&udev->dev,
+-			 "SuperSpeed peer port available, resetting\n");
+-		usb_reset_device(udev);
+-	}
+-	usb_unlock_device(udev);
+-out:
+-	usb_unlock_device(peer_hdev);
+-}
+-
+-static void hub_peer_reset_work(struct work_struct *ws)
+-{
+-	struct usb_hub *hub = container_of(ws, struct usb_hub, peer_reset_work);
+-	struct usb_device *hdev = hub->hdev;
+-	int port1;
+-
+-	for (port1 = 1; ; port1++) {
+-		struct usb_device *peer_hdev = NULL;
+-		struct usb_port *port_dev;
+-		int peer_port1 = 0;
+-
+-		mutex_lock(&usb_port_peer_mutex);
+-		if (port1 > hdev->maxchild) {
+-			mutex_unlock(&usb_port_peer_mutex);
+-			break;
+-		}
+-		port_dev = hub->ports[port1 - 1];
+-		if (port_dev->connector_peer && port_dev->peer) {
+-			peer_hdev = to_usb_device(port_dev->peer->dev.parent->parent);
+-			peer_port1 = port_dev->peer->portnum;
+-			/* Only root hub ports of another host controller */
+-			if (peer_hdev->parent ||
+-			    peer_hdev->bus->controller == hdev->bus->controller)
+-				peer_hdev = NULL;
+-			else
+-				usb_get_dev(peer_hdev);
+-		}
+-		mutex_unlock(&usb_port_peer_mutex);
+-
+-		if (peer_hdev) {
+-			hub_reset_peer_child(peer_hdev, peer_port1);
+-			usb_put_dev(peer_hdev);
+-		}
+-	}
+-
+-	usb_autopm_put_interface_async(to_usb_interface(hub->intfdev));
+-	hub_put(hub);
+-}
+-
+-/* Called when a SuperSpeed root hub has started */
+-static void hub_queue_peer_reset(struct usb_hub *hub)
+-{
+-	struct usb_interface *intf = to_usb_interface(hub->intfdev);
+-	int port1;
+-
+-	for (port1 = 1; port1 <= hub->hdev->maxchild; port1++) {
+-		if (hub->ports[port1 - 1]->connector_peer)
+-			break;
+-	}
+-	if (port1 > hub->hdev->maxchild)
+-		return;
+-
+-	/* Keep the hub active until the work is done; hub_quiesce() cancels it */
+-	usb_autopm_get_interface_no_resume(intf);
+-	hub_get(hub);
+-	if (!queue_work(hub_wq, &hub->peer_reset_work)) {
+-		usb_autopm_put_interface_async(intf);
+-		hub_put(hub);
+-	}
+-}
+-
+ enum hub_activation_type {
+ 	HUB_INIT, HUB_INIT2, HUB_INIT3,		/* INITs must come first */
+ 	HUB_POST_RESET, HUB_RESUME, HUB_RESET_RESUME,
+@@ -1450,7 +1349,6 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
+ 	/* Scan all ports that need attention */
+ 	kick_hub_wq(hub);
+ 
+-	/* Let devices stuck at high speed on a connector peer move over */
+ 	if (!hdev->parent && hub_is_superspeed(hdev) &&
+ 	    (type == HUB_INIT2 || type == HUB_INIT3))
+ 		hub_queue_peer_reset(hub);
+@@ -3391,6 +3289,116 @@ static void usb_unlock_port(struct usb_port *port_dev)
+ 	__release(&port_dev->status_lock);
+ }
+ 
++static void hub_reset_peer_child(struct usb_hub *hub, int port1,
++				 struct usb_device *peer_hdev, int peer_port1)
++{
++	struct usb_port *ss_port = hub->ports[port1 - 1];
++	struct usb_port *port_dev;
++	struct usb_hub *peer_hub;
++	struct usb_device *udev;
++	u16 portstatus, portchange;
++
++	/* Keep hub_wq off the SuperSpeed port until the USB 2.0 device is gone */
++	mutex_lock_nested(&ss_port->status_lock, SINGLE_DEPTH_NESTING);
++	usb_lock_device(peer_hdev);
++	if (hub->quiescing)
++		goto out;
++	peer_hub = usb_hub_to_struct_hub(peer_hdev);
++	if (!peer_hub || peer_port1 > peer_hdev->maxchild)
++		goto out;
++
++	port_dev = peer_hub->ports[peer_port1 - 1];
++	udev = port_dev->child;
++	if (!udev || udev->speed != USB_SPEED_HIGH ||
++	    udev->descriptor.bDeviceClass == USB_CLASS_HUB)
++		goto out;
++
++	if (usb_hub_port_status(hub, port1, &portstatus, &portchange) ||
++	    (portstatus & USB_PORT_STAT_CONNECTION))
++		goto out;
++
++	usb_lock_device(udev);
++	if (udev->state != USB_STATE_NOTATTACHED &&
++	    udev->bos && udev->bos->ss_cap) {
++		dev_info(&udev->dev,
++			 "SuperSpeed peer port available, resetting\n");
++		port_dev->ss_retry = ss_port;
++		usb_reset_device(udev);
++		port_dev->ss_retry = NULL;
++	}
++	usb_unlock_device(udev);
++
++	/* As hub_port_connect() would */
++	if (udev->state == USB_STATE_NOTATTACHED) {
++		struct usb_hcd *hcd = bus_to_hcd(peer_hdev->bus);
++
++		if (hcd->usb_phy)
++			usb_phy_notify_disconnect(hcd->usb_phy, udev->speed);
++		usb_disconnect(&port_dev->child);
++	}
++out:
++	usb_unlock_device(peer_hdev);
++	mutex_unlock(&ss_port->status_lock);
++}
++
++static void hub_peer_reset_work(struct work_struct *ws)
++{
++	struct usb_hub *hub = container_of(ws, struct usb_hub, peer_reset_work);
++	struct usb_device *hdev = hub->hdev;
++	int port1;
++
++	for (port1 = 1; ; port1++) {
++		struct usb_device *peer_hdev = NULL;
++		struct usb_port *port_dev;
++		int peer_port1 = 0;
++
++		mutex_lock(&usb_port_peer_mutex);
++		if (port1 > hdev->maxchild || hub->quiescing) {
++			mutex_unlock(&usb_port_peer_mutex);
++			break;
++		}
++		port_dev = hub->ports[port1 - 1];
++		if (port_dev->connector_peer && port_dev->peer) {
++			peer_hdev = to_usb_device(port_dev->peer->dev.parent->parent);
++			peer_port1 = port_dev->peer->portnum;
++			if (peer_hdev->parent ||
++			    peer_hdev->bus->controller == hdev->bus->controller)
++				peer_hdev = NULL;
++			else
++				usb_get_dev(peer_hdev);
++		}
++		mutex_unlock(&usb_port_peer_mutex);
++
++		if (peer_hdev) {
++			hub_reset_peer_child(hub, port1, peer_hdev, peer_port1);
++			usb_put_dev(peer_hdev);
++		}
++	}
++
++	usb_autopm_put_interface_async(to_usb_interface(hub->intfdev));
++	hub_put(hub);
++}
++
++static void hub_queue_peer_reset(struct usb_hub *hub)
++{
++	struct usb_interface *intf = to_usb_interface(hub->intfdev);
++	int port1;
++
++	for (port1 = 1; port1 <= hub->hdev->maxchild; port1++) {
++		if (hub->ports[port1 - 1]->connector_peer)
++			break;
++	}
++	if (port1 > hub->hdev->maxchild)
++		return;
++
++	usb_autopm_get_interface_no_resume(intf);
++	hub_get(hub);
++	if (!queue_work(hub_wq, &hub->peer_reset_work)) {
++		usb_autopm_put_interface_async(intf);
++		hub_put(hub);
++	}
++}
++
+ #ifdef	CONFIG_PM
+ 
+ /* Check if a port is suspended(USB2.0 port) or in U3 state(USB3.0 port) */
+@@ -5012,6 +5020,37 @@ static int get_bMaxPacketSize0(struct usb_device *udev,
+ 
+ #define GET_DESCRIPTOR_BUFSIZE	64
+ 
++/* -ENOTCONN if the device moved to its SuperSpeed peer port */
++static int hub_wait_ss_retry(struct usb_hub *hub, int port1,
++			     struct usb_port *ss_port)
++{
++	struct usb_device *ss_hdev = to_usb_device(ss_port->dev.parent->parent);
++	struct usb_hub *ss_hub = usb_hub_to_struct_hub(ss_hdev);
++	u16 portstatus, portchange;
++	int i;
++
++	for (i = 0; i < 20; i++) {
++		msleep(50);
++		if (!ss_hub ||
++		    usb_hub_port_status(ss_hub, ss_port->portnum, &portstatus,
++					&portchange))
++			return 0;
++		if (portstatus & USB_PORT_STAT_CONNECTION)
++			break;
++	}
++	if (i == 20)
++		return 0;
++
++	/* Else hub_wq resets the port again */
++	for (i = 0; i < 20; i++) {
++		if (usb_hub_port_status(hub, port1, &portstatus, &portchange) ||
++		    !(portstatus & USB_PORT_STAT_CONNECTION))
++			break;
++		msleep(50);
++	}
++	return -ENOTCONN;
++}
++
+ /* Reset device, (re)assign address, get device descriptor.
+  * Device connection must be stable, no more debouncing needed.
+  * Returns device in USB_STATE_ADDRESS, except on error.
+@@ -5072,6 +5111,12 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
+ 		goto fail;
+ 	/* success, speed is known */
+ 
++	if (port_dev->ss_retry) {
++		retval = hub_wait_ss_retry(hub, port1, port_dev->ss_retry);
++		if (retval)
++			goto fail;
++	}
++
+ 	retval = -ENODEV;
+ 
+ 	/* Don't allow speed changes at reset, except usb 3.0 to faster */
+diff --git a/drivers/usb/core/hub.h b/drivers/usb/core/hub.h
+index edce19d7bf13..1213a242fa34 100644
+--- a/drivers/usb/core/hub.h
++++ b/drivers/usb/core/hub.h
+@@ -98,13 +98,15 @@ struct usb_hub {
+  * @usb3_lpm_u2_permit: whether USB3 U2 LPM is permitted.
+  * @early_stop: whether port initialization will be stopped earlier.
+  * @ignore_event: whether events of the port are ignored.
+- * @connector_peer: @peer is on another hub, paired through a connector.
++ * @connector_peer: peer found through a connector.
++ * @ss_retry: SuperSpeed port a device may move to on reset.
+  */
+ struct usb_port {
+ 	struct usb_device *child;
+ 	struct device dev;
+ 	struct usb_dev_state *port_owner;
+ 	struct usb_port *peer;
++	struct usb_port *ss_retry;
+ 	struct typec_connector *connector;
+ 	struct dev_pm_qos_request *req;
+ 	enum usb_port_connect_type connect_type;
+@@ -120,7 +122,7 @@ struct usb_port {
+ 	unsigned int is_superspeed:1;
+ 	unsigned int usb3_lpm_u1_permit:1;
+ 	unsigned int usb3_lpm_u2_permit:1;
+-	unsigned int connector_peer:1;
++	bool connector_peer;
+ };
+ 
+ #define to_usb_port(_dev) \
+diff --git a/drivers/usb/core/of.c b/drivers/usb/core/of.c
+index 63cead74ae8e..df789cef265c 100644
+--- a/drivers/usb/core/of.c
++++ b/drivers/usb/core/of.c
+@@ -152,12 +152,8 @@ static bool usb_of_is_connector(const struct device_node *np)
+ 	       of_device_is_compatible(np, "usb-c-connector");
+ }
+ 
+-/*
+- * Return the device node owning the far end of @con's endpoint on @con_port,
+- * and in @port1 the number of the port that endpoint belongs to.
+- */
+ static struct device_node *usb_of_connector_remote(struct device_node *con,
+-						   u32 con_port, u32 *port1)
++						   u32 con_port, u32 *port)
+ {
+ 	struct device_node *ep, *remote;
+ 	struct of_endpoint endpoint;
+@@ -175,7 +171,7 @@ static struct device_node *usb_of_connector_remote(struct device_node *con,
+ 		of_node_put(remote);
+ 		return NULL;
+ 	}
+-	*port1 = endpoint.port;
++	*port = endpoint.port;
+ 
+ 	ep = remote;
+ 	remote = of_graph_get_port_parent(ep);
+@@ -186,34 +182,25 @@ static struct device_node *usb_of_connector_remote(struct device_node *con,
+ 
+ /**
+  * usb_of_get_connector_peer() - find a port's peer through its connector
+- * @hub: hub to which the port @port1 belongs
+- * @port1: one-based index of the port
++ * @hub: hub to which the port belongs
++ * @port: graph port of the port
+  * @superspeed: whether @hub is a SuperSpeed hub
+- * @peer_port1: returns the one-based index of the peer port
+- *
+- * A USB connector carries its USB 2.0 data lines on graph port 0 and its
+- * SuperSpeed lanes on graph port 1. Usually both reach the same hub or host
+- * controller, whose USB 2.0 and SuperSpeed ports are paired by default. Some
+- * SoCs instead route the two halves of a connector to different host
+- * controllers, for example a SuperSpeed-only xHCI paired with an EHCI. In that
+- * case the two ports can only be paired through the connector.
++ * @peer_port: returns the graph port of the peer
+  *
+- * Return: the device node of the hub or host controller providing the peer
+- * port, with its refcount incremented, if @port1 is the @superspeed half of a
+- * connector whose other half leads to a different node. NULL otherwise.
++ * Return: the node with the peer port, with a reference, if the other half
++ * of @port's connector leads to a different node. NULL otherwise.
+  */
+-struct device_node *usb_of_get_connector_peer(struct usb_device *hub,
+-					      int port1, bool superspeed,
+-					      u32 *peer_port1)
++struct device_node *usb_of_get_connector_peer(struct usb_device *hub, u32 port,
++					      bool superspeed, u32 *peer_port)
+ {
+ 	struct device_node *np = hub->dev.of_node;
+ 	struct device_node *ep, *con, *remote, *peer = NULL;
+-	u32 remote_port1;
++	u32 remote_port;
+ 
+ 	if (!np || !of_graph_is_present(np))
+ 		return NULL;
+ 
+-	ep = of_graph_get_endpoint_by_regs(np, port1, -1);
++	ep = of_graph_get_endpoint_by_regs(np, port, -1);
+ 	if (!ep)
+ 		return NULL;
+ 
+@@ -225,17 +212,16 @@ struct device_node *usb_of_get_connector_peer(struct usb_device *hub,
+ 	if (!usb_of_is_connector(con) || !of_device_is_available(con))
+ 		goto out;
+ 
+-	/* The connector's half for our speed must lead back to this port */
+-	remote = usb_of_connector_remote(con, superspeed ? 1 : 0, &remote_port1);
++	remote = usb_of_connector_remote(con, superspeed ? 1 : 0, &remote_port);
+ 	if (!remote)
+ 		goto out;
+ 	of_node_put(remote);
+-	if (remote != np || remote_port1 != port1)
++	if (remote != np || remote_port != port)
+ 		goto out;
+ 
+-	/* Peers on the same node are paired without the connector's help */
+-	peer = usb_of_connector_remote(con, superspeed ? 0 : 1, peer_port1);
+-	if (peer && (peer == np || !*peer_port1 ||
++	/* Same-node peers are paired by port number */
++	peer = usb_of_connector_remote(con, superspeed ? 0 : 1, peer_port);
++	if (peer && (peer == np || !*peer_port ||
+ 		     !of_device_is_available(peer))) {
+ 		of_node_put(peer);
+ 		peer = NULL;
+diff --git a/drivers/usb/core/port.c b/drivers/usb/core/port.c
+index 1677118ae043..da7037bbbf57 100644
+--- a/drivers/usb/core/port.c
++++ b/drivers/usb/core/port.c
+@@ -649,39 +649,44 @@ static int match_location(struct usb_device *peer_hdev, void *p)
+ 	return 0;
+ }
+ 
++static u32 usb_port_graph_id(struct usb_device *hdev, int port1)
++{
++	if (hdev->parent)
++		return port1;
++	return usb_hcd_find_raw_port_number(bus_to_hcd(hdev->bus), port1);
++}
++
+ struct usb_connector_peer {
+ 	struct usb_port *port_dev;
++	struct usb_port *peer;
+ 	struct device_node *np;
+-	u32 port1;
++	u32 port;
+ };
+ 
+-/*
+- * Check whether @peer_hdev is the hub that firmware describes as providing
+- * the other half of the port's connector, and link the two ports if it is.
+- */
+ static int match_connector_peer(struct usb_device *peer_hdev, void *p)
+ {
+ 	struct usb_connector_peer *cp = p;
+ 	struct usb_hub *peer_hub = usb_hub_to_struct_hub(peer_hdev);
+-	struct usb_port *peer;
+-
+-	if (!peer_hub || peer_hdev->dev.of_node != cp->np ||
+-	    hub_is_superspeed(peer_hdev) == cp->port_dev->is_superspeed ||
+-	    cp->port1 > peer_hdev->maxchild)
+-		return 0;
++	int port1;
+ 
+-	peer = peer_hub->ports[cp->port1 - 1];
+-	if (!peer || peer->connect_type == USB_PORT_NOT_USED)
++	if (!peer_hub || !peer_hdev->maxchild ||
++	    peer_hdev->dev.of_node != cp->np ||
++	    hub_is_superspeed(peer_hdev) == cp->port_dev->is_superspeed)
+ 		return 0;
+ 
+-	link_peers_report(cp->port_dev, peer);
+-	return 1; /* done */
++	for (port1 = 1; port1 <= peer_hdev->maxchild; port1++) {
++		if (usb_port_graph_id(peer_hdev, port1) == cp->port) {
++			cp->peer = peer_hub->ports[port1 - 1];
++			break;
++		}
++	}
++	return 1;
+ }
+ 
+ /*
+  * Find the peer port either via explicit platform firmware "location"
+- * data, a connector described in the device tree, the peer hcd for root
+- * hubs, or the upstream peer relationship for all other hubs.
++ * data, a DT connector, the peer hcd for root hubs, or the upstream peer
++ * relationship for all other hubs.
+  */
+ static void find_and_link_peer(struct usb_hub *hub, int port1)
+ {
+@@ -703,18 +708,22 @@ static void find_and_link_peer(struct usb_hub *hub, int port1)
+ 		return;
+ 	}
+ 
+-	/*
+-	 * If a connector routes the two halves of this port to different
+-	 * hubs or host controllers, the connector alone decides the peer.
+-	 */
+-	cp.np = usb_of_get_connector_peer(hdev, port1,
+-					  port_dev->is_superspeed, &cp.port1);
++	cp.np = usb_of_get_connector_peer(hdev, usb_port_graph_id(hdev, port1),
++					  port_dev->is_superspeed, &cp.port);
+ 	if (cp.np) {
++		bool found;
++
+ 		cp.port_dev = port_dev;
+-		port_dev->connector_peer = 1;
+-		usb_for_each_dev(&cp, match_connector_peer);
++		cp.peer = NULL;
++		found = usb_for_each_dev(&cp, match_connector_peer);
+ 		of_node_put(cp.np);
+-		return;
++		if (cp.peer)
++			link_peers_report(port_dev, cp.peer);
++		/* Without the peer hub yet, wait for it */
++		if (cp.peer || !found) {
++			port_dev->connector_peer = true;
++			return;
++		}
+ 	}
+ 
+ 	if (!hdev->parent) {
+@@ -800,6 +809,7 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
+ {
+ 	struct usb_port *port_dev;
+ 	struct usb_device *hdev = hub->hdev;
++	u32 graph_id;
+ 	int retval;
+ 
+ 	port_dev = kzalloc_obj(*port_dev);
+@@ -812,7 +822,11 @@ int usb_hub_create_port_device(struct usb_hub *hub, int port1)
+ 		return -ENOMEM;
+ 	}
+ 
+-	port_dev->connect_type = usb_of_get_connect_type(hdev, port1);
++	graph_id = usb_port_graph_id(hdev, port1);
++	port_dev->connect_type = usb_of_get_connect_type(hdev, graph_id);
++	/* dwc3 graphs give the SuperSpeed port port@1 */
++	if (port_dev->connect_type == USB_PORT_NOT_USED && graph_id != port1)
++		port_dev->connect_type = usb_of_get_connect_type(hdev, port1);
+ 	hub->ports[port1 - 1] = port_dev;
+ 	port_dev->portnum = port1;
+ 	set_bit(port1, hub->power_bits);
+diff --git a/include/linux/usb/of.h b/include/linux/usb/of.h
+index cfcfa26e7c69..4be581bd2758 100644
+--- a/include/linux/usb/of.h
++++ b/include/linux/usb/of.h
+@@ -20,9 +20,8 @@ int of_usb_update_otg_caps(struct device_node *np,
+ 			struct usb_otg_caps *otg_caps);
+ enum usb_port_connect_type usb_of_get_connect_type(struct usb_device *hub, int port1);
+ struct device_node *usb_of_get_device_node(struct usb_device *hub, int port1);
+-struct device_node *usb_of_get_connector_peer(struct usb_device *hub,
+-					      int port1, bool superspeed,
+-					      u32 *peer_port1);
++struct device_node *usb_of_get_connector_peer(struct usb_device *hub, u32 port,
++					      bool superspeed, u32 *peer_port);
+ bool usb_of_has_combined_node(struct usb_device *udev);
+ struct device_node *usb_of_get_interface_node(struct usb_device *udev,
+ 		u8 config, u8 ifnum);
+@@ -53,8 +52,8 @@ usb_of_get_device_node(struct usb_device *hub, int port1)
+ 	return NULL;
+ }
+ static inline struct device_node *
+-usb_of_get_connector_peer(struct usb_device *hub, int port1, bool superspeed,
+-			  u32 *peer_port1)
++usb_of_get_connector_peer(struct usb_device *hub, u32 port, bool superspeed,
++			  u32 *peer_port)
+ {
+ 	return NULL;
+ }

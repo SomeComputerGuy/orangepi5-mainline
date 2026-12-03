@@ -1,0 +1,146 @@
+From ceccbd7fc987480b780a47fcef799998b5f8e84d Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 21 Nov 2026 03:15:43 +0000
+Subject: [PATCH 739/782] media: verisilicon: GREY for High profile 4:0:0 only,
+ fail refused requests (b4/h264-monochrome-grey v2)
+
+Sashiko v1 review: no GREY on open, SPS ignored for other codecs, 4:0:0
+state kept across S_FMT(OUTPUT), no transient state, request setup
+errors fail the job.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro.h   |  9 ++++-
+ .../media/platform/verisilicon/hantro_drv.c   | 38 +++++++++++++------
+ .../media/platform/verisilicon/hantro_v4l2.c  |  6 +--
+ 3 files changed, 36 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 75597b349b5a..d01c178edf71 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -312,7 +312,7 @@ struct hantro_dev {
+  * @ctrl_handler:	Control handler used to register controls.
+  * @jpeg_quality:	User-specified JPEG compression quality.
+  * @bit_depth:		Bit depth of current frame
+- * @monochrome:		The stream is 4:0:0 (H.264), the decoder writes luma only
++ * @monochrome:		The H.264 SPS is 4:0:0 and the variant has a 4:0:0 format
+  * @need_postproc:	Set to true if the bitstream features require to
+  *			use the post-processor.
+  *
+@@ -397,6 +397,13 @@ struct hantro_fmt {
+ 	bool monochrome;
+ };
+ 
++/* CAPTURE takes the 4:0:0 format */
++static inline bool hantro_is_monochrome(const struct hantro_ctx *ctx)
++{
++	return ctx->monochrome && ctx->vpu_src_fmt &&
++	       ctx->vpu_src_fmt->codec_mode == HANTRO_MODE_H264_DEC;
++}
++
+ struct hantro_reg {
+ 	u32 base;
+ 	u32 shift;
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 6c0f43dd99b3..fcec64afcd56 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -350,7 +350,8 @@ static void device_run(void *priv)
+ 	 * Apply the controls of the request first: they can change the bit
+ 	 * depth, and with it the CAPTURE format.
+ 	 */
+-	v4l2_ctrl_request_setup(src->vb2_buf.req_obj.req, &ctx->ctrl_handler);
++	if (v4l2_ctrl_request_setup(src->vb2_buf.req_obj.req, &ctx->ctrl_handler))
++		goto err_clk_disable;
+ 
+ 	if (!ctx->is_encoder &&
+ 	    (!hantro_dec_buf_fits(ctx, &dst->vb2_buf) || !hantro_dec_frame_fits(ctx)))
+@@ -554,10 +555,23 @@ static int hantro_jpeg_s_ctrl(struct v4l2_ctrl *ctrl)
+ 	return 0;
+ }
+ 
++static bool hantro_has_monochrome_fmt(const struct hantro_ctx *ctx)
++{
++	const struct hantro_variant *variant = ctx->dev->variant;
++	unsigned int i;
++
++	for (i = 0; i < variant->num_dec_fmts; i++)
++		if (variant->dec_fmts[i].monochrome)
++			return true;
++
++	return false;
++}
++
+ static int hantro_h264_s_ctrl(struct v4l2_ctrl *ctrl)
+ {
++	const struct v4l2_ctrl_h264_sps *sps;
+ 	struct hantro_ctx *ctx;
+-	bool monochrome;
++	bool monochrome, h264;
+ 	int ret;
+ 
+ 	ctx = container_of(ctrl->handler,
+@@ -565,21 +579,21 @@ static int hantro_h264_s_ctrl(struct v4l2_ctrl *ctrl)
+ 
+ 	switch (ctrl->id) {
+ 	case V4L2_CID_STATELESS_H264_SPS:
+-		monochrome = ctrl->p_new.p_h264_sps->chroma_format_idc == 0;
++		sps = ctrl->p_new.p_h264_sps;
++		/* The decoder writes luma only for High profile 4:0:0 */
++		monochrome = sps->profile_idc >= 100 && !sps->chroma_format_idc &&
++			     hantro_has_monochrome_fmt(ctx);
+ 		if (ctx->monochrome == monochrome)
+ 			return 0;
+ 
++		h264 = ctx->vpu_src_fmt->codec_mode == HANTRO_MODE_H264_DEC;
++		if (h264 && vb2_is_streaming(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx)))
++			return -EBUSY;
++
+ 		ctx->monochrome = monochrome;
+-		/* Variants without a 4:0:0 format keep their formats */
+-		if (!hantro_get_default_fmt(ctx, false, ctx->bit_depth,
+-					    HANTRO_AUTO_POSTPROC)) {
+-			ctx->monochrome = false;
++		if (!h264)
+ 			return 0;
+-		}
+-		if (vb2_is_streaming(v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx))) {
+-			ctx->monochrome = !monochrome;
+-			return -EBUSY;
+-		}
++
+ 		ret = hantro_reset_raw_fmt(ctx, ctx->bit_depth, HANTRO_AUTO_POSTPROC);
+ 		if (ret)
+ 			ctx->monochrome = !monochrome;
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index afa8bba177d2..3e62e93b289f 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -115,7 +115,7 @@ hantro_check_fmt_match(const struct hantro_ctx *ctx,
+ 		       const struct hantro_fmt *fmt, int bit_depth)
+ {
+ 	if (!ctx->is_encoder && fmt->codec_mode == HANTRO_MODE_NONE &&
+-	    fmt->monochrome != ctx->monochrome)
++	    fmt->monochrome != hantro_is_monochrome(ctx))
+ 		return false;
+ 
+ 	return hantro_check_depth_match(fmt, bit_depth);
+@@ -402,7 +402,7 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
+ 		fmt = NULL;
+ 	/* A 4:0:0 stream is decoded to a 4:0:0 format only, and vice versa */
+ 	if (fmt && !coded && !ctx->is_encoder &&
+-	    fmt->monochrome != ctx->monochrome)
++	    fmt->monochrome != hantro_is_monochrome(ctx))
+ 		fmt = NULL;
+ 	if (!fmt) {
+ 		fmt = hantro_get_default_fmt(ctx, coded, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
+@@ -759,8 +759,6 @@ static int hantro_set_fmt_out(struct hantro_ctx *ctx,
+ 	 * changes to the raw format.
+ 	 */
+ 	if (!ctx->is_encoder) {
+-		/* A new stream: assume chroma until its H.264 SPS says otherwise */
+-		ctx->monochrome = false;
+ 		hantro_reset_raw_fmt(ctx,
+ 				     hantro_get_format_depth(pix_mp->pixelformat),
+ 				     need_postproc);

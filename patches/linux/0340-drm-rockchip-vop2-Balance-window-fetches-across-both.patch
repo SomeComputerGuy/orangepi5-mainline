@@ -1,7 +1,7 @@
 From 56d7dda191f371e0366fc96b0d15da9e9ab2f096 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:25:50 +0000
-Subject: [PATCH 340/781] drm/rockchip: vop2: Balance window fetches across
+Subject: [PATCH 340/782] drm/rockchip: vop2: Balance window fetches across
  both AXI ports on RK3588
 
 The RK3588 VOP2 fetches through two AXI read ports. Every window has a

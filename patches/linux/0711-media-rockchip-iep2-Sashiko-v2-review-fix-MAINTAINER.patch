@@ -1,0 +1,48 @@
+From 3e6a289e714e51a5bf76969b3cc019b5add7a950 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Wed, 18 Nov 2026 04:32:30 +0000
+Subject: [PATCH 711/782] media: rockchip: iep2: Sashiko v2 review fix,
+ MAINTAINERS list (b4/iep2 v3)
+
+Start the job and its watchdog under irq_lock (Sashiko v2 2/3). Drop the
+linux-media list from the IEP2 MAINTAINERS entry (Krzysztof).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ MAINTAINERS                                 | 1 -
+ drivers/media/platform/rockchip/iep2/iep2.c | 8 ++++----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e4e13daacc8a..73372728987c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23706,7 +23706,6 @@ F:	sound/soc/rockchip/rockchip_i2s_tdm.*
+ 
+ ROCKCHIP IEP2 DEINTERLACER DRIVER
+ M:	Arun Iyengar <aiyengar1990@gmail.com>
+-L:	linux-media@vger.kernel.org
+ L:	linux-rockchip@lists.infradead.org
+ S:	Maintained
+ F:	Documentation/admin-guide/media/rockchip-iep2.rst
+diff --git a/drivers/media/platform/rockchip/iep2/iep2.c b/drivers/media/platform/rockchip/iep2/iep2.c
+index cd3291e3d191..8e6528825de4 100644
+--- a/drivers/media/platform/rockchip/iep2/iep2.c
++++ b/drivers/media/platform/rockchip/iep2/iep2.c
+@@ -392,12 +392,12 @@ static void iep_device_run(void *priv)
+ 	iep->busy = true;
+ 	iep->irq_status = 0;
+ 	iep->foreign_irqs = 0;
+-	spin_unlock_irqrestore(&iep->irq_lock, flags);
+-
++	WRITE_ONCE(test_job_start, jiffies);
+ 	schedule_delayed_work(&iep->watchdog_work,
+-			      msecs_to_jiffies(IEP_WATCHDOG_MS));
+-
++			      msecs_to_jiffies(READ_ONCE(test_watchdog_ms) ?:
++					       IEP_WATCHDOG_MS));
+ 	writel(IEP2_FRM_EN, iep->regs + IEP2_FRM_START);
++	spin_unlock_irqrestore(&iep->irq_lock, flags);
+ }
+ 
+ static int iep_job_ready(void *priv)

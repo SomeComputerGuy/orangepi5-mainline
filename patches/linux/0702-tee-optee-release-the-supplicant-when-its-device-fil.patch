@@ -1,0 +1,83 @@
+From b545ea23163b43518f286ee8cbda7a6952a81bd5 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sun, 15 Nov 2026 00:17:22 +0000
+Subject: [PATCH 702/782] tee: optee: release the supplicant when its device
+ file is closed
+
+optee_supp_release() runs from .release, i.e. on the context's last
+reference. Shared memory the supplicant allocated for an RPC holds one
+while secure world uses it. If tee-supplicant exits during such an RPC,
+its context stays attached: the next request waits forever for a
+supplicant that is gone and a new tee-supplicant gets -EBUSY. Stopping
+tee-supplicant during an fTPM NV write hangs every TPM user this way.
+
+Detach the supplicant and abort its requests in .close_context.
+
+Fixes: 217e0250cccb ("tee: use reference counting for tee_context")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/tee/optee/core.c          | 4 +---
+ drivers/tee/optee/ffa_abi.c       | 3 ++-
+ drivers/tee/optee/optee_private.h | 2 +-
+ drivers/tee/optee/smc_abi.c       | 3 ++-
+ 4 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/tee/optee/core.c b/drivers/tee/optee/core.c
+index a52c1f498b99..f446b40d7827 100644
+--- a/drivers/tee/optee/core.c
++++ b/drivers/tee/optee/core.c
+@@ -184,12 +184,10 @@ void optee_release(struct tee_context *ctx)
+ 	optee_release_helper(ctx, optee_close_session_helper);
+ }
+ 
+-void optee_release_supp(struct tee_context *ctx)
++void optee_close_context_supp(struct tee_context *ctx)
+ {
+ 	struct optee *optee = tee_get_drvdata(ctx->teedev);
+ 
+-	optee_release_helper(ctx, optee_close_session_helper);
+-
+ 	optee_supp_release(&optee->supp);
+ }
+ 
+diff --git a/drivers/tee/optee/ffa_abi.c b/drivers/tee/optee/ffa_abi.c
+index d027fe7ce86f..a0b885d39c12 100644
+--- a/drivers/tee/optee/ffa_abi.c
++++ b/drivers/tee/optee/ffa_abi.c
+@@ -957,7 +957,8 @@ static const struct tee_driver_ops optee_ffa_supp_ops = {
+ 	.get_version = optee_ffa_get_version,
+ 	.get_tee_revision = optee_get_revision,
+ 	.open = optee_ffa_open,
+-	.release = optee_release_supp,
++	.close_context = optee_close_context_supp,
++	.release = optee_release,
+ 	.supp_recv = optee_supp_recv,
+ 	.supp_send = optee_supp_send,
+ 	.shm_register = optee_ffa_shm_register, /* same as for clnt ops */
+diff --git a/drivers/tee/optee/optee_private.h b/drivers/tee/optee/optee_private.h
+index aefe1e6f5689..c2a6df83e89e 100644
+--- a/drivers/tee/optee/optee_private.h
++++ b/drivers/tee/optee/optee_private.h
+@@ -355,7 +355,7 @@ void optee_set_dev_group(struct optee *optee);
+ void optee_remove_common(struct optee *optee);
+ int optee_open(struct tee_context *ctx, bool cap_memref_null);
+ void optee_release(struct tee_context *ctx);
+-void optee_release_supp(struct tee_context *ctx);
++void optee_close_context_supp(struct tee_context *ctx);
+ 
+ static inline void optee_from_msg_param_value(struct tee_param *p, u32 attr,
+ 					      const struct optee_msg_param *mp)
+diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+index 51624443359b..0278dc6b0119 100644
+--- a/drivers/tee/optee/smc_abi.c
++++ b/drivers/tee/optee/smc_abi.c
+@@ -1264,7 +1264,8 @@ static const struct tee_driver_ops optee_supp_ops = {
+ 	.get_version = optee_get_version,
+ 	.get_tee_revision = optee_get_revision,
+ 	.open = optee_smc_open,
+-	.release = optee_release_supp,
++	.close_context = optee_close_context_supp,
++	.release = optee_release,
+ 	.supp_recv = optee_supp_recv,
+ 	.supp_send = optee_supp_send,
+ 	.shm_register = optee_shm_register_supp,

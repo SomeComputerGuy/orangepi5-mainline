@@ -1,7 +1,7 @@
 From 848d242e0241371dde81cfff011686880d408e85 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:22 +0200
-Subject: [PATCH 089/781] drm/bridge: synopsys: dw-dp: Protect sdp_reg_bank
+Subject: [PATCH 089/782] drm/bridge: synopsys: dw-dp: Protect sdp_reg_bank
  from concurrent access
 
 Right now sdp_reg_bank is only used during atomic enable/disable and

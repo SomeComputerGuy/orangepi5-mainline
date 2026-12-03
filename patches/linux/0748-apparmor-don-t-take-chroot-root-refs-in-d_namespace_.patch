@@ -1,0 +1,44 @@
+From b7d289ca551e61b99044f10a765360b9eaaeff27 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Sat, 21 Nov 2026 21:08:17 +0000
+Subject: [PATCH 748/782] apparmor: don't take chroot root refs in
+ d_namespace_path()
+
+The unix peer checks call aa_path_perm() under unix_state_lock().
+For a chroot_relative profile, d_namespace_path() then does
+get_fs_root() and path_put(), and dput() may sleep.
+
+Snapshot the root under RCU and fs->seq, as d_path() does.
+__d_path() only compares against the root.
+
+Fixes: c05e705812d1 ("apparmor: add fine grained af_unix mediation")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ security/apparmor/path.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/security/apparmor/path.c b/security/apparmor/path.c
+index 2494e8101538..88066f6de361 100644
+--- a/security/apparmor/path.c
++++ b/security/apparmor/path.c
+@@ -117,10 +117,18 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 
+ 	/* resolve paths relative to chroot?*/
+ 	if (flags & PATH_CHROOT_REL) {
++		struct fs_struct *fs = current->fs;
+ 		struct path root;
+-		get_fs_root(current->fs, &root);
++		unsigned int seq;
++
++		/* No root refs, as in d_path(): callers may hold spinlocks */
++		rcu_read_lock();
++		do {
++			seq = read_seqbegin(&fs->seq);
++			root = fs->root;
++		} while (read_seqretry(&fs->seq, seq));
+ 		res = __d_path(path, &root, buf, buflen);
+-		path_put(&root);
++		rcu_read_unlock();
+ 	} else {
+ 		res = d_absolute_path(path, buf, buflen);
+ 		if (!our_mnt(path->mnt))

@@ -1,7 +1,7 @@
 From e92a53e78665e270e5f9202a468e96f9f4ae7119 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:21:26 +0000
-Subject: [PATCH 291/781] media: docs: Document the HEVC stateless encode uAPI
+Subject: [PATCH 291/782] media: docs: Document the HEVC stateless encode uAPI
 
 Describe how a stateless HEVC encoder is used: the CAPTURE format and
 what each buffer receives, which parts of the parameter sets the kernel

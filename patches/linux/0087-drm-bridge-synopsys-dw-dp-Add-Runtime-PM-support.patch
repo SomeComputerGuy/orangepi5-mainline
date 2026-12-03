@@ -1,7 +1,7 @@
 From 7ed0a29e32796fbdbf13014c2c9b3903dea1ef57 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:20 +0200
-Subject: [PATCH 087/781] drm/bridge: synopsys: dw-dp: Add Runtime PM support
+Subject: [PATCH 087/782] drm/bridge: synopsys: dw-dp: Add Runtime PM support
 
 Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
 driver. Support is not enabled automatically and must be hooked up

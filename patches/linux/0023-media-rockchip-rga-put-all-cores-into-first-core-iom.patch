@@ -1,7 +1,7 @@
 From 29ebc5a81c28190103a91f919ae1a094f55a6629 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:57 +0200
-Subject: [PATCH 023/781] media: rockchip: rga: put all cores into first core
+Subject: [PATCH 023/782] media: rockchip: rga: put all cores into first core
  iommu domain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

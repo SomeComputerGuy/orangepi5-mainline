@@ -1,7 +1,7 @@
 From f0b6b451aa80ea8ef9d5c96a5a605a88be91785d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:57 +0200
-Subject: [PATCH 043/781] phy: rockchip: usbdp: Add missing mode_change update
+Subject: [PATCH 043/782] phy: rockchip: usbdp: Add missing mode_change update
 
 rk_udphy_set_typec_default_mapping() updates the available modes,
 but does not set the mode_change as required. This results in

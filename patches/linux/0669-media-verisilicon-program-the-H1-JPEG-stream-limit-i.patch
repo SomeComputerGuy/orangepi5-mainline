@@ -1,0 +1,47 @@
+From 227500dbe5abd2f14e644f2cea9a61717893640c Mon Sep 17 00:00:00 2001
+From: Sergei Khomenkov <shomenkow@gmail.com>
+Date: Tue, 10 Nov 2026 15:41:45 +0300
+Subject: [PATCH 669/782] media: verisilicon: program the H1 JPEG stream limit
+ in 64-bit words
+
+H1_REG_STR_BUF_LIMIT counts 64-bit words, but the driver writes the room
+left in the CAPTURE plane in bytes. A stream that does not fit, such as
+a quality 100 frame of noise in a default-sized buffer, is then written
+past the end of the plane, up to eight times its size.
+
+Write the limit in 64-bit words, rounded down to whole 64-byte bursts:
+the encoder finishes a burst it has started, so an unrounded limit lets
+it write up to 56 bytes past it.
+
+Found with an LLM coding assistant while porting mainline Linux to a
+Rockchip RK3026 board; the assistant also drafted this change. Tested
+on that board: overflowing frames now stop at the programmed limit
+without writing past the plane, and frames that fit are byte for byte
+the same as before. Not tested on other SoCs, including the STM32MP25,
+which shares this code.
+
+Fixes: 775fec69008d ("media: add Rockchip VPU JPEG encoder driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sergei Khomenkov <shomenkow@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_h1_jpeg_enc.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_h1_jpeg_enc.c b/drivers/media/platform/verisilicon/hantro_h1_jpeg_enc.c
+index d8c71676a3f2..9ae3191f0048 100644
+--- a/drivers/media/platform/verisilicon/hantro_h1_jpeg_enc.c
++++ b/drivers/media/platform/verisilicon/hantro_h1_jpeg_enc.c
+@@ -55,7 +55,12 @@ static void hantro_h1_jpeg_enc_set_buffers(struct hantro_dev *vpu,
+ 	vepu_write_relaxed(vpu, vb2_dma_contig_plane_dma_addr(dst_buf, 0) +
+ 				ctx->vpu_dst_fmt->header_size,
+ 			   H1_REG_ADDR_OUTPUT_STREAM);
+-	vepu_write_relaxed(vpu, size_left, H1_REG_STR_BUF_LIMIT);
++	/*
++	 * The limit is in 64-bit words. The encoder finishes a 64-byte burst
++	 * it has started (measured on the RK3026), so give it whole bursts.
++	 */
++	vepu_write_relaxed(vpu, round_down(size_left, 64) / 8,
++			   H1_REG_STR_BUF_LIMIT);
+ 
+ 	if (pix_fmt->num_planes == 1) {
+ 		src[0] = vb2_dma_contig_plane_dma_addr(src_buf, 0);

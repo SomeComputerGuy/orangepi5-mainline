@@ -1,7 +1,7 @@
 From cc8e9582266642dd307ac52ebad7b09fe2b42d12 Mon Sep 17 00:00:00 2001
 From: Ricardo Pardini <ricardo@pardini.net>
 Date: Sat, 24 Oct 2026 00:55:51 +0200
-Subject: [PATCH 396/781] phy: rockchip: naneng-combphy: fix rk3588
+Subject: [PATCH 396/782] phy: rockchip: naneng-combphy: fix rk3588
  pipe_con1_for_sata offset
 
 - pipe_con1_for_sata (pipe-grf CON1[2:0] = 2) is at 0x0004, not 0x0000

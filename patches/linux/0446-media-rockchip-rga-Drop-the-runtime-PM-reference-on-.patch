@@ -1,7 +1,7 @@
 From b4418d7ed77cb6fe8b86bace66b0529f8bc6adf8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:01:16 +0000
-Subject: [PATCH 446/781] media: rockchip: rga: Drop the runtime PM reference
+Subject: [PATCH 446/782] media: rockchip: rga: Drop the runtime PM reference
  on core bind errors
 
 rga_core_bind() resumes the core with pm_runtime_resume_and_get() to

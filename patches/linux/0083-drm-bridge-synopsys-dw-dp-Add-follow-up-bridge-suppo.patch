@@ -1,7 +1,7 @@
 From fbe3c9b7093fefe90791c2630e08fb5b552f4dda Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:16 +0200
-Subject: [PATCH 083/781] drm/bridge: synopsys: dw-dp: Add follow-up bridge
+Subject: [PATCH 083/782] drm/bridge: synopsys: dw-dp: Add follow-up bridge
  support
 
 Add support to use USB-C connectors with the DP altmode helper code on

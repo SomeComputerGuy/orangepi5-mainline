@@ -1,7 +1,7 @@
 From 80641d368a5b2abb9a9691f475355e9b1cd069c5 Mon Sep 17 00:00:00 2001
 From: Shawn Lin <shawn.lin@rock-chips.com>
 Date: Mon, 21 Sep 2026 14:52:53 +0800
-Subject: [PATCH 410/781] pmdomain: rockchip: drop duplicated errno from supply
+Subject: [PATCH 410/782] pmdomain: rockchip: drop duplicated errno from supply
  failure message
 
 dev_err_probe() already appends the error code.

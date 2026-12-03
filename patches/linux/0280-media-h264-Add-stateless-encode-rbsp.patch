@@ -1,7 +1,7 @@
 From 4713bd101d56a6e480a8a9b9584db65cad623ebf Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:44 +0200
-Subject: [PATCH 280/781] media: h264: Add stateless encode rbsp
+Subject: [PATCH 280/782] media: h264: Add stateless encode rbsp
 
 The H.264 stateless encode rbsp implementation allows generating H.264
 bitstream headers to accommodate hardware that does not do it (which is

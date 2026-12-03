@@ -1,7 +1,7 @@
 From 404e36e7fc399516c067faa241b43d716d103024 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:43 +0200
-Subject: [PATCH 009/781] media: rockchip: rga: add comment about pixel
+Subject: [PATCH 009/782] media: rockchip: rga: add comment about pixel
  alignment for YUV formats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,0 +1,58 @@
+From 674e6c1c185c75eebfa8778cf6e4da32fce813be Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 21:10:02 +0000
+Subject: [PATCH 721/782] media: rockchip: iep2: disable the IRQ during the
+ reset (b4/iep2 v3)
+
+Job 261: the IOMMU handler of the shared IRQ read its registers while
+the bus was idle for the reset: synchronous external abort, panic.
+Disable the line from the reset to the IOMMU restore, as the vendor does.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/iep2/iep2.c | 5 +++++
+ drivers/media/platform/rockchip/iep2/iep2.h | 1 +
+ 2 files changed, 6 insertions(+)
+
+diff --git a/drivers/media/platform/rockchip/iep2/iep2.c b/drivers/media/platform/rockchip/iep2/iep2.c
+index b1d1ce97e339..2278402c976d 100644
+--- a/drivers/media/platform/rockchip/iep2/iep2.c
++++ b/drivers/media/platform/rockchip/iep2/iep2.c
+@@ -125,6 +125,9 @@ static void iep_reset(struct iep_dev *iep)
+ 	u32 status;
+ 	int ret = 0;
+ 
++	/* The shared IRQ handlers must not touch the idle or reset bus */
++	disable_hardirq(iep->irq);
++
+ 	/*
+ 	 * A reset during a transfer leaves the IOMMU waiting for it: stop the
+ 	 * bus first. Without that, the soft reset at least stops the DMA.
+@@ -145,6 +148,7 @@ static void iep_reset(struct iep_dev *iep)
+ 
+ 	if (!ret)
+ 		ret = iep_iommu_restore(iep);
++	enable_irq(iep->irq);
+ 	if (ret)
+ 		dev_err(iep->dev, "reset failed: %d\n", ret);
+ 	iep->iommu_lost = ret;
+@@ -1195,6 +1199,7 @@ static int iep_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
++	iep->irq = irq;
+ 
+ 	ret = devm_request_threaded_irq(dev, irq, iep_irq, iep_irq_thread,
+ 					IRQF_SHARED, dev_name(dev), iep);
+diff --git a/drivers/media/platform/rockchip/iep2/iep2.h b/drivers/media/platform/rockchip/iep2/iep2.h
+index 59c81f7a2989..85a2decb30b6 100644
+--- a/drivers/media/platform/rockchip/iep2/iep2.h
++++ b/drivers/media/platform/rockchip/iep2/iep2.h
+@@ -69,6 +69,7 @@ struct iep_dev {
+ 	dma_addr_t roi_dma;
+ 
+ 	struct delayed_work watchdog_work;
++	int irq;
+ 	/* protects busy and irq_status */
+ 	spinlock_t irq_lock;
+ 	bool busy;

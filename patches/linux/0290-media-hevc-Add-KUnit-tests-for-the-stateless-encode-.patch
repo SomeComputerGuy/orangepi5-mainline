@@ -1,7 +1,7 @@
 From e09db2a25c04efd03b0c8b1cdeded03d5677c555 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:17:20 +0000
-Subject: [PATCH 290/781] media: hevc: Add KUnit tests for the stateless encode
+Subject: [PATCH 290/782] media: hevc: Add KUnit tests for the stateless encode
  core
 
 Run short sequences of pictures through the HEVC stateless encode core,

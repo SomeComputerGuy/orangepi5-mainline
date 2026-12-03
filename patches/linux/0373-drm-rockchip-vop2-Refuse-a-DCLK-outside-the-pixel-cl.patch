@@ -1,7 +1,7 @@
 From 2e4d58870b4dc361b1b8183e998a9e50e5ef947f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:52 +0000
-Subject: [PATCH 373/781] drm/rockchip: vop2: Refuse a DCLK outside the pixel
+Subject: [PATCH 373/782] drm/rockchip: vop2: Refuse a DCLK outside the pixel
  clock tolerance
 
 When neither the CRU nor the video PLL can make a DCLK exactly, VOP2

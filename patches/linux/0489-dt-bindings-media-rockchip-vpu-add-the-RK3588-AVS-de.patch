@@ -1,7 +1,7 @@
 From 1bd3f0295d92460052b8e04aba2749f056f81fca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:53:49 +0000
-Subject: [PATCH 489/781] dt-bindings: media: rockchip-vpu: add the RK3588 AVS+
+Subject: [PATCH 489/782] dt-bindings: media: rockchip-vpu: add the RK3588 AVS+
  decoder registers
 
 The VPU121 of the RK3588 has an AVS+ (GY/T 257.1) decoder next to it, at

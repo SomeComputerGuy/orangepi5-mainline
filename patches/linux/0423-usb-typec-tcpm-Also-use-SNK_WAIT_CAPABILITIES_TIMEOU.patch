@@ -1,7 +1,7 @@
 From e8bf714269617d7d7b069e97f40f5b7000ad7187 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 2 Mar 2026 22:37:40 +0100
-Subject: [PATCH 423/781] usb: typec: tcpm: Also use
+Subject: [PATCH 423/782] usb: typec: tcpm: Also use
  SNK_WAIT_CAPABILITIES_TIMEOUT for vbus_never_low
 
 Most USB-C ports on Linux devices are self-powered (i.e. because the

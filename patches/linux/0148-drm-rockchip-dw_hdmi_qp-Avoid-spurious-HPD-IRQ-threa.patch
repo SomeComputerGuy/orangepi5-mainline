@@ -1,7 +1,7 @@
 From f12bd77c2ba094300cc2bf55726de046c47a40f3 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:11 +0300
-Subject: [PATCH 148/781] drm/rockchip: dw_hdmi_qp: Avoid spurious HPD IRQ
+Subject: [PATCH 148/782] drm/rockchip: dw_hdmi_qp: Avoid spurious HPD IRQ
  thread wakeups
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

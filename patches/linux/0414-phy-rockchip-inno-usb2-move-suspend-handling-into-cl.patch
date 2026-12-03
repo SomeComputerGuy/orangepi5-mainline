@@ -1,7 +1,7 @@
 From ecf3549eb61da058ae42a0cc123adcd3f6dcaac5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 1 Oct 2026 15:12:42 +0200
-Subject: [PATCH 414/781] phy: rockchip: inno-usb2: move suspend handling into
+Subject: [PATCH 414/782] phy: rockchip: inno-usb2: move suspend handling into
  clock prepare/unprepare for RK3588/RK3576
 
 On RK3588 the 480MHz PHY clock must be running to access registers on

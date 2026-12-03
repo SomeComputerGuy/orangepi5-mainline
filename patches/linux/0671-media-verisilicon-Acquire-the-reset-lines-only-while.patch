@@ -1,0 +1,115 @@
+From bd61ae0d0d4621ac54668d2d34f544651f290daf Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 11:18:30 +0000
+Subject: [PATCH 671/782] media: verisilicon: Acquire the reset lines only
+ while using them
+
+The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
+AV1 resets with the decoder. Get them as released exclusive controls and
+acquire them only around their use, so that the IOMMU driver can
+deassert them too.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c      | 10 ++++++++--
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 12 ++++++++++--
+ .../media/platform/verisilicon/stm32mp25_vpu_hw.c    |  4 ++++
+ drivers/media/platform/verisilicon/sunxi_vpu_hw.c    |  4 ++++
+ 4 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 18a277c87915..ca6b21019ac7 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -1652,7 +1652,9 @@ static int hantro_hw_init(struct hantro_dev *vpu)
+ 			return PTR_ERR(vpu->clocks[0].clk);
+ 	}
+ 
+-	vpu->resets = devm_reset_control_array_get_optional_exclusive(&pdev->dev);
++	/* Released: the IOMMU of a core can share its reset lines. */
++	vpu->resets = devm_reset_control_array_get(&pdev->dev,
++						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
+ 	if (IS_ERR(vpu->resets))
+ 		return PTR_ERR(vpu->resets);
+ 
+@@ -1740,7 +1742,11 @@ static int hantro_hw_init(struct hantro_dev *vpu)
+ 	pm_runtime_use_autosuspend(vpu->dev);
+ 	pm_runtime_enable(vpu->dev);
+ 
+-	ret = reset_control_deassert(vpu->resets);
++	ret = reset_control_acquire(vpu->resets);
++	if (!ret) {
++		ret = reset_control_deassert(vpu->resets);
++		reset_control_release(vpu->resets);
++	}
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to deassert resets\n");
+ 		goto err_pm_disable;
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 200ae980ea09..a30c84851916 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -905,10 +905,16 @@ static void rockchip_vpu_enc_hw_reset(struct hantro_dev *vpu)
+ 	if (!vpu->resets)
+ 		return;
+ 
++	ret = reset_control_acquire(vpu->resets);
++	if (ret) {
++		dev_warn(vpu->dev, "Failed to acquire resets: %d\n", ret);
++		return;
++	}
++
+ 	ret = reset_control_assert(vpu->resets);
+ 	if (ret) {
+ 		dev_warn(vpu->dev, "Failed to assert resets: %d\n", ret);
+-		return;
++		goto release;
+ 	}
+ 
+ 	udelay(5);
+@@ -916,10 +922,12 @@ static void rockchip_vpu_enc_hw_reset(struct hantro_dev *vpu)
+ 	ret = reset_control_deassert(vpu->resets);
+ 	if (ret) {
+ 		dev_err(vpu->dev, "Failed to deassert resets: %d\n", ret);
+-		return;
++		goto release;
+ 	}
+ 
+ 	hantro_iommu_restore(vpu);
++release:
++	reset_control_release(vpu->resets);
+ }
+ 
+ static void rockchip_vpu1_enc_reset(struct hantro_ctx *ctx)
+diff --git a/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c b/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c
+index 833821120b20..a16c43bdeb24 100644
+--- a/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c
+@@ -115,7 +115,11 @@ static void stm32mp25_venc_reset(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+ 
++	if (reset_control_acquire(vpu->resets))
++		return;
++
+ 	reset_control_reset(vpu->resets);
++	reset_control_release(vpu->resets);
+ }
+ 
+ /*
+diff --git a/drivers/media/platform/verisilicon/sunxi_vpu_hw.c b/drivers/media/platform/verisilicon/sunxi_vpu_hw.c
+index 02ce8b064a8f..f15ead62dc96 100644
+--- a/drivers/media/platform/verisilicon/sunxi_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/sunxi_vpu_hw.c
+@@ -91,7 +91,11 @@ static void sunxi_vpu_reset(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+ 
++	if (reset_control_acquire(vpu->resets))
++		return;
++
+ 	reset_control_reset(vpu->resets);
++	reset_control_release(vpu->resets);
+ }
+ 
+ static const struct hantro_codec_ops sunxi_vpu_codec_ops[] = {

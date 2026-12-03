@@ -1,7 +1,7 @@
 From f701da919fdc1810d957557f8865e850b7b32e96 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 18:34:38 +0000
-Subject: [PATCH 506/781] media: verisilicon: rockchip: vpu2: advertise MPEG-1
+Subject: [PATCH 506/782] media: verisilicon: rockchip: vpu2: advertise MPEG-1
  as V4L2_PIX_FMT_MPEG1_SLICE
 
 The VPU2 decoders decode MPEG-1, but applications cannot find that out

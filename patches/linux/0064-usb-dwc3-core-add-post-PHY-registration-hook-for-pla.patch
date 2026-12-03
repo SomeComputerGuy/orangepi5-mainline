@@ -1,7 +1,7 @@
 From d6ecd72e1e970460632f4f3dd293649c6856d97e Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:29 +0200
-Subject: [PATCH 064/781] usb: dwc3: core: add post PHY registration hook for
+Subject: [PATCH 064/782] usb: dwc3: core: add post PHY registration hook for
  platform glue
 
 Add support for custom PHY handling steps in platform glue code

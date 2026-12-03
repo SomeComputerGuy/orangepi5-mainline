@@ -1,7 +1,7 @@
 From 2be23ae88a9b2f0b9ea18264e9786003867c4791 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 03:45:50 +0000
-Subject: [PATCH 102/781] phy: rockchip: usbdp: Keep USB3 running when entering
+Subject: [PATCH 102/782] phy: rockchip: usbdp: Keep USB3 running when entering
  or leaving DP AltMode
 
 Since commit "phy: rockchip: usbdp: Add USB-C state without DP enabled"

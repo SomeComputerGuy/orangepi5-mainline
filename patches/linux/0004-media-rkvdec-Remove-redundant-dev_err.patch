@@ -1,7 +1,7 @@
 From af92a6d56734ba20ab1f84519bd57df39e9a7dc2 Mon Sep 17 00:00:00 2001
 From: Diederik de Haas <diederik@cknow-tech.com>
 Date: Sat, 19 Sep 2026 11:34:43 +0200
-Subject: [PATCH 004/781] media: rkvdec: Remove redundant dev_err()
+Subject: [PATCH 004/782] media: rkvdec: Remove redundant dev_err()
 
 The devm_request_threaded_irq() function already logs detailed error
 messages on failure automatically since commit

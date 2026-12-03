@@ -1,7 +1,7 @@
 From 998c9d77c427b00f8a1b7bdedf91c0b4500cd087 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
-Subject: [PATCH 333/781] drm/rockchip: dw_hdmi_qp: Always derive the link
+Subject: [PATCH 333/782] drm/rockchip: dw_hdmi_qp: Always derive the link
  configuration in atomic_check
 
 dw_hdmi_qp_rockchip_encoder_atomic_check() skips the PHY setup and the

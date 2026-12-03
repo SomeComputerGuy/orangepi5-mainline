@@ -1,0 +1,66 @@
+From 7b671be85be1fcd02efbe9fb8022a68865ebfc09 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 21:10:04 +0000
+Subject: [PATCH 691/782] media: verisilicon: Set need_postproc before
+ resetting the CAPTURE format
+
+hantro_reset_raw_fmt() stores need_postproc only after
+hantro_set_fmt_cap(), so hantro_try_fmt() sizes the new format with the
+old value. When an AV1 stream drops film grain, the post-processor goes
+away but the CAPTURE format still lacks the motion vector area the
+decoder then writes after the picture.
+
+Set the bit depth and need_postproc first and restore them on error.
+
+Fixes: 80c7373a456e ("media: verisilicon: Conditionally ignore native formats")
+Cc: stable@vger.kernel.org
+(cherry picked from commit 3bfa21e0ebcb28bb32784dddfd5572f7b9940aa7)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 074b25e1f084..4f06a6592405 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -565,6 +565,8 @@ hantro_reset_raw_fmt(struct hantro_ctx *ctx, int bit_depth, bool need_postproc)
+ {
+ 	const struct hantro_fmt *raw_vpu_fmt, *old_vpu_src_fmt = NULL;
+ 	struct v4l2_pix_format_mplane raw_fmt, *encoded_fmt;
++	bool old_need_postproc = ctx->need_postproc;
++	int old_bit_depth = ctx->bit_depth;
+ 	int ret;
+ 
+ 	raw_vpu_fmt = hantro_get_default_fmt(ctx, false, bit_depth, need_postproc);
+@@ -582,20 +584,24 @@ hantro_reset_raw_fmt(struct hantro_ctx *ctx, int bit_depth, bool need_postproc)
+ 	hantro_reset_fmt(&raw_fmt, raw_vpu_fmt);
+ 	raw_fmt.width = encoded_fmt->width;
+ 	raw_fmt.height = encoded_fmt->height;
++
++	/* hantro_try_fmt() uses these. */
++	ctx->bit_depth = bit_depth;
++	ctx->need_postproc = need_postproc;
+ 	if (ctx->is_encoder)
+ 		ret = hantro_set_fmt_out(ctx, &raw_fmt, need_postproc);
+ 	else
+ 		ret = hantro_set_fmt_cap(ctx, &raw_fmt);
+ 
+-	if (!ret) {
+-		ctx->bit_depth = bit_depth;
+-		ctx->need_postproc = need_postproc;
+-	} else if (ctx->is_encoder) {
++	if (ret) {
++		ctx->bit_depth = old_bit_depth;
++		ctx->need_postproc = old_need_postproc;
+ 		/*
+ 		 * hantro_set_fmt_out() refused the new raw format, so the
+ 		 * OUTPUT format is unchanged: keep its descriptor in sync.
+ 		 */
+-		ctx->vpu_src_fmt = old_vpu_src_fmt;
++		if (ctx->is_encoder)
++			ctx->vpu_src_fmt = old_vpu_src_fmt;
+ 	}
+ 
+ 	return ret;

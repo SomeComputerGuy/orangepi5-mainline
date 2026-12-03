@@ -1,0 +1,30 @@
+From f8c87d15afb345f2132546395c847fe6ffcdcf44 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 19 Nov 2026 06:35:53 +0000
+Subject: [PATCH 718/782] drm/gem: put objs[i] when the AFBC size check fails
+
+drm_gem_afbc_min_size() errors jump to err_gem_object_put, which only
+puts objs[0..i-1], so the lookup reference of objs[i] leaks. A large
+offsets[0] gets there through the new overflow check.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/drm_gem_framebuffer_helper.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/drm_gem_framebuffer_helper.c b/drivers/gpu/drm/drm_gem_framebuffer_helper.c
+index b1926d5cb401..4943e24977f2 100644
+--- a/drivers/gpu/drm/drm_gem_framebuffer_helper.c
++++ b/drivers/gpu/drm/drm_gem_framebuffer_helper.c
+@@ -193,8 +193,10 @@ int drm_gem_fb_init_with_funcs(struct drm_device *dev,
+ 
+ 			ret = drm_gem_afbc_min_size(dev, info, mode_cmd,
+ 						    &afbc_fb);
+-			if (ret)
++			if (ret) {
++				drm_gem_object_put(objs[i]);
+ 				goto err_gem_object_put;
++			}
+ 			min_size = afbc_fb.afbc_size;
+ 		} else {
+ 			min_size = (height - 1) * mode_cmd->pitches[i]

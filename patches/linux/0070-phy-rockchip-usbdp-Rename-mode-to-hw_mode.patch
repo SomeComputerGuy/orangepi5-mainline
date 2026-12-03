@@ -1,7 +1,7 @@
 From aa60c501eaf7165aac6ccf53647a1da1b70ef556 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 22:48:25 +0200
-Subject: [PATCH 070/781] phy: rockchip: usbdp: Rename mode to hw_mode
+Subject: [PATCH 070/782] phy: rockchip: usbdp: Rename mode to hw_mode
 
 Rename mode field to hw_mode to make clear that this is the modes
 currently supported by the hardware, but not necessarily requested

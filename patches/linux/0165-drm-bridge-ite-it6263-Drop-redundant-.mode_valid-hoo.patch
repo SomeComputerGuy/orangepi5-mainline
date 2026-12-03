@@ -1,7 +1,7 @@
 From 933c4f43f50951b46df5893c6529fc1279a413dc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:34 +0300
-Subject: [PATCH 165/781] drm/bridge: ite-it6263: Drop redundant .mode_valid
+Subject: [PATCH 165/782] drm/bridge: ite-it6263: Drop redundant .mode_valid
  hook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

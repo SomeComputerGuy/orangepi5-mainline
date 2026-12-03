@@ -1,7 +1,7 @@
 From ba4edb426c162610a9298e8f58cf586b4b40607d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 12:45:24 +0000
-Subject: [PATCH 496/781] media: verisilicon: Crop H.264 encodes to 2 pixel
+Subject: [PATCH 496/782] media: verisilicon: Crop H.264 encodes to 2 pixel
  units
 
 The OUTPUT crop rectangle of the encoder is the coded picture size. Its

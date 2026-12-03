@@ -1,7 +1,7 @@
 From 5caec47f6e78c3bf996848b26e8a08efd289db3b Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 24 Mar 2026 18:16:31 +0100
-Subject: [PATCH 424/781] usb: typec: tcpm: log when VDM AMS state machine is
+Subject: [PATCH 424/782] usb: typec: tcpm: log when VDM AMS state machine is
  cancelled
 
 Since commit 0bc3ee92880d ("usb: typec: tcpm: Properly interrupt VDM

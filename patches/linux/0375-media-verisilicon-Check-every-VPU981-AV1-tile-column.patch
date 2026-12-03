@@ -1,7 +1,7 @@
 From dcef44d823c479f98bbe2a5d101c604fb3ac004d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:54:58 +0000
-Subject: [PATCH 375/781] media: verisilicon: Check every VPU981 AV1 tile
+Subject: [PATCH 375/782] media: verisilicon: Check every VPU981 AV1 tile
  column buffer before reusing them
 
 rockchip_vpu981_av1_dec_tiles_reallocate() keeps the five tile column

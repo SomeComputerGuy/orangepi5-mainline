@@ -1,7 +1,7 @@
 From a01458d7bffed4f0fdda0d6f656335adaaac4df2 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:36 +0300
-Subject: [PATCH 167/781] drm/bridge: ite-it66121: Advertise HDMI 1.2
+Subject: [PATCH 167/782] drm/bridge: ite-it66121: Advertise HDMI 1.2
  capabilities
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,7 +1,7 @@
 From dd63dab73ae4a7faf40b0ea7e62f5a8c0ca63b7e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:16:59 +0000
-Subject: [PATCH 236/781] ASoC: rockchip: i2s-tdm: add the reset value of XFER
+Subject: [PATCH 236/782] ASoC: rockchip: i2s-tdm: add the reset value of XFER
  to the regmap defaults
 
 I2S_XFER (0x1c) is writeable and not volatile, so it is cached, but it

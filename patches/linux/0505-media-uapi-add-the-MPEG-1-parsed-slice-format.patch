@@ -1,7 +1,7 @@
 From 2c616de48a0b9c263ae1dd505c63a23661ffe482 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 18:33:45 +0000
-Subject: [PATCH 505/781] media: uapi: add the MPEG-1 parsed slice format
+Subject: [PATCH 505/782] media: uapi: add the MPEG-1 parsed slice format
 
 The MPEG-1 flags of the stateless MPEG-2 controls cannot tell
 applications whether a decoder decodes MPEG-1: the control framework

@@ -1,0 +1,65 @@
+From 5c12ebd93ed50c1f8aa504258c656de72a973ff2 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 09:25:42 +0000
+Subject: [PATCH 660/782] drm/rockchip: vop2: Fix the HDMI sync polarity bit
+ order on RK3588
+
+In GRF_VO1_CON0 the HDMI vsync polarity bit comes before the hsync one
+(bits 5 and 6 for HDMI0, 7 and 8 for HDMI1), but rk3588_get_hdmi_pol()
+puts hsync first. Modes with mixed sync polarities go out with both
+syncs inverted: the HDMI controller sees 1920x1080@144 +HSync -VSync
+as -HSync +VSync in VIDEO_INTERFACE_STATUS0.
+
+Fixes: 5a028e8f062f ("drm/rockchip: vop2: Add support for rk3588")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.h | 8 ++------
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 5 ++---
+ 2 files changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+index adbfae376db3..bbaa153d048b 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+@@ -376,12 +376,6 @@ struct vop2_video_port {
+ 	 * OVL_PORT_SEL, protected by &vop2.ovl_lock
+ 	 */
+ 	unsigned int ovl_layers;
+-
+-	/**
+-	 * @lut3d: buffer the 3D LUT is loaded from (AXI DMA), allocated on
+-	 * first use, see vop2_crtc_set_lut3d()
+-	 */
+-	struct rockchip_gem_object *lut3d;
+ };
+ 
+ /**
+@@ -573,6 +567,8 @@ enum dst_factor_mode {
+ #define RK3588_GRF_SOC_CON1			0x0304
+ #define RK3588_GRF_VOP_CON2			0x08
+ #define RK3588_GRF_VO1_CON0			0x00
++#define RK3588_HDMI_VSYNC_INVERT		BIT(0)
++#define RK3588_HDMI_HSYNC_INVERT		BIT(1)
+ 
+ /* System registers definition */
+ #define RK3568_REG_CFG_DONE			0x000
+diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+index 6b32eea438bd..ef1df78d3498 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+@@ -1715,13 +1715,12 @@ static u32 rk3588_get_mipi_port_mux(int vp_id)
+ 		return 0;
+ }
+ 
+-/* The sync polarity bits in GRF_VO1_CON0 are set for a negative sync */
+ static u32 rk3588_get_hdmi_pol(u32 polflags)
+ {
+ 	u32 val;
+ 
+-	val = (polflags & BIT(HSYNC_POSITIVE)) ? 0 : BIT(HSYNC_POSITIVE);
+-	val |= (polflags & BIT(VSYNC_POSITIVE)) ? 0 : BIT(VSYNC_POSITIVE);
++	val = (polflags & BIT(VSYNC_POSITIVE)) ? 0 : RK3588_HDMI_VSYNC_INVERT;
++	val |= (polflags & BIT(HSYNC_POSITIVE)) ? 0 : RK3588_HDMI_HSYNC_INVERT;
+ 
+ 	return val;
+ }

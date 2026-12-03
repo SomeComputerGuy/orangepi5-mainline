@@ -1,7 +1,7 @@
 From c05e62e8749146e135c52d86aaeaf4838001a63a Mon Sep 17 00:00:00 2001
 From: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
 Date: Thu, 29 Oct 2026 11:06:24 +0100
-Subject: [PATCH 405/781] mfd: rk8xx-core: keep the PMIC interrupt disabled
+Subject: [PATCH 405/782] mfd: rk8xx-core: keep the PMIC interrupt disabled
  during system suspend
 
 When the system is woken up by the PMIC (e.g. by the power key), the

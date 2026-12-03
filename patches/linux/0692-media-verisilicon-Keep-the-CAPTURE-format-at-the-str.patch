@@ -1,0 +1,42 @@
+From cc0e99d36282220c2991711e7dea3940009053cb Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 21:26:35 +0000
+Subject: [PATCH 692/782] media: verisilicon: Keep the CAPTURE format at the
+ stream's bit depth
+
+ENUM_FMT on the CAPTURE queue of a decoder lists only the formats that
+match the bit depth of the stream, but S_FMT and TRY_FMT accept any of
+them, so userspace can select an 8-bit format for a 10-bit stream and
+the decoder writes 10-bit pictures into buffers sized for 8 bits.
+
+Replace a format of the wrong depth with the default one for the depth,
+as for an unknown format.
+
+Fixes: 8d03c2ab881b ("media: hantro: Support format filtering by depth")
+Cc: stable@vger.kernel.org
+(cherry picked from commit f52317268355ac875c1c97549d35ba5bc483d23c)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 4f06a6592405..2c2330fba82c 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -409,6 +409,14 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
+ 		pix_mp->pixelformat = fmt->fourcc;
+ 	}
+ 
++	if (!coded && !ctx->is_encoder &&
++	    !hantro_check_depth_match(fmt, ctx->bit_depth)) {
++		fmt = hantro_get_default_fmt(ctx, false, ctx->bit_depth, ctx->need_postproc);
++		if (!fmt)
++			return -EINVAL;
++		pix_mp->pixelformat = fmt->fourcc;
++	}
++
+ 	if (coded) {
+ 		pix_mp->num_planes = 1;
+ 		vpu_fmt = fmt;

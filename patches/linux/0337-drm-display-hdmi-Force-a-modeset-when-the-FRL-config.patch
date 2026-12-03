@@ -1,7 +1,7 @@
 From 3f9078c7031d133d8363f6d885308eb1993fab34 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 08:31:23 +0000
-Subject: [PATCH 337/781] drm/display: hdmi: Force a modeset when the FRL
+Subject: [PATCH 337/782] drm/display: hdmi: Force a modeset when the FRL
  configuration changes
 
 drm_atomic_helper_connector_hdmi_check() forces a modeset when the

@@ -1,7 +1,7 @@
 From 3b806143b06517f3b65ae985940bf58d4dcaa235 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 09:15:08 +0000
-Subject: [PATCH 392/781] media: rkvdec: vdpu381: sync H.264 field and frame
+Subject: [PATCH 392/782] media: rkvdec: vdpu381: sync H.264 field and frame
  pictures across cores correctly
 
 In CCU mode, the cores know a core's current picture by the POCs of

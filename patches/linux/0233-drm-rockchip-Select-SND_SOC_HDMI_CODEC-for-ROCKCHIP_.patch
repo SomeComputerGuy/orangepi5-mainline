@@ -1,7 +1,7 @@
 From f5bca79104bd07288d5771796d310d3a59471126 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 1 Jun 2026 15:57:35 +0200
-Subject: [PATCH 233/781] drm/rockchip: Select SND_SOC_HDMI_CODEC for
+Subject: [PATCH 233/782] drm/rockchip: Select SND_SOC_HDMI_CODEC for
  ROCKCHIP_DW_DP
 
 The DW DP bridge driver supports audio, but this requires

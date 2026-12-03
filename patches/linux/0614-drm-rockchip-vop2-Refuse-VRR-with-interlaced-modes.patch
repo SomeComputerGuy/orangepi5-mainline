@@ -1,0 +1,43 @@
+From af5c8a68e75b4aaa86b500b7af2572709a74bd23 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 12 Nov 2026 18:13:04 +0000
+Subject: [PATCH 614/782] drm/rockchip: vop2: Refuse VRR with interlaced modes
+
+The VRR support stretches the vertical front porch of every frame by
+writing the VRR state's vtotal into DSP_VTOTAL_VS_END. That vtotal is
+computed for one refresh period from the mode clock and htotal, i.e. one
+field of an interlaced mode (about 562 lines for 1080i60), while the video
+port's vtotal register holds both fields (1125 lines) and the second
+field's timing (DSP_VACT_ST_END_F1, DSP_VS_ST_END_F1) is set once when the
+video port starts. Writing it would cut the frame instead of stretching
+it.
+
+Refuse vrr_enabled with an interlaced mode, like VRR with splice.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 3fba8b8c810d..dabbd74b1193 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -3581,6 +3581,17 @@ static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * VRR stretches the vertical front porch of a frame; an interlaced
++	 * mode has one per field and the second field's timing (F1 registers)
++	 * is fixed at the start of the video port.
++	 */
++	if (crtc_state->vrr_enabled &&
++	    crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE) {
++		drm_dbg_kms(vp->vop2->drm, "VRR is not supported with interlaced modes\n");
++		return -EINVAL;
++	}
++
+ 	ret = vop2_crtc_atomic_check_gamma(vp, crtc, state, crtc_state);
+ 	if (ret)
+ 		return ret;

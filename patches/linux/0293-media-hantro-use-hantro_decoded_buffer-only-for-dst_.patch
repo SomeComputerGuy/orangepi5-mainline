@@ -1,7 +1,7 @@
 From 223b05f6af024a70d5f99a8e28c6b6c1f77d7f70 Mon Sep 17 00:00:00 2001
 From: Marco Felsch <m.felsch@pengutronix.de>
 Date: Fri, 22 May 2026 12:16:49 +0200
-Subject: [PATCH 293/781] media: hantro: use hantro_decoded_buffer only for
+Subject: [PATCH 293/782] media: hantro: use hantro_decoded_buffer only for
  dst_vq
 
 The dst_vq buffer size for encoders should not use the size of the

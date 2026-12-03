@@ -1,7 +1,7 @@
 From 3031f396c4e5c74f78308d04c17a585e06777afd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:42:52 +0000
-Subject: [PATCH 346/781] media: rkvdec: vdpu381: Compress the co-located
+Subject: [PATCH 346/782] media: rkvdec: vdpu381: Compress the co-located
  motion vectors of H.264
 
 The VDPU381 can store the co-located motion vectors of a frame

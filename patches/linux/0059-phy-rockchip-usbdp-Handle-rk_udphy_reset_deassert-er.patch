@@ -1,7 +1,7 @@
 From 4e05ff0365561e97a581fa881cdd7b6686fed0c7 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:13 +0200
-Subject: [PATCH 059/781] phy: rockchip: usbdp: Handle rk_udphy_reset_deassert
+Subject: [PATCH 059/782] phy: rockchip: usbdp: Handle rk_udphy_reset_deassert
  errors
 
 Handle rk_udphy_reset_deassert returning errors to avoid theoretical

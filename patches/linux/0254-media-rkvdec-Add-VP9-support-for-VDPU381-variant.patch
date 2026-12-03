@@ -1,7 +1,7 @@
 From ce973e00a2cabb74b531c88043a9d1a9f1d6a1d8 Mon Sep 17 00:00:00 2001
 From: Venkata Atchuta Bheemeswara Sarma Darbha <vdarbha0473@gmail.com>
 Date: Sun, 26 Jul 2026 15:25:36 -0500
-Subject: [PATCH 254/781] media: rkvdec: Add VP9 support for VDPU381 variant
+Subject: [PATCH 254/782] media: rkvdec: Add VP9 support for VDPU381 variant
 
 Add support for VP9 decoding on VDPU381 used with RK3588. VDPU381
 supports VP9 Profile 0 and Profile 2 up to 7680x4320@30fps.

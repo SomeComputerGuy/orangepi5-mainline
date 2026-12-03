@@ -1,7 +1,7 @@
 From 66a302bfad642718c08a73c0b44e0537f41430ed Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sun, 1 Nov 2026 18:56:33 +1300
-Subject: [PATCH 408/781] pmdomain: rockchip: do not restore QoS that was never
+Subject: [PATCH 408/782] pmdomain: rockchip: do not restore QoS that was never
  saved
 
 rockchip_pmu_restore_qos() writes back what rockchip_pmu_save_qos() read

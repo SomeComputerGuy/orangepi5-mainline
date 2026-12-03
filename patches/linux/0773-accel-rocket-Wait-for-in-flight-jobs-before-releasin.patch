@@ -1,0 +1,141 @@
+From 0ca58c51dcc937e9fdc88d28493f6bf159e6a711 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Mon, 30 Nov 2026 05:04:01 +0000
+Subject: [PATCH 773/782] accel/rocket: Wait for in-flight jobs before
+ releasing the file's BOs
+
+drm_release() drops the GEM handles before calling postclose, where the
+scheduler entity is torn down. Jobs already on the NPU can use any BO of
+the file by address, not only the ones they list, so a killed process
+gets its BOs unmapped under a running job. The job faults and times out.
+
+Tear the entity down from the release fop instead, and wait for the
+file's last job to finish there.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+(cherry picked from commit 5fff725accc12137e62003ffb21e340c01691fec)
+(cherry picked from commit ef3238af6bb2828f7a91283d5a12f2891af29158)
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/accel/rocket/rocket_drv.c | 28 ++++++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h |  3 +++
+ drivers/accel/rocket/rocket_job.c | 17 +++++++++++++++--
+ 3 files changed, 44 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+index c31a8c60a874..91556f38aa88 100644
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -3,6 +3,7 @@
+ 
+ #include <drm/drm_accel.h>
+ #include <drm/drm_drv.h>
++#include <drm/drm_file.h>
+ #include <drm/drm_gem.h>
+ #include <drm/drm_ioctl.h>
+ #include <drm/rocket_accel.h>
+@@ -142,7 +143,6 @@ rocket_postclose(struct drm_device *dev, struct drm_file *file)
+ {
+ 	struct rocket_file_priv *rocket_priv = file->driver_priv;
+ 
+-	rocket_job_close(rocket_priv);
+ 	rocket_vm_put(rocket_priv->vm);
+ 	kfree(rocket_priv);
+ 	module_put(THIS_MODULE);
+@@ -158,7 +158,31 @@ static const struct drm_ioctl_desc rocket_drm_driver_ioctls[] = {
+ 	ROCKET_IOCTL(FINI_BO, fini_bo),
+ };
+ 
+-DEFINE_DRM_ACCEL_FOPS(rocket_accel_driver_fops);
++/*
++ * drm_release() drops the GEM handles before calling postclose. Stop the
++ * file's jobs first, as they still use those BOs.
++ */
++static int rocket_release(struct inode *inode, struct file *filp)
++{
++	struct drm_file *file = filp->private_data;
++
++	rocket_job_close(file->driver_priv);
++
++	return drm_release(inode, filp);
++}
++
++static const struct file_operations rocket_accel_driver_fops = {
++	.owner		= THIS_MODULE,
++	.open		= accel_open,
++	.release	= rocket_release,
++	.unlocked_ioctl	= drm_ioctl,
++	.compat_ioctl	= drm_compat_ioctl,
++	.poll		= drm_poll,
++	.read		= drm_read,
++	.llseek		= noop_llseek,
++	.mmap		= drm_gem_mmap,
++	.fop_flags	= FOP_UNSIGNED_OFFSET,
++};
+ 
+ /*
+  * Rocket driver version:
+diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
+index 2754f46f1749..ddd3e6f41e50 100644
+--- a/drivers/accel/rocket/rocket_drv.h
++++ b/drivers/accel/rocket/rocket_drv.h
+@@ -25,6 +25,9 @@ struct rocket_file_priv {
+ 	struct rocket_vm *vm;
+ 
+ 	struct drm_sched_entity sched_entity;
++
++	/* Finished fence of the last job pushed, under rdev->sched_lock */
++	struct dma_fence *last_job_fence;
+ };
+ 
+ struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index e74fbb1cb842..9d3f82dc7700 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -188,7 +188,8 @@ static void rocket_attach_object_fences(struct drm_gem_object **bos,
+ 		dma_resv_add_fence(bos[i]->resv, fence, DMA_RESV_USAGE_WRITE);
+ }
+ 
+-static int rocket_job_push(struct rocket_job *job)
++static int rocket_job_push(struct rocket_file_priv *file_priv,
++			   struct rocket_job *job)
+ {
+ 	struct rocket_device *rdev = job->rdev;
+ 	struct drm_gem_object **bos;
+@@ -224,6 +225,9 @@ static int rocket_job_push(struct rocket_job *job)
+ 
+ 		kref_get(&job->refcount); /* put by scheduler job completion */
+ 
++		dma_fence_put(file_priv->last_job_fence);
++		file_priv->last_job_fence = dma_fence_get(job->inference_done_fence);
++
+ 		drm_sched_entity_push_job(&job->base);
+ 	}
+ 
+@@ -582,6 +586,15 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
+ 
+ 	kfree(entity->sched_list);
+ 	drm_sched_entity_destroy(entity);
++
++	/*
++	 * Jobs already on the NPU may use any BO of the file, not only the
++	 * ones they list. Wait for them before the BOs get unmapped.
++	 */
++	if (rocket_priv->last_job_fence) {
++		dma_fence_wait(rocket_priv->last_job_fence, false);
++		dma_fence_put(rocket_priv->last_job_fence);
++	}
+ }
+ 
+ int rocket_job_is_idle(struct rocket_core *core)
+@@ -637,7 +650,7 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
+ 
+ 	rjob->out_bo_count = job->out_bo_handle_count;
+ 
+-	ret = rocket_job_push(rjob);
++	ret = rocket_job_push(file_priv, rjob);
+ 	if (ret)
+ 		goto out_cleanup_job;
+ 
