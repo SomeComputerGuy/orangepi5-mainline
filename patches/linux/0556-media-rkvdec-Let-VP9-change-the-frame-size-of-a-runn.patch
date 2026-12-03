@@ -1,7 +1,7 @@
 From 3587bc0eff1ba0ccc7b0924a94fa23e2f0bec808 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:44:45 +0000
-Subject: [PATCH 556/780] media: rkvdec: Let VP9 change the frame size of a
+Subject: [PATCH 556/781] media: rkvdec: Let VP9 change the frame size of a
  running stream
 
 VP9 can change the frame size on an inter frame, which then predicts

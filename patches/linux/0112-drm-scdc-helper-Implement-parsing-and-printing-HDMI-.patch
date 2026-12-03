@@ -1,7 +1,7 @@
 From 1dd349af5687b467d4b2aea48828924eb2a0adab Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:38 +0200
-Subject: [PATCH 112/780] drm/scdc-helper: Implement parsing and printing HDMI
+Subject: [PATCH 112/781] drm/scdc-helper: Implement parsing and printing HDMI
  2.1 fields
 
 HDMI 2.1 redefines previously reserved fields in SCDC for various new

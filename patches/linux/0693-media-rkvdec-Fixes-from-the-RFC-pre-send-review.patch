@@ -1,7 +1,7 @@
 From 600827658765343cd7c7c6e4d3a5cb9d8207f7c5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 22:25:04 +0000
-Subject: [PATCH 693/780] media: rkvdec: Fixes from the RFC pre-send review
+Subject: [PATCH 693/781] media: rkvdec: Fixes from the RFC pre-send review
 
 Same code as b4/rkvdec-reset and b4/rkvdec-ccu after the 2026-11-13
 review: RK3399 soft reset poll 10 ms, no soft reset op on VDPU383,

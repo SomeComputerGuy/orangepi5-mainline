@@ -1,7 +1,7 @@
 From 277e684f8c0b9e8d35ea5be50ddbee15f9d3d058 Mon Sep 17 00:00:00 2001
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Date: Thu, 22 Oct 2026 15:17:35 +0800
-Subject: [PATCH 230/780] drm/rockchip: vop2: Use drm_format_info_min_pitch()
+Subject: [PATCH 230/781] drm/rockchip: vop2: Use drm_format_info_min_pitch()
  for plane offsets
 
 Use the block aware helper instead of cpp[], the latter aliases

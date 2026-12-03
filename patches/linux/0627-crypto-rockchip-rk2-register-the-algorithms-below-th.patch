@@ -1,7 +1,7 @@
 From 8e729656c0e979f8b3d00822113e041dc464f3bf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 21:29:47 +0000
-Subject: [PATCH 627/780] crypto: rockchip: rk2 - register the algorithms below
+Subject: [PATCH 627/781] crypto: rockchip: rk2 - register the algorithms below
  the CPU implementations
 
 All algorithms were registered at priority 300, the same as the ARMv8 CE

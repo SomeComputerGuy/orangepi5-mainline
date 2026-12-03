@@ -1,7 +1,7 @@
 From 23e8cd1d9e83906e40ffa9dc81cbe6f98f402d98 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:07 +0200
-Subject: [PATCH 074/780] drm/bridge: synopsys: dw-dp: Register DP AUX on
+Subject: [PATCH 074/781] drm/bridge: synopsys: dw-dp: Register DP AUX on
  bridge attach
 
 Unregister the DP AUX device at the right spot as documented in the

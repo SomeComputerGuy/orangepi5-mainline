@@ -1,7 +1,7 @@
 From 81bab1f53f749ebcb03994570503654a407d3ec8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 22 May 2026 09:47:55 +0000
-Subject: [PATCH 171/780] drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
+Subject: [PATCH 171/781] drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
 
 Add a new test EDID advertising the following capabilities:
 

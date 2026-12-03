@@ -1,7 +1,7 @@
 From db1f041588b352771ee215880b83e24fd2604d96 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:08:45 +0000
-Subject: [PATCH 366/780] drm/rockchip: vop2: Reject states that overload an
+Subject: [PATCH 366/781] drm/rockchip: vop2: Reject states that overload an
  AXI read port
 
 The RK3588 VOP2 fetches through two AXI read ports, and the windows are

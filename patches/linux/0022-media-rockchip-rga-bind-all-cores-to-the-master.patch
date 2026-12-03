@@ -1,7 +1,7 @@
 From 98aa34e156b20a998ba354b16cdcb512996f2622 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:56 +0200
-Subject: [PATCH 022/780] media: rockchip: rga: bind all cores to the master
+Subject: [PATCH 022/781] media: rockchip: rga: bind all cores to the master
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

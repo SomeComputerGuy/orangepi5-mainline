@@ -1,7 +1,7 @@
 From 94be8ab4e8e281fa359d6b524e7a825563498dd2 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:09 +0300
-Subject: [PATCH 146/780] drm/rockchip: dw_hdmi_qp: Add missing newlines in
+Subject: [PATCH 146/781] drm/rockchip: dw_hdmi_qp: Add missing newlines in
  dev_err_probe() messages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

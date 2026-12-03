@@ -1,7 +1,7 @@
 From 0a0f182de521b7cfee1a630cb47a0a48f7a8b71d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 21:09:10 +0000
-Subject: [PATCH 719/780] media: verisilicon: VDPU2 v2: no reset after an
+Subject: [PATCH 719/781] media: verisilicon: VDPU2 v2: no reset after an
  error, G2-style interrupt handler
 
 Replaces ddb3f1b186f1 "Reset the VDPU2 decoder after an error" with

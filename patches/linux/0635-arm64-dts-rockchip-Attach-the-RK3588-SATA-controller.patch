@@ -1,7 +1,7 @@
 From 8d9b3b2abc4116b04c3a52160b96d59ea9298cfd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:07 +0000
-Subject: [PATCH 635/780] arm64: dts: rockchip: Attach the RK3588 SATA
+Subject: [PATCH 635/781] arm64: dts: rockchip: Attach the RK3588 SATA
  controllers to the PHP SMMU
 
 SATA0, SATA1 and SATA2 are three of the six masters behind MMU600_PHP

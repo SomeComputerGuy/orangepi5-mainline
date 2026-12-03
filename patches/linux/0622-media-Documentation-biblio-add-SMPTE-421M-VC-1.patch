@@ -1,7 +1,7 @@
 From efff20990ee71ab498c78b1d268efba1b2d84c63 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:16 +0200
-Subject: [PATCH 622/780] media: Documentation: biblio: add SMPTE 421M (VC-1)
+Subject: [PATCH 622/781] media: Documentation: biblio: add SMPTE 421M (VC-1)
 
 Add a bibliography entry for SMPTE 421M, the VC-1 compressed video
 bitstream format and decoding process, so that the stateless VC-1

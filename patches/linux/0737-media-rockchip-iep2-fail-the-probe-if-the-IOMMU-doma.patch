@@ -1,7 +1,7 @@
 From 78f84e189c255ebb13cc0305c4574740af5333ef Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 03:15:10 +0000
-Subject: [PATCH 737/780] media: rockchip: iep2: fail the probe if the IOMMU
+Subject: [PATCH 737/781] media: rockchip: iep2: fail the probe if the IOMMU
  domain allocation fails (b4/iep2 v4)
 
 

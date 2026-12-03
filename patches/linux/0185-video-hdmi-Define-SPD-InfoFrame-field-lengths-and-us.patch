@@ -1,7 +1,7 @@
 From 67234c6eedb7a8d7d74b4f83a992bc3dae215b18 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 11:54:24 +0000
-Subject: [PATCH 185/780] video/hdmi: Define SPD InfoFrame field lengths and
+Subject: [PATCH 185/781] video/hdmi: Define SPD InfoFrame field lengths and
  use strtomem_pad()
 
 HDMI specification defines the SPD InfoFrame Vendor Name and Product

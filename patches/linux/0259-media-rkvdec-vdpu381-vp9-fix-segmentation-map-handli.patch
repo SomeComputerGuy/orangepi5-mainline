@@ -1,7 +1,7 @@
 From 46d77ec9b69998b241c433f94a4ae5703c6b3622 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 17:53:02 +0000
-Subject: [PATCH 259/780] media: rkvdec: vdpu381-vp9: fix segmentation map
+Subject: [PATCH 259/781] media: rkvdec: vdpu381-vp9: fix segmentation map
  handling
 
 The VP9 segmentation map persists across frames: a frame with

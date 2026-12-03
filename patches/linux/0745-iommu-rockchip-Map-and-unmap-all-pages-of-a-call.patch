@@ -1,7 +1,7 @@
 From d1a7a05b98d8bb101b15f4bf83573943c2b0530d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 18:23:07 +0000
-Subject: [PATCH 745/780] iommu/rockchip: Map and unmap all pages of a call
+Subject: [PATCH 745/781] iommu/rockchip: Map and unmap all pages of a call
 
 rk_iommu_map() and rk_iommu_unmap() ignore @count and handle one page
 per call. An IOVA that is only 4 KiB aligned then costs one call, PTE

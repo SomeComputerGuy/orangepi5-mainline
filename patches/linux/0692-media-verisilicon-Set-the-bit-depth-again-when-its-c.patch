@@ -1,7 +1,7 @@
 From c7d19b2e18662ebc80c6f4cdfdf3cb4613282460 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:27:00 +0000
-Subject: [PATCH 692/780] media: verisilicon: Set the bit depth again when its
+Subject: [PATCH 692/781] media: verisilicon: Set the bit depth again when its
  control is rewritten
 
 S_FMT on the OUTPUT queue resets the CAPTURE format to 8 bits, but the

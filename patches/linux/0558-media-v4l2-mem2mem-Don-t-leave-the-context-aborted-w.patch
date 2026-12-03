@@ -1,7 +1,7 @@
 From 0fcc0a50a5818b2a82f87ec5c27460f82ad32d73 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 08:50:48 +0000
-Subject: [PATCH 558/780] media: v4l2-mem2mem: Don't leave the context aborted
+Subject: [PATCH 558/781] media: v4l2-mem2mem: Don't leave the context aborted
  when STREAMOFF fails
 
 v4l2_m2m_streamoff() sets TRANS_ABORT before vb2_streamoff(). If that

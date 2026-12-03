@@ -1,7 +1,7 @@
 From 077593c594dfdbc537160e6a2776a87ee549675d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 14:31:57 +0000
-Subject: [PATCH 766/780] crypto: rockchip: rk2 - add HMAC
+Subject: [PATCH 766/781] crypto: rockchip: rk2 - add HMAC
 
 The engine computes HMAC of MD5, SHA-1, SHA-256, SHA-512 and SM3 when
 HASH_CTL bit 3 is set, with the key zero padded in the key registers.

@@ -1,7 +1,7 @@
 From 4b727489d16f650f5298a184f612d75bd7a30ed1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:02:29 +0000
-Subject: [PATCH 360/780] drm/bridge: synopsys: dw-dp: Power the PHY for AUX
+Subject: [PATCH 360/781] drm/bridge: synopsys: dw-dp: Power the PHY for AUX
  transfers
 
 The AUX channel goes through the PHY, and dw-dp powers the PHY only for

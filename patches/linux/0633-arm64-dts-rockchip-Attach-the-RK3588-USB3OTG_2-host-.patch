@@ -1,7 +1,7 @@
 From db40dd3523f5ee797df0022d4f29563a913b688a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:06 +0000
-Subject: [PATCH 633/780] arm64: dts: rockchip: Attach the RK3588 USB3OTG_2
+Subject: [PATCH 633/781] arm64: dts: rockchip: Attach the RK3588 USB3OTG_2
  host to the PHP SMMU
 
 USB3OTG_2 (usb@fcd00000) is one of the six masters behind MMU600_PHP

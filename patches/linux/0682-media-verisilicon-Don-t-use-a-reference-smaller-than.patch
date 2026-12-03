@@ -1,7 +1,7 @@
 From 99cac57a1add90f92147ded2136fafa356c90c9b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:08:35 +0000
-Subject: [PATCH 682/780] media: verisilicon: Don't use a reference smaller
+Subject: [PATCH 682/781] media: verisilicon: Don't use a reference smaller
  than the CAPTURE format
 
 hantro_get_ref() returns a CAPTURE buffer by timestamp without checking

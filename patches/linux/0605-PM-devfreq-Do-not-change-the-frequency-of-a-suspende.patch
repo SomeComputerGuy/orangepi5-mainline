@@ -1,7 +1,7 @@
 From 078bf0ebd2a11f2a8358f1b9ab8cd39236d4cf37 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 05:09:53 +0000
-Subject: [PATCH 605/780] PM / devfreq: Do not change the frequency of a
+Subject: [PATCH 605/781] PM / devfreq: Do not change the frequency of a
  suspended device
 
 Once a driver has called devfreq_suspend_device(), its device may be

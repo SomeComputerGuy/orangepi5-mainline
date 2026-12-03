@@ -1,7 +1,7 @@
 From 72fb485fcc492f9e6a4690f3f78389dc4c972a67 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:10:04 +0000
-Subject: [PATCH 690/780] media: verisilicon: Set need_postproc before
+Subject: [PATCH 690/781] media: verisilicon: Set need_postproc before
  resetting the CAPTURE format
 
 hantro_reset_raw_fmt() stores need_postproc only after

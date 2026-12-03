@@ -1,7 +1,7 @@
 From 0d3b0bbdf0b41bbe54147d036021f598cc14ba73 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:30 +0300
-Subject: [PATCH 121/780] drm/probe-helper: Introduce .force_ctx() connector
+Subject: [PATCH 121/781] drm/probe-helper: Introduce .force_ctx() connector
  callback
 
 The .force() connector callback is invoked by

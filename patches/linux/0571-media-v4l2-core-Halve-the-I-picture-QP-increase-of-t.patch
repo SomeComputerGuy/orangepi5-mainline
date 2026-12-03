@@ -1,7 +1,7 @@
 From 58b943d02c2ad827290470a2e04b8a5997d6287f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:00 +0000
-Subject: [PATCH 571/780] media: v4l2-core: Halve the I picture QP increase of
+Subject: [PATCH 571/781] media: v4l2-core: Halve the I picture QP increase of
  the encode CBR
 
 After an I picture above its share of the GOP at the largest I/P size

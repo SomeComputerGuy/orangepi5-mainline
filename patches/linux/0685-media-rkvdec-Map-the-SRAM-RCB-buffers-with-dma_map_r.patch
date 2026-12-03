@@ -1,7 +1,7 @@
 From eee6cbe18e9090e3b43bf5f20dabe4b55d7fed4b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:21:55 +0000
-Subject: [PATCH 685/780] media: rkvdec: Map the SRAM RCB buffers with
+Subject: [PATCH 685/781] media: rkvdec: Map the SRAM RCB buffers with
  dma_map_resource()
 
 The SRAM row/column buffers are iommu_map()ed at an IOVA equal to the

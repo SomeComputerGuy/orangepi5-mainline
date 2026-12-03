@@ -1,7 +1,7 @@
 From 2ba982c0d856ed613cdbbe0059f36aef4df4e523 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 6 Jul 2026 01:30:59 +0300
-Subject: [PATCH 218/780] drm/rockchip: vop2: Balance state on atomic_enable()
+Subject: [PATCH 218/781] drm/rockchip: vop2: Balance state on atomic_enable()
  error paths
 
 vop2_crtc_atomic_enable() prepares vp->dclk and, for the first CRTC,

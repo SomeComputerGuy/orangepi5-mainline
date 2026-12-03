@@ -1,7 +1,7 @@
 From 30191fbb2885a478a901ec49c6340d090054e7b0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 07:52:14 +0000
-Subject: [PATCH 322/780] drm/bridge: synopsys: dw-dp: Respect the limits of a
+Subject: [PATCH 322/781] drm/bridge: synopsys: dw-dp: Respect the limits of a
  branch's downstream port
 
 Behind a DP branch device such as a DP-to-HDMI protocol converter, the

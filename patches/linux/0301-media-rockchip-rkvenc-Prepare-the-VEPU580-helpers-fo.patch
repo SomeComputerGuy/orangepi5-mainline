@@ -1,7 +1,7 @@
 From ab3f9d13725d07b17f0029c2d9c414b0ccba93d0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 18:12:54 +0000
-Subject: [PATCH 301/780] media: rockchip: rkvenc: Prepare the VEPU580 helpers
+Subject: [PATCH 301/781] media: rockchip: rkvenc: Prepare the VEPU580 helpers
  for a second codec
 
 Make the codec-independent VEPU580 programming usable by the coming HEVC

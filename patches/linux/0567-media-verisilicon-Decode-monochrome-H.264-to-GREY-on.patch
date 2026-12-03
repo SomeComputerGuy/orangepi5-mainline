@@ -1,7 +1,7 @@
 From f3614f03a6ccbb16816393cd5c6a6ba9cbef44d0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 10:39:13 +0000
-Subject: [PATCH 567/780] media: verisilicon: Decode monochrome H.264 to GREY
+Subject: [PATCH 567/781] media: verisilicon: Decode monochrome H.264 to GREY
  on Rockchip
 
 The G1 and VDPU2 decoders write the direct mode motion vectors of a

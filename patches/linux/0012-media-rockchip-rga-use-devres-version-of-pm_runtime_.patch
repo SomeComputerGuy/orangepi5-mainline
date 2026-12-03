@@ -1,7 +1,7 @@
 From e23790e571895b13b0fa7673b475d971bc9fd44e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:46 +0200
-Subject: [PATCH 012/780] media: rockchip: rga: use devres version of
+Subject: [PATCH 012/781] media: rockchip: rga: use devres version of
  pm_runtime_enable
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

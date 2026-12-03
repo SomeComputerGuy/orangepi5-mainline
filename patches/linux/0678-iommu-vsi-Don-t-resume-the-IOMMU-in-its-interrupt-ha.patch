@@ -1,7 +1,7 @@
 From e0f7251a2fc07022a362b62fa20141cc09ad491a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:04:37 +0000
-Subject: [PATCH 678/780] iommu/vsi: Don't resume the IOMMU in its interrupt
+Subject: [PATCH 678/781] iommu/vsi: Don't resume the IOMMU in its interrupt
  handler
 
 The interrupt handler calls pm_runtime_resume_and_get(), which can

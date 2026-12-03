@@ -1,7 +1,7 @@
 From ac2a9d902162dfebcc26d84f5d7c2d0fb41153e1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 16:50:01 +0000
-Subject: [PATCH 714/780] regmap: mmio: Don't attach the clock if clk_prepare()
+Subject: [PATCH 714/781] regmap: mmio: Don't attach the clock if clk_prepare()
  fails
 
 regmap_mmio_attach_clk() stores the clock before preparing it. If

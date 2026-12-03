@@ -1,7 +1,7 @@
 From 4b12675e04af283dd0722bbcaf84aab0f703c3e0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:11:43 +0000
-Subject: [PATCH 257/780] media: rkvdec: vdpu381-vp9: allow frames smaller than
+Subject: [PATCH 257/781] media: rkvdec: vdpu381-vp9: allow frames smaller than
  the CAPTURE format
 
 VP9 can change resolution on inter frames, which then predict from

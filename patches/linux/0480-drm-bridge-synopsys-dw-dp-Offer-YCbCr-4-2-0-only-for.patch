@@ -1,7 +1,7 @@
 From 81242a203003622e671ccf8de635385bf75d60e7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:32:49 +0000
-Subject: [PATCH 480/780] drm/bridge: synopsys: dw-dp: Offer YCbCr 4:2:0 only
+Subject: [PATCH 480/781] drm/bridge: synopsys: dw-dp: Offer YCbCr 4:2:0 only
  for 4:2:0 capable modes
 
 dw_dp_bridge_atomic_get_output_bus_fmts() lists the YCbCr 4:2:0 bus

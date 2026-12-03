@@ -1,7 +1,7 @@
 From 8822c5b05ebf60896c4e500d5cf5a094036a2093 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 09:25:42 +0000
-Subject: [PATCH 659/780] drm/rockchip: vop2: Fix the HDMI sync polarity bit
+Subject: [PATCH 659/781] drm/rockchip: vop2: Fix the HDMI sync polarity bit
  order on RK3588
 
 In GRF_VO1_CON0 the HDMI vsync polarity bit comes before the hsync one

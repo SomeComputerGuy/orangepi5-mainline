@@ -1,7 +1,7 @@
 From c7e0749a49d11c13fe82ffd47059985055232cc1 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:25 +0000
-Subject: [PATCH 523/780] drm/crtc-helper: Add VRR helper functions
+Subject: [PATCH 523/781] drm/crtc-helper: Add VRR helper functions
 
 VRR needs to change the vertical front porch timing to change the duration
 of a frame. Add two helpers to aid in this.

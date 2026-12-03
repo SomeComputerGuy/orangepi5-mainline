@@ -1,7 +1,7 @@
 From 3e4f111670900b161d3cd871bfebdc13d187c97a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:15:45 +0000
-Subject: [PATCH 265/780] media: verisilicon: Drop the runtime PM reference
+Subject: [PATCH 265/781] media: verisilicon: Drop the runtime PM reference
  when clocks fail to enable
 
 device_run() takes a runtime PM reference with pm_runtime_resume_and_get()

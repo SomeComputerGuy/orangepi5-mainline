@@ -1,7 +1,7 @@
 From fc92f312f3202e55695222d3ee90bd833aefb8cd Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:15 -0400
-Subject: [PATCH 028/780] media: rkvdec: Add multicore support
+Subject: [PATCH 028/781] media: rkvdec: Add multicore support
 
 Rockchip SoCs like the RK3588 have multiple independent decoder cores
 defined in the device tree as separate nodes sharing the same

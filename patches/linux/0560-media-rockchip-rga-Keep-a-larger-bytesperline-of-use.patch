@@ -1,7 +1,7 @@
 From 8c0992161aac06c67854d4b8b6b9b163e8ba997c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:44:37 +0000
-Subject: [PATCH 560/780] media: rockchip: rga: Keep a larger bytesperline of
+Subject: [PATCH 560/781] media: rockchip: rga: Keep a larger bytesperline of
  userspace
 
 VIDIOC_S_FMT always replaces bytesperline with the smallest stride of the

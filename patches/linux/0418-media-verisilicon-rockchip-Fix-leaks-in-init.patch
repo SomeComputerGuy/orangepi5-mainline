@@ -1,7 +1,7 @@
 From a46b3a3a2481b544c62fa46402866a7d9291f6dc Mon Sep 17 00:00:00 2001
 From: Michail Tatas <michail.tatas@gmail.com>
 Date: Wed, 19 Aug 2026 12:28:12 +0300
-Subject: [PATCH 418/780] media: verisilicon: rockchip: Fix leaks in init
+Subject: [PATCH 418/781] media: verisilicon: rockchip: Fix leaks in init
 
 If one of the dma_alloc_coherent in the init function fails then
 the previously allocated ones leak.

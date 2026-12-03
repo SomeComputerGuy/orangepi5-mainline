@@ -1,7 +1,7 @@
 From f3238258cb04146cb4505d9b0c0ef7e84ecfa72a Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:59 +0200
-Subject: [PATCH 045/780] phy: rockchip: usbdp: Limit DP lane count to muxed
+Subject: [PATCH 045/781] phy: rockchip: usbdp: Limit DP lane count to muxed
  lanes
 
 In theory the DP controller could request 4 lanes when the PHY is

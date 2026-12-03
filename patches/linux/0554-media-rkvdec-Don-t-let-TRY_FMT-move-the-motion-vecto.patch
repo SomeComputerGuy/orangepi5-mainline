@@ -1,7 +1,7 @@
 From b7ff1b72d0f5c675416b371f95e9b3674741c26b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:43:19 +0000
-Subject: [PATCH 554/780] media: rkvdec: Don't let TRY_FMT move the motion
+Subject: [PATCH 554/781] media: rkvdec: Don't let TRY_FMT move the motion
  vector buffer
 
 rkvdec_fill_decoded_pixfmt() is shared by VIDIOC_TRY_FMT and the code

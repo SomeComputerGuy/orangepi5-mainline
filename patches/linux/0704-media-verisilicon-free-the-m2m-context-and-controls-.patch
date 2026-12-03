@@ -1,7 +1,7 @@
 From efc47a4515b624343ad0d44ee1a817222b82341f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 03:19:50 +0000
-Subject: [PATCH 704/780] media: verisilicon: free the m2m context and controls
+Subject: [PATCH 704/781] media: verisilicon: free the m2m context and controls
  when open fails
 
 hantro_open() leaks the m2m context when control setup fails, and the

@@ -1,7 +1,7 @@
 From a4cedd7b96e4963643db4acddf5234dff2d0bea7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 13:15:46 +0000
-Subject: [PATCH 552/780] media: v4l2-core: Bound the I picture size in the
+Subject: [PATCH 552/781] media: v4l2-core: Bound the I picture size in the
  encode CBR rate control
 
 The constant bitrate rate control codes I pictures a fixed QP delta below

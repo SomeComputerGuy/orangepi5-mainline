@@ -1,7 +1,7 @@
 From 43c17f3670cc0dbc0f05372ca682c6c8b30ae9d3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 03:15:43 +0000
-Subject: [PATCH 738/780] media: verisilicon: GREY for High profile 4:0:0 only,
+Subject: [PATCH 738/781] media: verisilicon: GREY for High profile 4:0:0 only,
  fail refused requests (b4/h264-monochrome-grey v2)
 
 Sashiko v1 review: no GREY on open, SPS ignored for other codecs, 4:0:0

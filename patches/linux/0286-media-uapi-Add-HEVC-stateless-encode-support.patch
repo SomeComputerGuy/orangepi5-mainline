@@ -1,7 +1,7 @@
 From cf6975cdec01bc338f2e5c88674aa2a2b7803340 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:52:21 +0000
-Subject: [PATCH 286/780] media: uapi: Add HEVC stateless encode support
+Subject: [PATCH 286/781] media: uapi: Add HEVC stateless encode support
 
 Introduce the per-picture controls of a stateless HEVC encoder, modelled
 on the H.264 stateless encode uAPI: the sequence and picture parameter

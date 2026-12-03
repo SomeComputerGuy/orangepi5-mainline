@@ -1,7 +1,7 @@
 From 7e410419aac21023c2f8173fc85a73988f5f907e Mon Sep 17 00:00:00 2001
 From: Guangshuo Li <lgs201920130244@gmail.com>
 Date: Wed, 8 Jul 2026 19:43:54 +0800
-Subject: [PATCH 729/780] accel/rocket: put IOMMU domain on BO creation failure
+Subject: [PATCH 729/781] accel/rocket: put IOMMU domain on BO creation failure
 
 rocket_ioctl_create_bo() takes an IOMMU domain reference for each newly
 created BO.

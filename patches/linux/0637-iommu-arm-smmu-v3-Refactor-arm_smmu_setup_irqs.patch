@@ -1,7 +1,7 @@
 From 0963a35e291645d40dcec285829a275831cc97bd Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:44:55 +0000
-Subject: [PATCH 637/780] iommu/arm-smmu-v3: Refactor arm_smmu_setup_irqs
+Subject: [PATCH 637/781] iommu/arm-smmu-v3: Refactor arm_smmu_setup_irqs
 
 Refactor arm_smmu_setup_irqs by splitting it into two parts, one for
 registering interrupt handlers and the other one for enabling interrupt

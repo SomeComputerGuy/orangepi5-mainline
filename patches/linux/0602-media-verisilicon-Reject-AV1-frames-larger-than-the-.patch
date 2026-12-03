@@ -1,7 +1,7 @@
 From a6937ef9c09692bfaaf442c29643135a2564abc5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:55:00 +0000
-Subject: [PATCH 602/780] media: verisilicon: Reject AV1 frames larger than the
+Subject: [PATCH 602/781] media: verisilicon: Reject AV1 frames larger than the
  CAPTURE format
 
 frame_width_minus_1, frame_height_minus_1 and upscaled_width of the AV1

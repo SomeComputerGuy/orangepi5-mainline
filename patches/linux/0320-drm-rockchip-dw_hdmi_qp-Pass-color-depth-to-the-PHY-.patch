@@ -1,7 +1,7 @@
 From 522ce1513a5d9f892f83ee9f4fe83ca68f2172bf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 06:34:30 +0000
-Subject: [PATCH 320/780] drm/rockchip: dw_hdmi_qp: Pass color depth to the PHY
+Subject: [PATCH 320/781] drm/rockchip: dw_hdmi_qp: Pass color depth to the PHY
  in FRL mode
 
 The Samsung HDPTX PHY driver programs the color depth select of its

@@ -1,7 +1,7 @@
 From cc356d7b4ffac7a207184fcdfd5be1b1348c6b78 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 20:39:19 +0000
-Subject: [PATCH 332/780] drm/rockchip: vop2: Reject HDMI modes the CRU cannot
+Subject: [PATCH 332/781] drm/rockchip: vop2: Reject HDMI modes the CRU cannot
  clock exactly
 
 When the DCLK of a video port driving HDMI cannot come from the HDMI PHY

@@ -1,7 +1,7 @@
 From 02f6473b366091ea2ecf7830b052dae89f571575 Mon Sep 17 00:00:00 2001
 From: Igor Velkov <iav@iav.lv>
 Date: Wed, 30 Sep 2026 03:25:14 +0000
-Subject: [PATCH 399/780] net: stmmac: dwmac-rk: keep the GMAC powered when the
+Subject: [PATCH 399/781] net: stmmac: dwmac-rk: keep the GMAC powered when the
  PHY wakes the system
 
 When the PHY handles Wake-on-LAN, phylink passes no wake modes to the

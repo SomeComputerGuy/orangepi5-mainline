@@ -1,7 +1,7 @@
 From 5c57b109c1786263875c5424229e49340e6dfadd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 11:49:35 +0000
-Subject: [PATCH 515/780] drm/bridge: synopsys: dw-hdmi-qp: Update the CEC
+Subject: [PATCH 515/781] drm/bridge: synopsys: dw-hdmi-qp: Update the CEC
  software disable atomically
 
 GLOBAL_SWDISABLE holds the software disable bits of the video and audio

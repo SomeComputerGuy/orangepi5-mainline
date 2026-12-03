@@ -1,7 +1,7 @@
 From c9ab0908e6805189d9ca763241a1c0abd7c08ae6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 17:51:50 +0000
-Subject: [PATCH 258/780] media: rkvdec: vdpu381-vp9: reset the register set
+Subject: [PATCH 258/781] media: rkvdec: vdpu381-vp9: reset the register set
  for every frame
 
 The VDPU381 VP9 backend keeps its register set in the codec context and

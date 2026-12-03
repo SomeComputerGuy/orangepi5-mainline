@@ -1,7 +1,7 @@
 From ee9bf2dd642fad2ec48d07835ab99bfab7959008 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 20:37:20 +0000
-Subject: [PATCH 330/780] drm/bridge: dw-hdmi-qp: Clear the FRL link state when
+Subject: [PATCH 330/781] drm/bridge: dw-hdmi-qp: Clear the FRL link state when
  leaving FRL
 
 When the link falls back to TMDS, .hdmi_frl_fallback_tmds() only clears

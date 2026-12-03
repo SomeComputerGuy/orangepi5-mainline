@@ -1,7 +1,7 @@
 From b019cbab141a8993d3f6af3b15f7430f85b94999 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 05:04:01 +0000
-Subject: [PATCH 772/780] accel/rocket: Wait for in-flight jobs before
+Subject: [PATCH 772/781] accel/rocket: Wait for in-flight jobs before
  releasing the file's BOs
 
 drm_release() drops the GEM handles before calling postclose, where the

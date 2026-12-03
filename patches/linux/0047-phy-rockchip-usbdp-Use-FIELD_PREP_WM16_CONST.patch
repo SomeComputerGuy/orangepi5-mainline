@@ -1,7 +1,7 @@
 From f6d4de0732f2ace97226be09e5a587fb82c6caa4 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:01 +0200
-Subject: [PATCH 047/780] phy: rockchip: usbdp: Use FIELD_PREP_WM16_CONST
+Subject: [PATCH 047/781] phy: rockchip: usbdp: Use FIELD_PREP_WM16_CONST
 
 Cleanup code by replacing open-coded version of FIELD_PREP_WM16_CONST
 with the existing helper macro.

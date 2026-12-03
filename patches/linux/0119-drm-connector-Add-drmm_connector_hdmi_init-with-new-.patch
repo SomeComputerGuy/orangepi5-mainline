@@ -1,7 +1,7 @@
 From b1dab1e38fc17c3bafed6d43f094fa3d0a9cb17f Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:28 +0300
-Subject: [PATCH 119/780] drm/connector: Add drmm_connector_hdmi_init() with
+Subject: [PATCH 119/781] drm/connector: Add drmm_connector_hdmi_init() with
  new signature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

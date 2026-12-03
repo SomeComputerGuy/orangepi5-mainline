@@ -1,7 +1,7 @@
 From 83b1798d820b92d6bd063a690d0bab840da1b5f0 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 6 Aug 2026 21:52:33 +0300
-Subject: [PATCH 213/780] drm/tests: hdmi_state_helper: Add HDMI 2.1 FRL mode
+Subject: [PATCH 213/781] drm/tests: hdmi_state_helper: Add HDMI 2.1 FRL mode
  validation coverage
 
 Add tests to verify the Fixed Rate Link validation path introduced in

@@ -1,7 +1,7 @@
 From fc544a0b74f2d90d065fbb9034fb6ef2221974f4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:05:19 +0000
-Subject: [PATCH 433/780] arm64: dts: rockchip: Describe the Orange Pi 5 USB2
+Subject: [PATCH 433/781] arm64: dts: rockchip: Describe the Orange Pi 5 USB2
  port on the USB-C lines
 
 Of the two USB 2.0 Type-A ports of the Orange Pi 5 and 5B, one doesn't

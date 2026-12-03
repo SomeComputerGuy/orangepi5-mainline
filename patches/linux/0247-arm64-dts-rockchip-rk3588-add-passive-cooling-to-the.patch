@@ -1,7 +1,7 @@
 From 1569558a424f91b1b8d2ad99b9f64028eabe2371 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:14 +0200
-Subject: [PATCH 247/780] arm64: dts: rockchip: rk3588: add passive cooling to
+Subject: [PATCH 247/781] arm64: dts: rockchip: rk3588: add passive cooling to
  the NPU thermal zone
 
 The NPU zone has had only a critical trip at 115 degrees, which is a

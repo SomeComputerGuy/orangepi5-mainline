@@ -1,7 +1,7 @@
 From 3864c1bdafad200d53bd2247de2660b899c052a6 Mon Sep 17 00:00:00 2001
 From: Guangshuo Li <lgs201920130244@gmail.com>
 Date: Tue, 15 Sep 2026 22:05:11 +0800
-Subject: [PATCH 005/780] media: rkvdec: do not destroy borrowed SRAM pool
+Subject: [PATCH 005/781] media: rkvdec: do not destroy borrowed SRAM pool
 
 rkvdec_probe() obtains a provider-owned SRAM pool with
 of_gen_pool_get(), but its error path incorrectly destroys the borrowed

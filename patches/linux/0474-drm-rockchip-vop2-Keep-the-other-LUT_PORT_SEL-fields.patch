@@ -1,7 +1,7 @@
 From f7439d4d90b99d66ef9e9f358b8c9eeca03309e6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:44:14 +0000
-Subject: [PATCH 474/780] drm/rockchip: vop2: Keep the other LUT_PORT_SEL
+Subject: [PATCH 474/781] drm/rockchip: vop2: Keep the other LUT_PORT_SEL
  fields on gamma LUT updates
 
 On RK3588 the gamma LUT of a video port is written through a window that

@@ -1,7 +1,7 @@
 From a038185a123650b9f9db88dbe5a9f983da4cab56 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 11:21:30 +0000
-Subject: [PATCH 508/780] media: verisilicon: rockchip: list MPEG-1 on the
+Subject: [PATCH 508/781] media: verisilicon: rockchip: list MPEG-1 on the
  RK3588 VPU121 with AVS+
 
 The VPU121 variant that is selected when the device tree describes the

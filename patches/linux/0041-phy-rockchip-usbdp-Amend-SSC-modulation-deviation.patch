@@ -1,7 +1,7 @@
 From f824a05d0b6c515161701f9d0fd2c68a53156ace Mon Sep 17 00:00:00 2001
 From: Frank Wang <frank.wang@rock-chips.com>
 Date: Tue, 15 Sep 2026 15:49:55 +0200
-Subject: [PATCH 041/780] phy: rockchip: usbdp: Amend SSC modulation deviation
+Subject: [PATCH 041/781] phy: rockchip: usbdp: Amend SSC modulation deviation
 
 Move SSC modulation deviation into private config of clock
 

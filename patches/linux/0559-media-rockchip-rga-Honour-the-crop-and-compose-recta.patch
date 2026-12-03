@@ -1,7 +1,7 @@
 From e6f39b58dfa8b7be99910aea1ede6d49e25a5cb5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:43:36 +0000
-Subject: [PATCH 559/780] media: rockchip: rga: Honour the crop and compose
+Subject: [PATCH 559/781] media: rockchip: rga: Honour the crop and compose
  rectangles on the RGA3
 
 The RGA3 reads the whole source picture size into its actual size

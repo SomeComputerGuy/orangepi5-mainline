@@ -1,7 +1,7 @@
 From 6a9dd47a87d4f62cb3d8ee395511204ad63d831f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:19:05 +0000
-Subject: [PATCH 672/780] iommu/vsi: Deassert the reset lines on probe
+Subject: [PATCH 672/781] iommu/vsi: Deassert the reset lines on probe
 
 The RK3588 AV1 IOMMU shares its reset lines with the decoder, and its
 registers can't be accessed while they are asserted. It writes them on

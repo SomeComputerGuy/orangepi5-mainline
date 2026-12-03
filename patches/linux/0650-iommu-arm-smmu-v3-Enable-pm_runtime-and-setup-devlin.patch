@@ -1,7 +1,7 @@
 From b9b45f4e87735695339fc9b4e39a7fb9556a63dc Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:08 +0000
-Subject: [PATCH 650/780] iommu/arm-smmu-v3: Enable pm_runtime and setup
+Subject: [PATCH 650/781] iommu/arm-smmu-v3: Enable pm_runtime and setup
  devlinks
 
 Enable PM runtime for SMMUs having a power-domain during smmu probe.

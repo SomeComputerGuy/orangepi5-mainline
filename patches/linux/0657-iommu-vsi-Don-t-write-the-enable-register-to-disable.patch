@@ -1,7 +1,7 @@
 From f287ccc75a2f6660836f37ec2fa96f4e9c58eb83 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 08:11:10 +0000
-Subject: [PATCH 657/780] iommu/vsi: Don't write the enable register to disable
+Subject: [PATCH 657/781] iommu/vsi: Don't write the enable register to disable
  the IOMMU
 
 According to the IOMMU documentation, the Verisilicon IOMMU can't be

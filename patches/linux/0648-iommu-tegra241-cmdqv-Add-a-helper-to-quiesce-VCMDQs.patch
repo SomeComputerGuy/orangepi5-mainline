@@ -1,7 +1,7 @@
 From 81b68388c43cda178214ed73f5c515c259f0a8cf Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:06 +0000
-Subject: [PATCH 648/780] iommu/tegra241-cmdqv: Add a helper to quiesce VCMDQs
+Subject: [PATCH 648/781] iommu/tegra241-cmdqv: Add a helper to quiesce VCMDQs
 
 The tegra241-cmdqv driver supports vCMDQs which need to be quiesced using
 the STOP_FLAG. The current driver implementation only uses VINTF0 for

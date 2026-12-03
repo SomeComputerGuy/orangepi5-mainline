@@ -1,7 +1,7 @@
 From 71b31e9f1b602ad5c1d7572146e4a8238ad35e4b Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:28:35 +0000
-Subject: [PATCH 528/780] drm/atomic: Disable VRR in helper_set_config
+Subject: [PATCH 528/781] drm/atomic: Disable VRR in helper_set_config
 
 The in-kernel DRM clients do not know how to deal with VRR properties.
 This means that a DRM client that does, exits, and does not clean up

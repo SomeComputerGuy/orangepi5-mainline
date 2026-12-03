@@ -1,7 +1,7 @@
 From 18b2ca25a75a01dd7af4869ab49b7eabc0863644 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:16 +0200
-Subject: [PATCH 623/780] media: v4l2-ctrls: add VC-1 profile and level
+Subject: [PATCH 623/781] media: v4l2-ctrls: add VC-1 profile and level
  controls
 
 Add the V4L2_CID_MPEG_VIDEO_VC1_PROFILE and V4L2_CID_MPEG_VIDEO_VC1_LEVEL

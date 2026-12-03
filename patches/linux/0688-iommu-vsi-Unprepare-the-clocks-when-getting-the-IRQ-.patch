@@ -1,7 +1,7 @@
 From 153f3273728b7f9bf7866eb55491dc99b7250c0a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:14:27 +0000
-Subject: [PATCH 688/780] iommu/vsi: Unprepare the clocks when getting the IRQ
+Subject: [PATCH 688/781] iommu/vsi: Unprepare the clocks when getting the IRQ
  fails
 
 vsi_iommu_probe() returns without clk_bulk_unprepare() when

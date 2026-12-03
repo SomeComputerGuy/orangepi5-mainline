@@ -1,7 +1,7 @@
 From 5ddaa31d1787edc74efc82d35443f6ce9f567c7d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:48 +0200
-Subject: [PATCH 227/780] drm/rockchip: dw_hdmi_qp: Enable YUV420 output format
+Subject: [PATCH 227/781] drm/rockchip: dw_hdmi_qp: Enable YUV420 output format
 
 Both RK3576 and RK3588 SoCs are capable of driving the YUV420 output
 color format, and the required bus-format handling and VOP2 support are

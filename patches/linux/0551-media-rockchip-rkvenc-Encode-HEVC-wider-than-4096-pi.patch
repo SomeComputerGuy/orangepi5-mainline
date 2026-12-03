@@ -1,7 +1,7 @@
 From 93def721c568b953266b811eb12bc59f1c17c601 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 12:59:31 +0000
-Subject: [PATCH 551/780] media: rockchip: rkvenc: Encode HEVC wider than 4096
+Subject: [PATCH 551/781] media: rockchip: rkvenc: Encode HEVC wider than 4096
  pixels in tile columns
 
 The VEPU580 HEVC encoder does not keep the state of the CTU row above in

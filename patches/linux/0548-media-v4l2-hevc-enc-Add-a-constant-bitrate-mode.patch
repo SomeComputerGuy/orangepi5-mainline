@@ -1,7 +1,7 @@
 From 42e2a12e39b8486a1342cbfd306d9a98f847c78c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 19:48:33 +0000
-Subject: [PATCH 548/780] media: v4l2-hevc-enc: Add a constant bitrate mode
+Subject: [PATCH 548/781] media: v4l2-hevc-enc: Add a constant bitrate mode
 
 The HEVC encode core leaves the constant bitrate mode to the drivers, so
 each driver needs its own frame rate control.

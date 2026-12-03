@@ -1,7 +1,7 @@
 From 2bb766b759c9bfbc5760d9140d0120c4f33906e6 Mon Sep 17 00:00:00 2001
 From: SuperKali <hello@superkali.me>
 Date: Thu, 3 Apr 2025 05:59:12 +0000
-Subject: [PATCH 591/780] arm64: dts: rockchip: rk3588: Add the low CPU OPPs
+Subject: [PATCH 591/781] arm64: dts: rockchip: rk3588: Add the low CPU OPPs
 
 The RK3588 CPU OPP tables start at 1008 MHz for the Cortex-A55 cluster
 and at 1200 MHz for the two Cortex-A76 clusters, so an idle system

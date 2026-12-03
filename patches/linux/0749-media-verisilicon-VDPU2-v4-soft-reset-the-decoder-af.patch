@@ -1,7 +1,7 @@
 From b31ebd8ab654d809e41f5659a09c5f075baf130d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 09:53:02 +0000
-Subject: [PATCH 749/780] media: verisilicon: VDPU2 v4: soft-reset the decoder
+Subject: [PATCH 749/781] media: verisilicon: VDPU2 v4: soft-reset the decoder
  after errors (b4 v4, Nicolas)
 
 = b4/vdpu2-errreset v4 2/2 code: stop + soft reset (wait for the bit to clear) on bus/stream/ASO error or timeout, whatever DEC_E says; buffer-empty with DEC_E set keeps the job.

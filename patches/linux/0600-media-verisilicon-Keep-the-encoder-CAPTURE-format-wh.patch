@@ -1,7 +1,7 @@
 From 68bff65a11fa648eab35e6ded2cc07edef26a6d2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:43:51 +0000
-Subject: [PATCH 600/780] media: verisilicon: Keep the encoder CAPTURE format
+Subject: [PATCH 600/781] media: verisilicon: Keep the encoder CAPTURE format
  while buffers exist
 
 Commit bbd267daf4fc ("media: verisilicon: vp9: Allow to change

@@ -1,7 +1,7 @@
 From c01757601b19450c449bdcda6e9604eefb805884 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:16 +0100
-Subject: [PATCH 584/780] PCI: dw-rockchip: Set broken L1SS resume flag
+Subject: [PATCH 584/781] PCI: dw-rockchip: Set broken L1SS resume flag
 
 During system suspend, the Rockchip RC driver effectively powers off the
 controller. If the link is in L1SS and the endpoint asserts CLKREQ# to

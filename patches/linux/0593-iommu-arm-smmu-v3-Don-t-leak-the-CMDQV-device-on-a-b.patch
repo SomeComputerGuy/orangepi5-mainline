@@ -1,7 +1,7 @@
 From 55d08b9d4f397791bcf19082355a5779ae6e846a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:33:54 +0000
-Subject: [PATCH 593/780] iommu/arm-smmu-v3: Don't leak the CMDQV device on a
+Subject: [PATCH 593/781] iommu/arm-smmu-v3: Don't leak the CMDQV device on a
  bad #iommu-cells
 
 arm_smmu_device_dt_probe() only logs a missing or invalid #iommu-cells

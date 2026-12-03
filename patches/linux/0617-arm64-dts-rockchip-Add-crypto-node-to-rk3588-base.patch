@@ -1,7 +1,7 @@
 From f2f4695a439dd3c015c0d5302375ebc95aa25b51 Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:47 +0100
-Subject: [PATCH 617/780] arm64: dts: rockchip: Add crypto node to rk3588-base
+Subject: [PATCH 617/781] arm64: dts: rockchip: Add crypto node to rk3588-base
 
 Add the device tree node for the V2 cryptographic hardware accelerator
 on RK3588.

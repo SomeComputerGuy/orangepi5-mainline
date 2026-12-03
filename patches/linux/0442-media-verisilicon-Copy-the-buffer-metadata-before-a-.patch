@@ -1,7 +1,7 @@
 From 06671e09c9413d97f4f1dbaaf8cc4250a78cd76f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:07:44 +0000
-Subject: [PATCH 442/780] media: verisilicon: Copy the buffer metadata before a
+Subject: [PATCH 442/781] media: verisilicon: Copy the buffer metadata before a
  job can fail
 
 device_run() copies the timestamp, flags and timecode of the OUTPUT

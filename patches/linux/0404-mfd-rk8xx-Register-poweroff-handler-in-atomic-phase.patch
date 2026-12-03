@@ -1,7 +1,7 @@
 From 0956ff4a9d3e109851ae474aaeba0384f88a5ba8 Mon Sep 17 00:00:00 2001
 From: Eric Anderson <ejona86@gmail.com>
 Date: Tue, 8 Sep 2026 12:20:39 -0700
-Subject: [PATCH 404/780] mfd: rk8xx: Register poweroff handler in atomic phase
+Subject: [PATCH 404/781] mfd: rk8xx: Register poweroff handler in atomic phase
 
 This fixes a regression from v6.1 to v6.6 where Google Veyron devices
 (rk3288) would not power off after being shut down.

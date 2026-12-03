@@ -1,7 +1,7 @@
 From 8e8dcc158abfb2d936ef6b8882771777e2147dbc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 20:50:01 +0000
-Subject: [PATCH 317/780] usb: ohci-platform: Power the root hub PHYs up before
+Subject: [PATCH 317/781] usb: ohci-platform: Power the root hub PHYs up before
  resuming the controller
 
 The USB core powers the root hub PHYs off when it suspends the root hub

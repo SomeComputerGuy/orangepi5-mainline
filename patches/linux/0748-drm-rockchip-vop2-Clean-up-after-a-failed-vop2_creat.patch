@@ -1,7 +1,7 @@
 From 6e6a6bb93be22bc11e647a4cea8940c7955c6aec Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 22 Nov 2026 09:14:22 +0000
-Subject: [PATCH 748/780] drm/rockchip: vop2: Clean up after a failed
+Subject: [PATCH 748/781] drm/rockchip: vop2: Clean up after a failed
  vop2_create_crtcs()
 
 vop2_create_crtcs() returns errors without dropping the port nodes or

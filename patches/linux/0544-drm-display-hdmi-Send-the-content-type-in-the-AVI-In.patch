@@ -1,7 +1,7 @@
 From 72b508b1559b2c7cd0d689cf2a55058db76992ae Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:24:15 +0000
-Subject: [PATCH 544/780] drm/display: hdmi: Send the content type in the AVI
+Subject: [PATCH 544/781] drm/display: hdmi: Send the content type in the AVI
  InfoFrame
 
 The "content type" connector property lets userspace tell the sink what

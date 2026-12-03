@@ -1,7 +1,7 @@
 From cb9de0caa6ff710c3f6d843de8a4aa750e5d5811 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 12:01:56 +0000
-Subject: [PATCH 186/780] drm/connector: Use the SPD InfoFrame field length
+Subject: [PATCH 186/781] drm/connector: Use the SPD InfoFrame field length
  defines
 
 DRM_CONNECTOR_HDMI_{VENDOR,PRODUCT}_LEN used to size the vendor and

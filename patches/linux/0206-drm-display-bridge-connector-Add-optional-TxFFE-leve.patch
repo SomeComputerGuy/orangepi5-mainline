@@ -1,7 +1,7 @@
 From 9fa757ef5b10465c03d1993ef65060d8b1e404fc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 12 Jun 2026 14:39:36 +0300
-Subject: [PATCH 206/780] drm/display: bridge-connector: Add optional TxFFE
+Subject: [PATCH 206/781] drm/display: bridge-connector: Add optional TxFFE
  level control
 
 Provide infrastructure to manage frl_set_ffe_level via an optional

@@ -1,7 +1,7 @@
 From 7cc8db2a6b2a41f6a0f91f49c3b414467ab501fe Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:03:52 +0000
-Subject: [PATCH 261/780] media: verisilicon: Split probe into hardware init
+Subject: [PATCH 261/781] media: verisilicon: Split probe into hardware init
  and device registration
 
 Move the acquisition of the per-instance hardware resources (clocks,

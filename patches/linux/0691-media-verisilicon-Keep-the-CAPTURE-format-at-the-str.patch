@@ -1,7 +1,7 @@
 From 4d0b665ab392ab8f64cc14a7ccfe0d5e1cad843e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:26:35 +0000
-Subject: [PATCH 691/780] media: verisilicon: Keep the CAPTURE format at the
+Subject: [PATCH 691/781] media: verisilicon: Keep the CAPTURE format at the
  stream's bit depth
 
 ENUM_FMT on the CAPTURE queue of a decoder lists only the formats that

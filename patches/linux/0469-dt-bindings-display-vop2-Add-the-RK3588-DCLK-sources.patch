@@ -1,7 +1,7 @@
 From a7deeeea2d081b0efd524773ba533b7a909c3997 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 19:05:11 +0000
-Subject: [PATCH 469/780] dt-bindings: display: vop2: Add the RK3588 DCLK
+Subject: [PATCH 469/781] dt-bindings: display: vop2: Add the RK3588 DCLK
  sources and their parents
 
 On RK3588 the pixel clock of video ports 0-2 is a mux between the HDMI

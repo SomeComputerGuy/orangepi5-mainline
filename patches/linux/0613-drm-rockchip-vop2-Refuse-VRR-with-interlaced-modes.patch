@@ -1,7 +1,7 @@
 From 66a6cd41877a9ef1e47ab2751d7bc9c7bcf8247a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:13:04 +0000
-Subject: [PATCH 613/780] drm/rockchip: vop2: Refuse VRR with interlaced modes
+Subject: [PATCH 613/781] drm/rockchip: vop2: Refuse VRR with interlaced modes
 
 The VRR support stretches the vertical front porch of every frame by
 writing the VRR state's vtotal into DSP_VTOTAL_VS_END. That vtotal is

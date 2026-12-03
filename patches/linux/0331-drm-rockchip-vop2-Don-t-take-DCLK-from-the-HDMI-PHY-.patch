@@ -1,7 +1,7 @@
 From 4fc78a485a0a2d3340f976589fd8ad4bd2f4fba3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 20:39:07 +0000
-Subject: [PATCH 331/780] drm/rockchip: vop2: Don't take DCLK from the HDMI PHY
+Subject: [PATCH 331/781] drm/rockchip: vop2: Don't take DCLK from the HDMI PHY
  PLL in FRL mode
 
 vop2_crtc_atomic_enable() switches the DCLK of a video port driving HDMI

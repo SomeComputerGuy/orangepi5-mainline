@@ -1,7 +1,7 @@
 From 723c10588b45dd4761ab2f358ed2cde2ec25c6c8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:49:56 +0000
-Subject: [PATCH 504/780] media: verisilicon: rockchip: vpu2: decode MPEG-1
+Subject: [PATCH 504/781] media: verisilicon: rockchip: vpu2: decode MPEG-1
 
 The VPU2 (VDPU2) decoder has an MPEG-1 mode next to its MPEG-2 mode:
 decoding mode 6 instead of 5, with the same buffers, quantiser table

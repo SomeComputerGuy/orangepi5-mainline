@@ -1,7 +1,7 @@
 From c07e402a7f7c1317bd42e0575f5ca8c096fd189e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:38:55 +0000
-Subject: [PATCH 303/780] dt-bindings: media: Add Rockchip VDPU720 JPEG decoder
+Subject: [PATCH 303/781] dt-bindings: media: Add Rockchip VDPU720 JPEG decoder
 
 The RK3588 has a dedicated baseline JPEG decoder, called VDPU720 in the
 TRM and rkjpegd in the vendor kernel, separate from the Hantro based

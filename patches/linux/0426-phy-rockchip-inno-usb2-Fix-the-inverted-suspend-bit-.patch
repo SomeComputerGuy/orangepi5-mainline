@@ -1,7 +1,7 @@
 From 4522c7df38ba42458d31f2c59119f6148856737f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 23:41:39 +0000
-Subject: [PATCH 426/780] phy: rockchip: inno-usb2: Fix the inverted suspend
+Subject: [PATCH 426/781] phy: rockchip: inno-usb2: Fix the inverted suspend
  bit in rockchip_usb2phy_set_suspend()
 
 rockchip_usb2phy_set_suspend() was split out of rockchip_usb2phy_power_on()

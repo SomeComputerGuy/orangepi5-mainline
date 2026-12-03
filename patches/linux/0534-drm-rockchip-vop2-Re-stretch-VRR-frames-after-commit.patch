@@ -1,7 +1,7 @@
 From 93904135d00b9f8867f777921aa284da191fdf91 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:44:21 +0000
-Subject: [PATCH 534/780] drm/rockchip: vop2: Re-stretch VRR frames after
+Subject: [PATCH 534/781] drm/rockchip: vop2: Re-stretch VRR frames after
  commits without event
 
 The VRR front porch is stretched again from the frame start interrupt.

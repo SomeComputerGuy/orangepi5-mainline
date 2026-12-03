@@ -1,7 +1,7 @@
 From 3af70ab73a07b46602dcb292a40b2a1ed16add9d Mon Sep 17 00:00:00 2001
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Date: Fri, 14 Aug 2026 10:24:52 +0800
-Subject: [PATCH 730/780] accel/rocket: Fix the extra iommu_group_get call in
+Subject: [PATCH 730/781] accel/rocket: Fix the extra iommu_group_get call in
  rocket_job_handle_irq
 
 The rocket attaches the IOMMU group in rocket_job_run() and detaches it

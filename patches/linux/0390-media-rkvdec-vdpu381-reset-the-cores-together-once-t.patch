@@ -1,7 +1,7 @@
 From 42b32e9cda90d8c43928cddf3c90960131c3b7c8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 05:11:53 +0000
-Subject: [PATCH 390/780] media: rkvdec: vdpu381: reset the cores together once
+Subject: [PATCH 390/781] media: rkvdec: vdpu381: reset the cores together once
  they are idle
 
 The k4d board run showed every timeout right after a core reset: a core

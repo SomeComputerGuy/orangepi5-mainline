@@ -1,7 +1,7 @@
 From 0974329f29f3b9bf8e163e694ec80de98eb20b83 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:16:32 +0000
-Subject: [PATCH 631/780] soc: rockchip: grf: Assign the StreamIDs of the
+Subject: [PATCH 631/781] soc: rockchip: grf: Assign the StreamIDs of the
  RK3588 PHP SMMU masters
 
 The second SMMU of the RK3588 (MMU600_PHP, one TBU) sits between the

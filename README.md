@@ -5,7 +5,7 @@ a mainline kernel and boot firmware with patches that are meant to go upstream.
 
 | Part | Base | Patches |
 |---|---|---|
-| Kernel (7.3.0+opi5.20) | Linux v7.3 | `patches/linux` |
+| Kernel (7.3.0+opi5.21) | Linux v7.3 | `patches/linux` |
 | Boot loader | U-Boot v2026.10 | `patches/u-boot` |
 | Firmware | TF-A v2.15.0 | `patches/tf-a` |
 | Secure firmware | OP-TEE 4.11.0 | `patches/optee_os` |

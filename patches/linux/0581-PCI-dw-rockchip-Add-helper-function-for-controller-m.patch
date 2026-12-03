@@ -1,7 +1,7 @@
 From f0351f7403642e2aa4344b1c217ef56c80100f17 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:13 +0100
-Subject: [PATCH 581/780] PCI: dw-rockchip: Add helper function for controller
+Subject: [PATCH 581/781] PCI: dw-rockchip: Add helper function for controller
  mode
 
 Remove code duplication and improve readability by introducing a new

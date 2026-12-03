@@ -1,7 +1,7 @@
 From b113836a19aff146d7a543a45d2c9376a434c70e Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 6 Jul 2026 01:57:28 +0300
-Subject: [PATCH 221/780] drm/rockchip: vop2: Fix VOP2_MAX_DCLK_RATE overflow
+Subject: [PATCH 221/781] drm/rockchip: vop2: Fix VOP2_MAX_DCLK_RATE overflow
  on 32-bit
 
 VOP2_MAX_DCLK_RATE is defined as an unsigned long and is used scaled by

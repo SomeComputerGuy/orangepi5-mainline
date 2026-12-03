@@ -1,7 +1,7 @@
 From 9f910e41071a9c43ee8b5ff04598f1ab10ad6259 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:07 +0000
-Subject: [PATCH 649/780] iommu/arm-smmu-v3: Implement pm_runtime & system
+Subject: [PATCH 649/781] iommu/arm-smmu-v3: Implement pm_runtime & system
  sleep ops
 
 Implement pm_runtime and system sleep ops for arm-smmu-v3.

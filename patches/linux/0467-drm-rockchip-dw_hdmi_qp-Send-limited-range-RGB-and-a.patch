@@ -1,7 +1,7 @@
 From 2b9ab7cc5b6d3ec438f1008eb1999b0fdfa200da Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 05:34:27 +0000
-Subject: [PATCH 467/780] drm/rockchip: dw_hdmi_qp: Send limited range RGB and
+Subject: [PATCH 467/781] drm/rockchip: dw_hdmi_qp: Send limited range RGB and
  attach "Broadcast RGB"
 
 The HDMI state helper sets conn_state->hdmi.is_limited_range for RGB on

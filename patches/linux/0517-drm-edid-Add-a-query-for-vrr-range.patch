@@ -1,7 +1,7 @@
 From f458590aeebd4f8aa79122d1ccc2ac6bfab9c9d6 Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:23 +0000
-Subject: [PATCH 517/780] drm/edid: Add a query for vrr range
+Subject: [PATCH 517/781] drm/edid: Add a query for vrr range
 
 Query the minimum and maximum VRR vertical rates from EDID.
 

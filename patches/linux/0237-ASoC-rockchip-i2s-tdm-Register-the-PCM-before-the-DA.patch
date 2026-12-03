@@ -1,7 +1,7 @@
 From 1b02455079eadb2b11cc59446f357a5eb34762bd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:16:58 +0000
-Subject: [PATCH 237/780] ASoC: rockchip: i2s-tdm: Register the PCM before the
+Subject: [PATCH 237/781] ASoC: rockchip: i2s-tdm: Register the PCM before the
  DAI
 
 A card that was registered before its CPU DAI is put on the unbind list
