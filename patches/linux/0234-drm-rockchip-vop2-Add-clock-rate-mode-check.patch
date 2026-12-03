@@ -1,7 +1,7 @@
 From 04594dd8829de2b5019764547f7020927e7b0061 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 29 Jan 2026 23:57:28 +0100
-Subject: [PATCH 234/782] drm/rockchip: vop2: Add clock rate mode check
+Subject: [PATCH 234/784] drm/rockchip: vop2: Add clock rate mode check
 
 The display might offer modes, which exceed the maximum clock rate of a
 video output. This usually happens for displays that offer refresh rates

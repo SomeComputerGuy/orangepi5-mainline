@@ -1,7 +1,7 @@
 From b96b9f6418c360da8b9cb8cc2aa68a141f66ff5a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 3 Dec 2026 04:04:50 +0000
-Subject: [PATCH 782/782] media: verisilicon: Stop the VDPU2 decoder after a
+Subject: [PATCH 782/784] media: verisilicon: Stop the VDPU2 decoder after a
  buffer empty interrupt
 
 A buffer empty interrupt leaves the decoder enabled, waiting for more

@@ -1,7 +1,7 @@
 From 22ed04c9bc3a12b4c043b1c0e5d21de8387d8a78 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:00:02 +0000
-Subject: [PATCH 498/782] media: rockchip: rkvenc: Don't enable adaptive QP
+Subject: [PATCH 498/784] media: rockchip: rkvenc: Don't enable adaptive QP
  with the row rate control
 
 The row rate control setup enables the texture adaptive QP (aq_en) with

@@ -1,7 +1,7 @@
 From b475bb63fc57e7eaf01735fc6f911c37838e257a Mon Sep 17 00:00:00 2001
 From: Richard DeFrese <richard.defrese@proton.me>
 Date: Sat, 22 Aug 2026 19:47:58 +0000
-Subject: [PATCH 397/782] arm64: dts: rockchip: route ES8388 MCLK to the IO pin
+Subject: [PATCH 397/784] arm64: dts: rockchip: route ES8388 MCLK to the IO pin
  on Orange Pi 5/5B
 
 The on-board ES8388 codec on the Orange Pi 5 and 5B has no analog output:

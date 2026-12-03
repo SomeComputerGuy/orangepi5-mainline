@@ -1,7 +1,7 @@
 From 8023b6a55b578bab65047e318092181694339c65 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:47 +0200
-Subject: [PATCH 013/782] media: v4l2-mem2mem: drop curr_ctx member from
+Subject: [PATCH 013/784] media: v4l2-mem2mem: drop curr_ctx member from
  v4l2_m2m_dev struct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

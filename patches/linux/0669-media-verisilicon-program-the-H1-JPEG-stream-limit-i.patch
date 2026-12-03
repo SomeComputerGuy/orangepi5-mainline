@@ -1,7 +1,7 @@
 From 227500dbe5abd2f14e644f2cea9a61717893640c Mon Sep 17 00:00:00 2001
 From: Sergei Khomenkov <shomenkow@gmail.com>
 Date: Tue, 10 Nov 2026 15:41:45 +0300
-Subject: [PATCH 669/782] media: verisilicon: program the H1 JPEG stream limit
+Subject: [PATCH 669/784] media: verisilicon: program the H1 JPEG stream limit
  in 64-bit words
 
 H1_REG_STR_BUF_LIMIT counts 64-bit words, but the driver writes the room

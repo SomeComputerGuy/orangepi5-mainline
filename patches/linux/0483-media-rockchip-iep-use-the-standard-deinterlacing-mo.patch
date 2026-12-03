@@ -1,7 +1,7 @@
 From b8ddbdface78590eafac450a2371cab1ad75937c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:41:40 +0000
-Subject: [PATCH 483/782] media: rockchip: iep: use the standard deinterlacing
+Subject: [PATCH 483/784] media: rockchip: iep: use the standard deinterlacing
  mode control
 
 The driver selected its algorithm with the private

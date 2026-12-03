@@ -1,7 +1,7 @@
 From 2c95739458a3f1e9462f1f9e82459e4342b788db Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 18:53:17 +0000
-Subject: [PATCH 450/782] drm/bridge: synopsys: dw-dp: Ignore controller plug
+Subject: [PATCH 450/784] drm/bridge: synopsys: dw-dp: Ignore controller plug
  events with OOB HPD
 
 With USB-C DP Alt Mode the HPD level reaches the controller only through

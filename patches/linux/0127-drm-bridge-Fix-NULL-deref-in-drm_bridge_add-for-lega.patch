@@ -1,7 +1,7 @@
 From 867e694e92ba81a21a1bb47a34feb475a07e4a49 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 4 Aug 2026 02:21:20 +0300
-Subject: [PATCH 127/782] drm/bridge: Fix NULL deref in drm_bridge_add() for
+Subject: [PATCH 127/784] drm/bridge: Fix NULL deref in drm_bridge_add() for
  legacy bridges
 
 Legacy bridge drivers that embed struct drm_bridge in a zero-initialized

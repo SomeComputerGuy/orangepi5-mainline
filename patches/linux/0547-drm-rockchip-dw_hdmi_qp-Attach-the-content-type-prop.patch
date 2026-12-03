@@ -1,7 +1,7 @@
 From 20539ec9b704c7f913c17d48bf97fac15f1ffb46 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:24:49 +0000
-Subject: [PATCH 547/782] drm/rockchip: dw_hdmi_qp: Attach the "content type"
+Subject: [PATCH 547/784] drm/rockchip: dw_hdmi_qp: Attach the "content type"
  property
 
 Let userspace set the content type of the HDMI output. The HDMI state

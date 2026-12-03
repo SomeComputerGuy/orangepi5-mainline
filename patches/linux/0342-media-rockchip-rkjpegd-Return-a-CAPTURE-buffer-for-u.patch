@@ -1,7 +1,7 @@
 From 7ce0fbf226476f7b5c38ad82aeb0e4fe7bf078ba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 21:55:08 +0000
-Subject: [PATCH 342/782] media: rockchip: rkjpegd: Return a CAPTURE buffer for
+Subject: [PATCH 342/784] media: rockchip: rkjpegd: Return a CAPTURE buffer for
  undecodable frames
 
 An OUTPUT buffer whose JPEG header cannot be parsed, or that the hardware

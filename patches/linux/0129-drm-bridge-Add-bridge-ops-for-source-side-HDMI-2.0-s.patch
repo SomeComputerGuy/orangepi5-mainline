@@ -1,7 +1,7 @@
 From 7b663484f70055a4503b486863c35c730ae36702 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:40 +0300
-Subject: [PATCH 129/782] drm/bridge: Add bridge ops for source-side HDMI 2.0
+Subject: [PATCH 129/784] drm/bridge: Add bridge ops for source-side HDMI 2.0
  scrambling
 
 Bridges advertising HDMI 2.0 must be able to enable and disable

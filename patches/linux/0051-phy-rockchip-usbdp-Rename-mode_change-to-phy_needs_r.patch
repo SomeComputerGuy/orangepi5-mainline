@@ -1,7 +1,7 @@
 From 66b140c8c395965efddd2a9fb94b35b98d4bfdd6 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:05 +0200
-Subject: [PATCH 051/782] phy: rockchip: usbdp: Rename mode_change to
+Subject: [PATCH 051/784] phy: rockchip: usbdp: Rename mode_change to
  phy_needs_reinit
 
 Right now the mode_change property is set whenever the mode changes

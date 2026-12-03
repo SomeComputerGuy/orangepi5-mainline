@@ -1,7 +1,7 @@
 From 6da64f325bfcd1b8ed1c40637d295e64e8bd3ad9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:17:09 +0000
-Subject: [PATCH 758/782] media: h264: Add stateless encode re-encode decision
+Subject: [PATCH 758/784] media: h264: Add stateless encode re-encode decision
 
 Lets drivers whose hardware writes the slice header encode an oversized
 picture again at a higher QP, as the HEVC encode core does.

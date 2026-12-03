@@ -1,7 +1,7 @@
 From 8cd75fd7cbdf2fbbb626a544de4225b3f98ac17a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 27 May 2026 16:43:44 +0000
-Subject: [PATCH 172/782] drm/tests: edid: Fix conformity for 1080p+4K YUV420
+Subject: [PATCH 172/784] drm/tests: edid: Fix conformity for 1080p+4K YUV420
  200MHz EDID
 
 The test EDID added by commit 58fe1d78605e ("drm/tests: hdmi: Provide

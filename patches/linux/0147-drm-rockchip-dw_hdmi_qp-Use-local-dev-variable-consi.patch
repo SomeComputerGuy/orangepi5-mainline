@@ -1,7 +1,7 @@
 From c019860d9885dc6c1e0e406b21e5228013217c84 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:10 +0300
-Subject: [PATCH 147/782] drm/rockchip: dw_hdmi_qp: Use local dev variable
+Subject: [PATCH 147/784] drm/rockchip: dw_hdmi_qp: Use local dev variable
  consistently in bind()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

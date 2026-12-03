@@ -1,7 +1,7 @@
 From b21fc61e708242b6277fcb3cceea68c47cd512f3 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:39 +0300
-Subject: [PATCH 128/782] drm/bridge: Remove redundant error check in
+Subject: [PATCH 128/784] drm/bridge: Remove redundant error check in
  drm_bridge_helper_reset_crtc()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

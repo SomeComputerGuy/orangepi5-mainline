@@ -1,7 +1,7 @@
 From 870ae238d02586970e5d0240b36d3039116ecb4d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:34:28 +0000
-Subject: [PATCH 031/782] iommu/arm-smmu-v3: Enable an optional clock
+Subject: [PATCH 031/784] iommu/arm-smmu-v3: Enable an optional clock
 
 On some platforms the SMMU's clock is controlled by the OS, and without a
 consumer the clock framework gates it as unused late in boot. Any later

@@ -1,7 +1,7 @@
 From e618afcdb789e91cbebf0abcb50ffcca7c14e686 Mon Sep 17 00:00:00 2001
 From: Igor Velkov <iav@iav.lv>
 Date: Fri, 30 Oct 2026 18:02:04 +0000
-Subject: [PATCH 400/782] media: rkvdec: Do not keep the clocks enabled from
+Subject: [PATCH 400/784] media: rkvdec: Do not keep the clocks enabled from
  probe
 
 Since commit 6a846f7d72c7 ("media: rkvdec: Enable all clocks without

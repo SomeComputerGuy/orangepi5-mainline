@@ -1,7 +1,7 @@
 From 7e2859848ebcba507267ab5945df09245b384eb8 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:19 +0200
-Subject: [PATCH 086/782] drm/rockchip: dw_dp: Implement out-of-band HPD
+Subject: [PATCH 086/784] drm/rockchip: dw_dp: Implement out-of-band HPD
  handling
 
 Implement out-of-band hotplug handling, which will be used to receive

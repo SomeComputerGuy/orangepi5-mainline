@@ -1,7 +1,7 @@
 From b6d190d6f2641a7638189025f6d92420bc5a8153 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 20:36:07 +0000
-Subject: [PATCH 328/782] drm/rockchip: vop2: Don't use uninitialised dividers
+Subject: [PATCH 328/784] drm/rockchip: vop2: Don't use uninitialised dividers
  on RK3588
 
 rk3588_calc_cru_cfg() converts all four dividers to their register

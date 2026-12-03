@@ -1,7 +1,7 @@
 From 1ac30d7cf355c02aefe2427a8d20b3e7d8e4b0dd Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:31 +0200
-Subject: [PATCH 066/782] usb: gadget: define stub for usb_udc_vbus_handler
+Subject: [PATCH 066/784] usb: gadget: define stub for usb_udc_vbus_handler
 
 Platform drivers with optional gadget mode support may want to
 call usb_udc_vbus_handler to properly handle a cable being

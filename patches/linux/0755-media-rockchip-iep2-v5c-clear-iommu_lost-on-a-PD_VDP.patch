@@ -1,7 +1,7 @@
 From 005145834885b92cd1a388a5092c1efc05a69274 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 16:41:58 +0000
-Subject: [PATCH 755/782] media: rockchip: iep2: v5c: clear iommu_lost on a
+Subject: [PATCH 755/784] media: rockchip: iep2: v5c: clear iommu_lost on a
  PD_VDPU power-off (b4/iep2 v5c)
 
 = b4/iep2 v5 3/4 9b25ddcb8f49 delta. Job 333: clearing it on runtime

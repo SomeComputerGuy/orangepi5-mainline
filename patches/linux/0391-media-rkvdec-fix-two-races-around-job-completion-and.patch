@@ -1,7 +1,7 @@
 From 8bb7105c3dd619f98a4dbca822858c8434183eca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:58:22 +0000
-Subject: [PATCH 391/782] media: rkvdec: fix two races around job completion
+Subject: [PATCH 391/784] media: rkvdec: fix two races around job completion
  and core resets
 
 - A context being closed waits in stop_streaming() until it has no job

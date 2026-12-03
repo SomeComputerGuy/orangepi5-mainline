@@ -1,7 +1,7 @@
 From 826d5dad4892868bd2136a9dc44ab350eddaf3b6 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:40 +0200
-Subject: [PATCH 114/782] drm/display: hdmi-state-helper: Init SCDC debugfs for
+Subject: [PATCH 114/784] drm/display: hdmi-state-helper: Init SCDC debugfs for
  HDMI
 
 Initialise the SCDC debugfs file for connectors that call the HDMI state

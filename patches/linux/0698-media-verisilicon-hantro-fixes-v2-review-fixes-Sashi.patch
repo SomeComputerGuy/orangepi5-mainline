@@ -1,7 +1,7 @@
 From c25d8dfce7cc7926589ef5402924b85a37c29e40 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 01:32:23 +0000
-Subject: [PATCH 698/782] media: verisilicon: hantro-fixes v2 review fixes
+Subject: [PATCH 698/784] media: verisilicon: hantro-fixes v2 review fixes
  (Sashiko on v1)
 
 try_fmt refuses native CAPTURE formats while need_postproc; NULL check

@@ -1,7 +1,7 @@
 From 686432e4dfd9b4614dd3aac6a6d9a8e472db023a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 19:50:32 +0000
-Subject: [PATCH 325/782] drm/bridge: dw-hdmi-qp: Add helper to wait for the
+Subject: [PATCH 325/784] drm/bridge: dw-hdmi-qp: Add helper to wait for the
  video input clock to stop
 
 The input pixel interface (IPI) of the controller is reinitialized by its

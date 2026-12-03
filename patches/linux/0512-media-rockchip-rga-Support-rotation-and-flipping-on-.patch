@@ -1,7 +1,7 @@
 From d85f6949861e711f764bfd067a17bd0315901b66 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:04:28 +0000
-Subject: [PATCH 512/782] media: rockchip: rga: Support rotation and flipping
+Subject: [PATCH 512/784] media: rockchip: rga: Support rotation and flipping
  on the RGA3
 
 The RGA3 window can mirror its input horizontally and vertically and

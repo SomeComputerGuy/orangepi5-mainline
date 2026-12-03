@@ -1,7 +1,7 @@
 From 6f51c9b8e2cb4b5d3a75368f1a6edaab0d8c18ca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:45:58 +0000
-Subject: [PATCH 590/782] media: verisilicon: Offer VBR for H.264 encoding
+Subject: [PATCH 590/784] media: verisilicon: Offer VBR for H.264 encoding
 
 The H.264 encode core has a variable bitrate mode now. Offer it in
 V4L2_CID_MPEG_VIDEO_BITRATE_MODE and add V4L2_CID_MPEG_VIDEO_BITRATE_PEAK,

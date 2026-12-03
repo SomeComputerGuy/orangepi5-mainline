@@ -1,0 +1,27 @@
+From 01aa0f18d05c8db91e4071c00e3f3252014c4952 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 3 Dec 2026 03:23:27 +0000
+Subject: [PATCH 784/784] media: verisilicon: Fail the job if the decoder
+ buffer can't be allocated
+
+Image port of b4/hantro-dec-size-check af6626cc59cc (check in device_run()).
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 2276ebc010d7..3c6cadcedab2 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -357,6 +357,9 @@ static void device_run(void *priv)
+ 	    (!hantro_dec_buf_fits(ctx, &dst->vb2_buf) || !hantro_dec_frame_fits(ctx)))
+ 		goto err_clk_disable;
+ 
++	if (!ctx->is_encoder && !hantro_get_dec_buf_addr(ctx, &dst->vb2_buf))
++		goto err_clk_disable;
++
+ 	if (!ctx->is_encoder)
+ 		vb2_set_plane_payload(&dst->vb2_buf, 0,
+ 				      ctx->dst_fmt.plane_fmt[0].sizeimage);

@@ -1,7 +1,7 @@
 From 19fa9a517bb2d63bd65be7bae3ecbbabc76760b6 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:09 +0000
-Subject: [PATCH 652/782] iommu/arm-smmu-v3: Invoke pm_runtime before hw access
+Subject: [PATCH 652/784] iommu/arm-smmu-v3: Invoke pm_runtime before hw access
 
 Invoke the pm_runtime helpers at all places before accessing the hw.
 The idea is to invoke runtime_pm helpers at common points which are used

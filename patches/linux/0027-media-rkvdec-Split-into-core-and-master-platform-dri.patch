@@ -1,7 +1,7 @@
 From d9bb309bfa2be2113759fa83fa4b28adb309dce8 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:14 -0400
-Subject: [PATCH 027/782] media: rkvdec: Split into core and master platform
+Subject: [PATCH 027/784] media: rkvdec: Split into core and master platform
  drivers
 
 Prepare the driver for multi-core support by restructuring around the

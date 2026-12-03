@@ -1,7 +1,7 @@
 From 2efdb094ca3a969b46fbe3812a85c4f4410a0d12 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:19:09 +0000
-Subject: [PATCH 537/782] drm/rockchip: vop2: Never end a VRR frame behind the
+Subject: [PATCH 537/784] drm/rockchip: vop2: Never end a VRR frame behind the
  scan position
 
 When a new frame is ready, atomic_flush() ends the stretched front porch

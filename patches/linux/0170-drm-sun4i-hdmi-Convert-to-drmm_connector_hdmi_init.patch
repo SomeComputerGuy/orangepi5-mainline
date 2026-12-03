@@ -1,7 +1,7 @@
 From 0157d69fe3d40e45a08f0b06bf3f2a1cb190c5cc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:39 +0300
-Subject: [PATCH 170/782] drm/sun4i: hdmi: Convert to
+Subject: [PATCH 170/784] drm/sun4i: hdmi: Convert to
  drmm_connector_hdmi_init()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,7 +1,7 @@
 From b21b198ca8ea8c27ac6b1af8edf94f46e430d3a6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:44:50 +0000
-Subject: [PATCH 562/782] media: rockchip: rga: Support NV20 on the RGA3
+Subject: [PATCH 562/784] media: rockchip: rga: Support NV20 on the RGA3
 
 The RGA3 reads and writes 10-bit YUV 4:2:2 with two planes in the
 compact layout of NV20 (4 samples in 5 bytes), the format the Rockchip

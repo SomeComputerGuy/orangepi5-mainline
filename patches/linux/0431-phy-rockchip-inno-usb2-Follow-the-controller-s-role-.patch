@@ -1,7 +1,7 @@
 From 52c8d0c6b18aa2a8a4b4b870276a7fb5f1757651 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:12:27 +0000
-Subject: [PATCH 431/782] phy: rockchip: inno-usb2: Follow the controller's
+Subject: [PATCH 431/784] phy: rockchip: inno-usb2: Follow the controller's
  role on the OTG port
 
 The OTG port's state machine decides between the A-device (host) and

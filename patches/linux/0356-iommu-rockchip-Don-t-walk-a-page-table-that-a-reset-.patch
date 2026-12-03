@@ -1,7 +1,7 @@
 From 5308aad4179060648d833dcfd80a7fdb9cde6fd4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 18:26:15 +0000
-Subject: [PATCH 356/782] iommu/rockchip: Don't walk a page table that a reset
+Subject: [PATCH 356/784] iommu/rockchip: Don't walk a page table that a reset
  took away
 
 When a page fault is reported, log_iova() reads the directory address

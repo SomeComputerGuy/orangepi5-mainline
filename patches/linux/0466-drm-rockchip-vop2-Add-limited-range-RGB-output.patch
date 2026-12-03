@@ -1,7 +1,7 @@
 From 2f1e20a1c706d116e373fda8e1b2d732fa91be16 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 05:33:55 +0000
-Subject: [PATCH 466/782] drm/rockchip: vop2: Add limited range RGB output
+Subject: [PATCH 466/784] drm/rockchip: vop2: Add limited range RGB output
 
 The HDMI state helper decides per commit whether RGB goes out in the
 full or the limited quantization range

@@ -1,7 +1,7 @@
 From 23e852e022c8dad7d002589e6bf3842a52eeecc5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 01:36:10 +0000
-Subject: [PATCH 703/782] media: verisilicon: Reset the VDPU2 decoder after an
+Subject: [PATCH 703/784] media: verisilicon: Reset the VDPU2 decoder after an
  error
 
 After a stream or bus error the decoder can still access the buffers of

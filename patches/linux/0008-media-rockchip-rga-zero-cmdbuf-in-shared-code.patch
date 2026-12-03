@@ -1,7 +1,7 @@
 From d4678b287a52621c846964fb2595f89139b22389 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:42 +0200
-Subject: [PATCH 008/782] media: rockchip: rga: zero cmdbuf in shared code
+Subject: [PATCH 008/784] media: rockchip: rga: zero cmdbuf in shared code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

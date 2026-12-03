@@ -1,7 +1,7 @@
 From 06ed7b68bdfcfe65466d9cc40d8d57a8cb31ce07 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:04 +0200
-Subject: [PATCH 050/782] phy: rockchip: usbdp: Drop DP HPD handling
+Subject: [PATCH 050/784] phy: rockchip: usbdp: Drop DP HPD handling
 
 Drop the HPD handling logic from the USBDP PHY. The registers involved
 require the display controller power domain being enabled and thus the

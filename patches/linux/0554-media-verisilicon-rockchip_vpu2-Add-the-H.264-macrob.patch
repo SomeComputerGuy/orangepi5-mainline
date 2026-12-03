@@ -1,7 +1,7 @@
 From e669b673c07ea97e5260d58bd359d95416ef8906 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:22:07 +0000
-Subject: [PATCH 554/782] media: verisilicon: rockchip_vpu2: Add the H.264
+Subject: [PATCH 554/784] media: verisilicon: rockchip_vpu2: Add the H.264
  macroblock rate control
 
 The VEPU2 H.264 encoder can change the QP inside a picture: at up to 10

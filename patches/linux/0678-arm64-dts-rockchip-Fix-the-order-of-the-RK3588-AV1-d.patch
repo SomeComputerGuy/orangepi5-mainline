@@ -1,7 +1,7 @@
 From 5dc0e5a640a17d193ff9597cc5fe4a11d2989576 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:25:43 +0000
-Subject: [PATCH 678/782] arm64: dts: rockchip: Fix the order of the RK3588 AV1
+Subject: [PATCH 678/784] arm64: dts: rockchip: Fix the order of the RK3588 AV1
  decoder resets
 
 The binding lists the AV1 resets as AXI, AXI BIU, APB, APB BIU. Use that

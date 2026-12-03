@@ -1,7 +1,7 @@
 From 608f27688a855783e4a2656cf514d41be482cd67 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 17:03:55 +0000
-Subject: [PATCH 324/782] drm/display: hdmi: Don't reset an active FRL link on
+Subject: [PATCH 324/784] drm/display: hdmi: Don't reset an active FRL link on
  every connector probe
 
 drm_connector_hdmi_sync_scdc() restores the sink's SCDC state after a

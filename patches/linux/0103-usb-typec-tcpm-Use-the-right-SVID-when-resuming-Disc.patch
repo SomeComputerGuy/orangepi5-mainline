@@ -1,7 +1,7 @@
 From 98fdcf8da8cd06058d3f0b8573b2eedb624c829e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 05:09:28 +0000
-Subject: [PATCH 103/782] usb: typec: tcpm: Use the right SVID when resuming
+Subject: [PATCH 103/784] usb: typec: tcpm: Use the right SVID when resuming
  Discover Modes
 
 When tcpm_vdm_discovery_work() resumes the discovery process after an

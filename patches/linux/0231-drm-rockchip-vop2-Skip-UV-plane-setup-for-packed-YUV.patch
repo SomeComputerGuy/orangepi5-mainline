@@ -1,7 +1,7 @@
 From 767025147ab638a8197052815852af9c8c513f67 Mon Sep 17 00:00:00 2001
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Date: Thu, 22 Oct 2026 15:17:36 +0800
-Subject: [PATCH 231/782] drm/rockchip: vop2: Skip UV plane setup for packed
+Subject: [PATCH 231/784] drm/rockchip: vop2: Skip UV plane setup for packed
  YUV formats
 
 Packed YUV formats store chroma interleaved with luma in the same plane,

@@ -1,7 +1,7 @@
 From e7a6fa511a76e0a363dc7fc2fef734699271edc7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 06:12:46 +0000
-Subject: [PATCH 351/782] usb: core: Pair ports of different hubs through their
+Subject: [PATCH 351/784] usb: core: Pair ports of different hubs through their
  connector
 
 A USB 3 port is two ports to the USB core, a USB 2.0 one and a

@@ -1,7 +1,7 @@
 From 76209cca394e2464d38bb0878bb2ca3de2093443 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:20:35 +0000
-Subject: [PATCH 270/782] dt-bindings: media: rockchip,rk3568-vepu: Add the
+Subject: [PATCH 270/784] dt-bindings: media: rockchip,rk3568-vepu: Add the
  reset lines
 
 The VEPU121 encoder cores of the RK3588 each have their own AXI and AHB

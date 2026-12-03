@@ -1,7 +1,7 @@
 From 550d77d4b167b26748a9a97703412cf01cd1baa4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:04:42 +0000
-Subject: [PATCH 379/782] media: rkvdec: vdpu381: give every job its own
+Subject: [PATCH 379/784] media: rkvdec: vdpu381: give every job its own
  H.264/HEVC tables
 
 The VDPU381 H.264 and HEVC back-ends write the parameter sets, the

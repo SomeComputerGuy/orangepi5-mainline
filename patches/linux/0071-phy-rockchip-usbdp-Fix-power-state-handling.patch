@@ -1,7 +1,7 @@
 From 853cfe1281da58a26be58fab5a58845c8746f3ab Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 23:15:23 +0200
-Subject: [PATCH 071/782] phy: rockchip: usbdp: Fix power state handling
+Subject: [PATCH 071/784] phy: rockchip: usbdp: Fix power state handling
 
 Restructure power state handling by introducing sw_mode in addition
 to the hw_mode field, so that the PHY knows about the currently

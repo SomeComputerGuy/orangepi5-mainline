@@ -1,7 +1,7 @@
 From a8f6487b185b63561c9ab89e4d488a07c26ac236 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:54 +0200
-Subject: [PATCH 020/782] media: rockchip: rga: move core initialization from
+Subject: [PATCH 020/784] media: rockchip: rga: move core initialization from
  bind to probe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

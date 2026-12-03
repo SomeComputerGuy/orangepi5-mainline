@@ -1,7 +1,7 @@
 From 49a3f31f97d118305a57691fe4a4a926b17621f5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:46:29 +0000
-Subject: [PATCH 435/782] iommu/rockchip: Rate-limit the page fault reports
+Subject: [PATCH 435/784] iommu/rockchip: Rate-limit the page fault reports
 
 rk_iommu_irq() prints three lines for every page fault (the fault, and
 log_iova()'s two lines with the page table walk) from the hard interrupt

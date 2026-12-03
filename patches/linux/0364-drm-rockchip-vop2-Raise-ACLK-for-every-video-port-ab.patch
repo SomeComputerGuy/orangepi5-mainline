@@ -1,7 +1,7 @@
 From d4dbf21abdc1e9d6f1ccacaf4d6b664155a8ac5c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:05:37 +0000
-Subject: [PATCH 364/782] drm/rockchip: vop2: Raise ACLK for every video port
+Subject: [PATCH 364/784] drm/rockchip: vop2: Raise ACLK for every video port
  above 600 Mpixel/s
 
 Commit "drm/rockchip: vop2: Scale ACLK rate up for RK3588 FRL display

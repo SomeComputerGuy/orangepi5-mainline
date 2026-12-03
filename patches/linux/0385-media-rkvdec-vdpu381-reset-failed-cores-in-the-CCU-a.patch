@@ -1,7 +1,7 @@
 From 27847f6b20358c715e560bcb75772b445fd7a3a5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 04:05:28 +0000
-Subject: [PATCH 385/782] media: rkvdec: vdpu381: reset failed cores in the
+Subject: [PATCH 385/784] media: rkvdec: vdpu381: reset failed cores in the
  CCU, avoid POC alias deadlocks
 
 On the board, fluster JVT-AVC_V1 with two streams at once (HCBP2_HHI_A

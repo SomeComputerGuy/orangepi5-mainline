@@ -1,7 +1,7 @@
 From cd86b9b065dd82eb0526d9461358970cb7f994b4 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 10 Nov 2026 18:19:14 +0100
-Subject: [PATCH 411/782] phy: rockchip: inno-usb2: simplify and unify PHY op
+Subject: [PATCH 411/784] phy: rockchip: inno-usb2: simplify and unify PHY op
  debug messages
 
 Add debug message for init/exit in addition to power_on/power_off and

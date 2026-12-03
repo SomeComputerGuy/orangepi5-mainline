@@ -1,7 +1,7 @@
 From a0ac2dd7150062e15f3d7f4d08119a2fc207976c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:48 +0200
-Subject: [PATCH 034/782] dt-bindings: phy: rockchip-usbdp: add improved ports
+Subject: [PATCH 034/784] dt-bindings: phy: rockchip-usbdp: add improved ports
  scheme
 
 Currently the Rockchip USBDP PHY is missing a documented port scheme.

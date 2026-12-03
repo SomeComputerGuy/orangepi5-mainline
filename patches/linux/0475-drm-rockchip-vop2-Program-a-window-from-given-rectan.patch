@@ -1,7 +1,7 @@
 From 93cd060be4d9706d7a8f997b0675d93168125c59 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:45:24 +0000
-Subject: [PATCH 475/782] drm/rockchip: vop2: Program a window from given
+Subject: [PATCH 475/784] drm/rockchip: vop2: Program a window from given
  rectangles
 
 The plane update programs the window of the plane from the source and

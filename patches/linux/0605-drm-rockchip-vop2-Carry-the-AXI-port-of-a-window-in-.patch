@@ -1,7 +1,7 @@
 From 98416435a2da94348052a94e5e2299b6e1642f30 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:33:54 +0000
-Subject: [PATCH 605/782] drm/rockchip: vop2: Carry the AXI port of a window in
+Subject: [PATCH 605/784] drm/rockchip: vop2: Carry the AXI port of a window in
  its plane state
 
 Review of the upstream v2 (2026-11-12): the plane update read the AXI

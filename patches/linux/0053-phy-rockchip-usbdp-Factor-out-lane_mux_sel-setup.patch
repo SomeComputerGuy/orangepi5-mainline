@@ -1,7 +1,7 @@
 From a8634fb0fb7bca4cd2b8cdcef334e2988dd98689 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:07 +0200
-Subject: [PATCH 053/782] phy: rockchip: usbdp: Factor out lane_mux_sel setup
+Subject: [PATCH 053/784] phy: rockchip: usbdp: Factor out lane_mux_sel setup
 
 Avoid describing the USB+DP lane_mux_sel logic twice by introducing
 a helper function to reduce code duplication.

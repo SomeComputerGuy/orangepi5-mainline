@@ -1,7 +1,7 @@
 From 9cb0ee0120a2e149048d5c2130c92e8b9026712e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:43 +0000
-Subject: [PATCH 613/782] drm/rockchip: vop2: Reject double clocked modes on
+Subject: [PATCH 613/784] drm/rockchip: vop2: Reject double clocked modes on
  RK3588
 
 The CTA-861 modes with pixel repetition (720(1440)x480i, 720(1440)x576i,

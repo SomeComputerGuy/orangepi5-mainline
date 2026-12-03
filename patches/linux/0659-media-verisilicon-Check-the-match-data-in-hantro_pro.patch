@@ -1,7 +1,7 @@
 From 2d7242ef40d215f08369d938fd0bd9516c2e25ce Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 08:44:19 +0000
-Subject: [PATCH 659/782] media: verisilicon: Check the match data in
+Subject: [PATCH 659/784] media: verisilicon: Check the match data in
  hantro_probe()
 
 A device bound through driver_override may have no OF match, and

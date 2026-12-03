@@ -1,7 +1,7 @@
 From 241d272039a6398b7301c311878cfdf05fe3d65d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 12 Feb 2026 22:22:54 +0100
-Subject: [PATCH 098/782] arm64: dts: rockchip: Fix DP sound-dai-cells on
+Subject: [PATCH 098/784] arm64: dts: rockchip: Fix DP sound-dai-cells on
  RK3588
 
 The DP controller has a I2S and SPDIF interface and thus needs

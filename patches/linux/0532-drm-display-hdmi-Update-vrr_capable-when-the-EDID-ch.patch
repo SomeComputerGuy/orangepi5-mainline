@@ -1,7 +1,7 @@
 From f0fa60954fa9873d3f2bfea8498f9099de1fa00b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:31:25 +0000
-Subject: [PATCH 532/782] drm/display: hdmi: Update vrr_capable when the EDID
+Subject: [PATCH 532/784] drm/display: hdmi: Update vrr_capable when the EDID
  changes
 
 The vrr_capable connector property was only set in the Rockchip encoder's

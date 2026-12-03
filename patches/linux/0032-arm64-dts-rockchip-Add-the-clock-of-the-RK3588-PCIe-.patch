@@ -1,7 +1,7 @@
 From cab3d08de0c7cb21ada8ba2f285b58ce54fbc4e9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:14:54 +0000
-Subject: [PATCH 032/782] arm64: dts: rockchip: Add the clock of the RK3588
+Subject: [PATCH 032/784] arm64: dts: rockchip: Add the clock of the RK3588
  PCIe SMMU
 
 The MMU-600 for the PCIe controllers (mmu600_pcie) is enabled for every

@@ -1,7 +1,7 @@
 From 9dfe3331c56cfd7f118229c9f2bff5d2558bf8f4 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 27 May 2026 16:45:46 +0000
-Subject: [PATCH 173/782] drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
+Subject: [PATCH 173/784] drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
  EDID
 
 The test EDID added by commit 54a5f1c4d5f8 ("drm/tests: hdmi: Provide

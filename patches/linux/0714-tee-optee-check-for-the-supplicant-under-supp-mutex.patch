@@ -1,7 +1,7 @@
 From bf14718e9486b9ea7e5bc1e2c243e63c5aa026c1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 05:50:08 +0000
-Subject: [PATCH 714/782] tee: optee: check for the supplicant under
+Subject: [PATCH 714/784] tee: optee: check for the supplicant under
  supp->mutex
 
 optee_supp_thrd_req() checks supp->ctx without supp->mutex. If the

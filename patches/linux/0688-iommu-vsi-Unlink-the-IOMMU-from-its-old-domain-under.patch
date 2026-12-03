@@ -1,7 +1,7 @@
 From 9940c77a2e7dae571e187118af67e9b5f5c0a8bc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:14:26 +0000
-Subject: [PATCH 688/782] iommu/vsi: Unlink the IOMMU from its old domain under
+Subject: [PATCH 688/784] iommu/vsi: Unlink the IOMMU from its old domain under
  that domain's lock
 
 Attaching a paging domain moves iommu->node to the new domain's list

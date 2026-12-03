@@ -1,7 +1,7 @@
 From a85e198c5dbc1aa227a1f5f5a04a6ceef427a10e Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:37 +0200
-Subject: [PATCH 111/782] drm/scdc-helper: Add scdc_status debugfs entry
+Subject: [PATCH 111/784] drm/scdc-helper: Add scdc_status debugfs entry
 
 SCDC provides status information on the current display link. At the
 very least, it may be useful to expose this info through debugfs.

@@ -1,7 +1,7 @@
 From ce8fe5716a4cc8e4006375508a2563b1fdd4251d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:26 +0200
-Subject: [PATCH 093/782] dt-bindings: display: rockchip: dw-dp: Fix sound DAI
+Subject: [PATCH 093/784] dt-bindings: display: rockchip: dw-dp: Fix sound DAI
  cells
 
 The RK3588 and RK3576 DesignWare DisplayPort controllers both have two

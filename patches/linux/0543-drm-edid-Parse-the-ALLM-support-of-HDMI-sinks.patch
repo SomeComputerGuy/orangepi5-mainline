@@ -1,7 +1,7 @@
 From b18872737647b373ee9097e58050447d14a59a66 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:23:00 +0000
-Subject: [PATCH 543/782] drm/edid: Parse the ALLM support of HDMI sinks
+Subject: [PATCH 543/784] drm/edid: Parse the ALLM support of HDMI sinks
 
 An HDMI 2.1 sink that supports Auto Low Latency Mode sets the ALLM bit in
 byte 8 of its HDMI Forum VSDB. The source then asks it for its lowest

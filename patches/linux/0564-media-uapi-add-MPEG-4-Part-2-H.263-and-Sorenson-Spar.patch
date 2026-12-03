@@ -1,7 +1,7 @@
 From cc3de47a41d25536f6d3cbb69b26558eab08acb5 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Fri, 9 Oct 2026 03:43:42 +0200
-Subject: [PATCH 564/782] media: uapi: add MPEG-4 Part 2, H.263 and Sorenson
+Subject: [PATCH 564/784] media: uapi: add MPEG-4 Part 2, H.263 and Sorenson
  Spark stateless decoder controls
 
 Add a stateless decoder API for MPEG-4 Part 2 (the Simple and Advanced

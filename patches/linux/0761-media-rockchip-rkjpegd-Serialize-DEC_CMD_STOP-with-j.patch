@@ -1,7 +1,7 @@
 From f1bdfc8b2f7ff60cca7b194424f06f000d83eaa7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 14:08:59 +0000
-Subject: [PATCH 761/782] media: rockchip: rkjpegd: Serialize DEC_CMD_STOP with
+Subject: [PATCH 761/784] media: rockchip: rkjpegd: Serialize DEC_CMD_STOP with
  job completion
 
 buf_done removes the last OUTPUT buffer before it checks for draining.

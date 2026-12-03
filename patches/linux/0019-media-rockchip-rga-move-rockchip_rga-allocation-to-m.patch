@@ -1,7 +1,7 @@
 From 4d0c87cfe1888143f2aa20ad738316abd94a4aed Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:53 +0200
-Subject: [PATCH 019/782] media: rockchip: rga: move rockchip_rga allocation to
+Subject: [PATCH 019/784] media: rockchip: rga: move rockchip_rga allocation to
  master probe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

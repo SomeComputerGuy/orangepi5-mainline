@@ -1,7 +1,7 @@
 From 466656484237d0a8a7c1550f2ad69683779caa69 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 05:09:08 +0000
-Subject: [PATCH 657/782] drm/rockchip: vop2: Drop the POST_BUF_EMPTY once per
+Subject: [PATCH 657/784] drm/rockchip: vop2: Drop the POST_BUF_EMPTY once per
  frame reporting
 
 Revert patches/linux 1302 "Report POST_BUF_EMPTY at most once per frame"

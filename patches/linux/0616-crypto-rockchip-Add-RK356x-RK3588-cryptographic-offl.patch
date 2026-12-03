@@ -1,7 +1,7 @@
 From 515d7027e789f1b10056b6d2050ed2451b4b19ec Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:45 +0100
-Subject: [PATCH 616/782] crypto: rockchip: Add RK356x/RK3588 cryptographic
+Subject: [PATCH 616/784] crypto: rockchip: Add RK356x/RK3588 cryptographic
  offloader driver
 
 Add a driver for the second-generation Rockchip cryptographic hardware

@@ -1,7 +1,7 @@
 From c778cacfa6f75d23aec096a7aca6b98eb49e6825 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 10 Nov 2026 02:13:38 +0200
-Subject: [PATCH 155/782] drm/vc4: hdmi: Use common TMDS char rate constants
+Subject: [PATCH 155/784] drm/vc4: hdmi: Use common TMDS char rate constants
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

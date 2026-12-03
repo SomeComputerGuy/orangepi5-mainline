@@ -1,7 +1,7 @@
 From dcf4d14a1b72a7e961e4661859262545157f17d9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:37:55 +0000
-Subject: [PATCH 495/782] media: h264: Write the stateless encode SPS and PPS
+Subject: [PATCH 495/784] media: h264: Write the stateless encode SPS and PPS
  with nal_ref_idc 3
 
 The sequence and picture parameter set NAL units are written with

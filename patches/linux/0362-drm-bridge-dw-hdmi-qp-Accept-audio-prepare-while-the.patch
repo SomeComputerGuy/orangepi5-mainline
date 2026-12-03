@@ -1,7 +1,7 @@
 From 7a194ba0fa1d898dc82e1a27b22af65498183385 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 05:54:13 +0000
-Subject: [PATCH 362/782] drm/bridge: dw-hdmi-qp: Accept audio prepare while
+Subject: [PATCH 362/784] drm/bridge: dw-hdmi-qp: Accept audio prepare while
  the output is disabled
 
 dw_hdmi_qp_audio_prepare() returned -ENODEV when the link is down, which the

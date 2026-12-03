@@ -1,7 +1,7 @@
 From b2ce94a7663f54af2626348aeed7c08d9e6d686a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 05:04:01 +0000
-Subject: [PATCH 774/782] accel/rocket: Reset the core before detaching its
+Subject: [PATCH 774/784] accel/rocket: Reset the core before detaching its
  IOMMU
 
 A timed-out job leaves the NPU master hung on the bus. The IOMMU then

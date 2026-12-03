@@ -1,7 +1,7 @@
 From db6f33ebcea32c3ff135fcb1315a366380d03a9f Mon Sep 17 00:00:00 2001
 From: John Keeping <jkeeping@inmusicbrands.com>
 Date: Tue, 29 Sep 2026 10:41:42 +0100
-Subject: [PATCH 003/782] media: rockchip: rga: fix rotation on rev0 hardware
+Subject: [PATCH 003/784] media: rockchip: rga: fix rotation on rev0 hardware
 
 On RK3288 where the RGA reports version zero [1], rotating a buffer
 gives corrupt output where one edge will be truncated.  This is a result

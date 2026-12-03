@@ -1,7 +1,7 @@
 From e42416283485a09ce16a1a511e6f024c96b46d75 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:50 +0000
-Subject: [PATCH 663/782] arm64: dts: rockchip: Add the RK3588 VEPU580 OPP
+Subject: [PATCH 663/784] arm64: dts: rockchip: Add the RK3588 VEPU580 OPP
  table
 
 The vendor runs the encoder cores at 800 MHz with 750 to 800 mV,

@@ -1,7 +1,7 @@
 From 692fea03885e251f4f11ef0b9514581a9d4f519c Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:36 +0200
-Subject: [PATCH 217/782] drm/rockchip: vop2: Fix resource leak on
+Subject: [PATCH 217/784] drm/rockchip: vop2: Fix resource leak on
  vop2_enable() error path
 
 vop2_enable() returns void, so callers cannot tell whether powering up

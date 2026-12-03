@@ -1,7 +1,7 @@
 From 752d13e2d68f0e26181313db01aec7b54f91bc12 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 01:51:25 +0000
-Subject: [PATCH 737/782] drm/rockchip: vop2: Give each RK3588 video port its
+Subject: [PATCH 737/784] drm/rockchip: vop2: Give each RK3588 video port its
  own cluster
 
 On RK3588 Cluster0/1 fetch through AXI0 and Cluster2/3 through AXI1.

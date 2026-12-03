@@ -1,7 +1,7 @@
 From 7955ea46141a24f5bb69a4830c30e5f5e0ba4407 Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:44 +0100
-Subject: [PATCH 615/782] dt-bindings: crypto: rockchip: Add RK356x/RK3588
+Subject: [PATCH 615/784] dt-bindings: crypto: rockchip: Add RK356x/RK3588
  crypto engine binding
 
 Add a YAML device tree binding for the Rockchip second-generation (V2)

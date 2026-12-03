@@ -1,7 +1,7 @@
 From 9b5d2cc5cce0f7de58d6c62e116d39a5dd14c98a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 05:18:51 +0000
-Subject: [PATCH 607/782] drm/panthor: Suspend devfreq until the GPU is first
+Subject: [PATCH 607/784] drm/panthor: Suspend devfreq until the GPU is first
  resumed
 
 panthor_devfreq_init() adds the devfreq device while the GPU is still

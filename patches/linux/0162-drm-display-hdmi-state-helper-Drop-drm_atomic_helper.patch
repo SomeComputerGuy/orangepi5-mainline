@@ -1,7 +1,7 @@
 From 49b3463ffe0513c444b26f6d6c13d0144caeea96 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 31 Jul 2026 00:12:51 +0300
-Subject: [PATCH 162/782] drm/display: hdmi-state-helper: Drop
+Subject: [PATCH 162/784] drm/display: hdmi-state-helper: Drop
  drm_atomic_helper_connector_hdmi_force()
 
 With all callers converted to the .force_ctx() connector helper, this

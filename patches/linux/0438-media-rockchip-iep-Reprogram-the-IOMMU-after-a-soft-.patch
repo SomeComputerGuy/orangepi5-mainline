@@ -1,7 +1,7 @@
 From c2c8139eb32f2ce3fc76241422c78a0f73cfb0c6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:46:30 +0000
-Subject: [PATCH 438/782] media: rockchip: iep: Reprogram the IOMMU after a
+Subject: [PATCH 438/784] media: rockchip: iep: Reprogram the IOMMU after a
  soft reset
 
 iep_reset() reprograms the IOMMU only after the CRU fallback, on the

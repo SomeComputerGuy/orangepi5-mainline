@@ -1,7 +1,7 @@
 From c7ec64167fd1043526e802b6f01ded933010cc70 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:21:26 +0000
-Subject: [PATCH 684/782] media: verisilicon: av1: Find the reference buffers
+Subject: [PATCH 684/784] media: verisilicon: av1: Find the reference buffers
  by timestamp
 
 frame_refs[] keeps a pointer to the CAPTURE buffer of each reference

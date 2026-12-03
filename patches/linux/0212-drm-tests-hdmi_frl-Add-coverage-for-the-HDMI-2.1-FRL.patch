@@ -1,7 +1,7 @@
 From 20c7254f612820f669a81d20cfe160e61062e0b0 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 20:12:01 +0000
-Subject: [PATCH 212/782] drm/tests: hdmi_frl: Add coverage for the HDMI 2.1
+Subject: [PATCH 212/784] drm/tests: hdmi_frl: Add coverage for the HDMI 2.1
  FRL helpers
 
 The FRL rate/lane helpers are pure computations over the small set of

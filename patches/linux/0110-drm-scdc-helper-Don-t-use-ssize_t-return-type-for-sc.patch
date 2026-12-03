@@ -1,7 +1,7 @@
 From 2dafead1e4ed9c89fb1fb42df26138afd3f7f167 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:36 +0200
-Subject: [PATCH 110/782] drm/scdc-helper: Don't use ssize_t return type for
+Subject: [PATCH 110/784] drm/scdc-helper: Don't use ssize_t return type for
  scdc_read/write
 
 drm_scdc_read and drm_scdc_write, both of which are only used within

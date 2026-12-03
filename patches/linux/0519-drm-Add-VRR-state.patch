@@ -1,7 +1,7 @@
 From 06b2b048b593d8941306c91f4e8f2c9c60ba8a7a Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
-Subject: [PATCH 519/782] drm: Add VRR state
+Subject: [PATCH 519/784] drm: Add VRR state
 
 Add preliminary state tracking for VRR, and VRR state validation. This
 will be used for generating VTEM infoframes in order to support variable

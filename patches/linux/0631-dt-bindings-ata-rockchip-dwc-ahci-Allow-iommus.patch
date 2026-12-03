@@ -1,7 +1,7 @@
 From 5da4dafb772e013c411df4fb50c3527333cc3bb7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:15:58 +0000
-Subject: [PATCH 631/782] dt-bindings: ata: rockchip,dwc-ahci: Allow iommus
+Subject: [PATCH 631/784] dt-bindings: ata: rockchip,dwc-ahci: Allow iommus
 
 The three SATA controllers of the RK3588 are AXI masters behind the
 SoC's second SMMU (MMU600_PHP). Allow the iommus property so that they

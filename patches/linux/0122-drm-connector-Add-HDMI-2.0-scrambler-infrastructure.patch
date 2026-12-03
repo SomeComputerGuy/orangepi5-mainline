@@ -1,7 +1,7 @@
 From 37689a858ec1197cb1b2a72e30184054952990d5 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:31 +0300
-Subject: [PATCH 122/782] drm/connector: Add HDMI 2.0 scrambler infrastructure
+Subject: [PATCH 122/784] drm/connector: Add HDMI 2.0 scrambler infrastructure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

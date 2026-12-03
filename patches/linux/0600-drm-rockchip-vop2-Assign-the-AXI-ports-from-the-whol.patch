@@ -1,7 +1,7 @@
 From fbc83ee6fca9c2f8bc33ef27882cc1f9ac460dfd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:39:30 +0000
-Subject: [PATCH 600/782] drm/rockchip: vop2: Assign the AXI ports from the
+Subject: [PATCH 600/784] drm/rockchip: vop2: Assign the AXI ports from the
  whole atomic state
 
 Upstream v2 of the AXI port balancing after the Sashiko review of v1

@@ -1,7 +1,7 @@
 From c1340a30bd495f57cdd8edd0998eaba910430aea Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:41:30 +0000
-Subject: [PATCH 587/782] media: v4l2-core: Fix all-intra streams in the encode
+Subject: [PATCH 587/784] media: v4l2-core: Fix all-intra streams in the encode
  CBR rate control
 
 All-intra streams (an IDR period of 1) have two problems in the constant

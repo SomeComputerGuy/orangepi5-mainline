@@ -1,7 +1,7 @@
 From 5dcedd971bb7bb261305710de2e2daa243d06114 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 07:23:26 +0000
-Subject: [PATCH 726/782] media: rockchip: rkjpegd: Signal EOS after the last
+Subject: [PATCH 726/784] media: rockchip: rkjpegd: Signal EOS after the last
  CAPTURE buffer
 
 The EOS event was queued before the last CAPTURE buffer was returned.

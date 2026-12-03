@@ -1,7 +1,7 @@
 From bb7625ed6b5c2d1c4af6f54d08ce25134d81367f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:04 +0000
-Subject: [PATCH 307/782] dt-bindings: media: add Rockchip IEP2 deinterlacer
+Subject: [PATCH 307/784] dt-bindings: media: add Rockchip IEP2 deinterlacer
 
 Add a binding for the IEP2 (image enhancement processor, version 2)
 found in the RK3568 and RK3588 SoCs. It is a memory to memory

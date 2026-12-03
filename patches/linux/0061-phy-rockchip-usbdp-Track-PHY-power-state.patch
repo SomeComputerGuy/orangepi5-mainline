@@ -1,7 +1,7 @@
 From 3aa8f1e6f6f893b3267699e28de467f6b821d52f Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:26 +0200
-Subject: [PATCH 061/782] phy: rockchip: usbdp: Track PHY power state
+Subject: [PATCH 061/784] phy: rockchip: usbdp: Track PHY power state
 
 Track PHY state requested by software for DP and USB3 individually
 in preparation to rework and fix up power state handling.

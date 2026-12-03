@@ -1,7 +1,7 @@
 From eeaac0200f7e42e5109bc22289c47b0fbe173fc1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:26:04 +0000
-Subject: [PATCH 341/782] drm/rockchip: vop2: Report POST_BUF_EMPTY at most
+Subject: [PATCH 341/784] drm/rockchip: vop2: Report POST_BUF_EMPTY at most
  once per frame
 
 POST_BUF_EMPTY is raised for every line on which the post processing

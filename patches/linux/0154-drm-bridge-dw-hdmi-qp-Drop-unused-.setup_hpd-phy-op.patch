@@ -1,7 +1,7 @@
 From 8541b7b67a4702c7162ce57af61498b1cc9f03a6 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:17 +0300
-Subject: [PATCH 154/782] drm/bridge: dw-hdmi-qp: Drop unused .setup_hpd() phy
+Subject: [PATCH 154/784] drm/bridge: dw-hdmi-qp: Drop unused .setup_hpd() phy
  op
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

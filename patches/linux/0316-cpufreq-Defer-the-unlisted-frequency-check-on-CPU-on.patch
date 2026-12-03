@@ -1,7 +1,7 @@
 From 05e3413dc480d5b2565a231bca1f54e089cf160e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 21:51:14 +0000
-Subject: [PATCH 316/782] cpufreq: Defer the unlisted frequency check on CPU
+Subject: [PATCH 316/784] cpufreq: Defer the unlisted frequency check on CPU
  online during resume
 
 When a system with CPUFREQ_NEED_INITIAL_FREQ_CHECK (e.g. cpufreq-dt)

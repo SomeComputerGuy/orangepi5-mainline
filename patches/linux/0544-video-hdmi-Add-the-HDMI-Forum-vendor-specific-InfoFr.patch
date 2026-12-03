@@ -1,7 +1,7 @@
 From c17459da0ef62b91ffdfe05b0b8ad8bf462a21ff Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:23:44 +0000
-Subject: [PATCH 544/782] video/hdmi: Add the HDMI Forum vendor specific
+Subject: [PATCH 544/784] video/hdmi: Add the HDMI Forum vendor specific
  InfoFrame
 
 HDMI 2.1 sources signal features of the HDMI Forum, such as Auto Low

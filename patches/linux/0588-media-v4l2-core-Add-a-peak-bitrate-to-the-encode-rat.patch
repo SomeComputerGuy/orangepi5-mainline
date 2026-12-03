@@ -1,7 +1,7 @@
 From b80cf0088d46b7a1232fbfe277b3285970385317 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:45:16 +0000
-Subject: [PATCH 588/782] media: v4l2-core: Add a peak bitrate to the encode
+Subject: [PATCH 588/784] media: v4l2-core: Add a peak bitrate to the encode
  rate control
 
 The stateless encode cores read V4L2_CID_MPEG_VIDEO_BITRATE_PEAK for

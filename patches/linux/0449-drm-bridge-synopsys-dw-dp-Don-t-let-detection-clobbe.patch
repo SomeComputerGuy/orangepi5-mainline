@@ -1,7 +1,7 @@
 From ea15749fdb451b418dee44f5ef37bb68f6dab860 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 18:37:40 +0000
-Subject: [PATCH 449/782] drm/bridge: synopsys: dw-dp: Don't let detection
+Subject: [PATCH 449/784] drm/bridge: synopsys: dw-dp: Don't let detection
  clobber the link being trained
 
 dw_dp_link_parse() resets dp->link, the rate and lane count included,

@@ -1,7 +1,7 @@
 From 0293b8e2aba55eae0251daa7a4b5224bda04f2a8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 16:42:36 +0000
-Subject: [PATCH 700/782] media: verisilicon: Don't report VDPU2 decoder errors
+Subject: [PATCH 700/784] media: verisilicon: Don't report VDPU2 decoder errors
  as success
 
 The VDPU2 interrupt handler completes the job as done whenever the

@@ -1,7 +1,7 @@
 From 587f8495d5e21e2edc35ce90309c532a444f2d69 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:33:42 +0000
-Subject: [PATCH 599/782] drm/rockchip: vop2: Take the UV plane address from
+Subject: [PATCH 599/784] drm/rockchip: vop2: Take the UV plane address from
  the second GEM object
 
 vop2_plane_atomic_update() computes the address of the chroma plane of a

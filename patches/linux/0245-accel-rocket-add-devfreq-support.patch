@@ -1,7 +1,7 @@
 From df55dd3c89eac4f0444432be7641a1ff187d729f Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:12 +0200
-Subject: [PATCH 245/782] accel/rocket: add devfreq support
+Subject: [PATCH 245/784] accel/rocket: add devfreq support
 
 The NPU has run at whatever rate the devicetree pinned it to since the
 driver was merged, which on the RK3588 is 200 MHz. The hardware reaches

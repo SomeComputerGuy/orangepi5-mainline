@@ -1,7 +1,7 @@
 From f1e7ab38f6da3409b72e26205fff48b1a9bc1a42 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:33:49 +0000
-Subject: [PATCH 611/782] media: verisilicon: Only accept formats of the
+Subject: [PATCH 611/784] media: verisilicon: Only accept formats of the
  queue's kind in TRY_FMT
 
 The format tables of the Hantro variants hold both the coded formats and

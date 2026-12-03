@@ -1,7 +1,7 @@
 From 0060b572848b495f66017c56e890d1baddedc407 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 10 Nov 2026 02:13:41 +0200
-Subject: [PATCH 158/782] drm/vc4: hdmi: Propagate -EDEADLK to the top level
+Subject: [PATCH 158/784] drm/vc4: hdmi: Propagate -EDEADLK to the top level
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

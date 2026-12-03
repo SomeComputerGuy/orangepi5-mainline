@@ -1,7 +1,7 @@
 From dcbd3cab883319082260b3cfa99d9d13def7d099 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:16:32 +0000
-Subject: [PATCH 633/782] arm64: dts: rockchip: Add the clock of the RK3588 PHP
+Subject: [PATCH 633/784] arm64: dts: rockchip: Add the clock of the RK3588 PHP
  SMMU
 
 MMU600_PHP is clocked by ACLK_MMU_PHP, a gate on aclk_php_root. The

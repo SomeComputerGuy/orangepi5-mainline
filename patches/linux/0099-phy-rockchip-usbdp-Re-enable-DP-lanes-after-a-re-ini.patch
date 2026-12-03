@@ -1,7 +1,7 @@
 From 0ba015fba94e25598fdcdfefb2c0f6a43efa46bf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:17:26 +0000
-Subject: [PATCH 099/782] phy: rockchip: usbdp: Re-enable DP lanes after a
+Subject: [PATCH 099/784] phy: rockchip: usbdp: Re-enable DP lanes after a
  re-init with DP powered on
 
 rk_udphy_init() programs the lane mux with all DP lanes disabled; they

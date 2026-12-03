@@ -1,7 +1,7 @@
 From 38b18fb263b0d5ef055cc6e2cd162b782b3a48a5 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Thu, 29 Oct 2026 17:07:53 +0000
-Subject: [PATCH 250/782] arm64: dts: rockchip: rk3588: Use SCMI GPU clock as
+Subject: [PATCH 250/784] arm64: dts: rockchip: rk3588: Use SCMI GPU clock as
  the GPU core clock
 
 CLK_GPU is the main clock of the RK3588 GPU. Its usual source is one of

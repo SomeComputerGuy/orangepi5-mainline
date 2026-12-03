@@ -1,7 +1,7 @@
 From dfa84333a6b0e193b236a6e8df9c95a51e79a55b Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:01 +0000
-Subject: [PATCH 644/782] genirq/msi: Cache MSI message in
+Subject: [PATCH 644/784] genirq/msi: Cache MSI message in
  irq_chip_write_msi_msg()
 
 Currently, PCI MSI caches the composed MSI message into the MSI

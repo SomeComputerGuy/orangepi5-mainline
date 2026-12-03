@@ -1,7 +1,7 @@
 From 8750e25bbfff753dfcf6f2cb3cb2cab2037ec410 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
-Subject: [PATCH 334/782] drm/display: hdmi: Only check the active lanes for
+Subject: [PATCH 334/784] drm/display: hdmi: Only check the active lanes for
  FRL LTP requests
 
 In a 3 lane FRL mode (3 Gbps or 6 Gbps per lane) Ln3_LTP_req carries no

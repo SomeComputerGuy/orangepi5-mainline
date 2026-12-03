@@ -1,7 +1,7 @@
 From 328248622bae218e0edb4b613ba35c1d20b83f75 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 16:58:31 +0000
-Subject: [PATCH 451/782] drm/rockchip: vop2: Plan the video PLL for all video
+Subject: [PATCH 451/784] drm/rockchip: vop2: Plan the video PLL for all video
  ports in atomic_check
 
 All RK3588 video ports can take their DCLK from the video PLL (V0PLL),

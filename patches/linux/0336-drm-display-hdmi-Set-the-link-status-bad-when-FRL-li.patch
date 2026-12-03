@@ -1,7 +1,7 @@
 From 440a7959296ea99fb6cd7c98a001d77a176ee074 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
-Subject: [PATCH 336/782] drm/display: hdmi: Set the link status bad when FRL
+Subject: [PATCH 336/784] drm/display: hdmi: Set the link status bad when FRL
  link training fails
 
 When FRL link training fails, the FLT work falls back to TMDS in place

@@ -1,7 +1,7 @@
 From 58a121997ffd6764ad5f5360e1cd7aeb349b7fb6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:54:59 +0000
-Subject: [PATCH 602/782] media: verisilicon: Reject AV1 frames without tiles
+Subject: [PATCH 602/784] media: verisilicon: Reject AV1 frames without tiles
 
 The AV1 control validation only checks the upper bounds of tile_cols
 and tile_rows, and rockchip_vpu981_av1_dec_prepare_run() only checks the

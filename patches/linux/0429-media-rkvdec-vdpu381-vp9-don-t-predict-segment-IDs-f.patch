@@ -1,7 +1,7 @@
 From bf318d6bba7d4d69b7bf10e41156b1a6ff17d996 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 04:53:13 +0000
-Subject: [PATCH 429/782] media: rkvdec: vdpu381-vp9: don't predict segment IDs
+Subject: [PATCH 429/784] media: rkvdec: vdpu381-vp9: don't predict segment IDs
  from a reset map
 
 An error resilient VP9 frame starts from a reset segmentation map:

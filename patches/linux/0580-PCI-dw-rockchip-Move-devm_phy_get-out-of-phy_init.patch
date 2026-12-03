@@ -1,7 +1,7 @@
 From c39e56f4286dd185c11966542fa21fea51a26e80 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:11 +0100
-Subject: [PATCH 580/782] PCI: dw-rockchip: Move devm_phy_get out of phy_init
+Subject: [PATCH 580/784] PCI: dw-rockchip: Move devm_phy_get out of phy_init
 
 By moving devm_phy_get() to the probe routine, rockchip_pcie_phy_init()
 can be used to re-initialize the PCIe PHY, which is for example needed

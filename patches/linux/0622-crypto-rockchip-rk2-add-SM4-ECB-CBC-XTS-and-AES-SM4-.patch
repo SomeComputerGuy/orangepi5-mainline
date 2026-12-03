@@ -1,7 +1,7 @@
 From 78bca89f95e0bb469db06de1e34a1282ab34e648 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:15:15 +0000
-Subject: [PATCH 622/782] crypto: rockchip: rk2 - add SM4 ECB/CBC/XTS and
+Subject: [PATCH 622/784] crypto: rockchip: rk2 - add SM4 ECB/CBC/XTS and
  AES/SM4 CTR
 
 The block cipher engine also runs SM4 (cipher select 1 in BC_CTL), with

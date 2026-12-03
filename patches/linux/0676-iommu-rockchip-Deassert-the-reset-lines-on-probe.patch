@@ -1,7 +1,7 @@
 From 50aa3464d6406c5a5e8b1192864e50e5e834c995 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:14:58 +0000
-Subject: [PATCH 676/782] iommu/rockchip: Deassert the reset lines on probe
+Subject: [PATCH 676/784] iommu/rockchip: Deassert the reset lines on probe
 
 The RK3588 VEPU121 IOMMUs share the AXI and AHB resets of their encoder
 core, so they can't be used while those are asserted.

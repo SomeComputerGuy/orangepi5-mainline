@@ -1,7 +1,7 @@
 From 341c4caeff2b7642b0b2895705dd258bf3e59956 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 18 Nov 2026 06:06:15 +0000
-Subject: [PATCH 712/782] media: rockchip: iep2: protected reset, IOMMU restore
+Subject: [PATCH 712/784] media: rockchip: iep2: protected reset, IOMMU restore
  failure (b4/iep2 v3)
 
 Reset with RST_PROTECT_EN so a watchdog reset of a busy IEP does not hang

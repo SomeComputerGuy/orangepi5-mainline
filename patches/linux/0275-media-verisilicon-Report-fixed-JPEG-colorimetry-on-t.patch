@@ -1,7 +1,7 @@
 From 0b0468fdd3cfe0ff05977d8495d3e9bb10dffa4e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:03:23 +0000
-Subject: [PATCH 275/782] media: verisilicon: Report fixed JPEG colorimetry on
+Subject: [PATCH 275/784] media: verisilicon: Report fixed JPEG colorimetry on
  the encoder
 
 The driver reports V4L2_COLORSPACE_JPEG with default encoding,

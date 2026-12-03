@@ -1,7 +1,7 @@
 From 538f2225faecb5743f1f785159b1c04deea1f34c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:20:19 +0000
-Subject: [PATCH 539/782] drm/bridge-connector: Update vrr_capable from the
+Subject: [PATCH 539/784] drm/bridge-connector: Update vrr_capable from the
  EDID
 
 The "vrr_capable" connector property tells userspace whether it may

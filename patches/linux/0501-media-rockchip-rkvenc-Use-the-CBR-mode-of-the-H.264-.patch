@@ -1,7 +1,7 @@
 From abbdb84791200566f3190b8a3fe1c79523873e9f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:15:18 +0000
-Subject: [PATCH 501/782] media: rockchip: rkvenc: Use the CBR mode of the
+Subject: [PATCH 501/784] media: rockchip: rkvenc: Use the CBR mode of the
  H.264 encode core
 
 The constant bitrate mode of the H.264 encode core now keeps one QP

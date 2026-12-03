@@ -1,7 +1,7 @@
 From e0aaaf6de4ad87b6055fa1415d59a3b949170682 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 08:22:38 +0000
-Subject: [PATCH 393/782] media: rkvdec: vdpu381: act only on a pending CCU
+Subject: [PATCH 393/784] media: rkvdec: vdpu381: act only on a pending CCU
  reset, keep every deferred stream
 
 Every failed core job schedules the CCU reset work. When a second

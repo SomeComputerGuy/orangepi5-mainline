@@ -1,7 +1,7 @@
 From 65bfbaaf1de2ba9a9cc0914beb1977dfccce1ada Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Thu, 5 Nov 2026 19:51:02 +0200
-Subject: [PATCH 740/782] xhci: keep port link_inactive and connected flags in
+Subject: [PATCH 740/784] xhci: keep port link_inactive and connected flags in
  sync when polled
 
 Update port 'link_inactive' and 'connected' flags even if xHC isn't

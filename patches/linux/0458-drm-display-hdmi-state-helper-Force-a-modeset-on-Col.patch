@@ -1,7 +1,7 @@
 From 50a92dc98093801e50c4e31714ee991733c76f7a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:43:48 +0000
-Subject: [PATCH 458/782] drm/display: hdmi-state-helper: Force a modeset on
+Subject: [PATCH 458/784] drm/display: hdmi-state-helper: Force a modeset on
  Colorspace or HDR metadata changes
 
 drm_atomic_helper_connector_hdmi_check() regenerates the InfoFrames into

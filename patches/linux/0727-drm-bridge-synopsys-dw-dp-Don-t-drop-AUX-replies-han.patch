@@ -1,7 +1,7 @@
 From 503f7f314f278f0e7b2625322ae21dc5364546b1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 07:38:15 +0000
-Subject: [PATCH 727/782] drm/bridge: synopsys: dw-dp: Don't drop AUX replies
+Subject: [PATCH 727/784] drm/bridge: synopsys: dw-dp: Don't drop AUX replies
  handled late
 
 The AUX reply is signalled from the threaded IRQ handler. Under load

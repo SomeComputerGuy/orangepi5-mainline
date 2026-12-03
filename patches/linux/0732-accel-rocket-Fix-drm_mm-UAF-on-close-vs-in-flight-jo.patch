@@ -1,7 +1,7 @@
 From 0b62c080790eaf97c5aa3ef143c86c04700dafdc Mon Sep 17 00:00:00 2001
 From: Gyeyoung Baek <gye976@gmail.com>
 Date: Sun, 1 Nov 2026 16:37:00 +0900
-Subject: [PATCH 732/782] accel/rocket: Fix drm_mm UAF on close vs in-flight
+Subject: [PATCH 732/784] accel/rocket: Fix drm_mm UAF on close vs in-flight
  job
 
 The drm_mm and its mutex live in rocket_file_priv, which

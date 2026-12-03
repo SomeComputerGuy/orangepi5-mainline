@@ -1,7 +1,7 @@
 From 9555edcf592c0a29ddcf2d31c607e16a32f54a20 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:44:25 +0000
-Subject: [PATCH 507/782] media: uapi: mpeg2: document that D-pictures are
+Subject: [PATCH 507/784] media: uapi: mpeg2: document that D-pictures are
  optional
 
 MPEG-1 D-pictures (DC coefficients only) are rare and not every MPEG-1

@@ -1,7 +1,7 @@
 From 160aa1ceaf1ca0a7fd5fe4a02ef6af82f6551a4b Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 29 Jun 2026 16:37:29 +0000
-Subject: [PATCH 179/782] drm/tests: hdmi_state_helper: Add connector-provided
+Subject: [PATCH 179/784] drm/tests: hdmi_state_helper: Add connector-provided
  max_tmds_char_rate coverage
 
 Test the hdmi_clock_valid() logic that rejects modes whose TMDS

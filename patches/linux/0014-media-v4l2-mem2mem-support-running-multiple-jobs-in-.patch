@@ -1,7 +1,7 @@
 From d3958aea4141fa8d8c1ae6b533d5c2abacedfb52 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:48 +0200
-Subject: [PATCH 014/782] media: v4l2-mem2mem: support running multiple jobs in
+Subject: [PATCH 014/784] media: v4l2-mem2mem: support running multiple jobs in
  parallel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

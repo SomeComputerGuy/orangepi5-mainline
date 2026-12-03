@@ -1,7 +1,7 @@
 From 9a7f49c5e4667e3e279f208a495bec2241ea4b9d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:51 +0200
-Subject: [PATCH 017/782] media: rockchip: rga: add rga_core structure
+Subject: [PATCH 017/784] media: rockchip: rga: add rga_core structure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

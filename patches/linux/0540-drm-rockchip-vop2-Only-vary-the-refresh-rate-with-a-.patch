@@ -1,7 +1,7 @@
 From 1ed020dba6486ed1800535df5e61bd89090bf36b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:21:19 +0000
-Subject: [PATCH 540/782] drm/rockchip: vop2: Only vary the refresh rate with a
+Subject: [PATCH 540/784] drm/rockchip: vop2: Only vary the refresh rate with a
  VRR range
 
 VRR_ENABLED is a property of every CRTC, so userspace can set it for any

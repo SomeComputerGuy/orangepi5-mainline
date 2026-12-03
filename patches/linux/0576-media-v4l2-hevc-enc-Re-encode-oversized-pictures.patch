@@ -1,7 +1,7 @@
 From 671aa3483d5bd2188d8c0454dd92c8c2045e0ac7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:03 +0000
-Subject: [PATCH 576/782] media: v4l2-hevc-enc: Re-encode oversized pictures
+Subject: [PATCH 576/784] media: v4l2-hevc-enc: Re-encode oversized pictures
 
 A scene change in a P picture can make it many times larger than its size
 target, and the peak bitrate around it can then exceed what a decoder
