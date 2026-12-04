@@ -1,7 +1,7 @@
 From 507d2ed04ed91940ff1a55acf6e09eb49576579e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:21:27 +0000
-Subject: [PATCH 541/784] drm/bridge: synopsys: dw-dp: Add Adaptive-Sync
+Subject: [PATCH 541/785] drm/bridge: synopsys: dw-dp: Add Adaptive-Sync
  support
 
 A DisplayPort sink can show frames at a variable refresh rate if it takes

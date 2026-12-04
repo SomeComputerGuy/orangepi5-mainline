@@ -1,7 +1,7 @@
 From 4bcd38cc91f2a4b6e65690f0fdcd84b117c1cc01 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:44:04 +0000
-Subject: [PATCH 473/784] drm/rockchip: vop2: Find the first mixer of a video
+Subject: [PATCH 473/785] drm/rockchip: vop2: Find the first mixer of a video
  port with Esmart3 too
 
 vop2_find_start_mixer_id_for_vp() looks for the first layer that holds a

@@ -1,7 +1,7 @@
 From ab10a6e3f2adc82f217ead8fec20a94454ee2cda Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 16:45:58 +0000
-Subject: [PATCH 310/784] arm64: dts: rockchip: use rgmii-id for the Orange Pi
+Subject: [PATCH 310/785] arm64: dts: rockchip: use rgmii-id for the Orange Pi
  5/5B ethernet PHY
 
 The Orange Pi 5 and 5B have a Motorcomm YT8531C RGMII PHY on gmac1

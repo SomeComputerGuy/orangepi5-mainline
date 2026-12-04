@@ -1,7 +1,7 @@
 From f19186e929e8ae8f98b9780cb56a33f0c4efa534 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Fri, 26 Jun 2026 20:38:19 +0200
-Subject: [PATCH 069/784] phy: rockchip: usbdp: Drop -EPROBE_DEFER hack
+Subject: [PATCH 069/785] phy: rockchip: usbdp: Drop -EPROBE_DEFER hack
 
 The hack to return -EPROBE_DEFER when the lcpll lock timeouts is no
 longer needed. The driver now does a reset during its PHY init, which

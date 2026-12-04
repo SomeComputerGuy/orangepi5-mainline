@@ -1,7 +1,7 @@
 From 534f2df5ce12bac48875d5622d4ead2f3b2a03fa Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:46:29 +0000
-Subject: [PATCH 436/784] iommu/rockchip: Fix the poll period and timeout of
+Subject: [PATCH 436/785] iommu/rockchip: Fix the poll period and timeout of
  FORCE_RESET
 
 rk_iommu_force_reset() passes RK_MMU_FORCE_RESET_TIMEOUT_US (100 ms) as

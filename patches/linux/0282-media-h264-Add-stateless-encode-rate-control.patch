@@ -1,7 +1,7 @@
 From f355aa4d02aa0d749ddb5b272c06dba325f44e81 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:46 +0200
-Subject: [PATCH 282/784] media: h264: Add stateless encode rate control
+Subject: [PATCH 282/785] media: h264: Add stateless encode rate control
 
 The H.264 stateless encode rate control implementation currently supports:
 - A direct QP mode;

@@ -1,7 +1,7 @@
 From 0fc956a991e1c69f2fb37ed0c95a3a81af08172e Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:24:59 +0900
-Subject: [PATCH 763/784] ASoC: simple-card-utils: Add
+Subject: [PATCH 763/785] ASoC: simple-card-utils: Add
  simple_util_remove_jack()
 
 simple_util_init_jack() acquires a GPIO descriptor with

@@ -1,7 +1,7 @@
 From d74c47c241813feab8a944b665b453caacba2e48 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 11:01:49 +0000
-Subject: [PATCH 779/784] media: verisilicon: av1: Lower the VPU981 minimum
+Subject: [PATCH 779/785] media: verisilicon: av1: Lower the VPU981 minimum
  size to 16x16
 
 The decoder lays out NV12_4L4 lines ALIGN(width, 16) bytes apart. With

@@ -1,7 +1,7 @@
 From bb57a01879334a3a17fdc99e0499575f2825ab57 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:14 +0200
-Subject: [PATCH 060/784] phy: rockchip: usbdp: Only enable USB3 when not in
+Subject: [PATCH 060/785] phy: rockchip: usbdp: Only enable USB3 when not in
  high-speed mode
 
 Ensure that USB3 mode is not accidently enabled during PHY re-init

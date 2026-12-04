@@ -1,7 +1,7 @@
 From c422577846138353ebf9bd8b8ad36ea0bb649e92 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 04:07:08 +0000
-Subject: [PATCH 502/784] media: uapi: mpeg2: add MPEG-1 sequence and full pel
+Subject: [PATCH 502/785] media: uapi: mpeg2: add MPEG-1 sequence and full pel
  flags
 
 MPEG-1 (ISO/IEC 11172-2) is the base of MPEG-2 and stateless MPEG-2

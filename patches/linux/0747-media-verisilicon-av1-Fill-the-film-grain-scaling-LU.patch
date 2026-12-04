@@ -1,7 +1,7 @@
 From ef9bfda892a896937ac8b4423bdf4af28e949fb8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 19:55:05 +0000
-Subject: [PATCH 747/784] media: verisilicon: av1: Fill the film grain scaling
+Subject: [PATCH 747/785] media: verisilicon: av1: Fill the film grain scaling
  LUT below the first point
 
 The scaling function is constant below the first scaling point, but

@@ -1,7 +1,7 @@
 From d084f4c9b239ad62191d4aac732d073709347b70 Mon Sep 17 00:00:00 2001
 From: Tharit Tangkijwanichakul <tharitt97@gmail.com>
 Date: Tue, 11 Aug 2026 17:04:14 +0000
-Subject: [PATCH 348/784] media: v4l2-ctrls: default HEVC SPS chroma format to
+Subject: [PATCH 348/785] media: v4l2-ctrls: default HEVC SPS chroma format to
  4:2:0
 
 The default value of a compound control is zero initialized when no

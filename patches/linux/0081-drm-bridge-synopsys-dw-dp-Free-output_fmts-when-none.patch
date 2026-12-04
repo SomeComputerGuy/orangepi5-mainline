@@ -1,7 +1,7 @@
 From 87d63af64f69557980704e85e254eef9d0933bad Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:14 +0200
-Subject: [PATCH 081/784] drm/bridge: synopsys: dw-dp: Free output_fmts when
+Subject: [PATCH 081/785] drm/bridge: synopsys: dw-dp: Free output_fmts when
  none are valid
 
 If dw_dp_bandwidth_ok() returns false for all formats, *num_output_fmts

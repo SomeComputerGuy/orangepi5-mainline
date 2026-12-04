@@ -1,7 +1,7 @@
 From c0ccc8935354224d6703f53b5924b8a0cdc439b2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:09 +0000
-Subject: [PATCH 661/784] dt-bindings: media: rockchip,rk3588-vepu580: Add an
+Subject: [PATCH 661/785] dt-bindings: media: rockchip,rk3588-vepu580: Add an
  OPP table and supply
 
 The core clock rate sets the minimum voltage of the VD_VENC supply.

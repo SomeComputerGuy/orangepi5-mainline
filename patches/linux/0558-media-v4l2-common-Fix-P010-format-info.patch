@@ -1,7 +1,7 @@
 From 56069f077af0d05edb29b20d21fd4a531a92c832 Mon Sep 17 00:00:00 2001
 From: Nas Chung <nas.chung@chipsnmedia.com>
 Date: Fri, 4 Sep 2026 15:46:27 +0900
-Subject: [PATCH 558/784] media: v4l2-common: Fix P010 format info
+Subject: [PATCH 558/785] media: v4l2-common: Fix P010 format info
 
 V4L2_PIX_FMT_P010 is a 10-bit 4:2:0 semi-planar format, but its
 v4l2_format_info() entry described a 4:2:2 layout with a half-width

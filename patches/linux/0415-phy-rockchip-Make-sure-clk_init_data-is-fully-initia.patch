@@ -1,7 +1,7 @@
 From fef127c558c3f1e4b5221054dfcc2f4aad8022cc Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 21 Aug 2026 12:08:40 +0200
-Subject: [PATCH 415/784] phy: rockchip: Make sure clk_init_data is fully
+Subject: [PATCH 415/785] phy: rockchip: Make sure clk_init_data is fully
  initialized
 
 The clk_init_data structure contains several mutually-exclusive members

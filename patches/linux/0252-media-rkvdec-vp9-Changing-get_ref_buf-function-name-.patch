@@ -1,7 +1,7 @@
 From bce024353db212e05f316051f83cbda84164129a Mon Sep 17 00:00:00 2001
 From: Venkata Atchuta Bheemeswara Sarma Darbha <vdarbha0473@gmail.com>
 Date: Sun, 26 Jul 2026 15:25:34 -0500
-Subject: [PATCH 252/784] media: rkvdec: vp9: Changing get_ref_buf function
+Subject: [PATCH 252/785] media: rkvdec: vp9: Changing get_ref_buf function
  name to get_ref_buf_vp9
 
 This change is in preparation for the upcoming commits and to denote

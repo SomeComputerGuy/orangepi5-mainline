@@ -1,7 +1,7 @@
 From e58fafb9c2dbf951dd679ec9be292e47a08e0181 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:01:44 +0000
-Subject: [PATCH 485/784] media: uapi: add AVS2 stateless decoder pixel format
+Subject: [PATCH 485/785] media: uapi: add AVS2 stateless decoder pixel format
  and controls
 
 Add the V4L2_PIX_FMT_AVS2_FRAME pixel format and four stateless codec

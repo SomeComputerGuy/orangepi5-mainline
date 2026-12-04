@@ -1,7 +1,7 @@
 From cd0682a64aba0d23b167db3b358038b3cb9a03f9 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:13 +0200
-Subject: [PATCH 080/784] drm/bridge: synopsys: dw-dp: Fix support for short
+Subject: [PATCH 080/785] drm/bridge: synopsys: dw-dp: Fix support for short
  I2C reads
 
 The transfer functions returns the amount of bytes read for

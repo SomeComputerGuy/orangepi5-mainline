@@ -1,7 +1,7 @@
 From 902c2c955db45e64d71fc1d02ab71a35fd016bb0 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:17 +0200
-Subject: [PATCH 084/784] drm/bridge: Add out-of-band HPD notify handler
+Subject: [PATCH 084/785] drm/bridge: Add out-of-band HPD notify handler
 
 For DP bridges, that can be used for DP AltMode, it might be necessary
 to enforce HPD status. There is an existing ->oob_hotplug_event() on

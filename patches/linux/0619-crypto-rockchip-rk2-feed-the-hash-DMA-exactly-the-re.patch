@@ -1,7 +1,7 @@
 From 98b135c917966758030cfffaa6f371dd5e8314a5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:28 +0000
-Subject: [PATCH 619/784] crypto: rockchip: rk2 - feed the hash DMA exactly the
+Subject: [PATCH 619/785] crypto: rockchip: rk2 - feed the hash DMA exactly the
  request length
 
 rk2_hash_run() programmed the source length of its single LLI item with

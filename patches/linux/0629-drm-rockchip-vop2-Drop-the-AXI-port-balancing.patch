@@ -1,7 +1,7 @@
 From 6a29a86f591b2fa1ae9c14722899c099349e662f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 01:49:52 +0000
-Subject: [PATCH 629/784] drm/rockchip: vop2: Drop the AXI port balancing
+Subject: [PATCH 629/785] drm/rockchip: vop2: Drop the AXI port balancing
 
 Remove the AXI read port balancing and the port load check (patches/linux
 1301, 1910, 2398, 2403): every window fetches through its default port

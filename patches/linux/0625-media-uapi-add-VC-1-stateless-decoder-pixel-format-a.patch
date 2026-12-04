@@ -1,7 +1,7 @@
 From 89d852c1750f6c7d1b0269bd0ab82e631a11b771 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:28 +0200
-Subject: [PATCH 625/784] media: uapi: add VC-1 stateless decoder pixel format
+Subject: [PATCH 625/785] media: uapi: add VC-1 stateless decoder pixel format
  and controls
 
 Add the V4L2_PIX_FMT_VC1_SLICE pixel format and the compound controls

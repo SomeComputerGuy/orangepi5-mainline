@@ -1,7 +1,7 @@
 From 0c6832797ad0de9b085f3b664c385effcf8d252b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:04:36 +0000
-Subject: [PATCH 670/784] iommu/vsi: Don't leak a runtime PM reference in the
+Subject: [PATCH 670/785] iommu/vsi: Don't leak a runtime PM reference in the
  TLB flush
 
 pm_runtime_get() takes a usage reference even when it fails, e.g. with

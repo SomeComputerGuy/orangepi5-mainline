@@ -1,7 +1,7 @@
 From bab2008bcf6786b1275d10ab5e7ea8576568533e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 09:10:28 +0000
-Subject: [PATCH 441/784] media: rockchip: rga: Handle the RGA3 error
+Subject: [PATCH 441/785] media: rockchip: rga: Handle the RGA3 error
  interrupts
 
 The RGA3 code only enables the frame done interrupt. A job that fails,

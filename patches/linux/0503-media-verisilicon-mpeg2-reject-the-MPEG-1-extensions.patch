@@ -1,7 +1,7 @@
 From d7e23161851b36aa9cd6c039e828dd86d0d18899 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:49:24 +0000
-Subject: [PATCH 503/784] media: verisilicon: mpeg2: reject the MPEG-1
+Subject: [PATCH 503/785] media: verisilicon: mpeg2: reject the MPEG-1
  extensions of the uAPI
 
 The MPEG-2 controls can now describe MPEG-1 sequences

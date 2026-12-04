@@ -1,7 +1,7 @@
 From 5feb167d405ca4c615dd9151f768ab977f5fd596 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:41 +0200
-Subject: [PATCH 277/784] media: uapi: Add H.264 stateless encode support
+Subject: [PATCH 277/785] media: uapi: Add H.264 stateless encode support
 
 This introduces the stateless H.264 encode params control that allows
 configuring an H.264 encode run.

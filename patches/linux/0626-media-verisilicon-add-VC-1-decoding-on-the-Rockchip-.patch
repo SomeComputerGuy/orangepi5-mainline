@@ -1,7 +1,7 @@
 From 9466c664491484cbe01da9e53a212e6c0f8d79c8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:59:37 +0000
-Subject: [PATCH 626/784] media: verisilicon: add VC-1 decoding on the Rockchip
+Subject: [PATCH 626/785] media: verisilicon: add VC-1 decoding on the Rockchip
  VDPU2
 
 The Rockchip VDPU2 decoders decode VC-1 (SMPTE 421M) Simple, Main and

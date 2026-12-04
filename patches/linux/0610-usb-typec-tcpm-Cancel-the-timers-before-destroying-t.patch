@@ -1,7 +1,7 @@
 From bc706ca62d3f19f64774889166ff5df66ee798d7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 04:25:48 +0000
-Subject: [PATCH 610/784] usb: typec: tcpm: Cancel the timers before destroying
+Subject: [PATCH 610/785] usb: typec: tcpm: Cancel the timers before destroying
  the worker too
 
 tcpm_unregister_port() clears port->registered, destroys the kthread

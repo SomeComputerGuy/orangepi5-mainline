@@ -1,7 +1,7 @@
 From 00e737f615ec48f3fe95bdba3a0b3b4049efc3c2 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:05 +0000
-Subject: [PATCH 648/784] iommu/arm-smmu-v3: Add CMDQ_PROD_STOP_FLAG to gate
+Subject: [PATCH 648/785] iommu/arm-smmu-v3: Add CMDQ_PROD_STOP_FLAG to gate
  CMDQ submissions
 
 Introduce a new bit flag, CMDQ_PROD_STOP_FLAG (bit 30), in the command

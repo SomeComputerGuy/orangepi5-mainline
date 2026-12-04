@@ -1,7 +1,7 @@
 From 42cdd8752c68bfde630a93d957da38496a2f326a Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Fri, 9 Oct 2026 03:43:30 +0200
-Subject: [PATCH 563/784] media: Documentation: biblio: add ISO/IEC 14496-2 and
+Subject: [PATCH 563/785] media: Documentation: biblio: add ISO/IEC 14496-2 and
  ITU-T H.263
 
 Add the MPEG-4 Part 2 (Visual) and H.263 specifications to the

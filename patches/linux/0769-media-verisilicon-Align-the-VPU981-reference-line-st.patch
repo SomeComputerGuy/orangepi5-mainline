@@ -1,7 +1,7 @@
 From 315e6c44d4fa43cd6975049aeb9fa4067efe61b3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 17:44:07 +0000
-Subject: [PATCH 769/784] media: verisilicon: Align the VPU981 reference line
+Subject: [PATCH 769/785] media: verisilicon: Align the VPU981 reference line
  stride
 
 The VPU981 writes its 4x4 tile rows 64-byte aligned, i.e. a 16-byte

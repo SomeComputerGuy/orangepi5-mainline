@@ -1,7 +1,7 @@
 From 05213569d342ae6b3a97dc5cbfc76f0293a614a6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 19:50:43 +0000
-Subject: [PATCH 326/784] drm/rockchip: dw_hdmi_qp: Let the controller see DCLK
+Subject: [PATCH 326/785] drm/rockchip: dw_hdmi_qp: Let the controller see DCLK
  stop on a modeset
 
 When a modeset disables and re-enables the VOP video port driving the

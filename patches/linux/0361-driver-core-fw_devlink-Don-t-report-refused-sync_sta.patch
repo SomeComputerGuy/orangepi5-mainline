@@ -1,7 +1,7 @@
 From 66120f5df3ac0351a1837e4acfa3d0923af17910 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 05:54:13 +0000
-Subject: [PATCH 361/784] driver core: fw_devlink: Don't report refused
+Subject: [PATCH 361/785] driver core: fw_devlink: Don't report refused
  sync_state-only links as errors
 
 A SYNC_STATE_ONLY device link is refused by device_link_add() once the

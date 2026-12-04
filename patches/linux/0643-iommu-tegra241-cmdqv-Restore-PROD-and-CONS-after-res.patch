@@ -1,7 +1,7 @@
 From 8edf26089fc8eed5bfab13fbcd1d949bf3be57c6 Mon Sep 17 00:00:00 2001
 From: Ashish Mhetre <amhetre@nvidia.com>
 Date: Tue, 29 Sep 2026 03:45:00 +0000
-Subject: [PATCH 643/784] iommu/tegra241-cmdqv: Restore PROD and CONS after
+Subject: [PATCH 643/785] iommu/tegra241-cmdqv: Restore PROD and CONS after
  resume
 
 PROD and CONS indices for vcmdqs are getting set to 0 after resume.

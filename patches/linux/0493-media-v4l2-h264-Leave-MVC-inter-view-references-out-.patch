@@ -1,7 +1,7 @@
 From 722451c5ec86b497fbd1d310df9e90812af0b4e2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:52:49 +0000
-Subject: [PATCH 493/784] media: v4l2-h264: Leave MVC inter-view references out
+Subject: [PATCH 493/785] media: v4l2-h264: Leave MVC inter-view references out
  of the reference lists
 
 The initial reference picture lists of 8.2.4.2 hold the temporal

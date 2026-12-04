@@ -1,7 +1,7 @@
 From 9678d259d029f18a8477fd051aa59603291362d6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 14:09:01 +0000
-Subject: [PATCH 762/784] media: rockchip: rkjpegd: Signal EOS when STOP finds
+Subject: [PATCH 762/785] media: rockchip: rkjpegd: Signal EOS when STOP finds
  the decoder idle
 
 The empty LAST buffer returned for a STOP on an idle decoder came

@@ -1,7 +1,7 @@
 From dc843efac66842fb0a63b3fd2f47a143dd056096 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:20 +0000
-Subject: [PATCH 666/784] media: v4l2-jpeg: Add 4:4:0 chroma subsampling
+Subject: [PATCH 666/785] media: v4l2-jpeg: Add 4:4:0 chroma subsampling
 
 4:4:0 JPEGs (luma sampling factors 1x2) fail to parse. Add the
 subsampling value and parse it; decoders that do not handle it

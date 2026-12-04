@@ -1,7 +1,7 @@
 From ac249b0fcf855e11e4e83069196bc8c4ee51be9a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 04:33:42 +0000
-Subject: [PATCH 744/784] media: verisilicon: av1: Store the CDFs with the
+Subject: [PATCH 744/785] media: verisilicon: av1: Store the CDFs with the
  frame, not the slot
 
 The decoder saves the CDFs in the slots named by refresh_frame_flags and

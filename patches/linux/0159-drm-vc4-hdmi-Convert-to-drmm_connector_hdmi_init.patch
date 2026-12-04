@@ -1,7 +1,7 @@
 From 8d2be57a5aae4f7944055972a73a2353efa5d8ee Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 10 Nov 2026 02:13:42 +0200
-Subject: [PATCH 159/784] drm/vc4: hdmi: Convert to drmm_connector_hdmi_init()
+Subject: [PATCH 159/785] drm/vc4: hdmi: Convert to drmm_connector_hdmi_init()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,7 +1,7 @@
 From e5226ac6a02cbcea57ffdd66f28bf74800b6b8a7 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 19:59:57 +0000
-Subject: [PATCH 214/784] drm/tests: hdmi_state_helper: Cover HDMI 2.1 FRL rate
+Subject: [PATCH 214/785] drm/tests: hdmi_state_helper: Cover HDMI 2.1 FRL rate
  negotiation
 
 The existing FRL tests only exercise the case where both ends are

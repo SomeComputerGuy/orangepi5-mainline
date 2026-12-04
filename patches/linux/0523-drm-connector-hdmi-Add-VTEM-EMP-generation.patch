@@ -1,7 +1,7 @@
 From ce21ba496a513299d64cb81092e4cd4f2a7aa7af Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
-Subject: [PATCH 523/784] drm/connector: hdmi: Add VTEM EMP generation
+Subject: [PATCH 523/785] drm/connector: hdmi: Add VTEM EMP generation
 
 Add VTEM EMP generation to enable variable refresh rate signalling over
 HDMI.

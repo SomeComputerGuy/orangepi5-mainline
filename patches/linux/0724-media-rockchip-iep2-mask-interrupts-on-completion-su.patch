@@ -1,7 +1,7 @@
 From eea1b492aa8e93d92d43eed08f9e7823867d2374 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 02:37:05 +0000
-Subject: [PATCH 724/784] media: rockchip: iep2: mask interrupts on completion,
+Subject: [PATCH 724/785] media: rockchip: iep2: mask interrupts on completion,
  suspend at once when the IOMMU is lost (b4/iep2 v3)
 
 Fable fix check B1/B2, review-1114 notes 1/2: INT_EN=0 + INT_CLR on a

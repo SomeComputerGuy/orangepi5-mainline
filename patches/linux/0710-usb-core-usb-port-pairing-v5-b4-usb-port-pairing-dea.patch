@@ -1,7 +1,7 @@
 From 31a2f562c412fb2daf16963ceaa5e8ec084abbca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 16 Nov 2026 07:29:29 +0000
-Subject: [PATCH 710/784] usb: core: usb-port-pairing v5 (b4/usb-port-pairing
+Subject: [PATCH 710/785] usb: core: usb-port-pairing v5 (b4/usb-port-pairing
  dea92dfcd9a2)
 
 Replaces the earlier versions of "usb: core: Pair ports of different hubs

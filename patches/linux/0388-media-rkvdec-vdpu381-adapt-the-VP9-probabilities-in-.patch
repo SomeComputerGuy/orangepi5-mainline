@@ -1,7 +1,7 @@
 From 15efae808694d698aa80ade074742906315ad918 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 04:02:04 +0000
-Subject: [PATCH 388/784] media: rkvdec: vdpu381: adapt the VP9 probabilities
+Subject: [PATCH 388/785] media: rkvdec: vdpu381: adapt the VP9 probabilities
  in hardware
 
 The VP9 back-end of the VDPU381 applies the forward probability updates

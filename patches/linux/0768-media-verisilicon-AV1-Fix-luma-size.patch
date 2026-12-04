@@ -1,7 +1,7 @@
 From 9924eb6653b1c46688127e9a3e796be692ad193d Mon Sep 17 00:00:00 2001
 From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Date: Wed, 25 Nov 2026 13:28:24 +0100
-Subject: [PATCH 768/784] media: verisilicon: AV1: Fix luma size
+Subject: [PATCH 768/785] media: verisilicon: AV1: Fix luma size
 
 Use the values computed by v4l2 helpers to get luma size.
 Unlike before this will also take care of padding.

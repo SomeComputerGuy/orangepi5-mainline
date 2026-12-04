@@ -1,7 +1,7 @@
 From 1061d8b5cc651c9914b30dd665345423e8f5fbd0 Mon Sep 17 00:00:00 2001
 From: Nicolin Chen <nicolinc@nvidia.com>
 Date: Tue, 29 Sep 2026 03:44:57 +0000
-Subject: [PATCH 640/784] iommu/arm-smmu-v3: Add arm_smmu_drain_queue() helper
+Subject: [PATCH 640/785] iommu/arm-smmu-v3: Add arm_smmu_drain_queue() helper
 
 Add a counting-based arm_smmu_drain_queue() helper, to replace queue
 specific polling loops. Its until_empty mode serves the suspend and

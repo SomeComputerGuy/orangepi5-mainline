@@ -1,7 +1,7 @@
 From b5a814de7e9143791aaa791b4438b33e3475ba03 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:15 +0100
-Subject: [PATCH 584/784] PCI: dw-rockchip: Add pme_turn_off support
+Subject: [PATCH 584/785] PCI: dw-rockchip: Add pme_turn_off support
 
 Prepare Rockchip PCIe controller for system suspend support by
 adding the PME turn off operation.

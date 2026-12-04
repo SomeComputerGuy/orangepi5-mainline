@@ -1,7 +1,7 @@
 From cd93c3168e6f95fd1f76129f4c379cc57d3b11fe Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:27 +0300
-Subject: [PATCH 118/784] drm/display: hdmi: Rename drmm_connector_hdmi_init()
+Subject: [PATCH 118/785] drm/display: hdmi: Rename drmm_connector_hdmi_init()
  to *_ini2()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

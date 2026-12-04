@@ -1,7 +1,7 @@
 From fb5c48d67c80f3b898ff4d2469e35a56e33d0d1c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 15:31:43 +0000
-Subject: [PATCH 699/784] pmdomain: rockchip: Release the idle request when it
+Subject: [PATCH 699/785] pmdomain: rockchip: Release the idle request when it
  fails
 
 When a master keeps its bus busy, powering off the domain fails, but

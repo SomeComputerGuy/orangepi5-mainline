@@ -1,7 +1,7 @@
 From 8f651f06ac0d5c3104d2dc2be7807c1cd3bd2dc6 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:49 +0200
-Subject: [PATCH 015/784] media: rockchip: rga: move power handling to
+Subject: [PATCH 015/785] media: rockchip: rga: move power handling to
  device_run
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

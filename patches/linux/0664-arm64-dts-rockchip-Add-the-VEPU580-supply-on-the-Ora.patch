@@ -1,7 +1,7 @@
 From 0f2008607f0693c86a8a8664ba06b75d0c02bdf4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:11:03 +0000
-Subject: [PATCH 664/784] arm64: dts: rockchip: Add the VEPU580 supply on the
+Subject: [PATCH 664/785] arm64: dts: rockchip: Add the VEPU580 supply on the
  Orange Pi 5
 
 

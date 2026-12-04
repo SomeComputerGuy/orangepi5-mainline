@@ -1,7 +1,7 @@
 From 9a59bae90c63ef8e83d4b1be46a082a4cb614b6d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 10:59:31 +0000
-Subject: [PATCH 327/784] drm/bridge: synopsys: dw-dp: Add
+Subject: [PATCH 327/785] drm/bridge: synopsys: dw-dp: Add
  CEC-Tunneling-over-AUX support
 
 Some DisplayPort to HDMI protocol converters (PCONs) can tunnel HDMI CEC

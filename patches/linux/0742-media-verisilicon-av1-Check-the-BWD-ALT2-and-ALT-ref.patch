@@ -1,7 +1,7 @@
 From 5f680bd49b396e0d3a9094bc8a170c2109dc502a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 04:32:57 +0000
-Subject: [PATCH 742/784] media: verisilicon: av1: Check the BWD, ALT2 and ALT
+Subject: [PATCH 742/785] media: verisilicon: av1: Check the BWD, ALT2 and ALT
  reference indexes
 
 rockchip_vpu981_av1_dec_set_other_frames() reads frame_refs[idx] for the

@@ -1,7 +1,7 @@
 From aafa632e40f83013d468cb682c154ff8b12c4fd5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 1 Oct 2026 15:12:41 +0200
-Subject: [PATCH 413/784] phy: rockchip: inno-usb2: move suspend handling into
+Subject: [PATCH 413/785] phy: rockchip: inno-usb2: move suspend handling into
  new function
 
 Move handling of the PHY suspend handling into its own dedicated

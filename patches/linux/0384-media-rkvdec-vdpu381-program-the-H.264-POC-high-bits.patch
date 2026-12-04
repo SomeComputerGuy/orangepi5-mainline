@@ -1,7 +1,7 @@
 From 19224ea08f31bd75b0a6529a8e9fa4b06c1bce93 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 02:35:37 +0000
-Subject: [PATCH 384/784] media: rkvdec: vdpu381: program the H.264 POC high
+Subject: [PATCH 384/785] media: rkvdec: vdpu381: program the H.264 POC high
  bits for the CCU
 
 On the board, fluster JVT-AVC_V1 broke as soon as the first field-coded

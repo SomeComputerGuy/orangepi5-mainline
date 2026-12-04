@@ -1,7 +1,7 @@
 From e804523b390d7e86b2cffa677e51666d729d5251 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:31:17 +0000
-Subject: [PATCH 531/784] drm/display: hdmi: Fix the VTEM M_CONST and stale
+Subject: [PATCH 531/785] drm/display: hdmi: Fix the VTEM M_CONST and stale
  VTEMs
 
 Two problems in the VTEM generation:

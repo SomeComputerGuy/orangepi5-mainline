@@ -1,7 +1,7 @@
 From aa807162464db37450e81ae9ef6b19d59852a968 Mon Sep 17 00:00:00 2001
 From: Sergei Khomenkov <shomenkow@gmail.com>
 Date: Tue, 10 Nov 2026 15:41:44 +0300
-Subject: [PATCH 668/784] media: verisilicon: stop the VEPU1 JPEG encoder after
+Subject: [PATCH 668/785] media: verisilicon: stop the VEPU1 JPEG encoder after
  an unfinished frame
 
 When the JPEG stream reaches the stream buffer limit, the H1 raises a

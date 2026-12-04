@@ -1,7 +1,7 @@
 From 7c84a3462ad146ab42fc6fd7ba7e2415c28b18d4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 01:19:33 +0000
-Subject: [PATCH 723/784] media: verisilicon: VDPU2 v2: comment as b4 v2 (fix
+Subject: [PATCH 723/785] media: verisilicon: VDPU2 v2: comment as b4 v2 (fix
  check T2)
 
 = b4/vdpu2-errreset 2/2 comment after the Fable fix check (code unchanged).

@@ -1,7 +1,7 @@
 From 935c785ff809260ef77785270bf0b03a69e1d29a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:29 +0300
-Subject: [PATCH 120/784] drm/display: bridge_connector: Convert to
+Subject: [PATCH 120/785] drm/display: bridge_connector: Convert to
  drmm_connector_hdmi_init()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

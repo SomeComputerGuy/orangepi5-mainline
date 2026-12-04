@@ -1,7 +1,7 @@
 From 8b478b34a1ceece9b9b211bef745b57eea8c2076 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 22 Jul 2026 23:18:29 +0300
-Subject: [PATCH 184/784] drm/connector: Drop redundant max_bpc field
+Subject: [PATCH 184/785] drm/connector: Drop redundant max_bpc field
 
 Now that all users migrated to the new drmm_connector_hdmi_init()
 signature, max_bpc is provided through struct drm_connector_hdmi_funcs,

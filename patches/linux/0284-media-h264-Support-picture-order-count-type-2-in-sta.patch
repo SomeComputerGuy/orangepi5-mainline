@@ -1,7 +1,7 @@
 From 2413ed52accce613b4ca2c44d920f2d976074f73 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:49:48 +0000
-Subject: [PATCH 284/784] media: h264: Support picture order count type 2 in
+Subject: [PATCH 284/785] media: h264: Support picture order count type 2 in
  stateless encode
 
 Some encoders write the slice header in hardware and can't put a

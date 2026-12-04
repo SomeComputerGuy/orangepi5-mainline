@@ -1,7 +1,7 @@
 From e39041f5264b07e400b647d4a3023286e416351f Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 1 Jun 2026 15:42:59 +0200
-Subject: [PATCH 232/784] drm/rockchip: Select SND_SOC_HDMI_CODEC for
+Subject: [PATCH 232/785] drm/rockchip: Select SND_SOC_HDMI_CODEC for
  ROCKCHIP_DW_HDMI_QP
 
 The HDMI QP bridge driver supports HDMI audio, but this requires

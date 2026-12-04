@@ -1,7 +1,7 @@
 From 173b0f114f62d1b97daa9d18b209113aaf6f93bb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 00:54:49 +0000
-Subject: [PATCH 444/784] pmdomain: rockchip: report domain errors once, with
+Subject: [PATCH 444/785] pmdomain: rockchip: report domain errors once, with
  dev_err_probe()
 
 When a power domain clock is not available yet,

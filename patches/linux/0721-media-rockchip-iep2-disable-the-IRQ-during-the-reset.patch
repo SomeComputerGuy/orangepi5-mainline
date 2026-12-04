@@ -1,7 +1,7 @@
 From 674e6c1c185c75eebfa8778cf6e4da32fce813be Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 21:10:02 +0000
-Subject: [PATCH 721/784] media: rockchip: iep2: disable the IRQ during the
+Subject: [PATCH 721/785] media: rockchip: iep2: disable the IRQ during the
  reset (b4/iep2 v3)
 
 Job 261: the IOMMU handler of the shared IRQ read its registers while

@@ -1,7 +1,7 @@
 From 2f89a45c4622fc12595bca1e13496adc43bfa95a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 17 Aug 2026 15:33:18 +0300
-Subject: [PATCH 205/784] drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
+Subject: [PATCH 205/785] drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
 
 Now that HDMI 2.1 support has been wired in the Rockchip platform
 driver, bump the HDMI version in the bridge library from 2.0 to 2.1,

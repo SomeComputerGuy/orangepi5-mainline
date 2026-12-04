@@ -1,7 +1,7 @@
 From fb6fb637c48a295facfcfbb3e5d0d685f50d2822 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 1 Dec 2026 07:52:27 +0000
-Subject: [PATCH 780/784] accel/rocket: Stop the scheduler before releasing the
+Subject: [PATCH 780/785] accel/rocket: Stop the scheduler before releasing the
  IOMMU group
 
 rocket_core_fini() disables runtime PM and drops the IOMMU group before

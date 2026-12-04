@@ -1,7 +1,7 @@
 From dae98904d00cbbe7c0ef1b13e545356605eaa87d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 01:32:21 +0000
-Subject: [PATCH 697/784] media: rockchip: iep2: Sashiko v1 review fixes
+Subject: [PATCH 697/785] media: rockchip: iep2: Sashiko v1 review fixes
  (b4/iep2 v2 2/3)
 
 iep_fail_job() returns the reference and the second field-rate buffer;

@@ -1,7 +1,7 @@
 From 64debee3b283667a758c7615d9bce346b75c4086 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 20:21:21 +0000
-Subject: [PATCH 771/784] regmap: Don't free the bus context when devm init
+Subject: [PATCH 771/785] regmap: Don't free the bus context when devm init
  fails
 
 Since the devres is added after __regmap_init(), a failure to add it

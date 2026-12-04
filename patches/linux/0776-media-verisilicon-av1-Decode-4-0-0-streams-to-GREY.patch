@@ -1,7 +1,7 @@
 From ad7dcc3bb45d76a55f0ad32fce29a94c2a30cfc6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 07:52:24 +0000
-Subject: [PATCH 776/784] media: verisilicon: av1: Decode 4:0:0 streams to GREY
+Subject: [PATCH 776/785] media: verisilicon: av1: Decode 4:0:0 streams to GREY
 
 For a 4:0:0 stream the post-processor leaves the NV12/P010 chroma at
 zero, which is not a valid 4:2:0 picture. Offer GREY instead, as for

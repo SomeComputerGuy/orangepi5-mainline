@@ -1,7 +1,7 @@
 From 5b0307a735876cd85064c1b2c51e040e274dfc7e Mon Sep 17 00:00:00 2001
 From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 Date: Tue, 24 Nov 2026 21:17:30 +0900
-Subject: [PATCH 704/784] media: v4l2-ctrls: set handler error if array
+Subject: [PATCH 704/785] media: v4l2-ctrls: set handler error if array
  allocation fails
 
 The control framework lets drivers create controls without checking

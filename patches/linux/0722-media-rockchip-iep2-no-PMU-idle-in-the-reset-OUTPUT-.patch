@@ -1,7 +1,7 @@
 From 0c66b5e79bae5e5777f15c5ec967a7b34e9d7db0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 01:08:10 +0000
-Subject: [PATCH 722/784] media: rockchip: iep2: no PMU idle in the reset,
+Subject: [PATCH 722/785] media: rockchip: iep2: no PMU idle in the reset,
  OUTPUT before CAPTURE (b4/iep2 v3)
 
 Job 263: the PD_VDPU idle request also blocks the other devices of the

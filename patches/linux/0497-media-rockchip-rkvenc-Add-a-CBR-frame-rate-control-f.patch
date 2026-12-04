@@ -1,7 +1,7 @@
 From 946f7f6f2cf6f6d13a4138f6bf179dcc5582a590 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 16:59:33 +0000
-Subject: [PATCH 497/784] media: rockchip: rkvenc: Add a CBR frame rate control
+Subject: [PATCH 497/785] media: rockchip: rkvenc: Add a CBR frame rate control
  for H.264
 
 H.264 CBR used the generic mode of the H.264 encode core, which does not

@@ -1,7 +1,7 @@
 From fa07485c0e5b5773112ba47ee5070da6aa88d175 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:02 +0000
-Subject: [PATCH 573/784] media: v4l2-hevc-enc: Add QP limits for the I
+Subject: [PATCH 573/785] media: v4l2-hevc-enc: Add QP limits for the I
  pictures
 
 The frame rate control of the core limits all pictures to the range of

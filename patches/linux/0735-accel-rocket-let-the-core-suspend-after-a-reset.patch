@@ -1,7 +1,7 @@
 From 5e37766c6f95fa0576f602da9a999fe7e99e979a Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sat, 14 Nov 2026 16:05:21 +1300
-Subject: [PATCH 735/784] accel/rocket: let the core suspend after a reset
+Subject: [PATCH 735/785] accel/rocket: let the core suspend after a reset
 
 The reset path drops the runtime PM reference with
 pm_runtime_put_noidle(), which does not let the device suspend, so the

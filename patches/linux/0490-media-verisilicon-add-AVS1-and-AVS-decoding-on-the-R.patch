@@ -1,7 +1,7 @@
 From d00a6c4ec2714bbde6a381c0618861040bf874e9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:53:49 +0000
-Subject: [PATCH 490/784] media: verisilicon: add AVS1 and AVS+ decoding on the
+Subject: [PATCH 490/785] media: verisilicon: add AVS1 and AVS+ decoding on the
  RK3588 AVS+ decoder
 
 The RK3588 has an AVS+ decoder at 0xfdb51000, next to the VPU121: a

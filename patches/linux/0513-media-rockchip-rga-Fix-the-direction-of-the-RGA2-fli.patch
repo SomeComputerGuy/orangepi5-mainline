@@ -1,7 +1,7 @@
 From 1c9efe0a257caaff3996d98b785911c35bbc8864 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:42:04 +0000
-Subject: [PATCH 513/784] media: rockchip: rga: Fix the direction of the RGA2
+Subject: [PATCH 513/785] media: rockchip: rga: Fix the direction of the RGA2
  flips
 
 V4L2_CID_HFLIP produces a vertical flip on the RGA2 and V4L2_CID_VFLIP

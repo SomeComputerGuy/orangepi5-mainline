@@ -1,7 +1,7 @@
 From 1a06df49909e9e8f246ec3eff717e90ef3242337 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:51 +0000
-Subject: [PATCH 370/784] clk: rockchip: rk3588: Round the VOP DCLK dividers to
+Subject: [PATCH 370/785] clk: rockchip: rk3588: Round the VOP DCLK dividers to
  the closest rate
 
 dclk_vop0/1/2_src and dclk_vop3 divide GPLL, CPLL, V0PLL or AUPLL by

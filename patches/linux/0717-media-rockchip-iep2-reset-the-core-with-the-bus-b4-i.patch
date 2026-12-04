@@ -1,7 +1,7 @@
 From 2231fbb7b37627fd23b5e2df58a07f72728d3a94 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 06:23:15 +0000
-Subject: [PATCH 717/784] media: rockchip: iep2: reset the core with the bus
+Subject: [PATCH 717/785] media: rockchip: iep2: reset the core with the bus
  (b4/iep2 v3)
 
 An AXI-only soft reset leaves the core mid-frame, keeping the IOMMU busy:

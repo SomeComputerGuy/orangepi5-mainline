@@ -1,0 +1,419 @@
+From dd9874d6de02ed2eb22f34eea9b220a3bbde91b1 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 4 Dec 2026 01:27:33 +0000
+Subject: [PATCH 785/785] media: verisilicon: AV1 reset after an error: send
+ form (b4/hantro-robust c0810d0b7c42)
+
+Reset by reset-names, idle reset without the abort poll after an error
+interrupt, abort only on timeout, clear the interrupt register.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ .../bindings/media/rockchip-vpu.yaml          |  7 ++
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  1 +
+ drivers/media/platform/verisilicon/hantro.h   |  3 +-
+ .../media/platform/verisilicon/hantro_drv.c   | 35 ++++++--
+ .../media/platform/verisilicon/hantro_hw.h    |  2 +
+ .../verisilicon/rockchip_vpu981_regs.h        |  3 +
+ .../platform/verisilicon/rockchip_vpu_hw.c    | 86 +++++++++++--------
+ drivers/pmdomain/rockchip/pm-domains.c        | 36 +++++---
+ include/soc/rockchip/pm_domains.h             |  7 +-
+ 9 files changed, 118 insertions(+), 62 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/media/rockchip-vpu.yaml b/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
+index 4ab9e340ac76..c23990e57e2d 100644
+--- a/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
++++ b/Documentation/devicetree/bindings/media/rockchip-vpu.yaml
+@@ -88,6 +88,13 @@ properties:
+       - description: APB reset line
+       - description: APB bus interface unit reset line
+ 
++  reset-names:
++    items:
++      - const: axi
++      - const: axi-biu
++      - const: apb
++      - const: apb-biu
++
+ required:
+   - compatible
+   - reg
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+index db981faaada1..c932cf199230 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+@@ -1622,6 +1622,7 @@ av1d: video-codec@fdc70000 {
+ 		power-domains = <&power RK3588_PD_AV1>;
+ 		resets = <&cru SRST_A_AV1>, <&cru SRST_A_AV1_BIU>,
+ 			 <&cru SRST_P_AV1>, <&cru SRST_P_AV1_BIU>;
++		reset-names = "axi", "axi-biu", "apb", "apb-biu";
+ 		iommus = <&av1d_mmu>;
+ 	};
+ 
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 117372a1f2cb..b60b36985e0f 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -220,8 +220,7 @@ enum hantro_core_role {
+  *			dev_ macros.
+  * @clocks:		Array of clock handles.
+  * @resets:		Array of reset handles.
+- * @core_resets:	Resets of the core without its bus interfaces, if
+- *			they differ from @resets.
++ * @core_resets:	AXI and APB resets of the core, without the bus interfaces.
+  * @reg_bases:		Mapped addresses of VPU registers.
+  * @enc_base:		Mapped address of VPU encoder register for convenience.
+  * @dec_base:		Mapped address of VPU decoder register for convenience.
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 3c6cadcedab2..346df9c1b279 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -191,12 +191,12 @@ void hantro_irq_done(struct hantro_dev *vpu,
+  * without translation. Refuse all later jobs on the core then, rather than let
+  * the core access memory with untranslated addresses.
+  */
+-void hantro_iommu_restore(struct hantro_dev *vpu)
++int hantro_iommu_park(struct hantro_dev *vpu)
+ {
+ 	int ret;
+ 
+ 	if (!vpu->empty_domain)
+-		return;
++		return 0;
+ 
+ 	if (vpu->attached_domain)
+ 		iommu_detach_device(vpu->attached_domain, vpu->dev);
+@@ -206,9 +206,18 @@ void hantro_iommu_restore(struct hantro_dev *vpu)
+ 		dev_err(vpu->dev, "Failed to reinitialize the IOMMU (%d), refusing further jobs\n",
+ 			ret);
+ 		vpu->iommu_lost = true;
+-		return;
+ 	}
+ 
++	return ret;
++}
++
++void hantro_iommu_unpark(struct hantro_dev *vpu)
++{
++	int ret;
++
++	if (!vpu->empty_domain)
++		return;
++
+ 	iommu_detach_device(vpu->empty_domain, vpu->dev);
+ 
+ 	if (vpu->attached_domain) {
+@@ -221,6 +230,12 @@ void hantro_iommu_restore(struct hantro_dev *vpu)
+ 	}
+ }
+ 
++void hantro_iommu_restore(struct hantro_dev *vpu)
++{
++	if (!hantro_iommu_park(vpu))
++		hantro_iommu_unpark(vpu);
++}
++
+ void hantro_watchdog(struct work_struct *work)
+ {
+ 	struct hantro_dev *vpu;
+@@ -239,10 +254,7 @@ void hantro_watchdog(struct work_struct *work)
+ 	}
+ }
+ 
+-/*
+- * Called by the interrupt handler instead of hantro_irq_done() for a failed
+- * job whose core must be reset first: the watchdog resets it and ends the job.
+- */
++/* For a failed job whose core needs a reset: the watchdog work resets it and ends the job. */
+ void hantro_irq_reset(struct hantro_dev *vpu)
+ {
+ 	if (cancel_delayed_work(&vpu->watchdog_work)) {
+@@ -1658,7 +1670,12 @@ static struct v4l2_m2m_dev *hantro_get_v4l2_m2m_dev(struct hantro_dev *vpu)
+ 
+ static void hantro_free_empty_domain(void *data)
+ {
+-	iommu_domain_free(data);
++	struct hantro_dev *vpu = data;
++
++	/* Still attached after a failed reset */
++	if (iommu_get_domain_for_dev(vpu->dev) == vpu->empty_domain)
++		hantro_iommu_unpark(vpu);
++	iommu_domain_free(vpu->empty_domain);
+ }
+ 
+ static int hantro_alloc_empty_domain(struct hantro_dev *vpu)
+@@ -1683,7 +1700,7 @@ static int hantro_alloc_empty_domain(struct hantro_dev *vpu)
+ 	vpu->empty_domain = domain;
+ 
+ 	return devm_add_action_or_reset(vpu->dev, hantro_free_empty_domain,
+-					domain);
++					vpu);
+ }
+ 
+ /*
+diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
+index d948725cea41..6e3a1f32a3a9 100644
+--- a/drivers/media/platform/verisilicon/hantro_hw.h
++++ b/drivers/media/platform/verisilicon/hantro_hw.h
+@@ -528,6 +528,8 @@ extern const struct hantro_postproc_ops rockchip_vpu981_postproc_ops;
+ extern const u32 hantro_vp8_dec_mc_filter[8][6];
+ 
+ void hantro_watchdog(struct work_struct *work);
++int hantro_iommu_park(struct hantro_dev *vpu);
++void hantro_iommu_unpark(struct hantro_dev *vpu);
+ void hantro_iommu_restore(struct hantro_dev *vpu);
+ void hantro_irq_done(struct hantro_dev *vpu,
+ 		     enum vb2_buffer_state result);
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
+index e4008da64f19..b88df093b5e2 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_regs.h
+@@ -21,6 +21,9 @@
+ 
+ #define AV1_REG_INTERRUPT		AV1_SWREG(1)
+ #define AV1_REG_INTERRUPT_DEC_RDY_INT	BIT(12)
++#define AV1_REG_INTERRUPT_DEC_ABORT_E	BIT(5)
++#define AV1_REG_INTERRUPT_DEC_IRQ_DIS	BIT(4)
++#define AV1_REG_INTERRUPT_DEC_E		BIT(0)
+ 
+ #define AV1_REG_CONFIG			AV1_SWREG(2)
+ #define AV1_REG_CONFIG_DEC_CLK_GATE_E	BIT(10)
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 1be5324688ad..3de9ce3805bd 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/clk.h>
+ #include <linux/delay.h>
++#include <linux/interrupt.h>
+ #include <linux/iopoll.h>
+ #include <soc/rockchip/pm_domains.h>
+ 
+@@ -880,7 +881,6 @@ static irqreturn_t rk3588_vpu981_irq(int irq, void *dev_id)
+ 	vdpu_write(vpu, 0, AV1_REG_INTERRUPT);
+ 	vdpu_write(vpu, AV1_REG_CONFIG_DEC_CLK_GATE_E, AV1_REG_CONFIG);
+ 
+-	/* The core can still be on the bus after an error: reset it first. */
+ 	if (state == VB2_BUF_STATE_DONE)
+ 		hantro_irq_done(vpu, state);
+ 	else
+@@ -891,19 +891,11 @@ static irqreturn_t rk3588_vpu981_irq(int irq, void *dev_id)
+ 
+ static int rk3588_vpu981_hw_init(struct hantro_dev *vpu)
+ {
+-	struct reset_control *rstc;
+-	int i;
+-
+-	/* AXI and APB resets: items 0 and 2, 1 and 3 are their bus interfaces */
+-	for (i = 0; i < ARRAY_SIZE(vpu->core_resets); i++) {
+-		rstc = __devm_reset_control_get(vpu->dev, NULL, 2 * i,
+-						RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
+-		if (IS_ERR(rstc))
+-			return PTR_ERR(rstc);
+-		vpu->core_resets[i].rstc = rstc;
+-	}
++	vpu->core_resets[0].id = "axi";
++	vpu->core_resets[1].id = "apb";
+ 
+-	return 0;
++	return devm_reset_control_bulk_get_optional_exclusive_released(vpu->dev,
++			ARRAY_SIZE(vpu->core_resets), vpu->core_resets);
+ }
+ 
+ static int rk3036_vpu_hw_init(struct hantro_dev *vpu)
+@@ -1039,45 +1031,69 @@ static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
+ 	vepu_write(vpu, 0, VEPU_REG_INTERRUPT);
+ }
+ 
+-/*
+- * As the vendor driver: stop the bus first and leave the bus interfaces out
+- * of the reset. A reset during a transfer, or of them, hangs the bus.
+- */
++static int rockchip_vpu981_core_reset(void *data)
++{
++	struct hantro_dev *vpu = data;
++	int n = ARRAY_SIZE(vpu->core_resets);
++	int ret;
++
++	ret = reset_control_bulk_assert(n, vpu->core_resets);
++	udelay(5);
++	return reset_control_bulk_deassert(n, vpu->core_resets) ?: ret;
++}
++
+ static void rockchip_vpu981_av1_dec_reset(struct hantro_ctx *ctx)
+ {
+ 	struct hantro_dev *vpu = ctx->core;
+ 	struct reset_control_bulk_data *rst = vpu->core_resets;
+ 	int n = ARRAY_SIZE(vpu->core_resets);
+-	int ret;
++	int irq, ret;
++	u32 status;
+ 
+ 	if (!rst[0].rstc)
+ 		return;
+ 
+-	ret = rockchip_pmu_idle_request(vpu->dev, true);
++	irq = platform_get_irq(vpu->pdev, 0);
++	if (irq < 0)
++		return;
++
++	ret = reset_control_bulk_acquire(n, rst);
+ 	if (ret) {
+-		dev_err(vpu->dev, "Failed to stop the bus (%d), refusing further jobs\n", ret);
+-		vpu->iommu_lost = true;
++		dev_err(vpu->dev, "Failed to acquire the core resets: %d\n", ret);
+ 		return;
+ 	}
+ 
+-	ret = reset_control_bulk_acquire(n, rst);
+-	if (!ret) {
+-		ret = reset_control_bulk_assert(n, rst);
+-		udelay(5);
+-		ret = reset_control_bulk_deassert(n, rst) ?: ret;
+-		reset_control_bulk_release(n, rst);
++	/* After a timeout, keep the handler off the core and the next job. */
++	disable_irq(irq);
++
++	/* A reset during the bus transfers of a running core corrupts memory. */
++	status = vdpu_read(vpu, AV1_REG_INTERRUPT);
++	if (status & AV1_REG_INTERRUPT_DEC_E) {
++		vdpu_write(vpu, status | AV1_REG_INTERRUPT_DEC_ABORT_E |
++			   AV1_REG_INTERRUPT_DEC_IRQ_DIS, AV1_REG_INTERRUPT);
++		if (readl_poll_timeout(vpu->dec_base + AV1_REG_INTERRUPT, status,
++				       !(status & AV1_REG_INTERRUPT_DEC_E), 100, 100000))
++			dev_warn(vpu->dev, "The core does not stop\n");
+ 	}
+-	if (ret)
+-		dev_err(vpu->dev, "Failed to reset the core: %d\n", ret);
+ 
+-	ret = rockchip_pmu_idle_request(vpu->dev, false);
++	/* Unmaps of other contexts must not access the IOMMU with the bus stopped. */
++	if (hantro_iommu_park(vpu))
++		goto out;
++
++	ret = rockchip_pmu_idle_reset(vpu->dev, rockchip_vpu981_core_reset, vpu);
+ 	if (ret) {
+-		dev_err(vpu->dev, "Failed to restart the bus (%d), refusing further jobs\n", ret);
+-		vpu->iommu_lost = true;
+-		return;
++		dev_err(vpu->dev, "Failed to reset the core: %d\n", ret);
++		/* Bus state unknown: keep the IOMMU and the handler off it. */
++		if (ret != -EINVAL && ret != -EIO && ret != -EOPNOTSUPP) {
++			vpu->iommu_lost = true;
++			goto release;
++		}
+ 	}
+-
+-	hantro_iommu_restore(vpu);
++	hantro_iommu_unpark(vpu);
++out:
++	enable_irq(irq);
++release:
++	reset_control_bulk_release(n, rst);
+ }
+ 
+ /*
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index b7fd688cda41..132bf03bc28d 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -757,21 +757,27 @@ static int rockchip_pd_power_off(struct generic_pm_domain *domain)
+ }
+ 
+ /**
+- * rockchip_pmu_idle_request() - Stop or restart the bus of a device's domain
+- * @dev: device in a power domain that is on
+- * @idle: true to stop the bus once its transfers are done, false to restart it
++ * rockchip_pmu_idle_reset() - Reset a device with the bus of its domain stopped
++ * @dev: device with a single power domain, which must be on
++ * @reset: resets the device; must not access the domain
++ * @data: argument of @reset
+  *
+- * Lets a driver reset a device of the domain without a transfer in flight.
++ * A reset during a bus transfer can hang the bus. The caller must keep the
++ * other devices of the domain off the bus during the call. @reset runs with
++ * the PMU mutex held and must not change the state of a power domain.
+  *
+- * Return: 0 on success, a negative error code otherwise.
++ * Return: 0, the error of @reset, -EINVAL if @dev does not have exactly one
++ * Rockchip power domain, -EIO if the domain is off, or the error of the idle
++ * request.
+  */
+-int rockchip_pmu_idle_request(struct device *dev, bool idle)
++int rockchip_pmu_idle_reset(struct device *dev, int (*reset)(void *data),
++			    void *data)
+ {
+ 	struct rockchip_pm_domain *pd;
+ 	struct generic_pm_domain *genpd;
+-	int ret;
++	int ret, ret2;
+ 
+-	if (IS_ERR_OR_NULL(dev->pm_domain))
++	if (!dev->pm_domain)
+ 		return -EINVAL;
+ 
+ 	genpd = pd_to_genpd(dev->pm_domain);
+@@ -781,21 +787,25 @@ int rockchip_pmu_idle_request(struct device *dev, bool idle)
+ 	pd = to_rockchip_pd(genpd);
+ 	guard(mutex)(&pd->pmu->mutex);
+ 
++	if (!rockchip_pmu_domain_is_on(pd))
++		return -EIO;
++
+ 	ret = clk_bulk_enable(pd->num_clks, pd->clks);
+ 	if (ret)
+ 		return ret;
+ 
+ 	rockchip_pmu_ungate_clk(pd, true);
+-	ret = rockchip_pmu_set_idle_request(pd, idle);
+-	if (ret && idle)
+-		rockchip_pmu_set_idle_request(pd, false);
++	ret = rockchip_pmu_set_idle_request(pd, true);
++	if (!ret)
++		ret = reset(data);
++	ret2 = rockchip_pmu_set_idle_request(pd, false);
+ 	rockchip_pmu_ungate_clk(pd, false);
+ 
+ 	clk_bulk_disable(pd->num_clks, pd->clks);
+ 
+-	return ret;
++	return ret ?: ret2;
+ }
+-EXPORT_SYMBOL_GPL(rockchip_pmu_idle_request);
++EXPORT_SYMBOL_GPL(rockchip_pmu_idle_reset);
+ 
+ static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+ 				  struct device *dev)
+diff --git a/include/soc/rockchip/pm_domains.h b/include/soc/rockchip/pm_domains.h
+index 00a1c4a2e573..e1f488140b12 100644
+--- a/include/soc/rockchip/pm_domains.h
++++ b/include/soc/rockchip/pm_domains.h
+@@ -7,7 +7,6 @@
+ #define __SOC_ROCKCHIP_PM_DOMAINS_H__
+ 
+ #include <linux/errno.h>
+-#include <linux/types.h>
+ 
+ struct device;
+ 
+@@ -15,7 +14,8 @@ struct device;
+ 
+ int rockchip_pmu_block(void);
+ void rockchip_pmu_unblock(void);
+-int rockchip_pmu_idle_request(struct device *dev, bool idle);
++int rockchip_pmu_idle_reset(struct device *dev, int (*reset)(void *data),
++			    void *data);
+ 
+ #else /* CONFIG_ROCKCHIP_PM_DOMAINS */
+ 
+@@ -26,7 +26,8 @@ static inline int rockchip_pmu_block(void)
+ 
+ static inline void rockchip_pmu_unblock(void) { }
+ 
+-static inline int rockchip_pmu_idle_request(struct device *dev, bool idle)
++static inline int rockchip_pmu_idle_reset(struct device *dev,
++					  int (*reset)(void *data), void *data)
+ {
+ 	return -EOPNOTSUPP;
+ }

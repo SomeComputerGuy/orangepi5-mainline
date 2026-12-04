@@ -1,7 +1,7 @@
 From c64f4643fed1246735f5d0e041a4346d5c6d92b8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:14:29 +0000
-Subject: [PATCH 569/784] media: verisilicon: rockchip: vpu2: size the decoded
+Subject: [PATCH 569/785] media: verisilicon: rockchip: vpu2: size the decoded
  frames of 16CIF H.263
 
 The VDPU2 H.263 coded format allows the 1152 lines of 16CIF, but the

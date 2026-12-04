@@ -1,7 +1,7 @@
 From 41dc8d9def86989b6ce659279024a94686b9812f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 16:49:56 +0000
-Subject: [PATCH 716/784] mfd: syscon: Put the clock after regmap_exit()
+Subject: [PATCH 716/785] mfd: syscon: Put the clock after regmap_exit()
 
 On the error path, of_syscon_register() puts the clock before
 regmap_exit(), which then unprepares the freed clock. This happens

@@ -1,7 +1,7 @@
 From 973e39b84e01aa8910b40230f8682995b4f5fbd5 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:03 +0000
-Subject: [PATCH 646/784] iommu/arm-smmu-v3: Restore MSI config on resume
+Subject: [PATCH 646/785] iommu/arm-smmu-v3: Restore MSI config on resume
 
 The SMMU's MSI configuration registers (*_IRQ_CFGn) containing target
 address, data and memory attributes lose their state when the SMMU is

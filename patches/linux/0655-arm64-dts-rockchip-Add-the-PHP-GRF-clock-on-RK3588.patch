@@ -1,7 +1,7 @@
 From 99d935615d1a79d3a33f1799697e7567307c1b98 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:41:06 +0000
-Subject: [PATCH 655/784] arm64: dts: rockchip: Add the PHP GRF clock on RK3588
+Subject: [PATCH 655/785] arm64: dts: rockchip: Add the PHP GRF clock on RK3588
 
 The PHP GRF's own clock gate, pclk_grf (CRU_GATE_CON32 bit 1), is not
 modelled; its parent pclk_php_root (bit 0) is. That clock is only held

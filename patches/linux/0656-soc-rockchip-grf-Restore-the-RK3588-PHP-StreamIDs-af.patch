@@ -1,7 +1,7 @@
 From 7d7ac88757f1c4ceb6a08f9370849219d6b5c045 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:56:31 +0000
-Subject: [PATCH 656/784] soc: rockchip: grf: Restore the RK3588 PHP StreamIDs
+Subject: [PATCH 656/785] soc: rockchip: grf: Restore the RK3588 PHP StreamIDs
  after system suspend
 
 The PHP GRF holds the StreamIDs of the masters behind the RK3588 PHP

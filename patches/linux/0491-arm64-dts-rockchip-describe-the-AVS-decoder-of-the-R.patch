@@ -1,7 +1,7 @@
 From fde90d83bca2327d67ff30311556ff1dfb48646e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:53:49 +0000
-Subject: [PATCH 491/784] arm64: dts: rockchip: describe the AVS+ decoder of
+Subject: [PATCH 491/785] arm64: dts: rockchip: describe the AVS+ decoder of
  the RK3588 VPU121
 
 Add the registers of the AVS+ decoder at 0xfdb51000 to the VPU121 node.

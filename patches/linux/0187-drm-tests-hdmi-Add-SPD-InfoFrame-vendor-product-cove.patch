@@ -1,7 +1,7 @@
 From 3df71fa432965bcae984cba135c71f16465616e4 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 12:02:13 +0000
-Subject: [PATCH 187/784] drm/tests: hdmi: Add SPD InfoFrame vendor/product
+Subject: [PATCH 187/785] drm/tests: hdmi: Add SPD InfoFrame vendor/product
  coverage
 
 The vendor and product strings provided through struct

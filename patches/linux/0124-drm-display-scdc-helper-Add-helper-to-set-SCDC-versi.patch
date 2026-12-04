@@ -1,7 +1,7 @@
 From a4ef7b330982d7b6c9b787de5c411d370a627f59 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:33 +0300
-Subject: [PATCH 124/784] drm/display: scdc-helper: Add helper to set SCDC
+Subject: [PATCH 124/785] drm/display: scdc-helper: Add helper to set SCDC
  version information
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

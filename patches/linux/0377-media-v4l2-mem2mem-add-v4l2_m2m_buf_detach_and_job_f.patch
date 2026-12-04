@@ -1,7 +1,7 @@
 From b5f7b9ad8a08789ad74c42a6ebb1f1b8e41d8946 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:58:31 +0000
-Subject: [PATCH 377/784] media: v4l2-mem2mem: add
+Subject: [PATCH 377/785] media: v4l2-mem2mem: add
  v4l2_m2m_buf_detach_and_job_finish()
 
 A mem2mem job ends when the driver returns its buffers, and the next

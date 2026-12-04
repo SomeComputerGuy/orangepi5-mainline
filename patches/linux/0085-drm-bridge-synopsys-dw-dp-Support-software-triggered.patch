@@ -1,7 +1,7 @@
 From d7bc334394ae0d344cba9ca30552d6cf766c5a4c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:18 +0200
-Subject: [PATCH 085/784] drm/bridge: synopsys: dw-dp: Support software
+Subject: [PATCH 085/785] drm/bridge: synopsys: dw-dp: Support software
  triggered OOB HPD
 
 Add support for USB-C DP AltMode out-of-band hotplug handling. The

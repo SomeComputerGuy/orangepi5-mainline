@@ -1,7 +1,7 @@
 From a4fd8f081999b5114aebd51129a8050ecf44a37c Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 29 Jun 2026 23:23:32 +0300
-Subject: [PATCH 178/784] drm/tests: hdmi_state_helper: Convert to
+Subject: [PATCH 178/785] drm/tests: hdmi_state_helper: Convert to
  drmm_connector_hdmi_init()
 
 Switch tests over to the new drmm_connector_hdmi_init() signature, where

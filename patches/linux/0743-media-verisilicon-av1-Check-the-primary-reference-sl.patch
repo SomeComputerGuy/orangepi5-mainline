@@ -1,7 +1,7 @@
 From 3a3123268fd0af1d416f616df5678fce25399395 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 12:18:58 +0000
-Subject: [PATCH 743/784] media: verisilicon: av1: Check the primary reference
+Subject: [PATCH 743/785] media: verisilicon: av1: Check the primary reference
  slot
 
 rockchip_vpu981_av1_dec_set_prob() loads the CDFs of slot

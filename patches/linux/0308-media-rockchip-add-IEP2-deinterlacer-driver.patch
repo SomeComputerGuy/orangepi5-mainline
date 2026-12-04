@@ -1,7 +1,7 @@
 From fce7d3915180f5c3affad83d038f8fdc7b01bc5e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:18 +0000
-Subject: [PATCH 308/784] media: rockchip: add IEP2 deinterlacer driver
+Subject: [PATCH 308/785] media: rockchip: add IEP2 deinterlacer driver
 
 Add a V4L2 mem2mem driver for the IEP2 deinterlacer found in the RK3568
 and RK3588 SoCs.

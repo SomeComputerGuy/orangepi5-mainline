@@ -1,7 +1,7 @@
 From c9bdbe5912cbbd01e6f15affa647638a3588b925 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:43:52 +0000
-Subject: [PATCH 556/784] media: rkvdec: vdpu381: Keep the buffer layout of
+Subject: [PATCH 556/785] media: rkvdec: vdpu381: Keep the buffer layout of
  each VP9 frame
 
 The VP9 back-end addresses the planes and the co-located motion vectors

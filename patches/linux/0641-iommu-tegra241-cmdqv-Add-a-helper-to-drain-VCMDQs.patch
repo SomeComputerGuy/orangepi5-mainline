@@ -1,7 +1,7 @@
 From c87fcbb92dd5df347d63baad193511d7e1a6a9b0 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:44:58 +0000
-Subject: [PATCH 641/784] iommu/tegra241-cmdqv: Add a helper to drain VCMDQs
+Subject: [PATCH 641/785] iommu/tegra241-cmdqv: Add a helper to drain VCMDQs
 
 The tegra241-cmdqv driver supports vCMDQs which need to be drained
 before suspending the SMMU. The current driver implementation only uses

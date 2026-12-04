@@ -1,7 +1,7 @@
 From 32e38545914be632b2d986046bf1dc56dd315ca4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:13:06 +0000
-Subject: [PATCH 621/784] crypto: rockchip: rk2 - do not allow manual unbind
+Subject: [PATCH 621/785] crypto: rockchip: rk2 - do not allow manual unbind
 
 The algorithm templates (rkc->algs) and the device state are freed in
 remove(). A transform keeps a reference on its crypto_alg and on the

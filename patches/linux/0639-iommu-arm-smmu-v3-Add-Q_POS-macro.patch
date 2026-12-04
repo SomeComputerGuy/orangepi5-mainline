@@ -1,7 +1,7 @@
 From b4fe9e71273b1db4b3c9097e44c05ad28321f8fd Mon Sep 17 00:00:00 2001
 From: Nicolin Chen <nicolinc@nvidia.com>
 Date: Tue, 15 Sep 2026 09:38:15 -0700
-Subject: [PATCH 639/784] iommu/arm-smmu-v3: Add Q_POS() macro
+Subject: [PATCH 639/785] iommu/arm-smmu-v3: Add Q_POS() macro
 
 A queue position, the wrap bit combined with the index, is Q_WRP | Q_IDX.
 It is a (max_n_shift + 1)-bit value that wraps at twice the queue capacity.

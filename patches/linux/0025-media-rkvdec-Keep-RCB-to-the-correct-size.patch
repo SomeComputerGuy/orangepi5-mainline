@@ -1,7 +1,7 @@
 From 353022df20dc6e881abf9afa024b3be6a3bfb8a8 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:11 -0400
-Subject: [PATCH 025/784] media: rkvdec: Keep RCB to the correct size
+Subject: [PATCH 025/785] media: rkvdec: Keep RCB to the correct size
 
 Currently, if a video changes resolution, the RCB size might be too small
 and the HW could try to write out of the allocated buffer.

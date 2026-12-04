@@ -1,7 +1,7 @@
 From 451c94e0040ee6399bafba213bf16dcce1e0567d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 12 Mar 2026 17:55:32 +0200
-Subject: [PATCH 191/784] drm/display: scdc: Add missing HDMI 2.1 FRL register
+Subject: [PATCH 191/785] drm/display: scdc: Add missing HDMI 2.1 FRL register
  definitions
 
 HDMI 2.1 introduced Fixed Rate Link (FRL) as a new physical layer

@@ -1,7 +1,7 @@
 From 3880d98cde457f7cd57209ffce8825f7a0d0f647 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 11:20:59 +0000
-Subject: [PATCH 754/784] media: rockchip: iep2: v5: clear iommu_lost on
+Subject: [PATCH 754/785] media: rockchip: iep2: v5: clear iommu_lost on
  runtime suspend (b4/iep2 v5)
 
 A failed restore failed every later job: device_run() skips the PM

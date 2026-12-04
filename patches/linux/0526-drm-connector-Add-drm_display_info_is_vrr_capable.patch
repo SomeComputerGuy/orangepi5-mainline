@@ -1,7 +1,7 @@
 From de307eda64d3a641923da769e6404806e09748c7 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:27:13 +0000
-Subject: [PATCH 526/784] drm/connector: Add drm_display_info_is_vrr_capable
+Subject: [PATCH 526/785] drm/connector: Add drm_display_info_is_vrr_capable
 
 Add a function to return whether a sink, as described by a
 drm_display_info struct, is capable of receiving VRR signals.

@@ -1,7 +1,7 @@
 From 8ccd11b87b9989ecf1f72e09ba1032394b9aeee2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:18 +0000
-Subject: [PATCH 309/784] arm64: dts: rockchip: add IEP2 deinterlacer to RK3588
+Subject: [PATCH 309/785] arm64: dts: rockchip: add IEP2 deinterlacer to RK3588
 
 Add the IEP2 deinterlacer and its IOMMU to the RK3588 base dtsi. Both
 share GIC SPI 117 and sit in the VDPU power domain.

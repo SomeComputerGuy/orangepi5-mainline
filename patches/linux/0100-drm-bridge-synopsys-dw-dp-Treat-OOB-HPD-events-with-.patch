@@ -1,7 +1,7 @@
 From 9354a2358e803e76372deaa6fdc453386b08996f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:17:26 +0000
-Subject: [PATCH 100/784] drm/bridge: synopsys: dw-dp: Treat OOB HPD events
+Subject: [PATCH 100/785] drm/bridge: synopsys: dw-dp: Treat OOB HPD events
  with HPD high as IRQ_HPD
 
 With USB-C DisplayPort Alt Mode the HPD signal reaches the controller

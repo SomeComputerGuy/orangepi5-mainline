@@ -1,7 +1,7 @@
 From 1f73d8ba6b8db74c9f9133e934d438799e21029f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 08:31:10 +0000
-Subject: [PATCH 339/784] drm/rockchip: dw_hdmi_qp: Program the PHY in the
+Subject: [PATCH 339/785] drm/rockchip: dw_hdmi_qp: Program the PHY in the
  commit, not in atomic_check
 
 dw_hdmi_qp_rockchip_encoder_atomic_check() switches the HDMI PHY between

@@ -1,7 +1,7 @@
 From 931ae1335e7f16ab376e32d00daf753288e9585c Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
-Subject: [PATCH 520/784] drm/atomic-helper: Set mode_changed on vrr_enabled
+Subject: [PATCH 520/785] drm/atomic-helper: Set mode_changed on vrr_enabled
  change
 
 A change in whether VRR is enabled or not on a CRTC will be of interest

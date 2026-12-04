@@ -1,7 +1,7 @@
 From 2eecaa2fb327e7bed921b5158ece2cf064a5c7cc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 04:30:52 +0000
-Subject: [PATCH 741/784] lockdep: Use this_cpu_read() in
+Subject: [PATCH 741/785] lockdep: Use this_cpu_read() in
  lockdep_assert_RT_in_threaded_ctx()
 
 lockdep_hardirq_context() is raw_cpu_read(). In preemptible code the

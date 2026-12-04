@@ -1,7 +1,7 @@
 From dc96f13bd76d689ba07b939033afd2c585f99f18 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:20 +0200
-Subject: [PATCH 453/784] drm/dp: Add drm_dp_hdr_metadata_infoframe_sdp_pack()
+Subject: [PATCH 453/785] drm/dp: Add drm_dp_hdr_metadata_infoframe_sdp_pack()
 
 i915 packs HDR static metadata into an HDR Metadata InfoFrame SDP
 (DP 1.4a spec, Table 2-100 and Table 2-101) with a driver-private

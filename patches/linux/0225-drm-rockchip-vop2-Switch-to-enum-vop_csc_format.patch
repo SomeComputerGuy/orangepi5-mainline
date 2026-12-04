@@ -1,7 +1,7 @@
 From 01ea05ec71aaacb684aa1169fdd69042cee58d34 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:44 +0200
-Subject: [PATCH 225/784] drm/rockchip: vop2: Switch to enum vop_csc_format
+Subject: [PATCH 225/785] drm/rockchip: vop2: Switch to enum vop_csc_format
 
 Improve code readability in vop2_setup_csc_mode() by using enum
 vop_csc_format for the csc_mode variable, as well as for the return type

@@ -1,7 +1,7 @@
 From bb5be700622b5d9176ab90b8f7d18ba1e6f1342b Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:44:59 +0000
-Subject: [PATCH 642/784] iommu/arm-smmu-v3: Add a helper to drain cmd queues
+Subject: [PATCH 642/785] iommu/arm-smmu-v3: Add a helper to drain cmd queues
 
 Before we suspend SMMU, we want to ensure that all commands (especially
 ATC_INV) have been flushed by the CMDQ, i.e. the CMDQs are empty.

@@ -1,7 +1,7 @@
 From 2dd99d0da4331f6b4bfd5c3c98a9ca25d9e003b5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 1 Oct 2026 15:12:40 +0200
-Subject: [PATCH 412/784] phy: rockchip: inno-usb2: drop duplicated update of
+Subject: [PATCH 412/785] phy: rockchip: inno-usb2: drop duplicated update of
  rport->suspended
 
 rockchip_usb2phy_power_on and rockchip_usb2phy_power_off already update

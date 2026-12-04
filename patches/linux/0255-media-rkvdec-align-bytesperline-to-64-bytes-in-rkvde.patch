@@ -1,7 +1,7 @@
 From 70b10fa1c9caad4e323dfff1805a1a299c090a9a Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sun, 26 Jul 2026 15:25:37 -0500
-Subject: [PATCH 255/784] media: rkvdec: align bytesperline to 64 bytes in
+Subject: [PATCH 255/785] media: rkvdec: align bytesperline to 64 bytes in
  rkvdec_fill_decoded_pixfmt()
 
 Ensure bytesperline is 64-byte aligned and scale sizeimage accordingly.

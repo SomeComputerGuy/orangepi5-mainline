@@ -1,7 +1,7 @@
 From 52861accd8a9f33ac84026a460af32f11b8ddb1c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:19:53 +0000
-Subject: [PATCH 538/784] drm/crtc-helper: Add a helper to set up the VRR range
+Subject: [PATCH 538/785] drm/crtc-helper: Add a helper to set up the VRR range
  of a mode
 
 The VRR state of a CRTC holds the vtotal of the mode at the highest and

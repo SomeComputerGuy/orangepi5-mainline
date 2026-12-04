@@ -1,7 +1,7 @@
 From 1459c5f289c4fe251c4d0852ced37f60bee7f1db Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:10 +0200
-Subject: [PATCH 077/784] drm/bridge: synopsys: dw-dp: Document missing reset
+Subject: [PATCH 077/785] drm/bridge: synopsys: dw-dp: Document missing reset
  line deassert
 
 If the driver uses devm_reset_control_get_exclusive_deasserted() instead

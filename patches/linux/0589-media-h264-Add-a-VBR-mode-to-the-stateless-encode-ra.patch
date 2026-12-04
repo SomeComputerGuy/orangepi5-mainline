@@ -1,7 +1,7 @@
 From befcac94ae729afda53e87c7f6930528127e3fbd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:45:17 +0000
-Subject: [PATCH 589/784] media: h264: Add a VBR mode to the stateless encode
+Subject: [PATCH 589/785] media: h264: Add a VBR mode to the stateless encode
  rate control
 
 The core reads V4L2_CID_MPEG_VIDEO_BITRATE and _BITRATE_PEAK for

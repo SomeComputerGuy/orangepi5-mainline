@@ -1,7 +1,7 @@
 From 1cb3a6e24df31205c4d4dd26d566c73e476eb117 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:52:55 +0000
-Subject: [PATCH 604/784] media: verisilicon: Refuse jobs on a core that lost
+Subject: [PATCH 604/785] media: verisilicon: Refuse jobs on a core that lost
  the main IOMMU domain
 
 fixup for the k17 multi-core support with the hantro-robust v2 restore: a

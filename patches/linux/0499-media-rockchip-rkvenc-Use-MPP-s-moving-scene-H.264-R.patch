@@ -1,7 +1,7 @@
 From eb0d4535f6167ad36e4c8cf548782dea6ebbb3b9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:01:14 +0000
-Subject: [PATCH 499/784] media: rockchip: rkvenc: Use MPP's moving-scene H.264
+Subject: [PATCH 499/785] media: rockchip: rkvenc: Use MPP's moving-scene H.264
  RDO tuning
 
 The H.264 mode decision and motion search registers had the values of

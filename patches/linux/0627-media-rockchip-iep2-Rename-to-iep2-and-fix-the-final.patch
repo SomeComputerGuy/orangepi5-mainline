@@ -1,7 +1,7 @@
 From cb93211554589a77e22fea73ff767911d3be9ea6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 19:15:28 +0000
-Subject: [PATCH 627/784] media: rockchip: iep2: Rename to iep2 and fix the
+Subject: [PATCH 627/785] media: rockchip: iep2: Rename to iep2 and fix the
  final review findings
 
 Bring the IEP2 driver, binding, DT node and documentation to the state

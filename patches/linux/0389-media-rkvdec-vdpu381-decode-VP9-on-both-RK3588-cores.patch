@@ -1,7 +1,7 @@
 From 399edb7fa1bf5d7e1e647ed8900327036632d719 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 04:03:28 +0000
-Subject: [PATCH 389/784] media: rkvdec: vdpu381: decode VP9 on both RK3588
+Subject: [PATCH 389/785] media: rkvdec: vdpu381: decode VP9 on both RK3588
  cores with the CCU
 
 VP9 streams are decoded with the cores disconnected from the CCU, one

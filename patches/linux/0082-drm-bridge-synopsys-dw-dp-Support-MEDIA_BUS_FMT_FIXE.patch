@@ -1,7 +1,7 @@
 From c7119e74bce7307143f116d42cdfc086e59d0e8d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:15 +0200
-Subject: [PATCH 082/784] drm/bridge: synopsys: dw-dp: Support
+Subject: [PATCH 082/785] drm/bridge: synopsys: dw-dp: Support
  MEDIA_BUS_FMT_FIXED
 
 Add support for MEDIA_BUS_FMT_FIXED, which is e.g. requested for USB-C

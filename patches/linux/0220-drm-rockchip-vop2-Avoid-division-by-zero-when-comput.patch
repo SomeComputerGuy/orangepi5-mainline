@@ -1,7 +1,7 @@
 From 96e97731f48e60e7e7d23f065728a69b8ae280fb Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:39 +0200
-Subject: [PATCH 220/784] drm/rockchip: vop2: Avoid division by zero when
+Subject: [PATCH 220/785] drm/rockchip: vop2: Avoid division by zero when
  computing max_dclk
 
 The DCLK reparenting logic in vop2_crtc_atomic_enable() is gated only on

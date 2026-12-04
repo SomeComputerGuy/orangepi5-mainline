@@ -1,7 +1,7 @@
 From 66f7c2b50626c6fbeefbe1d359b38cd35aeb8cf2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 03:25:41 +0000
-Subject: [PATCH 707/784] media: v4l2-hevc-enc: shrink the ref_step() stack
+Subject: [PATCH 707/785] media: v4l2-hevc-enc: shrink the ref_step() stack
  frame
 
 ref_step() needs 1264 bytes of stack with KASAN, over the 1024 byte

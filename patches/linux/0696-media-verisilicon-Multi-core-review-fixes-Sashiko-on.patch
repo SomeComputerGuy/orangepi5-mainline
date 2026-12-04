@@ -1,7 +1,7 @@
 From 72a324ea1414e3e365042129755ec564ec423839 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:49:28 +0000
-Subject: [PATCH 696/784] media: verisilicon: Multi-core review fixes (Sashiko
+Subject: [PATCH 696/785] media: verisilicon: Multi-core review fixes (Sashiko
  on RFC v1)
 
 Fail the probe on a failed component match instead of passing an ERR_PTR on, without leaking the node, and cancel every core's watchdog before unregistering. Same code as b4/hantro-multicore v2 patch 3.

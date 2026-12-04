@@ -1,7 +1,7 @@
 From 7d6f6146cc54944bd724152c316cfdfa59f3c9cf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 08:48:06 +0000
-Subject: [PATCH 709/784] pmdomain: rockchip: Add rockchip_pmu_idle_request()
+Subject: [PATCH 709/785] pmdomain: rockchip: Add rockchip_pmu_idle_request()
 
 A device reset during a bus transfer can hang the bus of its domain.
 Let drivers stop the bus first, as the vendor kernel does around resets.

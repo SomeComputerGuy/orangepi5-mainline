@@ -1,7 +1,7 @@
 From 3252df9258f6ada1f4b3f188def0a96828fa755e Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:45 +0200
-Subject: [PATCH 200/784] drm/bridge: dw-hdmi-qp: Log resolution and refresh
+Subject: [PATCH 200/785] drm/bridge: dw-hdmi-qp: Log resolution and refresh
  rate in atomic_enable()
 
 The debug entry in the HDMI branch of dw_hdmi_qp_bridge_atomic_enable()

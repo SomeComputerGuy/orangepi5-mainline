@@ -1,7 +1,7 @@
 From ae000fcd6ccc5bfad41048f8f580023d681e223a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:33 +0300
-Subject: [PATCH 164/784] drm/bridge: inno-hdmi: Advertise HDMI 1.2
+Subject: [PATCH 164/785] drm/bridge: inno-hdmi: Advertise HDMI 1.2
  capabilities
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,7 +1,7 @@
 From a7851396120fcaca5d02b8fa2c3cb89d402b1aae Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:08 +0200
-Subject: [PATCH 054/784] phy: rockchip: usbdp: Properly handle
+Subject: [PATCH 054/785] phy: rockchip: usbdp: Properly handle
  TYPEC_STATE_SAFE and TYPEC_STATE_USB
 
 Handle TYPEC_STATE_SAFE and TYPEC_STATE_USB Type-C state events,

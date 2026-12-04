@@ -1,7 +1,7 @@
 From ca5194bb2fca34b3410eb07c9946bded1c37b198 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 19:21:36 +0000
-Subject: [PATCH 756/784] media: rockchip: iep2: v5d: watchdog waits for a late
+Subject: [PATCH 756/785] media: rockchip: iep2: v5d: watchdog waits for a late
  IRQ thread, INT_CLR before INT_EN (b4/iep2 v5d)
 
 = b4/iep2 v5 3/4 f371f3eabef4 + 2/4 3b43d2b3576d deltas (Fable review-1126 S1, S2, N1-N3).

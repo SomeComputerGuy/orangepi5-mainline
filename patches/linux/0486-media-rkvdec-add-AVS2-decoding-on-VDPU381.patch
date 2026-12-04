@@ -1,7 +1,7 @@
 From 19c000d2d5ebeb1cf785c84c4de30f3ce10c69fc Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:06:13 +0000
-Subject: [PATCH 486/784] media: rkvdec: add AVS2 decoding on VDPU381
+Subject: [PATCH 486/785] media: rkvdec: add AVS2 decoding on VDPU381
 
 The VDPU381 decoder cores of the RK3588 decode AVS2 (GB/T 33475.2,
 IEEE 1857.4) Main and Main10, in decoding mode 3 of the same register

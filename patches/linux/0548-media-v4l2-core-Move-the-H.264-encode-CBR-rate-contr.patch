@@ -1,7 +1,7 @@
 From bdab4253ca53f2bd585b235aea474d804e86331d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 19:48:33 +0000
-Subject: [PATCH 548/784] media: v4l2-core: Move the H.264 encode CBR rate
+Subject: [PATCH 548/785] media: v4l2-core: Move the H.264 encode CBR rate
  control to a helper
 
 The constant bitrate mode of the H.264 encode core does not depend on the

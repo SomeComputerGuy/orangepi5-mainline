@@ -1,7 +1,7 @@
 From 1bbb440beaee495c819caa1d91992580dbbe6077 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 09:10:11 +0000
-Subject: [PATCH 440/784] media: rockchip: rga: Reset a core whose job failed
+Subject: [PATCH 440/785] media: rockchip: rga: Reset a core whose job failed
  or timed out
 
 The driver finishes a job only when the core reports that it is done. A

@@ -1,7 +1,7 @@
 From 0a2ba8d604777828a7bf816bec2b76cf570813f6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:16:39 +0000
-Subject: [PATCH 266/784] media: verisilicon: Make the codec run error handling
+Subject: [PATCH 266/785] media: verisilicon: Make the codec run error handling
  consistent
 
 When a codec .run() operation fails, device_run() finishes the job with

@@ -1,7 +1,7 @@
 From bd61ae0d0d4621ac54668d2d34f544651f290daf Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:18:30 +0000
-Subject: [PATCH 671/784] media: verisilicon: Acquire the reset lines only
+Subject: [PATCH 671/785] media: verisilicon: Acquire the reset lines only
  while using them
 
 The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four

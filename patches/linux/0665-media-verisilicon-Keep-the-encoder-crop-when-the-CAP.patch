@@ -1,7 +1,7 @@
 From 1b981fe70a75b2e97b4039adefd6b0b5b9b10c36 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:12:35 +0000
-Subject: [PATCH 665/784] media: verisilicon: Keep the encoder crop when the
+Subject: [PATCH 665/785] media: verisilicon: Keep the encoder crop when the
  CAPTURE format is re-applied
 
 S_SELECTION stores the crop in the CAPTURE format. Setting the same

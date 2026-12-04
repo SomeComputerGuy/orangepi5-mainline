@@ -1,7 +1,7 @@
 From b088431442bca4db304c54f65f70e9ed0aaaf975 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:03 +0200
-Subject: [PATCH 049/784] phy: rockchip: usbdp: Register DP aux bridge
+Subject: [PATCH 049/785] phy: rockchip: usbdp: Register DP aux bridge
 
 Add support to use USB-C connectors with the DP altmode helper code on
 devicetree based platforms. To get this working there must be a DRM

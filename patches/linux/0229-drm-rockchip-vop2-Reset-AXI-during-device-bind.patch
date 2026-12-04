@@ -1,7 +1,7 @@
 From 6cbe8f59d6a2cc6b54e08e20f65de06b0ee05d7c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Fri, 4 Sep 2026 18:17:20 +0200
-Subject: [PATCH 229/784] drm/rockchip: vop2: Reset AXI during device bind
+Subject: [PATCH 229/785] drm/rockchip: vop2: Reset AXI during device bind
 
 When VOP2 is already running due to a previous stage (e.g. vendor U-Boot
 setups DSI display of the RK3588 EVB1), the system ends up with the

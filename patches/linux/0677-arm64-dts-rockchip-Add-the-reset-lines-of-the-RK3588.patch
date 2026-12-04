@@ -1,7 +1,7 @@
 From 5093d916f2df29456440728aefa64a317bf52141 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:14:58 +0000
-Subject: [PATCH 677/784] arm64: dts: rockchip: Add the reset lines of the
+Subject: [PATCH 677/785] arm64: dts: rockchip: Add the reset lines of the
  RK3588 VEPU121 IOMMUs
 
 Each VEPU121 IOMMU shares the AXI and AHB resets of its encoder core.

@@ -1,7 +1,7 @@
 From ec530737c8bd6aede898570ea5e1741586e4e44b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 17:32:36 +0000
-Subject: [PATCH 297/784] arm64: dts: rockchip: Add the encoder interrupt of
+Subject: [PATCH 297/785] arm64: dts: rockchip: Add the encoder interrupt of
  the RK3588 VPU121
 
 The VPU121 of the RK3588 at 0xfdb50000 is a VDPU2 decoder, with its

@@ -1,7 +1,7 @@
 From 2f277d755c232daac77d38ae455512b93a3c19c0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:03:23 +0000
-Subject: [PATCH 378/784] media: rkvdec: complete decode jobs independently of
+Subject: [PATCH 378/785] media: rkvdec: complete decode jobs independently of
  the m2m job
 
 With several cores, rkvdec lets the m2m framework run one job per core

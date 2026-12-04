@@ -1,7 +1,7 @@
 From 219943126075271a550d520da6a24efc1718e89a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 11:59:10 +0000
-Subject: [PATCH 256/784] media: rkvdec: vdpu381-vp9: adapt to the multi-core
+Subject: [PATCH 256/785] media: rkvdec: vdpu381-vp9: adapt to the multi-core
  core/master split
 
 The VDPU381 VP9 backend was written against the single-core driver and

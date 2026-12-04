@@ -1,7 +1,7 @@
 From 912e35c5fa68cf7cefc99b8c21d50c7e04e16bd0 Mon Sep 17 00:00:00 2001
 From: Shawn Lin <shawn.lin@rock-chips.com>
 Date: Mon, 31 Aug 2026 14:36:44 +0800
-Subject: [PATCH 417/784] phy: rockchip: naneng-combphy: Fix TX detect RX
+Subject: [PATCH 417/785] phy: rockchip: naneng-combphy: Fix TX detect RX
  termination errata
 
 Some PHY revisions may fail to detect the peer RX's termination

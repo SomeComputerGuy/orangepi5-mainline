@@ -1,7 +1,7 @@
 From d223c6a2c157a8e072e3b52fb04fd13d26a1d0f7 Mon Sep 17 00:00:00 2001
 From: Frank Zhang <rmxpzlb@gmail.com>
 Date: Tue, 12 May 2026 18:31:53 +0800
-Subject: [PATCH 215/784] drm/bridge: dw-hdmi-qp: Guard clear_audio_infoframe
+Subject: [PATCH 215/785] drm/bridge: dw-hdmi-qp: Guard clear_audio_infoframe
  when PHY is down
 
 The following panic was observed during system reboot:

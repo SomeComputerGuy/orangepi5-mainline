@@ -1,7 +1,7 @@
 From 6a8dac7278b8bb6a1b923411b8fd34b2580fcfc0 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:21 +0200
-Subject: [PATCH 454/784] drm/display: bridge-connector: Preserve max bpc
+Subject: [PATCH 454/785] drm/display: bridge-connector: Preserve max bpc
  across connector reset
 
 drm_connector_attach_max_bpc_property() initializes max_requested_bpc

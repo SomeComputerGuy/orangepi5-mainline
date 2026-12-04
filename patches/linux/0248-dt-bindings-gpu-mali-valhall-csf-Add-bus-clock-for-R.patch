@@ -1,7 +1,7 @@
 From 8877b119bb94ab7588c557d76e2a3db4670b4511 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Thu, 29 Oct 2026 17:06:24 +0000
-Subject: [PATCH 248/784] dt-bindings: gpu: mali-valhall-csf: Add bus clock for
+Subject: [PATCH 248/785] dt-bindings: gpu: mali-valhall-csf: Add bus clock for
  RK3588
 
 On RK3588 the GPU core clock is provided by the TF-A firmware through

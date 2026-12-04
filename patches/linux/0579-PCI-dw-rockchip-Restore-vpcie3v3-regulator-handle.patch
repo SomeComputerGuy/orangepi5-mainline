@@ -1,7 +1,7 @@
 From 2dbb06c8a67cdc7174ad1c57613bb6619bdc77bc Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:10 +0100
-Subject: [PATCH 579/784] PCI: dw-rockchip: Restore vpcie3v3 regulator handle
+Subject: [PATCH 579/785] PCI: dw-rockchip: Restore vpcie3v3 regulator handle
 
 This reverts commit c930b10f17c0 ("PCI: dw-rockchip: Simplify regulator
 setup with devm_regulator_get_enable_optional()"), which nicely cleaned

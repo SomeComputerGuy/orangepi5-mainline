@@ -1,7 +1,7 @@
 From 56d29af304ff3b9a0db282e6c1f6106c6a5fba90 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:03:24 +0000
-Subject: [PATCH 511/784] media: rockchip: rga: Support NV15 and P010 on the
+Subject: [PATCH 511/785] media: rockchip: rga: Support NV15 and P010 on the
  RGA3
 
 The RGA3 reads and writes 10-bit YUV 4:2:0, either packed (NV15, the

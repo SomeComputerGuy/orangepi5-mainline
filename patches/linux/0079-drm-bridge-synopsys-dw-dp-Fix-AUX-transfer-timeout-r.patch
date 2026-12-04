@@ -1,7 +1,7 @@
 From 22ac878d53def2f2b2108eb072134f5f31b8c5a7 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:12 +0200
-Subject: [PATCH 079/784] drm/bridge: synopsys: dw-dp: Fix AUX transfer timeout
+Subject: [PATCH 079/785] drm/bridge: synopsys: dw-dp: Fix AUX transfer timeout
  race condition
 
 The DP AUX transfer method uses a completion triggered by an interrupt,

@@ -1,7 +1,7 @@
 From d6f1b5f63ab079e45056d278ce6bddb70e049b25 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:54 +0200
-Subject: [PATCH 040/784] phy: rockchip: usbdp: Keep clocks running on PHY
+Subject: [PATCH 040/785] phy: rockchip: usbdp: Keep clocks running on PHY
  re-init
 
 When a mode change is required rk_udphy_power_on() disables

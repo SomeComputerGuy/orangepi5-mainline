@@ -1,7 +1,7 @@
 From 0825b21b49805ed6340a7f81d2c42fe8340c52d2 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:17 +0100
-Subject: [PATCH 586/784] PCI: dw-rockchip: Add system PM support
+Subject: [PATCH 586/785] PCI: dw-rockchip: Add system PM support
 
 Add system PM support for Rockchip PCIe Designware Controllers.
 

@@ -1,7 +1,7 @@
 From d8cc1d4fb0249a056788368243a7ae2c7e46d7fb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:01:59 +0000
-Subject: [PATCH 273/784] media: verisilicon: Keep the encoder coded size in
+Subject: [PATCH 273/785] media: verisilicon: Keep the encoder coded size in
  sync with OUTPUT
 
 On the encoder, setting the CAPTURE (coded) format resets the OUTPUT

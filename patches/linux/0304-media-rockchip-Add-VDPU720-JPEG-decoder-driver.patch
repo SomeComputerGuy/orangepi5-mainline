@@ -1,7 +1,7 @@
 From bf730bb4791170038278b92bb923a53f4f38e887 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:39:15 +0000
-Subject: [PATCH 304/784] media: rockchip: Add VDPU720 JPEG decoder driver
+Subject: [PATCH 304/785] media: rockchip: Add VDPU720 JPEG decoder driver
 
 Add a driver for the dedicated JPEG decoder of the RK3588 (VDPU720, also
 called rkjpegd). The hardware decodes the entropy coded segment of a

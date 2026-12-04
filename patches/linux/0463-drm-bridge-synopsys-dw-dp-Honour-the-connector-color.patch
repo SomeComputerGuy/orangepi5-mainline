@@ -1,7 +1,7 @@
 From 8c4d6ca63ddb6e3176d7d0a582e54c0045f9b271 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:33:15 +0000
-Subject: [PATCH 463/784] drm/bridge: synopsys: dw-dp: Honour the connector
+Subject: [PATCH 463/785] drm/bridge: synopsys: dw-dp: Honour the connector
  color format
 
 drm_atomic_bridge_chain_select_bus_fmts() applies the connector "color

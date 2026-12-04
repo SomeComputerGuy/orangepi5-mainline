@@ -1,7 +1,7 @@
 From e494540ff511edab7e2f6a3afccf5403f00c58a7 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:27 +0200
-Subject: [PATCH 062/784] phy: rockchip: usbdp: Add reset hook support for dwc3
+Subject: [PATCH 062/785] phy: rockchip: usbdp: Add reset hook support for dwc3
 
 When TCPM (Type-C Port Manager) triggers a orientation or mux
 change, the PHY needs to reset. This results in the PHY no longer

@@ -1,7 +1,7 @@
 From 05fcdf2d6740c4c46b4c7bf53c5c58d7524fe377 Mon Sep 17 00:00:00 2001
 From: Diederik de Haas <diederik@cknow-tech.com>
 Date: Thu, 1 Oct 2026 19:34:51 +0200
-Subject: [PATCH 006/784] media: rkvdec: Switch to modern PM_OPS
+Subject: [PATCH 006/785] media: rkvdec: Switch to modern PM_OPS
 
 A new set of modern PM_OPS macros got defined in commit
 1a3c7bb08826 ("PM: core: Add new *_PM_OPS macros, deprecate old ones")

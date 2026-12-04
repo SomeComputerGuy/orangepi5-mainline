@@ -1,7 +1,7 @@
 From 77990809f01808db327f664e48ab50b5aa4d1de1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 13:33:30 +0000
-Subject: [PATCH 680/784] crypto: rockchip: rk2 - hash multi-entry scatterlists
+Subject: [PATCH 680/785] crypto: rockchip: rk2 - hash multi-entry scatterlists
  in hardware
 
 Chain one LLI per entry, STRING_FIRST on the first and STRING_LAST on

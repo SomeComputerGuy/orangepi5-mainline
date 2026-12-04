@@ -1,7 +1,7 @@
 From 5dc7cbbf12baaeebb2bf5e5ca23e74b85e4cf20a Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:08 +0200
-Subject: [PATCH 075/784] drm/bridge: synopsys: dw-dp: Fix incorrect resource
+Subject: [PATCH 075/785] drm/bridge: synopsys: dw-dp: Fix incorrect resource
  lifetimes in bind callback
 
 Currently the Synopsys DesignWare DP controller driver's bind function

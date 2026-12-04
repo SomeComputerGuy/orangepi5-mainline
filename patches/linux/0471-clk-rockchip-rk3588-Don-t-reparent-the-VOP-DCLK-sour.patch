@@ -1,7 +1,7 @@
 From 24d8fe8b26749c69e1af12205368fa0ada3a23ca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 19:05:39 +0000
-Subject: [PATCH 471/784] clk: rockchip: rk3588: Don't reparent the VOP DCLK
+Subject: [PATCH 471/785] clk: rockchip: rk3588: Don't reparent the VOP DCLK
  sources on a rate change
 
 The VOP2 DCLK sources dclk_vop0_src, dclk_vop1_src, dclk_vop2_src and

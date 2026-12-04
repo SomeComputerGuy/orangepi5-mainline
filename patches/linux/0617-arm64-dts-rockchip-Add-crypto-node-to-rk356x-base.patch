@@ -1,7 +1,7 @@
 From 52a9fd030d99910df2a7fd519ebc15b8e78f0b9a Mon Sep 17 00:00:00 2001
 From: Dawid Olesinski <dawidro@gmail.com>
 Date: Sun, 16 Aug 2026 20:39:46 +0100
-Subject: [PATCH 617/784] arm64: dts: rockchip: Add crypto node to rk356x-base
+Subject: [PATCH 617/785] arm64: dts: rockchip: Add crypto node to rk356x-base
 
 Add the device tree node for the V2 cryptographic hardware accelerator
 on RK356x SoCs (RK3566, RK3568).
