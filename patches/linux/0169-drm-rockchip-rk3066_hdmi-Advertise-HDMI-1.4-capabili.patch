@@ -1,7 +1,7 @@
 From d20a2453d9ddeb0648836b25aa3a7d6f124f586d Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:38 +0300
-Subject: [PATCH 169/785] drm/rockchip: rk3066_hdmi: Advertise HDMI 1.4
+Subject: [PATCH 169/787] drm/rockchip: rk3066_hdmi: Advertise HDMI 1.4
  capabilities
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53,3 +53,6 @@ index f28d6a883e09..f748700b0ba6 100644
  
  	hdmi->bridge.ddc = rk3066_hdmi_i2c_adapter(hdmi);
  	if (IS_ERR(hdmi->bridge.ddc))
+-- 
+2.55.0
+

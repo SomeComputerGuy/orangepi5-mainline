@@ -1,7 +1,7 @@
 From e6b3695de1bb7cd2b8d7c5141440dfa7607f53d5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:42:04 +0000
-Subject: [PATCH 595/785] media: rockchip: iep: Pad the OUTPUT buffers by a
+Subject: [PATCH 595/787] media: rockchip: iep: Pad the OUTPUT buffers by a
  constant page, use the PM ops macros
 
 The OUTPUT sizeimage tail padding came from a writable debug module
@@ -89,3 +89,6 @@ index 488be95a494f..3dcf16969d7e 100644
  /*
   * V4L2_CID_DEINTERLACING_MODE menu items. The algorithm and the output rate
   * are one menu, as in other deinterlacers: frame rate outputs one CAPTURE
+-- 
+2.55.0
+

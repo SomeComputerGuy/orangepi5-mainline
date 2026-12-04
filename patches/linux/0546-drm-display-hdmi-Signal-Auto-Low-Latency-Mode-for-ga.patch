@@ -1,7 +1,7 @@
 From 5c51d892cfd8109dad425f359155e2a58acae32a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:24:36 +0000
-Subject: [PATCH 546/785] drm/display: hdmi: Signal Auto Low Latency Mode for
+Subject: [PATCH 546/787] drm/display: hdmi: Signal Auto Low Latency Mode for
  game content
 
 HDMI 2.1 sinks with ALLM support switch to their lowest latency mode
@@ -51,3 +51,6 @@ index ede3fe9b6653..c964a703806a 100644
  	infoframe->set = true;
  
  	return 0;
+-- 
+2.55.0
+

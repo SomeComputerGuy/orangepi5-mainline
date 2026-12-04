@@ -1,7 +1,7 @@
 From 922219053ce375daa4d417ad6f94cd6e783b94c5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:23:32 +0000
-Subject: [PATCH 695/785] media: rkvdec: Let VP9 change the frame size while
+Subject: [PATCH 695/787] media: rkvdec: Let VP9 change the frame size while
  CAPTURE streams again
 
 The RFC review fix (fe268061dd16) refused S_FMT while CAPTURE streams.
@@ -192,3 +192,6 @@ index 917bdbd74a91..349913ac11cf 100644
  		if (ret)
  			return ret;
  	}
+-- 
+2.55.0
+

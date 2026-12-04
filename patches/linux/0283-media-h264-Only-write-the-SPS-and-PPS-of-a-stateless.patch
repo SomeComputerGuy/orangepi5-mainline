@@ -1,7 +1,7 @@
 From 7dc6baf4ece5bbd42849374c1223ec25079713b6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:49:14 +0000
-Subject: [PATCH 283/785] media: h264: Only write the SPS and PPS of a
+Subject: [PATCH 283/787] media: h264: Only write the SPS and PPS of a
  stateless encode when they change
 
 The stateless encode core is meant to write the SPS and PPS for the first
@@ -55,3 +55,6 @@ index 67ea82cebe7f..af925b6626cf 100644
  		if (memcmp(&state_active->pps, &state->pps,
  			   sizeof(state_active->pps)))
  			enc->rbsp_update |= V4L2_H264_ENC_RBSP_UPDATE_PPS;
+-- 
+2.55.0
+

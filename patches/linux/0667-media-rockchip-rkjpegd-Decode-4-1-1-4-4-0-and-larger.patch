@@ -1,7 +1,7 @@
 From 2607db2bf681a51845a0611d2f3ec3fa7224ac08 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:25 +0000
-Subject: [PATCH 667/785] media: rockchip: rkjpegd: Decode 4:1:1, 4:4:0 and
+Subject: [PATCH 667/787] media: rockchip: rkjpegd: Decode 4:1:1, 4:4:0 and
  larger frames
 
 The VDPU720 decodes 4:1:1 and 4:4:0 too. Neither native layout has a
@@ -158,3 +158,6 @@ index 1b27163336e4..f24d2993d395 100644
  #define RKJPEGD_DEF_WIDTH		1920
  #define RKJPEGD_DEF_HEIGHT		1080
  #define RKJPEGD_ALIGN			16
+-- 
+2.55.0
+

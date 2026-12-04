@@ -1,7 +1,7 @@
 From f84ed95594952842b09bc2e2e6338cef81206091 Mon Sep 17 00:00:00 2001
 From: Joonhoe Kim <26rote@gmail.com>
 Date: Tue, 29 Sep 2026 22:02:52 +0900
-Subject: [PATCH 596/785] usb: dwc3: tell xHCI that it lost its state when the
+Subject: [PATCH 596/787] usb: dwc3: tell xHCI that it lost its state when the
  core is powered off
 
 In host mode, dwc3_suspend_common() powers the core off for system
@@ -133,3 +133,6 @@ index c5674161b2b0..0cb6e64d1dbf 100644
  	.plat_start = dwc3_xhci_plat_start,
  };
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 5c5ef4755b60f35b688725a17709b0dea347409e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:17:35 +0000
-Subject: [PATCH 759/785] media: rockchip: rkvenc: Re-encode oversized H.264
+Subject: [PATCH 759/787] media: rockchip: rkvenc: Re-encode oversized H.264
  pictures
 
 Encode a picture again at the QP the rate control gives, as for HEVC.
@@ -123,3 +123,6 @@ index 313c33038670..bf27d0e84c8e 100644
  	.done = rkvenc_h264_done,
  };
  
+-- 
+2.55.0
+

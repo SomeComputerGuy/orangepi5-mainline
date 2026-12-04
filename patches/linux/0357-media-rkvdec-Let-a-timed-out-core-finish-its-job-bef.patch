@@ -1,7 +1,7 @@
 From 716f01c6cf3e26b056d5e9969e682762793142e7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 21:51:26 +0000
-Subject: [PATCH 357/785] media: rkvdec: Let a timed-out core finish its job
+Subject: [PATCH 357/787] media: rkvdec: Let a timed-out core finish its job
  before resetting it
 
 The watchdog of a job fires at twice the hardware timeout of the core.
@@ -129,3 +129,6 @@ index f014d97c8464..d10d57e39a10 100644
  	struct gen_pool *sram_pool;
  	struct iommu_domain *empty_domain;
  	struct rkvdec_rcb_config *rcb_config;
+-- 
+2.55.0
+

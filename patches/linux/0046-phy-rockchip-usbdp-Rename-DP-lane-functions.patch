@@ -1,7 +1,7 @@
 From a3de41d48f4ed0b1e20062cea2b3d68120b95c54 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:00 +0200
-Subject: [PATCH 046/785] phy: rockchip: usbdp: Rename DP lane functions
+Subject: [PATCH 046/787] phy: rockchip: usbdp: Rename DP lane functions
 
 The common prefix for DisplayPort related functions is rk_udphy_dp_
 (with a final _), so update the two DP lane functions to follow that
@@ -61,3 +61,6 @@ index 2af7c3878714..9dae41239e48 100644
  	rk_udphy_power_off(udphy, UDPHY_MODE_DP);
  	mutex_unlock(&udphy->mutex);
  
+-- 
+2.55.0
+

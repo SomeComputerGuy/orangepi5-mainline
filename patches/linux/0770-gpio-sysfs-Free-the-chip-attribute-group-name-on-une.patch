@@ -1,7 +1,7 @@
 From f08d709e50bb6caf092688576f7c1b1ecdd6a678 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 18:03:55 +0000
-Subject: [PATCH 770/785] gpio: sysfs: Free the chip attribute group name on
+Subject: [PATCH 770/787] gpio: sysfs: Free the chip attribute group name on
  unexport
 
 gpiod_export() allocates chip_attr_group.name but gpiod_unexport()
@@ -28,3 +28,6 @@ index fc06b0c2881b..5746f7a01967 100644
  
  	mutex_destroy(&desc_data->mutex);
  	kfree(desc_data);
+-- 
+2.55.0
+

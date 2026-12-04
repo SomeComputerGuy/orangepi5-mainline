@@ -1,7 +1,7 @@
 From 75a7266f0cbb3e60b4b6a0343c4d0d3c112020d4 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:50 +0200
-Subject: [PATCH 016/785] media: rockchip: rga: adjust get_version to return
+Subject: [PATCH 016/787] media: rockchip: rga: adjust get_version to return
  the version
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -90,3 +90,6 @@ index 46ba6d270f23..a80dd7609ccf 100644
  }
  
  static struct rga3_fmt rga3_formats[] = {
+-- 
+2.55.0
+

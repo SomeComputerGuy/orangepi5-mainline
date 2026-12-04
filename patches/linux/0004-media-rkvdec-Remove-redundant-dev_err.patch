@@ -1,7 +1,7 @@
 From af92a6d56734ba20ab1f84519bd57df39e9a7dc2 Mon Sep 17 00:00:00 2001
 From: Diederik de Haas <diederik@cknow-tech.com>
 Date: Sat, 19 Sep 2026 11:34:43 +0200
-Subject: [PATCH 004/785] media: rkvdec: Remove redundant dev_err()
+Subject: [PATCH 004/787] media: rkvdec: Remove redundant dev_err()
 
 The devm_request_threaded_irq() function already logs detailed error
 messages on failure automatically since commit
@@ -33,3 +33,6 @@ index 061281f903f3..13d13c041509 100644
  
  	rkvdec->sram_pool = of_gen_pool_get(pdev->dev.of_node, "sram", 0);
  	if (!rkvdec->sram_pool && rkvdec->variant->num_rcb_sizes > 0)
+-- 
+2.55.0
+

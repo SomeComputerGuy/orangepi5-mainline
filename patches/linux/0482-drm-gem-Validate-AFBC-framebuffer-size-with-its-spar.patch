@@ -1,7 +1,7 @@
 From 2171d3e46f81d20f882a30c051a53a2e38d183ac Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Sun, 12 Jul 2026 23:18:55 +0200
-Subject: [PATCH 482/785] drm/gem: Validate AFBC framebuffer size with its
+Subject: [PATCH 482/787] drm/gem: Validate AFBC framebuffer size with its
  sparse layout
 
 The generic GEM framebuffer helper calculates linear buffer sizes, which
@@ -66,3 +66,6 @@ index 88808e972cc1..b1926d5cb401 100644
  
  	return 0;
  }
+-- 
+2.55.0
+

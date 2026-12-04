@@ -1,7 +1,7 @@
 From f12bd77c2ba094300cc2bf55726de046c47a40f3 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:11 +0300
-Subject: [PATCH 148/785] drm/rockchip: dw_hdmi_qp: Avoid spurious HPD IRQ
+Subject: [PATCH 148/787] drm/rockchip: dw_hdmi_qp: Avoid spurious HPD IRQ
  thread wakeups
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -74,3 +74,6 @@ index 456bf2f194d7..dff400233154 100644
  	if (intr_stat) {
  		if (hdmi->port_id)
  			val = FIELD_PREP_WM16(RK3588_HDMI1_HPD_INT_MSK, 1);
+-- 
+2.55.0
+

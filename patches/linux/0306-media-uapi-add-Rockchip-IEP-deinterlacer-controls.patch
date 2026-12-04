@@ -1,7 +1,7 @@
 From 80b4f14472ef67b4fa2d3b65e7b9590346e6ef4a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:33:04 +0000
-Subject: [PATCH 306/785] media: uapi: add Rockchip IEP deinterlacer controls
+Subject: [PATCH 306/787] media: uapi: add Rockchip IEP deinterlacer controls
 
 Reserve a range of 16 user controls for the Rockchip IEP2 deinterlacer
 driver and add the two controls it exposes:
@@ -87,3 +87,6 @@ index a6bc3ca9742b..a8d4738b0a72 100644
  /* MPEG-class control IDs */
  /* The MPEG controls are applicable to all codec controls
   * and the 'MPEG' part of the define is historical */
+-- 
+2.55.0
+

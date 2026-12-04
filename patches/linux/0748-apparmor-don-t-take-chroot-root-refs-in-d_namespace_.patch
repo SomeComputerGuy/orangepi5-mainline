@@ -1,7 +1,7 @@
 From b7d289ca551e61b99044f10a765360b9eaaeff27 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 21:08:17 +0000
-Subject: [PATCH 748/785] apparmor: don't take chroot root refs in
+Subject: [PATCH 748/787] apparmor: don't take chroot root refs in
  d_namespace_path()
 
 The unix peer checks call aa_path_perm() under unix_state_lock().
@@ -42,3 +42,6 @@ index 2494e8101538..88066f6de361 100644
  	} else {
  		res = d_absolute_path(path, buf, buflen);
  		if (!our_mnt(path->mnt))
+-- 
+2.55.0
+

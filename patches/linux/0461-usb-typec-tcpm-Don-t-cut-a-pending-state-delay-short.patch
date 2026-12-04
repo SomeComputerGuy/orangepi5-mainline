@@ -1,7 +1,7 @@
 From 850c3b04aeddefef1711b7fcb4cffc307276856b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 16:31:49 +0000
-Subject: [PATCH 461/785] usb: typec: tcpm: Don't cut a pending state delay
+Subject: [PATCH 461/787] usb: typec: tcpm: Don't cut a pending state delay
  short on a re-queue
 
 tcpm_state_machine_work() applies port->delayed_state as soon as it
@@ -54,3 +54,6 @@ index 79e13350ad25..813ff45f24d7 100644
  		tcpm_log(port, "state change %s -> %s [delayed %ld ms]",
  			 tcpm_states[port->state],
  			 tcpm_states[port->delayed_state], port->delay_ms);
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 898322ed3597e3c7070aed3df3509e7602e479c5 Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
-Subject: [PATCH 521/785] video/hdmi: Add VTEM EMP packing
+Subject: [PATCH 521/787] video/hdmi: Add VTEM EMP packing
 
 VTEM EMPs are a type of infoframe that is required for Variable Refresh
 Rate. Add code to pack them.
@@ -209,3 +209,6 @@ index 150ffcf25886..1a87d10dc349 100644
  };
  
  ssize_t hdmi_infoframe_pack(union hdmi_infoframe *frame, void *buffer,
+-- 
+2.55.0
+

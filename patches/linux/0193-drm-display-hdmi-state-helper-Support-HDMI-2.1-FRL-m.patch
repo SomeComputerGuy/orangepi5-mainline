@@ -1,7 +1,7 @@
 From 4aaa2efbbe2e5ebbc4dd24c6f62da04328aae675 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 25 Mar 2026 01:34:26 +0200
-Subject: [PATCH 193/785] drm/display: hdmi-state-helper: Support HDMI 2.1 FRL
+Subject: [PATCH 193/787] drm/display: hdmi-state-helper: Support HDMI 2.1 FRL
  mode validation
 
 HDMI 2.1 sinks that support Fixed Rate Link (FRL) can accept pixel
@@ -143,3 +143,6 @@ index abe7e3061e4c..96b583d89c92 100644
  }
  EXPORT_SYMBOL(drm_hdmi_connector_mode_valid);
  
+-- 
+2.55.0
+

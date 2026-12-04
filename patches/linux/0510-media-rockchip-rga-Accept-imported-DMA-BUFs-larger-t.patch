@@ -1,7 +1,7 @@
 From a89201c227eebbef7619a720dc1642c8808d6401 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:02:34 +0000
-Subject: [PATCH 510/785] media: rockchip: rga: Accept imported DMA-BUFs larger
+Subject: [PATCH 510/787] media: rockchip: rga: Accept imported DMA-BUFs larger
  than the frame
 
 On the RGA2, which uses its own MMU, rga_buf_prepare() maps every page of
@@ -96,3 +96,6 @@ index c1814318785e..78d5756468a4 100644
  			}
  			dma_addrs[i] = curr_desc << PAGE_SHIFT;
  			curr_desc += n_desc;
+-- 
+2.55.0
+

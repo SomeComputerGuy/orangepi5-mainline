@@ -1,7 +1,7 @@
 From d0244f224318354582b060e53d40bddc1ec1dd08 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:06 +0000
-Subject: [PATCH 634/785] arm64: dts: rockchip: Attach the RK3588 USB3OTG_2
+Subject: [PATCH 634/787] arm64: dts: rockchip: Attach the RK3588 USB3OTG_2
  host to the PHP SMMU
 
 USB3OTG_2 (usb@fcd00000) is one of the six masters behind MMU600_PHP
@@ -27,3 +27,6 @@ index f0fabce65004..6ad5f5cf8592 100644
  		clocks = <&cru REF_CLK_USB3OTG2>, <&cru SUSPEND_CLK_USB3OTG2>,
  			 <&cru ACLK_USB3OTG2>, <&cru CLK_UTMI_OTG2>,
  			 <&cru CLK_PIPEPHY2_PIPE_U3_G>;
+-- 
+2.55.0
+

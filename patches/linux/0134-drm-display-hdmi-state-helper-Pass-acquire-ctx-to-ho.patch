@@ -1,7 +1,7 @@
 From 40c7a6cfb76caab525156902bff17e6092f4ce42 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:45 +0300
-Subject: [PATCH 134/785] drm/display: hdmi-state-helper: Pass acquire ctx to
+Subject: [PATCH 134/787] drm/display: hdmi-state-helper: Pass acquire ctx to
  hotplug helpers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -161,3 +161,6 @@ index 596c57d9d250..2439bad15c4b 100644
  void drm_atomic_helper_connector_hdmi_force(struct drm_connector *connector);
  
  enum drm_mode_status
+-- 
+2.55.0
+

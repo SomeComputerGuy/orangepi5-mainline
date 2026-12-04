@@ -1,7 +1,7 @@
 From 56611eb5e2f79e1b6372f7ff15c4afa285f14699 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 19:52:38 +0000
-Subject: [PATCH 681/785] media: v4l2-common: Refuse formats whose size
+Subject: [PATCH 681/787] media: v4l2-common: Refuse formats whose size
  overflows sizeimage
 
 v4l2_fill_pixfmt[_mp]_aligned() sum the plane sizes in 32 bits. A
@@ -100,3 +100,6 @@ index 4de8aa3ef7d2..657aa4a3f4cb 100644
  	return 0;
  }
  EXPORT_SYMBOL_GPL(v4l2_fill_pixfmt);
+-- 
+2.55.0
+

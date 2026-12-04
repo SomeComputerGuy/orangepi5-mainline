@@ -1,7 +1,7 @@
 From 525b3396008a4cae84c7022629d7c81059d3ca5e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 3 Dec 2026 03:17:04 +0000
-Subject: [PATCH 783/785] media: verisilicon: g1: vp8: Use the decoder buffer
+Subject: [PATCH 783/787] media: verisilicon: g1: vp8: Use the decoder buffer
  for missing references
 
 A missing reference falls back to the CAPTURE buffer. With the
@@ -48,3 +48,6 @@ index 851eb67f19f5..46835388bdb9 100644
  	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_ALT)
  		ref |= G1_REG_ADDR_REF_TOPC_E;
  	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(5));
+-- 
+2.55.0
+

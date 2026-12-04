@@ -1,7 +1,7 @@
 From 1a7ed1aebbbcfd7473017bb9b82c0f28b9fef834 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 3 Feb 2026 12:28:22 +0200
-Subject: [PATCH 226/785] drm/rockchip: dw_hdmi_qp: Support 10-bit YUV422
+Subject: [PATCH 226/787] drm/rockchip: dw_hdmi_qp: Support 10-bit YUV422
  output format
 
 Rockchip DW HDMI QP encoder supports YUV 4:2:2 output through
@@ -53,3 +53,6 @@ index a59efabac1b8..ecbdac0c0e26 100644
  	}
  
  	ret = phy_set_mode_ext(hdmi->phy, PHY_MODE_HDMI, mode);
+-- 
+2.55.0
+

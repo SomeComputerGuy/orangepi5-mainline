@@ -1,7 +1,7 @@
 From 6fb5de7cda79661b371af774c3e9dfeb61885363 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:14 +0100
-Subject: [PATCH 583/785] PCI: dw-rockchip: Add helper function for DLL
+Subject: [PATCH 583/787] PCI: dw-rockchip: Add helper function for DLL
  interrupts
 
 Remove code duplication and improve readability by introducing a new
@@ -99,3 +99,6 @@ index c017939235fb..b2e87ae4c8b3 100644
  
  	ret = dw_pcie_start_link(pci);
  	if (ret)
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 09f89473ac0c59ac14fa7fac8819131ac0968369 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 10:24:12 +0000
-Subject: [PATCH 752/785] media: rockchip: iep2: v5: rkiommu helper,
+Subject: [PATCH 752/787] media: rockchip: iep2: v5: rkiommu helper,
  IRQ/watchdog per Nicolas, no lock (b4/iep2 v5)
 
 
@@ -549,3 +549,6 @@ index 85a2decb30b6..17980111fd71 100644
  };
  
  struct iep_ctx {
+-- 
+2.55.0
+

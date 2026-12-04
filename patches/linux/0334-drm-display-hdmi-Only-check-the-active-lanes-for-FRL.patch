@@ -1,7 +1,7 @@
 From 8750e25bbfff753dfcf6f2cb3cb2cab2037ec410 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
-Subject: [PATCH 334/785] drm/display: hdmi: Only check the active lanes for
+Subject: [PATCH 334/787] drm/display: hdmi: Only check the active lanes for
  FRL LTP requests
 
 In a 3 lane FRL mode (3 Gbps or 6 Gbps per lane) Ln3_LTP_req carries no
@@ -70,3 +70,6 @@ index 35cafb878d2d..a5ff6ab09889 100644
  				drm_dbg_kms(dev, "FRL LTS:3 ignore Nyquist clock pattern\n");
  			} else {
  				ret = hdmi->funcs->frl_set_ltp(connector, ln0,
+-- 
+2.55.0
+

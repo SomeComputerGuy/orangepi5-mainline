@@ -1,7 +1,7 @@
 From fa069f9506dfa492c28a93c4e6685a291f3d4bf1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:59:51 +0000
-Subject: [PATCH 295/785] media: verisilicon: Share the H.264 CABAC context
+Subject: [PATCH 295/787] media: verisilicon: Share the H.264 CABAC context
  initialization table
 
 The CABAC context initialization values of ITU-T H.264 tables 9-12 to
@@ -59,3 +59,6 @@ index f04261809780..2dbd4bb7ab11 100644
  int hantro_h264_dec_init(struct hantro_ctx *ctx);
  void hantro_h264_dec_exit(struct hantro_ctx *ctx);
  
+-- 
+2.55.0
+

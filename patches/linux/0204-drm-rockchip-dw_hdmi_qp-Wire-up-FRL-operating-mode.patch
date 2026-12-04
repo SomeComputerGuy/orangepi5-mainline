@@ -1,7 +1,7 @@
 From a7818515ec06ad47a11cdbb753018b995edb0966 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 7 Apr 2026 00:31:24 +0300
-Subject: [PATCH 204/785] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+Subject: [PATCH 204/787] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -257,3 +257,6 @@ index 73c0a13ee2dd..9e155da3356c 100644
  
  	plat_data.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
  				      BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From d7e23161851b36aa9cd6c039e828dd86d0d18899 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:49:24 +0000
-Subject: [PATCH 503/785] media: verisilicon: mpeg2: reject the MPEG-1
+Subject: [PATCH 503/787] media: verisilicon: mpeg2: reject the MPEG-1
  extensions of the uAPI
 
 The MPEG-2 controls can now describe MPEG-1 sequences
@@ -60,3 +60,6 @@ index 2334b3a1dc92..18beaec77691 100644
  		},
  	}, {
  		.codec = HANTRO_MPEG2_DECODER,
+-- 
+2.55.0
+

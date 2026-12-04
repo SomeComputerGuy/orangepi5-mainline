@@ -1,7 +1,7 @@
 From 87950de5fc96867e4621b20f01bde528759311f7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:01:26 +0000
-Subject: [PATCH 358/785] drm/bridge: synopsys: dw-dp: Don't start AUX
+Subject: [PATCH 358/787] drm/bridge: synopsys: dw-dp: Don't start AUX
  transfers while HPD is deasserted
 
 The DW DP controller does not process an AUX command while its HPD state
@@ -54,3 +54,6 @@ index a9a595c25ec6..a32251cd688b 100644
  	reinit_completion(&dp->complete);
  
  	switch (msg->request & ~DP_AUX_I2C_MOT) {
+-- 
+2.55.0
+

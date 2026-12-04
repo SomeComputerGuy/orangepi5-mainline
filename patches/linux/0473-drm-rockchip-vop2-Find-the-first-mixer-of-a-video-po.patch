@@ -1,7 +1,7 @@
 From 4bcd38cc91f2a4b6e65690f0fdcd84b117c1cc01 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:44:04 +0000
-Subject: [PATCH 473/785] drm/rockchip: vop2: Find the first mixer of a video
+Subject: [PATCH 473/787] drm/rockchip: vop2: Find the first mixer of a video
  port with Esmart3 too
 
 vop2_find_start_mixer_id_for_vp() looks for the first layer that holds a
@@ -46,3 +46,6 @@ index 329c2aca9644..d6f24a875009 100644
  			win = vop2_find_win_by_phys_id(vop2, phys_id);
  			if (win->data->layer_sel_id[vp->id] == ((layer_sel >> i) & 0xf)) {
  				match = true;
+-- 
+2.55.0
+

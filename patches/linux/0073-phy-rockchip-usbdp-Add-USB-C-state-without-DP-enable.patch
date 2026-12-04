@@ -1,7 +1,7 @@
 From cfd9f2e6f53b7ea56fc40aba195ae51e4479914c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 2 Jul 2026 20:38:36 +0200
-Subject: [PATCH 073/785] phy: rockchip: usbdp: Add USB-C state without DP
+Subject: [PATCH 073/787] phy: rockchip: usbdp: Add USB-C state without DP
  enabled
 
 The driver currently only differs between 4 lanes DP mode or combined DP
@@ -110,3 +110,6 @@ index c330c768ba9b..b0b777ccae04 100644
  }
  
  static void rk_udphy_set_typec_default_mapping(struct rk_udphy *udphy)
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From b780cd4ef68c7ddab4408131994186db50d360a3 Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:25:01 +0900
-Subject: [PATCH 765/785] ASoC: audio-graph-card: Free jack GPIOs on card
+Subject: [PATCH 765/787] ASoC: audio-graph-card: Free jack GPIOs on card
  remove
 
 graph_util_card_probe() sets up the headphone and microphone jacks,
@@ -81,3 +81,6 @@ index 50842627434e..98e1b419105b 100644
  int graph_util_is_ports0(struct device_node *np)
  {
  	struct device_node *parent __free(device_node) = of_get_parent(np);
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 189db1ea7b5b6b153aaa268b077b2492cf19c3e5 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:24 +0200
-Subject: [PATCH 457/785] drm/bridge: synopsys: dw-dp: Add BT.2020 colorimetry
+Subject: [PATCH 457/787] drm/bridge: synopsys: dw-dp: Add BT.2020 colorimetry
  support
 
 The VSC SDP colorimetry is hardcoded: DEFAULT for RGB output and
@@ -202,3 +202,6 @@ index d01d44e5818d..636d921f4877 100644
  	return 0;
  }
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 4810edebc23c1298fc0fe1aede1a92852ee7347d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:11 +0200
-Subject: [PATCH 057/785] phy: rockchip: usbdp: Add some extra debug messages
+Subject: [PATCH 057/787] phy: rockchip: usbdp: Add some extra debug messages
 
 It's useful to log PHY reinit to ease debugging issues around
 USB-C hotplugging.
@@ -101,3 +101,6 @@ index 2888a0a97088..23cfb9bbd334 100644
  
  	guard(mutex)(&udphy->mutex);
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 6122513547bf89e4546bab4979fd8e5a84baa7dd Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 28 Sep 2026 18:42:25 +0200
-Subject: [PATCH 068/785] phy: rockchip: usbdp: Disable USB3 port during normal
+Subject: [PATCH 068/787] phy: rockchip: usbdp: Disable USB3 port during normal
  power-on
 
 In the reset path, the USB3 port is disabled. This re-routes the clock
@@ -34,3 +34,6 @@ index 6fb6b0c0860b..51d19fc6064f 100644
  		ret = rk_udphy_setup(udphy);
  		if (ret) {
  			rk_udphy_run_reset_handler(udphy, false);
+-- 
+2.55.0
+

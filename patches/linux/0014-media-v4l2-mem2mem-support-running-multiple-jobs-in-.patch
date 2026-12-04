@@ -1,7 +1,7 @@
 From d3958aea4141fa8d8c1ae6b533d5c2abacedfb52 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:48 +0200
-Subject: [PATCH 014/785] media: v4l2-mem2mem: support running multiple jobs in
+Subject: [PATCH 014/787] media: v4l2-mem2mem: support running multiple jobs in
  parallel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -179,3 +179,6 @@ index 31de25d792b9..37ffd33b653f 100644
  /**
   * v4l2_m2m_ctx_release() - release m2m context
   *
+-- 
+2.55.0
+

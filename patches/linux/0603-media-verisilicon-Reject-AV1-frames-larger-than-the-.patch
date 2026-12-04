@@ -1,7 +1,7 @@
 From f892dd2ae6aec19010c0dd670661cdcebf06d840 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 08:55:00 +0000
-Subject: [PATCH 603/785] media: verisilicon: Reject AV1 frames larger than the
+Subject: [PATCH 603/787] media: verisilicon: Reject AV1 frames larger than the
  CAPTURE format
 
 frame_width_minus_1, frame_height_minus_1 and upscaled_width of the AV1
@@ -63,3 +63,6 @@ index 5df2dbdb263d..c42fb59df43d 100644
  	ctrls->film_grain =
  	    hantro_get_ctrl(ctx, V4L2_CID_STATELESS_AV1_FILM_GRAIN);
  
+-- 
+2.55.0
+

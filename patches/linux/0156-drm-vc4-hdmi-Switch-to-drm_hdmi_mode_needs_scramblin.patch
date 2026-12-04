@@ -1,7 +1,7 @@
 From cbc55f8fc3fcc5aac247c35e95c697bb9b9ca395 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 10 Nov 2026 02:13:39 +0200
-Subject: [PATCH 156/785] drm/vc4: hdmi: Switch to
+Subject: [PATCH 156/787] drm/vc4: hdmi: Switch to
  drm_hdmi_mode_needs_scrambling()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -74,3 +74,6 @@ index 4471cd52ad70..7f6c7b41cf91 100644
  					    vc4_hdmi->output_bpc,
  					    vc4_hdmi->output_format))
  		return;
+-- 
+2.55.0
+

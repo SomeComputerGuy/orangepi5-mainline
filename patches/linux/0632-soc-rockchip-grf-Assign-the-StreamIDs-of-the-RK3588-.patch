@@ -1,7 +1,7 @@
 From 8b3b5bd5d18b324f0405c1a75457bab5539e5a4a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:16:32 +0000
-Subject: [PATCH 632/785] soc: rockchip: grf: Assign the StreamIDs of the
+Subject: [PATCH 632/787] soc: rockchip: grf: Assign the StreamIDs of the
  RK3588 PHP SMMU masters
 
 The second SMMU of the RK3588 (MMU600_PHP, one TBU) sits between the
@@ -99,3 +99,6 @@ index b459607c118a..bdc005c30372 100644
  	}, {
  		.compatible = "rockchip,rk3588-sys-grf",
  		.data = (void *)&rk3588_sysgrf,
+-- 
+2.55.0
+

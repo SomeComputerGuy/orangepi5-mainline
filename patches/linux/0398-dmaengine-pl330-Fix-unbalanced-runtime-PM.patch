@@ -1,7 +1,7 @@
 From 5ae8a4fd12a93bbc0e0a5c94911547b0783c6d90 Mon Sep 17 00:00:00 2001
 From: Sugar Zhang <sugar.zhang@rock-chips.com>
 Date: Sat, 26 Mar 2022 18:01:21 +0800
-Subject: [PATCH 398/785] dmaengine: pl330: Fix unbalanced runtime PM
+Subject: [PATCH 398/787] dmaengine: pl330: Fix unbalanced runtime PM
 
 This driver use runtime PM autosuspend mechanism to manager clk.
 
@@ -77,3 +77,6 @@ index 6214d9000db8..17264a05d20d 100644
  		pch->active = false;
  	} else {
  		/* Make sure the PL330 Channel thread is active */
+-- 
+2.55.0
+

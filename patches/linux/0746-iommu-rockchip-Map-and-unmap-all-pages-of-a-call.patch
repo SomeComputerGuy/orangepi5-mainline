@@ -1,7 +1,7 @@
 From f1b3bf65d5598dfc56bd20552d085889c4c98a89 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 18:23:07 +0000
-Subject: [PATCH 746/785] iommu/rockchip: Map and unmap all pages of a call
+Subject: [PATCH 746/787] iommu/rockchip: Map and unmap all pages of a call
 
 rk_iommu_map() and rk_iommu_unmap() ignore @count and handle one page
 per call. An IOVA that is only 4 KiB aligned then costs one call, PTE
@@ -58,3 +58,6 @@ index 016cbaf9acf3..d8ec4358b042 100644
  	dte = rk_domain->dt[rk_iova_dte_index(iova)];
  	/* Just return 0 if iova is unmapped */
  	if (!rk_dte_is_pt_valid(dte)) {
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 32ba3122566224a4a2733c8a09af9b39bba593da Mon Sep 17 00:00:00 2001
 From: Wentao Liang <vulab@iscas.ac.cn>
 Date: Thu, 17 Sep 2026 05:30:15 +0000
-Subject: [PATCH 421/785] iommu/rockchip: Fix platform device reference leak in
+Subject: [PATCH 421/787] iommu/rockchip: Fix platform device reference leak in
  rk_iommu_of_xlate()
 
 of_find_device_by_node() returns the platform device with an elevated
@@ -35,3 +35,6 @@ index 4803060bb169..28e6f7b8923b 100644
  
  	data->iommu = platform_get_drvdata(iommu_dev);
  	dev_iommu_priv_set(dev, data);
+-- 
+2.55.0
+

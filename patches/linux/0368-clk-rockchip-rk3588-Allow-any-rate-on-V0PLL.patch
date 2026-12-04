@@ -1,7 +1,7 @@
 From b10027e832f86ba1d7deb1a983d0adc9f89d6a1d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:35:55 +0000
-Subject: [PATCH 368/785] clk: rockchip: rk3588: Allow any rate on V0PLL
+Subject: [PATCH 368/787] clk: rockchip: rk3588: Allow any rate on V0PLL
 
 V0PLL is the video PLL of the RK3588. It can feed the VOP2 pixel clocks
 (dclk_vop0/1/2_src, dclk_vop3), the DSI host clocks (clk_dsihost0/1) and
@@ -30,3 +30,6 @@ index 24baa0ef9bf3..6d4bc5b61341 100644
  	[aupll] = PLL(pll_rk3588, PLL_AUPLL, "aupll", mux_pll_p,
  		     0, RK3588_PLL_CON(96),
  		     RK3588_MODE_CON0, 6, 15, 0, rk3588_pll_rates),
+-- 
+2.55.0
+

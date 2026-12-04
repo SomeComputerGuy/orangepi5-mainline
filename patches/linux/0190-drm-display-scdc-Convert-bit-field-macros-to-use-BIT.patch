@@ -1,7 +1,7 @@
 From 4d1018b8f010d13c1577bb0172814c586fae39d8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 12 Mar 2026 18:16:54 +0200
-Subject: [PATCH 190/785] drm/display: scdc: Convert bit-field macros to use
+Subject: [PATCH 190/787] drm/display: scdc: Convert bit-field macros to use
  BIT()
 
 Make the code more robust and improve readability by replacing all
@@ -169,3 +169,6 @@ index 7f0b05b2f280..2d3ad012b768 100644
 +#define SCDC_MANUFACTURER_SPECIFIC_SIZE		34
  
  #endif
+-- 
+2.55.0
+

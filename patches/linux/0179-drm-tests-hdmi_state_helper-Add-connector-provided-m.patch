@@ -1,7 +1,7 @@
 From 160aa1ceaf1ca0a7fd5fe4a02ef6af82f6551a4b Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 29 Jun 2026 16:37:29 +0000
-Subject: [PATCH 179/785] drm/tests: hdmi_state_helper: Add connector-provided
+Subject: [PATCH 179/787] drm/tests: hdmi_state_helper: Add connector-provided
  max_tmds_char_rate coverage
 
 Test the hdmi_clock_valid() logic that rejects modes whose TMDS
@@ -159,3 +159,6 @@ index f35dc31326bc..6d648332aa15 100644
  	KUNIT_CASE(drm_test_check_mode_valid_yuv420_only_max_clock),
  	KUNIT_CASE(drm_test_check_mode_valid_reject_yuv420_only_connector),
  	KUNIT_CASE(drm_test_check_mode_valid_accept_yuv420_also_connector_rgb),
+-- 
+2.55.0
+

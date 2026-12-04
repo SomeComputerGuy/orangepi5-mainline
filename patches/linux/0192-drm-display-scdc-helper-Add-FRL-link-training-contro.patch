@@ -1,7 +1,7 @@
 From c59ef6ac930c7834c937488a064573083aabfbb5 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Sat, 28 Mar 2026 22:08:28 +0200
-Subject: [PATCH 192/785] drm/display: scdc-helper: Add FRL link training
+Subject: [PATCH 192/787] drm/display: scdc-helper: Add FRL link training
  control functions
 
 Provide a few SCDC-side primitives to support implementing the Fixed
@@ -230,3 +230,6 @@ index 6a8be1f16ce0..2944f812e796 100644
 +bool drm_scdc_get_frl_ltp_request(struct drm_connector *connector,
 +				  u8 *ln0, u8 *ln1, u8 *ln2, u8 *ln3);
  #endif
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 8100992544f99ace2d6d7e04a2d38f542da9b192 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 19:31:22 +0000
-Subject: [PATCH 736/785] media: v4l2-mem2mem: Requeue a finished context
+Subject: [PATCH 736/787] media: v4l2-mem2mem: Requeue a finished context
  before waking its releaser
 
 v4l2_m2m_job_finish() wakes the waiter in v4l2_m2m_cancel_job() and then
@@ -193,3 +193,6 @@ index b8843270cda1..ca5aa8a13c65 100644
  
  	return schedule_next;
  }
+-- 
+2.55.0
+

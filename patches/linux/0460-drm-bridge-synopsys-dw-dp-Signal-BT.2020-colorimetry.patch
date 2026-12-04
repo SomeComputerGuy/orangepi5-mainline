@@ -1,7 +1,7 @@
 From 8369760c09fed60561639008ba67421d2d744be1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 06:07:11 +0000
-Subject: [PATCH 460/785] drm/bridge: synopsys: dw-dp: Signal BT.2020
+Subject: [PATCH 460/787] drm/bridge: synopsys: dw-dp: Signal BT.2020
  colorimetry for the output encoding
 
 The "Colorspace" property documents BT2020_RGB and BT2020_YCC as
@@ -52,3 +52,6 @@ index 50989fe0ac71..2ed9c78f7ed4 100644
  		break;
  	default:
  		if (state->color_format == DRM_OUTPUT_COLOR_FORMAT_RGB444)
+-- 
+2.55.0
+

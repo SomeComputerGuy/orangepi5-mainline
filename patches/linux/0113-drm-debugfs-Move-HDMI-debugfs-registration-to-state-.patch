@@ -1,7 +1,7 @@
 From 3b95868191efbe51f111c26f8a7e89481f2de61f Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Fri, 24 Jul 2026 16:22:39 +0200
-Subject: [PATCH 113/785] drm/debugfs: Move HDMI debugfs registration to state
+Subject: [PATCH 113/787] drm/debugfs: Move HDMI debugfs registration to state
  helper
 
 The HDMI debugfs files are only useful for connectors that already make
@@ -435,3 +435,6 @@ index 13375bd0f4ae..596c57d9d250 100644
 +				     struct dentry *root);
  
  #endif // DRM_HDMI_STATE_HELPER_H_
+-- 
+2.55.0
+

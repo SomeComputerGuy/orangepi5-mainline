@@ -1,7 +1,7 @@
 From 343e12a87e007b932d4113f17b5fdf2605ecd097 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 6 Aug 2026 19:02:21 +0200
-Subject: [PATCH 088/785] drm/rockchip: dw_dp: Add runtime PM support
+Subject: [PATCH 088/787] drm/rockchip: dw_dp: Add runtime PM support
 
 Add support for runtime PM to the Rockchip RK3576/3588 Synopsys
 DesignWare DisplayPort driver.
@@ -65,3 +65,6 @@ index ffcfb887d0d2..770ab042a187 100644
 +		.pm = pm_ptr(&dw_dp_pm_ops),
  	},
  };
+-- 
+2.55.0
+

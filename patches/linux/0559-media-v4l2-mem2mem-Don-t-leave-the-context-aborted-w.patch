@@ -1,7 +1,7 @@
 From e9cedeb2b486be89d37ff23739e3c5da76a79e1b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 08:50:48 +0000
-Subject: [PATCH 559/785] media: v4l2-mem2mem: Don't leave the context aborted
+Subject: [PATCH 559/787] media: v4l2-mem2mem: Don't leave the context aborted
  when STREAMOFF fails
 
 v4l2_m2m_streamoff() sets TRANS_ABORT before vb2_streamoff(). If that
@@ -53,3 +53,6 @@ index a2a8748a63e8..b8843270cda1 100644
  	spin_lock_irqsave(&m2m_dev->job_spinlock, flags_job);
  	/* We should not be scheduled anymore, since we're dropping a queue. */
  	if (m2m_ctx->job_flags & TRANS_QUEUED)
+-- 
+2.55.0
+

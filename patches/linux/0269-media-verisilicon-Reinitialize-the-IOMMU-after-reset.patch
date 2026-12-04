@@ -1,7 +1,7 @@
 From 15d5a49c861e46ca888b5153e7955ad0b278d8ca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 21:25:16 +0000
-Subject: [PATCH 269/785] media: verisilicon: Reinitialize the IOMMU after
+Subject: [PATCH 269/787] media: verisilicon: Reinitialize the IOMMU after
  resetting an encoder core
 
 A Rockchip encoder core that faulted on an unmapped IOVA leaves its
@@ -199,3 +199,6 @@ index 9602bc741f10..a0c427ef561a 100644
  }
  
  static void rockchip_vpu1_enc_reset(struct hantro_ctx *ctx)
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 9df8179ab0e894afbcdd219ca40c645d8c175aed Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:30 +0200
-Subject: [PATCH 065/785] usb: dwc3: rockchip: add USBDP PHY reset quirk
+Subject: [PATCH 065/787] usb: dwc3: rockchip: add USBDP PHY reset quirk
 
 On recent Rockchip platforms (at least RK3588 & RK3576), DWC3 IP is used
 with a USBDP PHY providing USB3 and DP. This PHY needs to be reset when
@@ -170,3 +170,6 @@ index 088995885678..8c4e2a7b142e 100644
 +
 +EXPORT_TRACEPOINT_SYMBOL_GPL(dwc3_readl);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(dwc3_writel);
+-- 
+2.55.0
+

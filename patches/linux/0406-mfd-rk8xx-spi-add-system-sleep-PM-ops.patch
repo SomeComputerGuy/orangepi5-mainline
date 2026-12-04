@@ -1,7 +1,7 @@
 From 80b56a134daa28841bbdf7d37a777f504f4c32d1 Mon Sep 17 00:00:00 2001
 From: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
 Date: Thu, 29 Oct 2026 11:06:25 +0100
-Subject: [PATCH 406/785] mfd: rk8xx-spi: add system sleep PM ops
+Subject: [PATCH 406/787] mfd: rk8xx-spi: add system sleep PM ops
 
 Unlike rk8xx-i2c, the SPI driver does not hook up rk8xx_suspend() and
 rk8xx_resume(), so the RK806 never gets its system sleep handling, e.g.
@@ -36,3 +36,6 @@ index bb85fe60518f..a0b7d7a05810 100644
  	},
  	.probe		= rk8xx_spi_probe,
  	.id_table	= rk8xx_spi_id_table,
+-- 
+2.55.0
+

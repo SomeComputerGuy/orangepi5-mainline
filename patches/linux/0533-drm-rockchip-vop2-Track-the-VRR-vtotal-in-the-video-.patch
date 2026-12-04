@@ -1,7 +1,7 @@
 From 94799ad4f8638f1df0259a51e1d0e4c539bb3436 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:32:48 +0000
-Subject: [PATCH 533/785] drm/rockchip: vop2: Track the VRR vtotal in the video
+Subject: [PATCH 533/787] drm/rockchip: vop2: Track the VRR vtotal in the video
  port
 
 The VRR handling had these problems:
@@ -199,3 +199,6 @@ index 6672b1e6efc9..0c6c8a3de88b 100644
  	unsigned int nlayers;
  	/**
  	 * @ovl_layers: layers of the overlay assigned to the video port in
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 65d7ae32424e3ddae9b5758debd44f28a672878e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:42:52 +0000
-Subject: [PATCH 347/785] media: rkvdec: vdpu381: Compress the co-located
+Subject: [PATCH 347/787] media: rkvdec: vdpu381: Compress the co-located
  motion vectors of HEVC
 
 Like for H.264, store the co-located motion vectors of HEVC frames
@@ -31,3 +31,6 @@ index ca52243650ec..8281bd3c52b8 100644
  	/* Set config */
  	regs->common.reg011_important_en.buf_empty_en = 1;
  	regs->common.reg011_important_en.dec_clkgate_e = 1;
+-- 
+2.55.0
+

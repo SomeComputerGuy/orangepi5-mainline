@@ -1,7 +1,7 @@
 From 8a5ba0046c81f552d5590c2188e419434d1a3cae Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 2 Dec 2026 10:15:05 +0000
-Subject: [PATCH 516/785] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
+Subject: [PATCH 516/787] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
  timings preferred
 
 In a DisplayID Type VII timing data block of revision 2 or later, bit 7
@@ -53,3 +53,6 @@ index 07970e5b5f65..85d1b4e84976 100644
  		if (!newmode)
  			continue;
  
+-- 
+2.55.0
+

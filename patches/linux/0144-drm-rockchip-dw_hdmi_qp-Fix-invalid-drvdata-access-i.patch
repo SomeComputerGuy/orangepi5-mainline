@@ -1,7 +1,7 @@
 From 79d1503002fd27c693863911557445a47c32b26a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:07 +0300
-Subject: [PATCH 144/785] drm/rockchip: dw_hdmi_qp: Fix invalid drvdata access
+Subject: [PATCH 144/787] drm/rockchip: dw_hdmi_qp: Fix invalid drvdata access
  in PM ops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -92,3 +92,6 @@ index 9c4cf68d79d5..646a4cb96830 100644
  	hdmi->ctrl_ops->io_init(hdmi);
  
  	dw_hdmi_qp_resume(dev, hdmi->hdmi);
+-- 
+2.55.0
+

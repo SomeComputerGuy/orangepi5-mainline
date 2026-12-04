@@ -1,7 +1,7 @@
 From f7588a43ad141af0cb71234b7874df42255c2eca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 23:02:13 +0000
-Subject: [PATCH 509/785] media: rockchip: rga: Don't write past the end of the
+Subject: [PATCH 509/787] media: rockchip: rga: Don't write past the end of the
  descriptor table
 
 fill_descriptors() checks n_desc > max_desc before it writes the entry at
@@ -59,3 +59,6 @@ index 47a8d5a4500a..c1814318785e 100644
  
  	rbuf->n_desc = n_desc;
  	rbuf->dma_desc = dma_alloc_coherent(rga->cores[0]->dev,
+-- 
+2.55.0
+

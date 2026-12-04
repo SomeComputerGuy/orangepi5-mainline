@@ -1,7 +1,7 @@
 From a3f534ce77db7130dbf58d05208f6e1e1cbc4721 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:20:35 +0000
-Subject: [PATCH 271/785] arm64: dts: rockchip: Add the reset lines of the
+Subject: [PATCH 271/787] arm64: dts: rockchip: Add the reset lines of the
  RK3588 VEPU121 cores
 
 Describe the AXI and AHB reset lines of the four VEPU121 JPEG encoder
@@ -58,3 +58,6 @@ index 506ff8de4c40..d5276dc4b2c8 100644
  	};
  
  	vepu121_3_mmu: iommu@fdbac800 {
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 587188b60cccbc34a2bfa5b832dfe74890e1aa9a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:17:56 +0000
-Subject: [PATCH 551/785] media: rockchip: rkvenc: Encode pictures wider than
+Subject: [PATCH 551/787] media: rockchip: rkvenc: Encode pictures wider than
  4096 pixels
 
 The internal line buffers of the VEPU580 cover pictures up to 4096
@@ -172,3 +172,6 @@ index c2dd0bb91c51..ec6a955921b8 100644
  void vepu580_setup_common(struct rkvenc_ctx *ctx, struct rkvenc_core *core,
  			  struct rkvenc_run *run);
  void vepu580_setup_me(struct rkvenc_core *core, unsigned int width_mbs,
+-- 
+2.55.0
+

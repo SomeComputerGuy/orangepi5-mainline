@@ -1,7 +1,7 @@
 From dd9874d6de02ed2eb22f34eea9b220a3bbde91b1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 4 Dec 2026 01:27:33 +0000
-Subject: [PATCH 785/785] media: verisilicon: AV1 reset after an error: send
+Subject: [PATCH 785/787] media: verisilicon: AV1 reset after an error: send
  form (b4/hantro-robust c0810d0b7c42)
 
 Reset by reset-names, idle reset without the abort poll after an error
@@ -417,3 +417,6 @@ index 00a1c4a2e573..e1f488140b12 100644
  {
  	return -EOPNOTSUPP;
  }
+-- 
+2.55.0
+

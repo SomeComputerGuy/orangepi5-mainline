@@ -1,7 +1,7 @@
 From 2aa812d50e1d0502968d6d47d99692201f460fe2 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:41 +0300
-Subject: [PATCH 130/785] drm/display: bridge_connector: Use cached connector
+Subject: [PATCH 130/787] drm/display: bridge_connector: Use cached connector
  status in .get_modes()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,3 +47,6 @@ index 15767eab1c06..d27e9b37bd77 100644
  		goto no_edid;
  
  	drm_edid = drm_bridge_edid_read(bridge, connector);
+-- 
+2.55.0
+

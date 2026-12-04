@@ -1,7 +1,7 @@
 From b13d7a9a66ff0dde1bcab18f544dee6debb49b5b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:15:58 +0000
-Subject: [PATCH 630/785] dt-bindings: net: rockchip-dwmac: Allow iommus
+Subject: [PATCH 630/787] dt-bindings: net: rockchip-dwmac: Allow iommus
 
 The two GMACs of the RK3588 are AXI masters behind the SoC's second
 SMMU (MMU600_PHP). Allow the iommus property so that they can be
@@ -26,3 +26,6 @@ index 80c252845349..cd58ff7c6291 100644
    clock_in_out:
      description:
        For RGMII, it must be "input", means main clock(125MHz)
+-- 
+2.55.0
+

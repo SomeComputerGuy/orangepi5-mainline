@@ -1,7 +1,7 @@
 From 8736cc5b641a61129be796d4c895716dd26cf164 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:43 +0300
-Subject: [PATCH 132/785] drm/display: bridge_connector: Wire up HDMI 2.0
+Subject: [PATCH 132/787] drm/display: bridge_connector: Wire up HDMI 2.0
  scrambler callbacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -99,3 +99,6 @@ index a06f1821c9dc..9ba888255ebf 100644
  		ret = drmm_connector_hdmi_init(drm, connector,
  					       &drm_bridge_connector_funcs,
  					       &bridge_connector->hdmi_funcs,
+-- 
+2.55.0
+

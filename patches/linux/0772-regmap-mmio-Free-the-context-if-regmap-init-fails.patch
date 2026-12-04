@@ -1,7 +1,7 @@
 From 92f1cbeca7f1937db36897eecda49a57eb014d73 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 20:21:22 +0000
-Subject: [PATCH 772/785] regmap: mmio: Free the context if regmap init fails
+Subject: [PATCH 772/787] regmap: mmio: Free the context if regmap init fails
 
 The MMIO context is freed only by regmap_exit(), so it leaks, together
 with its prepared clock, when __regmap_init() or __devm_regmap_init()
@@ -67,3 +67,6 @@ index 6adbc950877c..a7eeb9498cd2 100644
  }
  EXPORT_SYMBOL_GPL(__devm_regmap_init_mmio_clk);
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From c0d177f793a00f45bd71c7c72d233eb1ea7e808a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:05:20 +0000
-Subject: [PATCH 434/785] arm64: dts: rockchip: Default the Orange Pi 5 USB-C
+Subject: [PATCH 434/787] arm64: dts: rockchip: Default the Orange Pi 5 USB-C
  controller to host
 
 The USB 3.0 OTG controller of the Orange Pi 5 and 5B drives the USB 2.0
@@ -38,3 +38,6 @@ index 6a60525d4e3f..7bbd2a0d871a 100644
  	usb-role-switch;
  
  	ports {
+-- 
+2.55.0
+

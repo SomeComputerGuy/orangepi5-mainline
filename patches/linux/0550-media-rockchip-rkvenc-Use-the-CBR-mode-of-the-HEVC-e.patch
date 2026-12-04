@@ -1,7 +1,7 @@
 From 91c9e5f8047d8c3712b076665096a509c554baa7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 19:48:33 +0000
-Subject: [PATCH 550/785] media: rockchip: rkvenc: Use the CBR mode of the HEVC
+Subject: [PATCH 550/787] media: rockchip: rkvenc: Use the CBR mode of the HEVC
  encode core
 
 The private HEVC frame rate control of the driver has the flaws the old
@@ -232,3 +232,6 @@ index d183a369eeee..c2dd0bb91c51 100644
  	bool hw_rc;
  };
  
+-- 
+2.55.0
+

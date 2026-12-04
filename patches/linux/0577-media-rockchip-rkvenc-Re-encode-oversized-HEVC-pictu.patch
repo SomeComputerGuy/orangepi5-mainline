@@ -1,7 +1,7 @@
 From 27a4d03c8a7f839d20d3ff4a23cd2a5164f78421 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:04 +0000
-Subject: [PATCH 577/785] media: rockchip: rkvenc: Re-encode oversized HEVC
+Subject: [PATCH 577/787] media: rockchip: rkvenc: Re-encode oversized HEVC
  pictures
 
 Let the constant bitrate mode of the HEVC encode core code a picture far
@@ -115,3 +115,6 @@ index c1dce59d8308..8fae10e2c69d 100644
  struct rkvenc_codec_ops {
  	int (*adjust_fmt)(struct rkvenc_ctx *ctx, struct v4l2_format *f);
  	int (*start)(struct rkvenc_ctx *ctx);
+-- 
+2.55.0
+

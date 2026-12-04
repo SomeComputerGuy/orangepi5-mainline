@@ -1,7 +1,7 @@
 From 90dc56cbba4412e188e803b48a97a3527b3dd5cc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:02 +0300
-Subject: [PATCH 139/785] drm/bridge: dw-hdmi-qp: Demote i2c bus error messages
+Subject: [PATCH 139/787] drm/bridge: dw-hdmi-qp: Demote i2c bus error messages
  to debug level
 
 A NACK or timeout on the DDC bus is a normal condition when the sink is
@@ -73,3 +73,6 @@ index c9568aea98dc..9abcea92b720 100644
  			dw_hdmi_qp_write(hdmi, 0x01, I2CM_CONTROL0);
  			return -EIO;
  		}
+-- 
+2.55.0
+

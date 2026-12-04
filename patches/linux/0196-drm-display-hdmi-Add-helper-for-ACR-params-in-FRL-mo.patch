@@ -1,7 +1,7 @@
 From d88fed95aac36fb8c28c284cfc9c52f0ce3f3b7b Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 4 Sep 2026 02:01:11 +0300
-Subject: [PATCH 196/785] drm/display: hdmi: Add helper for ACR params in FRL
+Subject: [PATCH 196/787] drm/display: hdmi: Add helper for ACR params in FRL
  mode
 
 Commit fec450ca15af ("drm/display: hdmi: provide central data
@@ -129,3 +129,6 @@ index 0b88e4dc08c6..183239ac8433 100644
  bool
  drm_hdmi_mode_needs_scrambling(const struct drm_display_mode *mode,
  			       unsigned int bpc, enum drm_output_color_format fmt);
+-- 
+2.55.0
+

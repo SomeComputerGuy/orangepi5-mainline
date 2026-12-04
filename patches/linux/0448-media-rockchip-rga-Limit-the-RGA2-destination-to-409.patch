@@ -1,7 +1,7 @@
 From 6854e630923876307596769d7a1832520f469b53 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 05:12:29 +0000
-Subject: [PATCH 448/785] media: rockchip: rga: Limit the RGA2 destination to
+Subject: [PATCH 448/787] media: rockchip: rga: Limit the RGA2 destination to
  4096x4096
 
 The RGA2 accepts sources up to 8192x8192, but it cannot write a
@@ -114,3 +114,6 @@ index 972cf5ce9748..2760e8922026 100644
  	.max_scaling_factor = RGA3_MAX_SCALING_FACTOR,
  	.stride_alignment = 16,
  	.features = 0,
+-- 
+2.55.0
+

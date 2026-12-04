@@ -1,7 +1,7 @@
 From 6620b2a0ea48b854f4a44dbffb113316bd8dfce9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 05:10:21 +0000
-Subject: [PATCH 104/785] usb: typec: tcpm: Take Not_Supported as a VDM reply
+Subject: [PATCH 104/787] usb: typec: tcpm: Take Not_Supported as a VDM reply
  only once the VDM is sent
 
 A Not_Supported Message received in SRC_READY or SNK_READY while the VDM
@@ -64,3 +64,6 @@ index 06c4ea34f466..b8eebcb7cc1e 100644
  			fallthrough;
  		default:
  			tcpm_pd_handle_state(port,
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 52c8d0c6b18aa2a8a4b4b870276a7fb5f1757651 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 07:12:27 +0000
-Subject: [PATCH 431/785] phy: rockchip: inno-usb2: Follow the controller's
+Subject: [PATCH 431/787] phy: rockchip: inno-usb2: Follow the controller's
  role on the OTG port
 
 The OTG port's state machine decides between the A-device (host) and
@@ -301,3 +301,6 @@ index 91748ba33460..23492ea03df5 100644
  	switch (rphy->chg_state) {
  	case USB_CHG_STATE_UNDEFINED:
  		if (!rport->suspended && !vbus_attach)
+-- 
+2.55.0
+

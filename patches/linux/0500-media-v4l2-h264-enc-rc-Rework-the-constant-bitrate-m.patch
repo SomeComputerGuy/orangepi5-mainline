@@ -1,7 +1,7 @@
 From 32f0717c672a663876e3a5edc1d9eff52727f521 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:14:33 +0000
-Subject: [PATCH 500/785] media: v4l2-h264-enc-rc: Rework the constant bitrate
+Subject: [PATCH 500/787] media: v4l2-h264-enc-rc: Rework the constant bitrate
  mode
 
 The CBR mode of the H.264 encode core misses its bitrate and has a large
@@ -605,3 +605,6 @@ index 8b453c3a212e..72d78a594e40 100644
  	unsigned long size;
  	unsigned int qp;
  };
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 293a12e583e81d280d236e717e336e31daaab2a0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:30:17 +0000
-Subject: [PATCH 530/785] drm/edid: Keep the HDMI VRR range apart from the
+Subject: [PATCH 530/787] drm/edid: Keep the HDMI VRR range apart from the
  monitor range
 
 drm_parse_vrr_info() stored VRRmin/VRRmax of the HDMI Forum VSDB in
@@ -120,3 +120,6 @@ index d7b3b3a3a4a9..74a96dd89094 100644
  	/** @vrr_capable: The sink supports variable refresh rate */
  	bool vrr_capable;
  };
+-- 
+2.55.0
+

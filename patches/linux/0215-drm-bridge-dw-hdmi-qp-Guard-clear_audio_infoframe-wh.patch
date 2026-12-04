@@ -1,7 +1,7 @@
 From d223c6a2c157a8e072e3b52fb04fd13d26a1d0f7 Mon Sep 17 00:00:00 2001
 From: Frank Zhang <rmxpzlb@gmail.com>
 Date: Tue, 12 May 2026 18:31:53 +0800
-Subject: [PATCH 215/785] drm/bridge: dw-hdmi-qp: Guard clear_audio_infoframe
+Subject: [PATCH 215/787] drm/bridge: dw-hdmi-qp: Guard clear_audio_infoframe
  when PHY is down
 
 The following panic was observed during system reboot:
@@ -80,3 +80,6 @@ index b74a05a9d204..3797cc392374 100644
  
  	/*
  	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
+-- 
+2.55.0
+

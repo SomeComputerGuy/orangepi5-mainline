@@ -1,7 +1,7 @@
 From 721dc7c5c5ff5e65ea5a439d5dc18b9852e84ff7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:14:27 +0000
-Subject: [PATCH 689/785] iommu/vsi: Unprepare the clocks when getting the IRQ
+Subject: [PATCH 689/787] iommu/vsi: Unprepare the clocks when getting the IRQ
  fails
 
 vsi_iommu_probe() returns without clk_bulk_unprepare() when
@@ -34,3 +34,6 @@ index 788c3f9c2e0e..b8c6ab31b735 100644
  
  	err = devm_request_irq(iommu->dev, iommu->irq, vsi_iommu_irq,
  			       IRQF_SHARED, dev_name(dev), iommu);
+-- 
+2.55.0
+

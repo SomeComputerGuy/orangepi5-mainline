@@ -1,7 +1,7 @@
 From 81bab1f53f749ebcb03994570503654a407d3ec8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 22 May 2026 09:47:55 +0000
-Subject: [PATCH 171/785] drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
+Subject: [PATCH 171/787] drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
 
 Add a new test EDID advertising the following capabilities:
 
@@ -197,3 +197,6 @@ index 28b4df93a555..fb5b0295e35e 100644
 +extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[256];
  
  #endif // DRM_KUNIT_EDID_H_
+-- 
+2.55.0
+

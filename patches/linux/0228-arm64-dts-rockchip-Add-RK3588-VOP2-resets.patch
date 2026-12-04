@@ -1,7 +1,7 @@
 From cf6fec4c98908c1d4fcc0e636f90e10ce84571f3 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 5 Nov 2026 03:00:49 +0200
-Subject: [PATCH 228/785] arm64: dts: rockchip: Add RK3588 VOP2 resets
+Subject: [PATCH 228/787] arm64: dts: rockchip: Add RK3588 VOP2 resets
 
 Add the missing reset properties to VOP2 on RK3588.
 
@@ -39,3 +39,6 @@ index 777e2a7be105..11953a82d572 100644
  		rockchip,grf = <&sys_grf>;
  		rockchip,vop-grf = <&vop_grf>;
  		rockchip,vo1-grf = <&vo1_grf>;
+-- 
+2.55.0
+

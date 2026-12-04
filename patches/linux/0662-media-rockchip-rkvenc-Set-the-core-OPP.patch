@@ -1,7 +1,7 @@
 From 62d576e0d9ae4555404cee5c664a472e51ef49b2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 10:10:26 +0000
-Subject: [PATCH 662/785] media: rockchip: rkvenc: Set the core OPP
+Subject: [PATCH 662/787] media: rockchip: rkvenc: Set the core OPP
 
 Run the core clock at the rate of its OPP so that the VD_VENC supply
 gets the voltage the encoder needs at that rate.
@@ -75,3 +75,6 @@ index 7313523af6b3..06aca32d779e 100644
  	core->rstc = devm_reset_control_array_get_optional_exclusive(dev);
  	if (IS_ERR(core->rstc))
  		return dev_err_probe(dev, PTR_ERR(core->rstc),
+-- 
+2.55.0
+

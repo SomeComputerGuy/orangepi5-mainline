@@ -1,7 +1,7 @@
 From 98416435a2da94348052a94e5e2299b6e1642f30 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:33:54 +0000
-Subject: [PATCH 605/785] drm/rockchip: vop2: Carry the AXI port of a window in
+Subject: [PATCH 605/787] drm/rockchip: vop2: Carry the AXI port of a window in
  its plane state
 
 Review of the upstream v2 (2026-11-12): the plane update read the AXI
@@ -187,3 +187,6 @@ index 54ae2b6bf24d..a77b643909eb 100644
  /**
   * enum vop2_dclk_parent - CRU parents of the DCLK sources (RK3588)
   *
+-- 
+2.55.0
+

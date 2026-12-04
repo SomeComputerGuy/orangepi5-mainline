@@ -1,7 +1,7 @@
 From 1f88d57c706bbd0b887098969a86e23099fb8630 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:51 +0200
-Subject: [PATCH 037/785] phy: rockchip: usbdp: Fix devm_clk_bulk_get_all check
+Subject: [PATCH 037/787] phy: rockchip: usbdp: Fix devm_clk_bulk_get_all check
 
 If devm_clk_bulk_get_all() returns -EPROBE_DEFER, it is replaced with
 -ENODEV, permanently failing the driver probe instead of allowing it to
@@ -45,3 +45,6 @@ index da0fa75fc9f0..c6cda0b80bfa 100644
  
  	/* used for configure phy reference clock frequency */
  	for (i = 0; i < udphy->num_clks; i++) {
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 10c4d64988868ea0c2aaaf334c5fe5b2c436841b Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 21 Aug 2026 10:53:38 +0200
-Subject: [PATCH 416/785] clk: rockchip: Make sure clk_init_data is fully
+Subject: [PATCH 416/787] clk: rockchip: Make sure clk_init_data is fully
  initialized
 
 The clk_init_data structure contains several mutually-exclusive members
@@ -138,3 +138,6 @@ index ee8c79b938d3..10df21178ba4 100644
  		struct clk *mux_clk;
  		int ret;
  
+-- 
+2.55.0
+

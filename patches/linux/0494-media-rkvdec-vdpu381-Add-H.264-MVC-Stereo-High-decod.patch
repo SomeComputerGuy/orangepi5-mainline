@@ -1,7 +1,7 @@
 From 3fb891fba9ddea96f4997ec013f45e7d999b3f7a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:52:51 +0000
-Subject: [PATCH 494/785] media: rkvdec: vdpu381: Add H.264 MVC (Stereo High)
+Subject: [PATCH 494/787] media: rkvdec: vdpu381: Add H.264 MVC (Stereo High)
  decoding
 
 The VDPU381 decodes the two views of an MVC stereo stream. It needs:
@@ -433,3 +433,6 @@ index 85a0e3bb8a0c..2bc98de4250c 100644
  		.ops = &rkvdec_vdpu381_h264_fmt_ops,
  		.num_decoded_fmts = ARRAY_SIZE(rkvdec_h264_decoded_fmts),
  		.decoded_fmts = rkvdec_h264_decoded_fmts,
+-- 
+2.55.0
+

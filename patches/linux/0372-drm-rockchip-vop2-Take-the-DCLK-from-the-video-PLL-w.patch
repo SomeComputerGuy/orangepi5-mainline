@@ -1,7 +1,7 @@
 From ba9299f5e24d4408b61a18e07ac4ddbe6f67c7d4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:51 +0000
-Subject: [PATCH 372/785] drm/rockchip: vop2: Take the DCLK from the video PLL
+Subject: [PATCH 372/787] drm/rockchip: vop2: Take the DCLK from the video PLL
  when the CRU can't
 
 In HDMI FRL mode the HDMI PHY PLL is the link PLL, so the DCLK has to
@@ -364,3 +364,6 @@ index 5456915fc800..c37fb815a9a9 100644
  	struct reset_control *dclk_rst;
  	unsigned int id;
  	const struct vop2_video_port_data *data;
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 74ee957853f2019396a01cf0f129b821ad43f485 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:45:43 +0000
-Subject: [PATCH 476/785] drm/rockchip: vop2: Fix the AFBC offsets of a source
+Subject: [PATCH 476/787] drm/rockchip: vop2: Fix the AFBC offsets of a source
  that starts inside a superblock
 
 The AFBC decoder of a window takes the position of the source in the
@@ -76,3 +76,6 @@ index 6cf73a76087c..11f2fb8248ec 100644
  		vop2_win_write(win, VOP2_WIN_AFBC_HDR_PTR, yrgb_mst);
  		vop2_win_write(win, VOP2_WIN_AFBC_PIC_SIZE, act_info);
  		vop2_win_write(win, VOP2_WIN_TRANSFORM_OFFSET, transform_offset);
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From d9e681aec494556607d0a5c5c68bf7850f4b72f4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 18:42:29 +0000
-Subject: [PATCH 313/785] arm64: dts: rockchip: build the Orange Pi 5 and 5B
+Subject: [PATCH 313/787] arm64: dts: rockchip: build the Orange Pi 5 and 5B
  DTBs with symbols
 
 Overlays for the Orange Pi 5 connectors (MIPI DSI LCDs, MIPI CSI
@@ -35,3 +35,6 @@ index 96bcfde1cef1..178e5b3fb3e9 100644
  dtb-$(CONFIG_ARCH_ROCKCHIP) += px30-cobra-ltk050h3146w-a2.dtb
  dtb-$(CONFIG_ARCH_ROCKCHIP) += px30-cobra-ltk050h3146w.dtb
  dtb-$(CONFIG_ARCH_ROCKCHIP) += px30-cobra-ltk050h3148w.dtb
+-- 
+2.55.0
+

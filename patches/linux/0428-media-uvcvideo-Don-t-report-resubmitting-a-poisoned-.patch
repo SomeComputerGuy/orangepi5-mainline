@@ -1,7 +1,7 @@
 From f3232e6ab4cb17a7e8bffc378d6bdd6f174528ec Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 03:00:00 +0000
-Subject: [PATCH 428/785] media: uvcvideo: Don't report resubmitting a poisoned
+Subject: [PATCH 428/787] media: uvcvideo: Don't report resubmitting a poisoned
  URB as an error
 
 uvc_video_stop_transfer() poisons the video URBs, rather than killing
@@ -55,3 +55,6 @@ index fc3536a4399f..67ec7f59d853 100644
  			dev_err(&stream->intf->dev,
  				"Failed to resubmit video URB (%d).\n", ret);
  		return;
+-- 
+2.55.0
+

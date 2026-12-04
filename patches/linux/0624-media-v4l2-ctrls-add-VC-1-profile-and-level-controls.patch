@@ -1,7 +1,7 @@
 From d71fde3dca625a7ac211f6b7e0fe8f7a063e3ca4 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:16 +0200
-Subject: [PATCH 624/785] media: v4l2-ctrls: add VC-1 profile and level
+Subject: [PATCH 624/787] media: v4l2-ctrls: add VC-1 profile and level
  controls
 
 Add the V4L2_CID_MPEG_VIDEO_VC1_PROFILE and V4L2_CID_MPEG_VIDEO_VC1_LEVEL
@@ -174,3 +174,6 @@ index 95acbc7536bd..1ebb2a0fa8d3 100644
  /*  MPEG-class control IDs specific to the CX2341x driver as defined by V4L2 */
  #define V4L2_CID_CODEC_CX2341X_BASE				(V4L2_CTRL_CLASS_CODEC | 0x1000)
  #define V4L2_CID_MPEG_CX2341X_VIDEO_SPATIAL_FILTER_MODE		(V4L2_CID_CODEC_CX2341X_BASE+0)
+-- 
+2.55.0
+

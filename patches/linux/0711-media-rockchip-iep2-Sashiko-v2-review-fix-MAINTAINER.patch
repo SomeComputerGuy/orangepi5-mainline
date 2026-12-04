@@ -1,7 +1,7 @@
 From 3e6a289e714e51a5bf76969b3cc019b5add7a950 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 18 Nov 2026 04:32:30 +0000
-Subject: [PATCH 711/785] media: rockchip: iep2: Sashiko v2 review fix,
+Subject: [PATCH 711/787] media: rockchip: iep2: Sashiko v2 review fix,
  MAINTAINERS list (b4/iep2 v3)
 
 Start the job and its watchdog under irq_lock (Sashiko v2 2/3). Drop the
@@ -46,3 +46,6 @@ index cd3291e3d191..8e6528825de4 100644
  }
  
  static int iep_job_ready(void *priv)
+-- 
+2.55.0
+

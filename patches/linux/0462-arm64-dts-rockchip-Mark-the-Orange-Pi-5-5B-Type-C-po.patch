@@ -1,7 +1,7 @@
 From c50c7f99f85c328ac1ec4f8371123843b755643f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 16:31:49 +0000
-Subject: [PATCH 462/785] arm64: dts: rockchip: Mark the Orange Pi 5/5B Type-C
+Subject: [PATCH 462/787] arm64: dts: rockchip: Mark the Orange Pi 5/5B Type-C
  port self-powered
 
 The board is powered from its separate power-only USB-C input. The
@@ -31,3 +31,6 @@ index 7bbd2a0d871a..b85b5412335b 100644
  			try-power-role = "source";
  
  			altmodes {
+-- 
+2.55.0
+

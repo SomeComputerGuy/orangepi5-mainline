@@ -1,7 +1,7 @@
 From d9bb309bfa2be2113759fa83fa4b28adb309dce8 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:14 -0400
-Subject: [PATCH 027/785] media: rkvdec: Split into core and master platform
+Subject: [PATCH 027/787] media: rkvdec: Split into core and master platform
  drivers
 
 Prepare the driver for multi-core support by restructuring around the
@@ -1638,3 +1638,6 @@ index a24be6638b6b..36eadcfcabdb 100644
  
  void rkvdec_quirks_disable_qos(struct rkvdec_ctx *ctx);
  
+-- 
+2.55.0
+

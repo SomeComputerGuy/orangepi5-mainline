@@ -1,7 +1,7 @@
 From 0d3bbac57320930dc62c72413a78f20b14e31d19 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 25 Mar 2026 01:27:05 +0200
-Subject: [PATCH 199/785] drm/display: bridge-connector: Wire up rate
+Subject: [PATCH 199/787] drm/display: bridge-connector: Wire up rate
  validation for HDMI 2.1 bridges
 
 The bridge connector infrastructure acts as a generic glue layer between
@@ -105,3 +105,6 @@ index 21c4dde2000a..48d0bf82d966 100644
  	/**
  	 * @hdmi_clear_avi_infoframe:
  	 *
+-- 
+2.55.0
+

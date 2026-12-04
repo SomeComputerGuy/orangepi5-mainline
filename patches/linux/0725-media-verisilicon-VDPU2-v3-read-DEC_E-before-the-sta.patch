@@ -1,7 +1,7 @@
 From 7220bd10167bfbf439f157c8c44f05609ba302a9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 04:50:18 +0000
-Subject: [PATCH 725/785] media: verisilicon: VDPU2 v3: read DEC_E before the
+Subject: [PATCH 725/787] media: verisilicon: VDPU2 v3: read DEC_E before the
  status clear (b4 v3, Sashiko)
 
 DEC_E from before the clear, like the G2 status snapshot: a decoder that stops between the clear and a later
@@ -41,3 +41,6 @@ index 9eccf1aa10a0..6dd24a5add26 100644
  			test_vdpu2_running++;
  			dev_info(vpu->dev, "TEST vdpu2 still enabled after status 0x%08x\n", status);
  			return IRQ_HANDLED;
+-- 
+2.55.0
+

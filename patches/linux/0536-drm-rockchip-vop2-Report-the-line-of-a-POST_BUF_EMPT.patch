@@ -1,7 +1,7 @@
 From 854f9d69fb2c3386445df65fccdf81112c27d8a8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 22:45:29 +0000
-Subject: [PATCH 536/785] drm/rockchip: vop2: Report the line of a
+Subject: [PATCH 536/787] drm/rockchip: vop2: Report the line of a
  POST_BUF_EMPTY underflow
 
 A POST_BUF_EMPTY error only says that a video port ran out of pixels,
@@ -69,3 +69,6 @@ index 0c6c8a3de88b..ec8a976a0b73 100644
  #define RK3568_VP_DSP_VTOTAL_VS_END__DSP_VTOTAL	GENMASK(28, 16)
  #define RK3568_VP_DSP_VTOTAL_VS_END__IMD		BIT(15)
  
+-- 
+2.55.0
+

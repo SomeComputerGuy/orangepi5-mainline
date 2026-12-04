@@ -1,7 +1,7 @@
 From 37689a858ec1197cb1b2a72e30184054952990d5 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:31 +0300
-Subject: [PATCH 122/785] drm/connector: Add HDMI 2.0 scrambler infrastructure
+Subject: [PATCH 122/787] drm/connector: Add HDMI 2.0 scrambler infrastructure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -185,3 +185,6 @@ index a6de3e63b462..6b2cce2fa3af 100644
  void drm_connector_oob_hotplug_event(struct fwnode_handle *connector_fwnode,
  				     enum drm_connector_status status);
  enum drm_connector_color_format
+-- 
+2.55.0
+

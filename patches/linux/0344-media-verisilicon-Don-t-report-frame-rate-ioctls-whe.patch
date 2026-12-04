@@ -1,7 +1,7 @@
 From f93d69d81ef2b3962aca3c4f4407b5a35bf52244 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:27:25 +0000
-Subject: [PATCH 344/785] media: verisilicon: Don't report frame rate ioctls
+Subject: [PATCH 344/787] media: verisilicon: Don't report frame rate ioctls
  when encoding JPEG
 
 The frame interval and streaming parameter ioctls for encoders are
@@ -116,3 +116,6 @@ index e2843d0de716..1092cb4e6652 100644
  	if (V4L2_TYPE_IS_OUTPUT(parm->type)) {
  		parm->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
  		timeperframe = &parm->parm.output.timeperframe;
+-- 
+2.55.0
+

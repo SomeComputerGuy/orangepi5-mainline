@@ -1,7 +1,7 @@
 From f80cbb97d436eb17cb328fbb2e9b8c533c02be5e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 11:01:33 +0000
-Subject: [PATCH 778/785] media: verisilicon: av1: Fix the reference scale
+Subject: [PATCH 778/787] media: verisilicon: av1: Fix the reference scale
  register order
 
 The horizontal scale field is bits 16-31 and the vertical one bits 0-15,
@@ -78,3 +78,6 @@ index cf0ee58e9ba8..1293f6f19c75 100644
  		break;
  	default:
  		pr_warn("AV1 invalid reference frame index\n");
+-- 
+2.55.0
+

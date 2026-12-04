@@ -1,7 +1,7 @@
 From 2527d49c107453bf36575fadb7525e17f697b6c7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 05:55:04 +0000
-Subject: [PATCH 745/785] apparmor: don't sleep in unix peer checks for path
+Subject: [PATCH 745/787] apparmor: don't sleep in unix peer checks for path
  sockets
 
 security_unix_may_send() and security_unix_stream_connect() run under
@@ -204,3 +204,6 @@ index d502ad0ac26f..f5d46245576d 100644
  		/* todo cache full allowed permissions set and state */
  		fctx->allow = aa_map_file_to_perms(file);
  	}
+-- 
+2.55.0
+

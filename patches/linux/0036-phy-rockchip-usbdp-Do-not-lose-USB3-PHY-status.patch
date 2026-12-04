@@ -1,7 +1,7 @@
 From 78c7fe4aca84ffdc82f8205a0474c10d9b286bc1 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:50 +0200
-Subject: [PATCH 036/785] phy: rockchip: usbdp: Do not lose USB3 PHY status
+Subject: [PATCH 036/787] phy: rockchip: usbdp: Do not lose USB3 PHY status
 
 By default (i.e. without manually enabling runtime PM) DWC3 requests the
 USB3 PHY once and keeps it enabled all the time. When DisplayPort is
@@ -38,3 +38,6 @@ index 13649b52e99b..da0fa75fc9f0 100644
  		if (udphy->mode == UDPHY_MODE_DP)
  			rk_udphy_u3_port_disable(udphy, true);
  
+-- 
+2.55.0
+

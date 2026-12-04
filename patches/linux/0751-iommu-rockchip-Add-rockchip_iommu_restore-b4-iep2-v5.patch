@@ -1,7 +1,7 @@
 From 56fd2641f3f168909ed214f1433a7bf22345f229 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 26 Nov 2026 10:17:10 +0000
-Subject: [PATCH 751/785] iommu/rockchip: Add rockchip_iommu_restore() (b4/iep2
+Subject: [PATCH 751/787] iommu/rockchip: Add rockchip_iommu_restore() (b4/iep2
  v5 2/4)
 
 
@@ -88,3 +88,6 @@ index 000000000000..79fdd898a0fc
 +#endif
 +
 +#endif /* __SOC_ROCKCHIP_IOMMU_H__ */
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 2fb8d54885e14416dcb606c01c25ed969590235c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 22:50:00 +0000
-Subject: [PATCH 427/785] media: verisilicon: Don't reset the encoder raw
+Subject: [PATCH 427/787] media: verisilicon: Don't reset the encoder raw
  format while OUTPUT buffers exist
 
 For an encoder, hantro_set_fmt_cap() allows S_FMT on the CAPTURE queue
@@ -123,3 +123,6 @@ index 6e2598b3a18d..6582a15206bd 100644
  		hantro_reset_raw_fmt(ctx, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
  
  	/* Colorimetry information are always propagated. */
+-- 
+2.55.0
+

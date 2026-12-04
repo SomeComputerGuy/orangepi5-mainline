@@ -1,7 +1,7 @@
 From c74648a33d058cfa73aacace8f90b8c9e0604788 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 22 May 2026 10:01:47 +0000
-Subject: [PATCH 180/785] drm/tests: hdmi_state_helper: Cover source-side
+Subject: [PATCH 180/787] drm/tests: hdmi_state_helper: Cover source-side
  scrambling decision
 
 Add a couple of atomic-check cases that initialise an HDMI 2.0
@@ -192,3 +192,6 @@ index 6d648332aa15..68b442c32a2a 100644
  	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format,
  			 check_hdmi_color_format_gen_params),
  	KUNIT_CASE_PARAM(drm_test_check_hdmi_color_format_420_only,
+-- 
+2.55.0
+

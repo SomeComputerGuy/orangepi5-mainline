@@ -1,7 +1,7 @@
 From 4d5f9e2d34ca4e580dd470e2a38f0ea5ca029e7f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:06:45 +0000
-Subject: [PATCH 288/785] media: hevc: Add KUnit tests for the stateless encode
+Subject: [PATCH 288/787] media: hevc: Add KUnit tests for the stateless encode
  RBSP writer
 
 Check the HEVC RBSP writer byte for byte: Exp-Golomb coding, emulation
@@ -792,3 +792,6 @@ index 000000000000..53f89dd02904
 +
 +MODULE_DESCRIPTION("KUnit tests for the V4L2 HEVC encode RBSP writer");
 +MODULE_LICENSE("GPL");
+-- 
+2.55.0
+

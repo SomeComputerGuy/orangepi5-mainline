@@ -1,7 +1,7 @@
 From fbf302cfa76d2a48829c155cbbc8922c32ed168c Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sat, 14 Nov 2026 16:05:19 +1300
-Subject: [PATCH 733/785] accel/rocket: take the completion register writes
+Subject: [PATCH 733/787] accel/rocket: take the completion register writes
  under job_lock
 
 The IRQ handler writes OPERATION_ENABLE and INTERRUPT_CLEAR before it
@@ -62,3 +62,6 @@ index beb7f6287c4c..622c225b7d6a 100644
  }
  
  static void
+-- 
+2.55.0
+

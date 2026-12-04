@@ -1,7 +1,7 @@
 From f3166d345743082f85aa6a09fe0f56824ff5a042 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:21:41 +0000
-Subject: [PATCH 685/785] media: verisilicon: av1: Read the segmentation map at
+Subject: [PATCH 685/787] media: verisilicon: av1: Read the segmentation map at
  the reference's offset
 
 The segmentation map of the primary reference is read at the motion
@@ -217,3 +217,6 @@ index 061e76d7a6b8..03e566162ebd 100644
  	rockchip_vpu981_av1_dec_set_input_buffer(ctx, vb2_src);
  
  	hantro_end_prepare_run(ctx);
+-- 
+2.55.0
+

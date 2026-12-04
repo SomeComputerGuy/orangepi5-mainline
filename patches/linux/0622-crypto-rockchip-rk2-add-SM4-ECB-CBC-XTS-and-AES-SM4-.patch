@@ -1,7 +1,7 @@
 From 78bca89f95e0bb469db06de1e34a1282ab34e648 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:15:15 +0000
-Subject: [PATCH 622/785] crypto: rockchip: rk2 - add SM4 ECB/CBC/XTS and
+Subject: [PATCH 622/787] crypto: rockchip: rk2 - add SM4 ECB/CBC/XTS and
  AES/SM4 CTR
 
 The block cipher engine also runs SM4 (cipher select 1 in BC_CTL), with
@@ -470,3 +470,6 @@ index 61cf2a276ce1..17524e9c3acf 100644
  		if (update_iv) {
  			offset = this_len - ivsize;
  			if (rctx->mode & RK2_CRYPTO_DEC) {
+-- 
+2.55.0
+

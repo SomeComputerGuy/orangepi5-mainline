@@ -1,7 +1,7 @@
 From 06dcd462f77c555f2e1376fa2627d26b89ab8005 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 6 Aug 2026 21:27:53 +0300
-Subject: [PATCH 210/785] drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
+Subject: [PATCH 210/787] drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
 
 Add a new test EDID advertising the following capabilities:
 
@@ -176,3 +176,6 @@ index fb5b0295e35e..5c3f2f0b9c82 100644
 +extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps[256];
  
  #endif // DRM_KUNIT_EDID_H_
+-- 
+2.55.0
+

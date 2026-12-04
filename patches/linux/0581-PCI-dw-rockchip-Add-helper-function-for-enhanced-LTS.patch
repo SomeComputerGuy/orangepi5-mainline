@@ -1,7 +1,7 @@
 From aa3749d9d2229131ac90a96aeca43ced095da545 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:12 +0100
-Subject: [PATCH 581/785] PCI: dw-rockchip: Add helper function for enhanced
+Subject: [PATCH 581/787] PCI: dw-rockchip: Add helper function for enhanced
  LTSSM control mode
 
 Remove code duplication and improve readability by introducing a new
@@ -77,3 +77,6 @@ index eaa8e28e7c1e..66c48b9d9055 100644
  
  	rockchip_pcie_writel_apb(rockchip,
  				 PCIE_CLIENT_SET_MODE(PCIE_CLIENT_MODE_RC),
+-- 
+2.55.0
+

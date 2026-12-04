@@ -1,7 +1,7 @@
 From a0a0eb7be052c2151f013025ad50571f62e2216e Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 23 Jul 2026 02:27:43 +0300
-Subject: [PATCH 183/785] drm/connector: Drop redundant hdmi supported_formats
+Subject: [PATCH 183/787] drm/connector: Drop redundant hdmi supported_formats
  field
 
 Now that all users migrated to the new drmm_connector_hdmi_init()
@@ -67,3 +67,6 @@ index 0245eb873463..836135376a25 100644
  	/**
  	 * @max_tmds_char_rate: Maximum TMDS character rate, in Hz,
  	 * supported by the controller.
+-- 
+2.55.0
+

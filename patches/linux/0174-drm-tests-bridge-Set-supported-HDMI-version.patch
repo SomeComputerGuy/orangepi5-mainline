@@ -1,7 +1,7 @@
 From a5626e137319ca5806d1e8b5357cd9ef3804f4db Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 15 Jul 2026 19:27:37 +0300
-Subject: [PATCH 174/785] drm/tests: bridge: Set supported HDMI version
+Subject: [PATCH 174/787] drm/tests: bridge: Set supported HDMI version
 
 Bridges using DRM_BRIDGE_OP_HDMI are now expected to also provide a
 supported HDMI version.  This is not yet enforced, but will become
@@ -39,3 +39,6 @@ index 15583ade8494..a445f71c31b8 100644
  
  	ret = drm_kunit_bridge_add(test, bridge);
  	if (ret)
+-- 
+2.55.0
+

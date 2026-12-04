@@ -1,7 +1,7 @@
 From a87afbf04875cf0296c2c08b8210375a36122ca7 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:55:37 +0000
-Subject: [PATCH 478/785] drm/rockchip: vop2: Splice video ports 0 and 1 for
+Subject: [PATCH 478/787] drm/rockchip: vop2: Splice video ports 0 and 1 for
  modes wider than 4096
 
 A video port of the RK3588 VOP2 handles at most 4096 pixels of active
@@ -1358,3 +1358,6 @@ index 22f30dafb0dd..8a0acc789519 100644
  }
  
  static void rk3576_vop2_setup_bg_dly(struct vop2_video_port *vp)
+-- 
+2.55.0
+

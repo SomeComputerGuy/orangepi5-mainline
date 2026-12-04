@@ -1,7 +1,7 @@
 From e3bff9341fd63127d9266d0b5d762185d2474b85 Mon Sep 17 00:00:00 2001
 From: Pranjal Shrivastava <praan@google.com>
 Date: Tue, 29 Sep 2026 03:45:04 +0000
-Subject: [PATCH 647/785] iommu/arm-smmu-v3: Factor out
+Subject: [PATCH 647/787] iommu/arm-smmu-v3: Factor out
  arm_smmu_handle_gerror()
 
 The GERROR register's state might be lost when the SMMU is powered down
@@ -52,3 +52,6 @@ index d1b2ed6fd960..b4a6ade774d5 100644
  static irqreturn_t arm_smmu_combined_irq_thread(int irq, void *dev)
  {
  	struct arm_smmu_device *smmu = dev;
+-- 
+2.55.0
+

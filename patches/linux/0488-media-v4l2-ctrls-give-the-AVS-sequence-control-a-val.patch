@@ -1,7 +1,7 @@
 From b817837e8a3f54581b97d7bfd8ec6ed6ab7747fb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 12:48:11 +0000
-Subject: [PATCH 488/785] media: v4l2-ctrls: give the AVS sequence control a
+Subject: [PATCH 488/787] media: v4l2-ctrls: give the AVS sequence control a
  valid default
 
 validate_avs_sequence() refuses a zero horizontal_size or vertical_size,
@@ -31,3 +31,6 @@ index 9837ee1b1520..84154824480f 100644
  		p_avs_sequence->flags =
  			V4L2_AVS_SEQUENCE_FLAG_PROGRESSIVE_SEQUENCE;
  		break;
+-- 
+2.55.0
+

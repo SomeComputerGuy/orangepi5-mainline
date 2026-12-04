@@ -1,7 +1,7 @@
 From 57fb9f1dd2cf424707cefb12fdcde394aca4b97f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 10:11:14 +0000
-Subject: [PATCH 439/785] media: rockchip: rga: Don't access a suspended core
+Subject: [PATCH 439/787] media: rockchip: rga: Don't access a suspended core
  in the interrupt handler
 
 Each RK3588 RGA3 core shares its interrupt line with its IOMMU, and
@@ -74,3 +74,6 @@ index 26eeee58dbf4..0c367b627858 100644
  static const struct v4l2_m2m_ops rga_m2m_ops = {
  	.device_run = device_run,
  };
+-- 
+2.55.0
+

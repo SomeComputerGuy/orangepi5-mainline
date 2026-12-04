@@ -1,7 +1,7 @@
 From 4f3c2b111fa8fc82b0df6b45b61a9c3d3507dcf3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:18:45 +0000
-Subject: [PATCH 672/785] dt-bindings: iommu: verisilicon: Add the reset lines
+Subject: [PATCH 672/787] dt-bindings: iommu: verisilicon: Add the reset lines
 
 The RK3588 AV1 IOMMU is part of the AV1 block and has no reset lines
 of its own: the four AV1 resets also cover it. Its registers can't be
@@ -46,3 +46,6 @@ index d3ce9e603b61..70df03102015 100644
 +                 <&cru SRST_P_AV1>, <&cru SRST_P_AV1_BIU>;
        };
      };
+-- 
+2.55.0
+

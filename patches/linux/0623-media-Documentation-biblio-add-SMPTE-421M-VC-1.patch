@@ -1,7 +1,7 @@
 From 1b709c720b5bd708d08ea3cf9a9492074b85756f Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@gmail.com>
 Date: Wed, 7 Oct 2026 17:52:16 +0200
-Subject: [PATCH 623/785] media: Documentation: biblio: add SMPTE 421M (VC-1)
+Subject: [PATCH 623/787] media: Documentation: biblio: add SMPTE 421M (VC-1)
 
 Add a bibliography entry for SMPTE 421M, the VC-1 compressed video
 bitstream format and decoding process, so that the stateless VC-1
@@ -541,3 +541,6 @@ index 000000000000..6ae4492b3a00
 +:title:     AV1 Bitstream & Decoding Process Specification
 +
 +:author:    Peter de Rivaz, Argon Design Ltd, Jack Haughton, Argon Design Ltd
+-- 
+2.55.0
+

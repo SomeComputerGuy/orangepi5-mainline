@@ -1,7 +1,7 @@
 From 5dc2ff3dacada892fda935964d5b0f4b52d09499 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:35:34 +0000
-Subject: [PATCH 267/785] media: verisilicon: Enable the Rockchip encoder
+Subject: [PATCH 267/787] media: verisilicon: Enable the Rockchip encoder
  interrupt again after a reset
 
 The reset operations of the Rockchip VEPU1 and VEPU2 encoders, which
@@ -51,3 +51,6 @@ index 1a272a10c51b..835f6e17a212 100644
  }
  
  /*
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 4e9fdbb586fa170b43eb51cbe5f5bde703219115 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:10:27 +0000
-Subject: [PATCH 598/785] usb: dwc3: rockchip: Keep the host bus across
+Subject: [PATCH 598/787] usb: dwc3: rockchip: Keep the host bus across
  suspend-to-idle on RK3588
 
 On RK3588 nothing powers the USB3 controllers down in suspend-to-idle:
@@ -50,3 +50,6 @@ index 65d17536af14..c96b2ac1a62d 100644
  	return dwc3_core_probe(&probe_data);
  }
  
+-- 
+2.55.0
+

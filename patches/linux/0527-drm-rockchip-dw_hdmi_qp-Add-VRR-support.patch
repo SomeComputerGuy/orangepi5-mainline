@@ -1,7 +1,7 @@
 From caecce2a22b1434920076e7247ae33f14342373b Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:28:04 +0000
-Subject: [PATCH 527/785] drm/rockchip: dw_hdmi_qp: Add VRR support
+Subject: [PATCH 527/787] drm/rockchip: dw_hdmi_qp: Add VRR support
 
 Register the vrr_capable property on the connector for RK3588, where VRR
 is implemented.
@@ -70,3 +70,6 @@ index 783c8cfc69f6..3f9fa7a60668 100644
  	return 0;
  }
  
+-- 
+2.55.0
+

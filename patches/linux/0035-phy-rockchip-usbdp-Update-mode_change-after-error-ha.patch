@@ -1,7 +1,7 @@
 From 3c35fbe1ccf66cb81b1a42c2ed9e53553e60ddd5 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:49:49 +0200
-Subject: [PATCH 035/785] phy: rockchip: usbdp: Update mode_change after error
+Subject: [PATCH 035/787] phy: rockchip: usbdp: Update mode_change after error
  handling
 
 If rk_udphy_init() or rk_udphy_setup() fails, the reinit will not be
@@ -56,3 +56,6 @@ index 07a839e41db7..13649b52e99b 100644
  	}
  
  	udphy->status |= mode;
+-- 
+2.55.0
+

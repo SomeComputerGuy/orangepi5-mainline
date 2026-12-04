@@ -1,7 +1,7 @@
 From 6a307922b19d8124e383b5819c743c130fca99a4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 17:58:17 +0000
-Subject: [PATCH 376/785] rtc: Don't lose a minute-resolution alarm that rounds
+Subject: [PATCH 376/787] rtc: Don't lose a minute-resolution alarm that rounds
  down into the past
 
 For an RTC with RTC_FEATURE_ALARM_RES_MINUTE, rtc_set_alarm() rounds the
@@ -80,3 +80,6 @@ index 96626f8068f9..004819c9a846 100644
  	mutex_unlock(&rtc->ops_lock);
  
  	return err;
+-- 
+2.55.0
+

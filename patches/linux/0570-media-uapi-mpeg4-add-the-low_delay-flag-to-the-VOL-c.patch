@@ -1,7 +1,7 @@
 From 4dfe910b926a01b3a3575ec29efb1fa79be2f039 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:16:53 +0000
-Subject: [PATCH 570/785] media: uapi: mpeg4: add the low_delay flag to the VOL
+Subject: [PATCH 570/787] media: uapi: mpeg4: add the low_delay flag to the VOL
  control
 
 Some decoders cannot decode every B-VOP: Cedrus wraps the vertical field
@@ -64,3 +64,6 @@ index 278c6aadf154..95acbc7536bd 100644
  
  #define V4L2_MPEG4_SPRITE_ENABLE_NONE			0
  #define V4L2_MPEG4_SPRITE_ENABLE_GMC			2
+-- 
+2.55.0
+

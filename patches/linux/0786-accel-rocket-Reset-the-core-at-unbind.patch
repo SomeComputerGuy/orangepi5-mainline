@@ -1,0 +1,75 @@
+From af1401560f17756a27f49246fab13aea3be3ca1e Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 4 Dec 2026 02:04:32 +0000
+Subject: [PATCH 786/787] accel/rocket: Reset the core at unbind
+
+drm_sched_fini() leaves the job on the NPU running. If it completes
+before devres frees the interrupt, rocket_job_handle_irq() detaches
+a NULL IOMMU group. If it hangs, its fence never signals and a file
+close waiting for it blocks forever.
+
+Reset the core before stopping the scheduler, as on a timeout, and
+do not start jobs after that.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/accel/rocket/rocket_core.h |  2 ++
+ drivers/accel/rocket/rocket_job.c  | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+index ec07e4388c81..1c8b1f377026 100644
+--- a/drivers/accel/rocket/rocket_core.h
++++ b/drivers/accel/rocket/rocket_core.h
+@@ -65,6 +65,8 @@ struct rocket_core {
+ 		atomic_t pending;
+ 	} reset;
+ 
++	bool removing;
++
+ 	struct drm_gpu_scheduler sched;
+ 	u64 fence_context;
+ 	u64 emit_seqno;
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 77dfbe5ca06a..bcfc4df5026c 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -309,6 +309,9 @@ static struct dma_fence *rocket_job_run(struct drm_sched_job *sched_job)
+ 	if (unlikely(job->base.s_fence->finished.error))
+ 		return NULL;
+ 
++	if (READ_ONCE(core->removing))
++		return ERR_PTR(-ENODEV);
++
+ 	/*
+ 	 * Nothing to execute: can happen if the job has finished while
+ 	 * we were resetting the NPU.
+@@ -495,6 +498,7 @@ int rocket_job_init(struct rocket_core *core)
+ 	int ret;
+ 
+ 	INIT_WORK(&core->reset.work, rocket_reset_work);
++	core->removing = false;
+ 	spin_lock_init(&core->fence_lock);
+ 	mutex_init(&core->job_lock);
+ 
+@@ -536,6 +540,15 @@ int rocket_job_init(struct rocket_core *core)
+ 
+ void rocket_job_fini(struct rocket_core *core)
+ {
++	/*
++	 * drm_sched_fini() leaves the job on the NPU. Reset the core on the
++	 * timeout queue, serialised with timeouts; that cancels pending jobs.
++	 */
++	WRITE_ONCE(core->removing, true);
++	atomic_set(&core->reset.pending, 1);
++	queue_work(core->reset.wq, &core->reset.work);
++	flush_work(&core->reset.work);
++
+ 	drm_sched_fini(&core->sched);
+ 
+ 	cancel_work_sync(&core->reset.work);
+-- 
+2.55.0
+

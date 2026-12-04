@@ -1,7 +1,7 @@
 From 13e3d1a00edf6151961016919d4a2f934daaf9ba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 10:52:47 +0000
-Subject: [PATCH 492/785] media: uapi: h264: add stateless MVC decoding
+Subject: [PATCH 492/787] media: uapi: h264: add stateless MVC decoding
  controls
 
 Add what a stateless decoder needs to decode H.264 Multiview Video
@@ -565,3 +565,6 @@ index f6610434c83f..83abf6f62c14 100644
  
  	V4L2_CTRL_TYPE_FWHT_PARAMS	    = 0x0220,
  
+-- 
+2.55.0
+

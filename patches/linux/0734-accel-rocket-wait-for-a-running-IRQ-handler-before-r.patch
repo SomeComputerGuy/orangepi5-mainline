@@ -1,7 +1,7 @@
 From c37e6b86989faabe1e93df05ef388d45085ddf0d Mon Sep 17 00:00:00 2001
 From: Jiaxing Hu <gahing@gahingwoo.com>
 Date: Sat, 14 Nov 2026 16:05:20 +1300
-Subject: [PATCH 734/785] accel/rocket: wait for a running IRQ handler before
+Subject: [PATCH 734/787] accel/rocket: wait for a running IRQ handler before
  resetting a core
 
 drm_sched_stop() does not wait for a threaded IRQ handler that is already
@@ -54,3 +54,6 @@ index 622c225b7d6a..0d2c7385d67e 100644
  	/*
  	 * Remaining interrupts have been handled, but we might still have
  	 * stuck jobs. Let's make sure the PM counters stay balanced by
+-- 
+2.55.0
+

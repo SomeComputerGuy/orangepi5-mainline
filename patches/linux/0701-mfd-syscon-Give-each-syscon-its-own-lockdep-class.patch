@@ -1,7 +1,7 @@
 From a1f59ffd071d7d8e2830eb1ede020cfe63728090 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 16 Nov 2026 06:17:19 +0000
-Subject: [PATCH 701/785] mfd: syscon: Give each syscon its own lockdep class
+Subject: [PATCH 701/787] mfd: syscon: Give each syscon its own lockdep class
 
 All syscon regmaps share one lockdep class, as regmap_init_mmio() uses a
 static key per call site. Lockdep then mixes up unrelated syscons: on
@@ -54,3 +54,6 @@ index 21a7fcdd2737..e0d5558b3382 100644
  	return ERR_PTR(ret);
  }
  
+-- 
+2.55.0
+

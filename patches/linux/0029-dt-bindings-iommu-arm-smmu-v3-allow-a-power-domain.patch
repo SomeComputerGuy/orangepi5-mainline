@@ -1,7 +1,7 @@
 From 0e10be4ebc29113ee9bc8998febf00d4ff87cfc0 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:10:29 +0000
-Subject: [PATCH 029/785] dt-bindings: iommu: arm,smmu-v3: allow a power domain
+Subject: [PATCH 029/787] dt-bindings: iommu: arm,smmu-v3: allow a power domain
 
 An SMMUv3 instance can sit in a switchable power domain of the SoC, for
 example the MMU-600 in front of the PCIe controllers on the Rockchip
@@ -32,3 +32,6 @@ index 82957334bea2..d5609eb5ceb0 100644
    nvidia,cmdqv:
      description: |
        A phandle to its pairing CMDQV extension for an implementation on NVIDIA
+-- 
+2.55.0
+

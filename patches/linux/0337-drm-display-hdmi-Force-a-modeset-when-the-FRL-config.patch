@@ -1,7 +1,7 @@
 From 3f9078c7031d133d8363f6d885308eb1993fab34 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 08:31:23 +0000
-Subject: [PATCH 337/785] drm/display: hdmi: Force a modeset when the FRL
+Subject: [PATCH 337/787] drm/display: hdmi: Force a modeset when the FRL
  configuration changes
 
 drm_atomic_helper_connector_hdmi_check() forces a modeset when the
@@ -36,3 +36,6 @@ index 41dcd8b1511f..14e4e9e29fb3 100644
  		struct drm_crtc *crtc = new_conn_state->crtc;
  		struct drm_crtc_state *crtc_state;
  
+-- 
+2.55.0
+

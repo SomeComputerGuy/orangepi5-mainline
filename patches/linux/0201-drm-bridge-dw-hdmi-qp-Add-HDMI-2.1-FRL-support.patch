@@ -1,7 +1,7 @@
 From 7eb567000d6fbf72d28e9d00d5e8ac9d00249bcc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 9 Jun 2026 21:30:24 +0000
-Subject: [PATCH 201/785] drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
+Subject: [PATCH 201/787] drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
 
 Allow the DesignWare HDMI QP bridge to operate in HDMI 2.1 Fixed Rate
 Link (FRL) mode, in addition to the existing TMDS:
@@ -361,3 +361,6 @@ index ad33f9cafdeb..1cd8ee27b4d0 100644
  };
  
  struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+-- 
+2.55.0
+

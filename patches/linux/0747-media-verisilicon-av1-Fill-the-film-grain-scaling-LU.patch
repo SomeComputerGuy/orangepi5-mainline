@@ -1,7 +1,7 @@
 From ef9bfda892a896937ac8b4423bdf4af28e949fb8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 19:55:05 +0000
-Subject: [PATCH 747/785] media: verisilicon: av1: Fill the film grain scaling
+Subject: [PATCH 747/787] media: verisilicon: av1: Fill the film grain scaling
  LUT below the first point
 
 The scaling function is constant below the first scaling point, but
@@ -28,3 +28,6 @@ index 2e3c6b263cb3..81a2009739c8 100644
  	for (point = 0; point < num_points - 1; point++) {
  		int x;
  		s32 delta_y = scaling[point + 1] - scaling[point];
+-- 
+2.55.0
+

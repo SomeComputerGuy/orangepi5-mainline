@@ -1,7 +1,7 @@
 From 8d003bd04ed8fa34aab14724d47bdd6e27063806 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 7 Aug 2026 22:53:17 +0300
-Subject: [PATCH 198/785] drm/display: bridge-connector: Wire up HDMI 2.1 FRL
+Subject: [PATCH 198/787] drm/display: bridge-connector: Wire up HDMI 2.1 FRL
  bridge ops
 
 Connect the bridge connector's
@@ -165,3 +165,6 @@ index b98bb47f748f..efbb59520be8 100644
  		ret = drmm_connector_hdmi_init(drm, connector,
  					       &drm_bridge_connector_funcs,
  					       &bridge_connector->hdmi_funcs,
+-- 
+2.55.0
+

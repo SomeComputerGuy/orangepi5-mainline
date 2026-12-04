@@ -1,7 +1,7 @@
 From d8d7bbc0c1a230d99fdc467caad8d3b2e6934e37 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 06:12:47 +0000
-Subject: [PATCH 352/785] usb: hub: Retry SuperSpeed for a device stuck on its
+Subject: [PATCH 352/787] usb: hub: Retry SuperSpeed for a device stuck on its
  USB 2.0 peer
 
 A SuperSpeed device looks for a SuperSpeed link first when it sees
@@ -187,3 +187,6 @@ index 78382839be48..edce19d7bf13 100644
  	struct work_struct      events;
  	spinlock_t		irq_urb_lock;
  	struct timer_list	irq_urb_retry;
+-- 
+2.55.0
+

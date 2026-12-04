@@ -1,7 +1,7 @@
 From 3920efea2f660290ef4c11c61cc8b02f0409ad42 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 28 Nov 2026 17:30:18 +0000
-Subject: [PATCH 757/785] regmap: Add an optional lockdep class to struct
+Subject: [PATCH 757/787] regmap: Add an optional lockdep class to struct
  regmap_config
 
 The lockdep class of regmap's own lock is per regmap_init_*() call site.
@@ -53,3 +53,6 @@ index c8aebd148e08..0f48f036f2e4 100644
  
  	unsigned int max_register;
  	bool max_register_is_0;
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 5308aad4179060648d833dcfd80a7fdb9cde6fd4 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 18:26:15 +0000
-Subject: [PATCH 356/785] iommu/rockchip: Don't walk a page table that a reset
+Subject: [PATCH 356/787] iommu/rockchip: Don't walk a page table that a reset
  took away
 
 When a page fault is reported, log_iova() reads the directory address
@@ -46,3 +46,6 @@ index 21af2f621c76..4803060bb169 100644
  	dte_addr_phys = mmu_dte_addr_phys + (4 * dte_index);
  	dte_addr = phys_to_virt(dte_addr_phys);
  	dte = *dte_addr;
+-- 
+2.55.0
+

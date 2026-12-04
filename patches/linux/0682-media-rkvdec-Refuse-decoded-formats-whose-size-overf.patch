@@ -1,7 +1,7 @@
 From 7efb78038c43523af66b657450a204d89e63d12b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:07:37 +0000
-Subject: [PATCH 682/785] media: rkvdec: Refuse decoded formats whose size
+Subject: [PATCH 682/787] media: rkvdec: Refuse decoded formats whose size
  overflows sizeimage
 
 The VDPU381 and VDPU383 accept frames up to 65520x65520. The motion
@@ -288,3 +288,6 @@ index 9714f2b06f6a..79ea5338a8c7 100644
  	void (*flatten_matrices)(u8 *output, const u8 *input, int matrices, int row_length);
  };
  
+-- 
+2.55.0
+

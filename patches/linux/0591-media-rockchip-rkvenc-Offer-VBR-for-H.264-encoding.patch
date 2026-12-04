@@ -1,7 +1,7 @@
 From 3f8cd939c586bcfcb17cf2e6665b00bfdaa0a7c5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:46:18 +0000
-Subject: [PATCH 591/785] media: rockchip: rkvenc: Offer VBR for H.264 encoding
+Subject: [PATCH 591/787] media: rockchip: rkvenc: Offer VBR for H.264 encoding
 
 The H.264 encode core has a variable bitrate mode now. Offer it in
 V4L2_CID_MPEG_VIDEO_BITRATE_MODE and add V4L2_CID_MPEG_VIDEO_BITRATE_PEAK,
@@ -52,3 +52,6 @@ index fcb8c070ab30..313c33038670 100644
  	{
  		.id = V4L2_CID_MPEG_VIDEO_CONSTANT_QUALITY,
  		.min = 1, .max = 100, .step = 1, .def = 50,
+-- 
+2.55.0
+

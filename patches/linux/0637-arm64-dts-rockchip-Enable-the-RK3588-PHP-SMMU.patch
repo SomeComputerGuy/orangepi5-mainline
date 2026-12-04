@@ -1,7 +1,7 @@
 From 6370af645dec32c69cb4afccc6e0ac1495be14cd Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:07 +0000
-Subject: [PATCH 637/785] arm64: dts: rockchip: Enable the RK3588 PHP SMMU
+Subject: [PATCH 637/787] arm64: dts: rockchip: Enable the RK3588 PHP SMMU
 
 Commit cd81d3a0695c ("arm64: dts: rockchip: add rk3588 pcie and php
 IOMMUs") added mmu600_php disabled, because nothing programmed the
@@ -30,3 +30,6 @@ index ef2d32a4f624..3b3ad1a8b9be 100644
  	};
  
  	pmu1grf: syscon@fd58a000 {
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 0dfd0434f2bc807839a41fa130ace9e378aa344b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:39:15 +0000
-Subject: [PATCH 305/785] arm64: dts: rockchip: Add the JPEG decoder to
+Subject: [PATCH 305/787] arm64: dts: rockchip: Add the JPEG decoder to
  rk3588-base
 
 Add the VDPU720 JPEG decoder and its IOMMU. Like the other codec blocks
@@ -52,3 +52,6 @@ index cd7e122cbdc9..c3e9131cd4f8 100644
  	vepu121_0: video-codec@fdba0000 {
  		compatible = "rockchip,rk3588-vepu121";
  		reg = <0x0 0xfdba0000 0x0 0x800>;
+-- 
+2.55.0
+

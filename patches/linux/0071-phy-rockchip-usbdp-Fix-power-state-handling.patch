@@ -1,7 +1,7 @@
 From 853cfe1281da58a26be58fab5a58845c8746f3ab Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 1 Jul 2026 23:15:23 +0200
-Subject: [PATCH 071/785] phy: rockchip: usbdp: Fix power state handling
+Subject: [PATCH 071/787] phy: rockchip: usbdp: Fix power state handling
 
 Restructure power state handling by introducing sw_mode in addition
 to the hw_mode field, so that the PHY knows about the currently
@@ -234,3 +234,6 @@ index 6b5fc3e14032..90163512ad30 100644
  }
  
  static const struct phy_ops rk_udphy_usb3_phy_ops = {
+-- 
+2.55.0
+

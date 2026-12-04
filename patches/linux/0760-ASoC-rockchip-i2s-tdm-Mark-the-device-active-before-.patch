@@ -1,7 +1,7 @@
 From cd6b048c1e282e4e1612497cb8601f3aa1fe0bf3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 29 Nov 2026 13:24:54 +0000
-Subject: [PATCH 760/785] ASoC: rockchip: i2s-tdm: Mark the device active
+Subject: [PATCH 760/787] ASoC: rockchip: i2s-tdm: Mark the device active
  before enabling runtime PM
 
 Probe enables hclk and the mclks but leaves the runtime PM status
@@ -43,3 +43,6 @@ index 2178fcdc0530..82f15c38809a 100644
  
  err_disable_hclk:
  	clk_disable_unprepare(i2s_tdm->hclk);
+-- 
+2.55.0
+

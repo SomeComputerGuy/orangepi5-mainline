@@ -1,7 +1,7 @@
 From b80d783a27a25e52c5a7e7221b3d55550486959e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 07:46:23 +0000
-Subject: [PATCH 608/785] media: verisilicon: Check the CAPTURE buffer size
+Subject: [PATCH 608/787] media: verisilicon: Check the CAPTURE buffer size
  when a decode job starts
 
 The CAPTURE buffers of a decoder are checked against the CAPTURE format
@@ -108,3 +108,6 @@ index 5f1ce21fa6e3..16828ddad96b 100644
  	hantro_start_prepare_run(ctx);
  
  	seq = hantro_get_ctrl(ctx,
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From b6b9d4b43daf4313370bbef552263c47fa297356 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:24:15 +0000
-Subject: [PATCH 545/785] drm/display: hdmi: Send the content type in the AVI
+Subject: [PATCH 545/787] drm/display: hdmi: Send the content type in the AVI
  InfoFrame
 
 The "content type" connector property lets userspace tell the sink what
@@ -40,3 +40,6 @@ index 38e32d174f3d..ede3fe9b6653 100644
  	    !drm_connector_atomic_hdr_metadata_equal(old_conn_state, new_conn_state)) {
  		struct drm_crtc *crtc = new_conn_state->crtc;
  		struct drm_crtc_state *crtc_state;
+-- 
+2.55.0
+

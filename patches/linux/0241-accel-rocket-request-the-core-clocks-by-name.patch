@@ -1,7 +1,7 @@
 From f922ae1978c56052b5ce5670bf7027369967c205 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 14 Nov 2026 16:05:18 +1300
-Subject: [PATCH 241/785] accel/rocket: request the core clocks by name
+Subject: [PATCH 241/787] accel/rocket: request the core clocks by name
 
 rocket_core_init() never sets the .id of the clocks, so all four are
 requested with a NULL name and each one resolves to the first clock in the
@@ -78,3 +78,6 @@ index 6eb975322e0c..0b7e82ae7ef2 100644
  	struct reset_control_bulk_data resets[2];
  
  	struct iommu_group *iommu_group;
+-- 
+2.55.0
+

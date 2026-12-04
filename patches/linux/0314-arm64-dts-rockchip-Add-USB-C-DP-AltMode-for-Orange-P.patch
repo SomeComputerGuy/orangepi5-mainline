@@ -1,7 +1,7 @@
 From 592e2ba12a3761cbbf75813331bd1850d60eb6c3 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:12:17 +0000
-Subject: [PATCH 314/785] arm64: dts: rockchip: Add USB-C DP AltMode for Orange
+Subject: [PATCH 314/787] arm64: dts: rockchip: Add USB-C DP AltMode for Orange
  Pi 5/5B
 
 The USB-C port of the Orange Pi 5 and 5B is connected to the RK3588S
@@ -180,3 +180,6 @@ index 8d9fad010092..ff81b355a29e 100644
 +		remote-endpoint = <&dp0_in_vp2>;
  	};
  };
+-- 
+2.55.0
+

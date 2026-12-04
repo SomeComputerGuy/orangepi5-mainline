@@ -1,7 +1,7 @@
 From f83c91185535562c2ed2f902ed2bfcecaf8fbdd8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:12 +0300
-Subject: [PATCH 149/785] drm/rockchip: dw_hdmi_qp: Mask RK3576 HPD IRQ in
+Subject: [PATCH 149/787] drm/rockchip: dw_hdmi_qp: Mask RK3576 HPD IRQ in
  io_init
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,3 +35,6 @@ index dff400233154..bcfa6646546e 100644
  	regmap_write(hdmi->regmap, RK3576_IOC_MISC_CON0, val);
  }
  
+-- 
+2.55.0
+

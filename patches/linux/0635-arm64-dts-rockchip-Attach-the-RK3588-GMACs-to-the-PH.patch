@@ -1,7 +1,7 @@
 From 3e1ec4be1422a581e34e123522784aa3fac46de1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 06:17:07 +0000
-Subject: [PATCH 635/785] arm64: dts: rockchip: Attach the RK3588 GMACs to the
+Subject: [PATCH 635/787] arm64: dts: rockchip: Attach the RK3588 GMACs to the
  PHP SMMU
 
 GMAC0 and GMAC1 are two of the six masters behind MMU600_PHP (RK3588
@@ -40,3 +40,6 @@ index 84fbd168692a..cccb3c0d7e6f 100644
  		clocks = <&cru CLK_GMAC_125M>, <&cru CLK_GMAC_50M>,
  			 <&cru PCLK_GMAC0>, <&cru ACLK_GMAC0>,
  			 <&cru CLK_GMAC0_PTP_REF>;
+-- 
+2.55.0
+

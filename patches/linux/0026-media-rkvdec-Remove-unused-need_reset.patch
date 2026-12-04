@@ -1,7 +1,7 @@
 From 7baa35faeac08f0b748a8b32dc450c1777e6f9b0 Mon Sep 17 00:00:00 2001
 From: Detlev Casanova <detlev.casanova@collabora.com>
 Date: Mon, 10 Aug 2026 11:22:12 -0400
-Subject: [PATCH 026/785] media: rkvdec: Remove unused need_reset
+Subject: [PATCH 026/787] media: rkvdec: Remove unused need_reset
 
 A left-over from the iommu restore mecanism was forgotten.
 As need_reset is never set to true, the if has no use.
@@ -54,3 +54,6 @@ index aa883c27229b..9e9a000b605e 100644
  	if (cancel_delayed_work(&rkvdec->watchdog_work))
  		rkvdec_job_finish(ctx, state);
  
+-- 
+2.55.0
+

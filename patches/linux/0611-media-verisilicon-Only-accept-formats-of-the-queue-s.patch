@@ -1,7 +1,7 @@
 From f1e7ab38f6da3409b72e26205fff48b1a9bc1a42 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 08:33:49 +0000
-Subject: [PATCH 611/785] media: verisilicon: Only accept formats of the
+Subject: [PATCH 611/787] media: verisilicon: Only accept formats of the
  queue's kind in TRY_FMT
 
 The format tables of the Hantro variants hold both the coded formats and
@@ -61,3 +61,6 @@ index bb0d5a9ea27c..fce9fbed0da6 100644
  	/* A 4:0:0 stream is decoded to a 4:0:0 format only, and vice versa */
  	if (fmt && !coded && !ctx->is_encoder &&
  	    fmt->monochrome != ctx->monochrome)
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 9805aa1c6e2b6adb9c6c6ed9d8ccfab84b529428 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:06 +0200
-Subject: [PATCH 052/785] phy: rockchip: usbdp: Re-init the PHY on orientation
+Subject: [PATCH 052/787] phy: rockchip: usbdp: Re-init the PHY on orientation
  change
 
 Changing the cable orientation reconfigures the lane muxing, which
@@ -42,3 +42,6 @@ index 9767fba23660..9a4ead585151 100644
  	rk_udphy_set_typec_default_mapping(udphy);
  	rk_udphy_usb_bvalid_enable(udphy, true);
  
+-- 
+2.55.0
+

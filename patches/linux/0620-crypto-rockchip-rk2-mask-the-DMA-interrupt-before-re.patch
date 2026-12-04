@@ -1,7 +1,7 @@
 From b2c3821a8effd1258325e93a7e5aa2709ba0b54e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:58 +0000
-Subject: [PATCH 620/785] crypto: rockchip: rk2 - mask the DMA interrupt before
+Subject: [PATCH 620/787] crypto: rockchip: rk2 - mask the DMA interrupt before
  resetting the block
 
 On a DMA timeout or DMA error the request paths pulsed the reset line
@@ -152,3 +152,6 @@ index d524a9d5eeb2..61cf2a276ce1 100644
  			goto exit;
  		}
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 83865c49b94168c5ec47a11defc7da540653b9e5 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Tue, 22 Sep 2026 10:01:09 +0200
-Subject: [PATCH 242/785] dt-bindings: npu: rockchip: allow DVFS and thermal
+Subject: [PATCH 242/787] dt-bindings: npu: rockchip: allow DVFS and thermal
  properties
 
 The three NPU cores on the RK3588 are fed by a single clock and a single
@@ -72,3 +72,6 @@ index caca2a4903cd..beba1896156f 100644
          interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>;
          iommus = <&rknn_mmu_0>;
          npu-supply = <&vdd_npu_s0>;
+-- 
+2.55.0
+

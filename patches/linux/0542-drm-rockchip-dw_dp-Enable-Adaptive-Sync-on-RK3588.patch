@@ -1,7 +1,7 @@
 From 50acc379d92cece44a32230574541ce93eefe9d8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 23:21:36 +0000
-Subject: [PATCH 542/785] drm/rockchip: dw_dp: Enable Adaptive-Sync on RK3588
+Subject: [PATCH 542/787] drm/rockchip: dw_dp: Enable Adaptive-Sync on RK3588
 
 The RK3588 VOP2 varies the refresh rate of a video port with VRR_ENABLED,
 as it does for HDMI. Attach the "vrr_capable" property to the DP
@@ -50,3 +50,6 @@ index 50dc2a28eb9c..b08179b1460d 100644
  };
  
  static const struct rockchip_dw_dp_plat_data rk3576_dp_plat_data = {
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From a953819986377c399ce9d346379c66e587150553 Mon Sep 17 00:00:00 2001
 From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 Date: Sat, 7 Nov 2026 20:28:35 +0000
-Subject: [PATCH 528/785] drm/rockchip: vop2: Enable VRR
+Subject: [PATCH 528/787] drm/rockchip: vop2: Enable VRR
 
 Use the new VRR state tracking to handle VRR front porch adjustment.
 
@@ -148,3 +148,6 @@ index 87a3bca34ea9..6672b1e6efc9 100644
  static inline u32 vop2_readl(struct vop2 *vop2, u32 offset)
  {
  	u32 val;
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 3f18dde6c090b6c670475a8968469583f8ba88c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 19:05:40 +0000
-Subject: [PATCH 472/785] arm64: dts: rockchip: Add the VOP DCLK sources and
+Subject: [PATCH 472/787] arm64: dts: rockchip: Add the VOP DCLK sources and
  their parents to RK3588
 
 Give the VOP the CRU dividers of video ports 0-2 and the fixed parents
@@ -80,3 +80,6 @@ index a8affc1cb49b..84fbd168692a 100644
 +		      "pll_cpll",
 +		      "pll_aupll";
  };
+-- 
+2.55.0
+

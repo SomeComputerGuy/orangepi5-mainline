@@ -1,7 +1,7 @@
 From 3a68ad9515a93f5cc5c88cadeb075045080db0ca Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:03 +0000
-Subject: [PATCH 575/785] media: v4l2-core: Re-encode oversized pictures in the
+Subject: [PATCH 575/787] media: v4l2-core: Re-encode oversized pictures in the
  encode CBR
 
 A scene change in a P picture can make it many times larger than its size
@@ -226,3 +226,6 @@ index c47e459a1d1e..867e176ecb36 100644
  void v4l2_enc_cbr_end(struct v4l2_enc_cbr *cbr, u64 bits,
  		      const struct v4l2_fract *timeperframe, int qp_min,
  		      int qp_max);
+-- 
+2.55.0
+

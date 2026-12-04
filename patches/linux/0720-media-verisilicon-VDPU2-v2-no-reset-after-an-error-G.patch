@@ -1,7 +1,7 @@
 From c0845b55b01f7017a15c8dbd286b074c24e7b235 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 21:09:10 +0000
-Subject: [PATCH 720/785] media: verisilicon: VDPU2 v2: no reset after an
+Subject: [PATCH 720/787] media: verisilicon: VDPU2 v2: no reset after an
  error, G2-style interrupt handler
 
 Replaces ddb3f1b186f1 "Reset the VDPU2 decoder after an error" with
@@ -89,3 +89,6 @@ index c16f7c8257a4..e9bf0f9d9578 100644
  }
  
  static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 9392e49ac6fa6923fbda9949e98636af67291c36 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:44 +0300
-Subject: [PATCH 133/785] drm/display: hdmi-state-helper: Add source TMDS rate
+Subject: [PATCH 133/787] drm/display: hdmi-state-helper: Add source TMDS rate
  validation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,3 +42,6 @@ index bccc5d7c8eed..3ef6de31dc02 100644
  	if (funcs && funcs->tmds_char_rate_valid) {
  		enum drm_mode_status status;
  
+-- 
+2.55.0
+

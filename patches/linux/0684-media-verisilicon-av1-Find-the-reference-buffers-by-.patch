@@ -1,7 +1,7 @@
 From c7ec64167fd1043526e802b6f01ded933010cc70 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 20:21:26 +0000
-Subject: [PATCH 684/785] media: verisilicon: av1: Find the reference buffers
+Subject: [PATCH 684/787] media: verisilicon: av1: Find the reference buffers
  by timestamp
 
 frame_refs[] keeps a pointer to the CAPTURE buffer of each reference
@@ -128,3 +128,6 @@ index c42fb59df43d..061e76d7a6b8 100644
  	luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
  	chroma_addr = luma_addr + cr_offset;
  	mv_addr = luma_addr + mv_offset;
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 4fef1a8c357826a10dd9d64356522b2396ce7253 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Thu, 1 Oct 2026 04:14:32 +0300
-Subject: [PATCH 163/785] drm/bridge: adv7511: Advertise HDMI 1.2 capabilities
+Subject: [PATCH 163/787] drm/bridge: adv7511: Advertise HDMI 1.2 capabilities
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -96,3 +96,6 @@ index 038b852405b5..c3ef44074477 100644
  
  #ifdef CONFIG_DRM_I2C_ADV7511_AUDIO
  	adv7511->bridge.ops |= DRM_BRIDGE_OP_HDMI_AUDIO;
+-- 
+2.55.0
+

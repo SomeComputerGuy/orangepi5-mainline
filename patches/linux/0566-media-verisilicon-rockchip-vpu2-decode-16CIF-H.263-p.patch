@@ -1,7 +1,7 @@
 From e8de63a0e72a219df2e63c70ab1155bbc2560a95 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 12:14:37 +0000
-Subject: [PATCH 566/785] media: verisilicon: rockchip: vpu2: decode 16CIF
+Subject: [PATCH 566/787] media: verisilicon: rockchip: vpu2: decode 16CIF
  H.263 pictures
 
 The largest H.263 source format, 16CIF, is 1408x1152: 1152 lines, more
@@ -63,3 +63,6 @@ index 109ab2ee57b3..f5c771cf85c7 100644
  			.step_height = MB_DIM,
  		},
  	},
+-- 
+2.55.0
+

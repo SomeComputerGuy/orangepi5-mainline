@@ -1,7 +1,7 @@
 From 23f0b482115d2aa584eab6dde6261a21c570cf94 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 19:45:30 +0000
-Subject: [PATCH 425/785] phy: rockchip: samsung-hdptx: Power down the lanes on
+Subject: [PATCH 425/787] phy: rockchip: samsung-hdptx: Power down the lanes on
  phy_power_off()
 
 Since the PHY became a clock provider, rk_hdptx_phy_power_off() does
@@ -69,3 +69,6 @@ index 2aa0691b461d..785a98c79170 100644
  	return rk_hdptx_phy_consumer_put(hdptx, false);
  }
  
+-- 
+2.55.0
+

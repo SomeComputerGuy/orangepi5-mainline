@@ -1,7 +1,7 @@
 From 0c51d9903f59eb4bf6a9a0386d5e08b5c55e8282 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 18 Feb 2026 00:04:44 +0200
-Subject: [PATCH 223/785] drm/rockchip: vop2: Avoid DCLK source switch for
+Subject: [PATCH 223/787] drm/rockchip: vop2: Avoid DCLK source switch for
  10-bit YUV422 output
 
 Currently the color depth is always factored into the DCLK source
@@ -63,3 +63,6 @@ index 67d9abb80aff..1643c6e58e0e 100644
  		unsigned long max_dclk = DIV_ROUND_CLOSEST_ULL(VOP2_MAX_DCLK_RATE * 8, bpc);
  
  		if (clock <= max_dclk) {
+-- 
+2.55.0
+

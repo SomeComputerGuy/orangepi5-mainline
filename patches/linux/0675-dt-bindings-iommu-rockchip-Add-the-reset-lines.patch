@@ -1,7 +1,7 @@
 From ba32afe62ae25050437d0aa11937cc24bd148241 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 12:14:48 +0000
-Subject: [PATCH 675/785] dt-bindings: iommu: rockchip: Add the reset lines
+Subject: [PATCH 675/787] dt-bindings: iommu: rockchip: Add the reset lines
 
 Some Rockchip IOMMUs, e.g. those of the RK3588 VEPU121 encoder cores,
 sit in the register block of their master and have no reset lines of
@@ -29,3 +29,6 @@ index 6ce41d11ff5e..6db9c39fc914 100644
    rockchip,disable-mmu-reset:
      $ref: /schemas/types.yaml#/definitions/flag
      description: |
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 32dfccc6725a455144d5079e343ed276ca64aa13 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:35 +0300
-Subject: [PATCH 126/785] drm/display: hdmi: Advertise SCDC source version when
+Subject: [PATCH 126/787] drm/display: hdmi: Advertise SCDC source version when
  scrambling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -52,3 +52,6 @@ index bf1c7963b984..f85cce3d6254 100644
  	drm_dbg_kms(dev, "Enabling scrambling\n");
  
  	if (!hdmi->scdc_work_initialized) {
+-- 
+2.55.0
+

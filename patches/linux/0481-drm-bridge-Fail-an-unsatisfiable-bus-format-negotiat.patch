@@ -1,7 +1,7 @@
 From 639afdebb20259ca704b261378e4443a2d690853 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 06:34:19 +0000
-Subject: [PATCH 481/785] drm/bridge: Fail an unsatisfiable bus format
+Subject: [PATCH 481/787] drm/bridge: Fail an unsatisfiable bus format
  negotiation with -EINVAL
 
 drm_atomic_bridge_chain_select_bus_fmts() reports that no chain of bus
@@ -64,3 +64,6 @@ index a445f71c31b8..6e481b0ba35f 100644
  
  	drm_modeset_drop_locks(&ctx);
  	drm_modeset_acquire_fini(&ctx);
+-- 
+2.55.0
+

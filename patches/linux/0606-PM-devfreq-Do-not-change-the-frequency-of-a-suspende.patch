@@ -1,7 +1,7 @@
 From c1bec0bdc32b99d6a534507ff37de39d5297fb3b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 05:09:53 +0000
-Subject: [PATCH 606/785] PM / devfreq: Do not change the frequency of a
+Subject: [PATCH 606/787] PM / devfreq: Do not change the frequency of a
  suspended device
 
 Once a driver has called devfreq_suspend_device(), its device may be
@@ -301,3 +301,6 @@ index dc1075dc3446..1dd38e145920 100644
  
  	/* information for device frequency transitions */
  	struct devfreq_stats stats;
+-- 
+2.55.0
+

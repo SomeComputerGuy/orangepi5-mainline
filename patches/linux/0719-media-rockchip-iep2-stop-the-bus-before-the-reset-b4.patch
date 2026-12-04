@@ -1,7 +1,7 @@
 From a140a1dd02d4e424e62d9684ac1c01664fd7b404 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 08:20:17 +0000
-Subject: [PATCH 719/785] media: rockchip: iep2: stop the bus before the reset
+Subject: [PATCH 719/787] media: rockchip: iep2: stop the bus before the reset
  (b4/iep2 v3)
 
 Job 255: a reset during a transfer left the IOMMU busy (FORCE_RESET
@@ -69,3 +69,6 @@ index a0599cd62829..b1d1ce97e339 100644
  	iep->iommu_lost = ret;
  }
  
+-- 
+2.55.0
+

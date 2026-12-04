@@ -1,7 +1,7 @@
 From daef6d39a02f101b8f6005309017b12c24273eba Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 20:33:18 +0000
-Subject: [PATCH 534/785] drm/display: hdmi: Expose the VTEM in debugfs
+Subject: [PATCH 534/787] drm/display: hdmi: Expose the VTEM in debugfs
 
 Add the VTEM EMP to the connector's debugfs infoframes directory, like
 the other packets the HDMI state helper generates, so that the VRR
@@ -36,3 +36,6 @@ index 2ddc73298fe2..38e32d174f3d 100644
  	return 0;
  }
  
+-- 
+2.55.0
+

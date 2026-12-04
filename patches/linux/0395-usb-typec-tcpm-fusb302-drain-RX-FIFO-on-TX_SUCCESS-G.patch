@@ -1,7 +1,7 @@
 From e00e1c4e89d05781ac47b2c38abf2117b332c841 Mon Sep 17 00:00:00 2001
 From: Ricardo Pardini <ricardo@pardini.net>
 Date: Thu, 22 Oct 2026 20:56:52 +0200
-Subject: [PATCH 395/785] usb: typec: tcpm: fusb302: drain RX FIFO on
+Subject: [PATCH 395/787] usb: typec: tcpm: fusb302: drain RX FIFO on
  TX_SUCCESS/GCRCSENT
 
 - TX_SUCCESS/GCRCSENT are latched: messages arriving back to back before
@@ -99,3 +99,6 @@ index 3319f6a2b0c9..3f11e60489a4 100644
  		if (ret < 0) {
  			fusb302_log(chip,
  				    "cannot read in PD message, ret=%d", ret);
+-- 
+2.55.0
+

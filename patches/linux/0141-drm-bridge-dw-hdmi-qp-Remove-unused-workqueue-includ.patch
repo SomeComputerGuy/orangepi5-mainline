@@ -1,7 +1,7 @@
 From 2855abe5cefdbe206169a45a1e85588e27b97587 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:04 +0300
-Subject: [PATCH 141/785] drm/bridge: dw-hdmi-qp: Remove unused workqueue
+Subject: [PATCH 141/787] drm/bridge: dw-hdmi-qp: Remove unused workqueue
  include and define
 
 linux/workqueue.h is no longer needed, and SCRAMB_POLL_DELAY_MS is
@@ -38,3 +38,6 @@ index bed743ce3909..4b55bed42ab7 100644
  struct dw_hdmi_qp_i2c {
  	struct i2c_adapter	adap;
  
+-- 
+2.55.0
+

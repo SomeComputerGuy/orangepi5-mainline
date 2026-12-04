@@ -1,7 +1,7 @@
 From 0fc956a991e1c69f2fb37ed0c95a3a81af08172e Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:24:59 +0900
-Subject: [PATCH 763/785] ASoC: simple-card-utils: Add
+Subject: [PATCH 763/787] ASoC: simple-card-utils: Add
  simple_util_remove_jack()
 
 simple_util_init_jack() acquires a GPIO descriptor with
@@ -64,3 +64,6 @@ index 5f3423129b13..50842627434e 100644
  int simple_util_init_aux_jacks(struct snd_soc_card *card, char *prefix)
  {
  	struct simple_util_priv *priv = snd_soc_card_get_drvdata(card);
+-- 
+2.55.0
+

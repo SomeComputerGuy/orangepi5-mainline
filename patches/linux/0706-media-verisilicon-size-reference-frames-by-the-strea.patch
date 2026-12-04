@@ -1,7 +1,7 @@
 From 796546755fac917f98eb254001b5d423f5edfb2f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 03:23:50 +0000
-Subject: [PATCH 706/785] media: verisilicon: size reference frames by the
+Subject: [PATCH 706/787] media: verisilicon: size reference frames by the
  stream bit depth
 
 The reference format takes its depth from the CAPTURE format. With a
@@ -32,3 +32,6 @@ index 620eb693ce68..afa8bba177d2 100644
  	if (!fmt)
  		return -EINVAL;
  
+-- 
+2.55.0
+

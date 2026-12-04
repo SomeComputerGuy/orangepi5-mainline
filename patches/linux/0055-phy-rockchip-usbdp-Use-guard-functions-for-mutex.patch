@@ -1,7 +1,7 @@
 From 9168124be37f39949898690d198294afc472bd14 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:09 +0200
-Subject: [PATCH 055/785] phy: rockchip: usbdp: Use guard functions for mutex
+Subject: [PATCH 055/787] phy: rockchip: usbdp: Use guard functions for mutex
 
 Convert the driver to use guard functions for mutex handling as
 a small cleanup. There is a small functional change in the DP PHY
@@ -164,3 +164,6 @@ index 9ba571f7b9bf..9864024b9c0a 100644
  	return 0;
  }
  
+-- 
+2.55.0
+

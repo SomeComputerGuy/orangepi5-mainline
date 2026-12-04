@@ -1,7 +1,7 @@
 From 3b4b4cd508a39bfda43fef3fa6e0013b9e5f0387 Mon Sep 17 00:00:00 2001
 From: Richard Zhu <hongxing.zhu@nxp.com>
 Date: Thu, 17 Sep 2026 14:33:22 +0800
-Subject: [PATCH 394/785] PCI: dwc: Add suspend_poweroff flag for platforms
+Subject: [PATCH 394/787] PCI: dwc: Add suspend_poweroff flag for platforms
  with RC power loss
 
 Some platforms like i.MX power off their PCIe RC controllers during
@@ -93,3 +93,6 @@ index 0735ae940924..aff1accffb9b 100644
  };
  
  struct dw_pcie_ep_ops {
+-- 
+2.55.0
+

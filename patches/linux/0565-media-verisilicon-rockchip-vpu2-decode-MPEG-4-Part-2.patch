@@ -1,7 +1,7 @@
 From 4b1e43ba76073bfc704d31437539742f11e9f584 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 17:50:42 +0000
-Subject: [PATCH 565/785] media: verisilicon: rockchip: vpu2: decode MPEG-4
+Subject: [PATCH 565/787] media: verisilicon: rockchip: vpu2: decode MPEG-4
  Part 2, H.263 and Sorenson Spark
 
 The VDPU2 decoder decodes MPEG-4 Part 2 (decoding mode 1) and H.263
@@ -979,3 +979,6 @@ index a10930c93a50..109ab2ee57b3 100644
  	.codec_ops = rk3399_vpu_codec_ops,
  	.irqs = rockchip_vpu2_irqs,
  	.num_irqs = ARRAY_SIZE(rockchip_vpu2_irqs),
+-- 
+2.55.0
+

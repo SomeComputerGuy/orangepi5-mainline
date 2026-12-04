@@ -1,7 +1,7 @@
 From 06e58cbc08ded59b04f81bfad37fb2d40b21c686 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:02:25 +0000
-Subject: [PATCH 319/785] drm/bridge: dw-hdmi-qp: Reprogram audio N/CTS after a
+Subject: [PATCH 319/787] drm/bridge: dw-hdmi-qp: Reprogram audio N/CTS after a
  link rate change
 
 The audio clock regeneration N and CTS values depend on the link: the
@@ -111,3 +111,6 @@ index 3797cc392374..827b0be705c3 100644
  	regs = devm_platform_ioremap_resource(pdev, 0);
  	if (IS_ERR(regs))
  		return ERR_CAST(regs);
+-- 
+2.55.0
+

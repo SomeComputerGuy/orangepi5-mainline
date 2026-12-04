@@ -1,7 +1,7 @@
 From f61dc1ad1616ded9d7b38791c0bf4ebe52c2b961 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:20:17 +0000
-Subject: [PATCH 571/785] media: verisilicon: rockchip: Limit the JPEG encoder
+Subject: [PATCH 571/787] media: verisilicon: rockchip: Limit the JPEG encoder
  to 8176x8176
 
 The Rockchip JPEG encoders advertise frame sizes up to 8192x8192, but
@@ -56,3 +56,6 @@ index de2090ddbd77..d1881816609c 100644
  			.step_height = MB_DIM,
  		},
  	},
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 50e6bbd30889b8af8c4b099be7fdb0c667b509e8 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Thu, 5 Nov 2026 14:33:13 +0100
-Subject: [PATCH 582/785] PCI: dw-rockchip: Add helper function for controller
+Subject: [PATCH 582/787] PCI: dw-rockchip: Add helper function for controller
  mode
 
 Remove code duplication and improve readability by introducing a new
@@ -69,3 +69,6 @@ index 66c48b9d9055..c017939235fb 100644
  
  	ret = dw_pcie_setup_rc(pp);
  	if (ret) {
+-- 
+2.55.0
+

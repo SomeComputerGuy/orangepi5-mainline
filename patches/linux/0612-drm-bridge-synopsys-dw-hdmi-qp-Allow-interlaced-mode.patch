@@ -1,7 +1,7 @@
 From 12d67bf7312f0e0a662144e30ce6f2d185395e10 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 12 Nov 2026 18:12:26 +0000
-Subject: [PATCH 612/785] drm/bridge: synopsys: dw-hdmi-qp: Allow interlaced
+Subject: [PATCH 612/787] drm/bridge: synopsys: dw-hdmi-qp: Allow interlaced
  modes
 
 drm_bridge_connector only keeps interlaced modes when every bridge of the
@@ -36,3 +36,6 @@ index 499faf17cfe0..90d554ffe70e 100644
  
  	if (hdmi->no_hpd) {
  		hdmi->bridge.supported_hdmi_ver = HDMI_VERSION_1_4;
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 97bb2315e5d5e6fddcc4db9b54049a9839407978 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:44 +0200
-Subject: [PATCH 010/785] media: rockchip: rga: move early return into if
+Subject: [PATCH 010/787] media: rockchip: rga: move early return into if
  condition in vidioc_enum_fmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,3 +47,6 @@ index 8d7700b7007a..e522ec377b01 100644
  		f->flags |= V4L2_FMT_FLAG_CSC_QUANTIZATION |
  			    V4L2_FMT_FLAG_CSC_YCBCR_ENC;
  
+-- 
+2.55.0
+

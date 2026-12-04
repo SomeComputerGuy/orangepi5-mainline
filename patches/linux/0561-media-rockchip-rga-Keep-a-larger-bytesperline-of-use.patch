@@ -1,7 +1,7 @@
 From c81470bba857e0169efa11fcd3681ac4f07beb58 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 00:44:37 +0000
-Subject: [PATCH 561/785] media: rockchip: rga: Keep a larger bytesperline of
+Subject: [PATCH 561/787] media: rockchip: rga: Keep a larger bytesperline of
  userspace
 
 VIDIOC_S_FMT always replaces bytesperline with the smallest stride of the
@@ -202,3 +202,6 @@ index f59b7f0ee5c7..77fec0d32699 100644
  	.features = RGA_FEATURE_FLIP | RGA_FEATURE_ROTATE,
  
  	.setup_cmdbuf = rga3_hw_setup_cmdbuf,
+-- 
+2.55.0
+

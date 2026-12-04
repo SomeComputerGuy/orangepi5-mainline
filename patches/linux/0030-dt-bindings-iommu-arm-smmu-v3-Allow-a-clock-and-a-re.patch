@@ -1,7 +1,7 @@
 From 9b651d541895ff7d586bfc338086a027155855e5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 07:34:04 +0000
-Subject: [PATCH 030/785] dt-bindings: iommu: arm,smmu-v3: Allow a clock and a
+Subject: [PATCH 030/787] dt-bindings: iommu: arm,smmu-v3: Allow a clock and a
  reset
 
 Some SoCs feed the SMMUv3 from a clock that the OS controls. On the
@@ -45,3 +45,6 @@ index d5609eb5ceb0..cbcbea59a48d 100644
    power-domains:
      maxItems: 1
  
+-- 
+2.55.0
+

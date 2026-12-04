@@ -1,7 +1,7 @@
 From 37184de4a22d46562b6af54ac122ff8e6763e6f8 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 11:48:01 +0000
-Subject: [PATCH 477/785] drm/rockchip: vop2: Set up the overlay from a list of
+Subject: [PATCH 477/787] drm/rockchip: vop2: Set up the overlay from a list of
  windows
 
 The overlay setup of a video port takes its windows and their plane
@@ -535,3 +535,6 @@ index d6f24a875009..22f30dafb0dd 100644
  	rk3576_vop2_setup_dly_for_windows(vp);
  }
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 5e75669010bc6e21cb9740e124db355a0c73ed22 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:52:21 +0000
-Subject: [PATCH 487/785] media: uapi: add AVS stateless decoder pixel format
+Subject: [PATCH 487/787] media: uapi: add AVS stateless decoder pixel format
  and controls
 
 Add a stateless decoding interface for AVS1 (GB/T 20090.2, the JiZhun
@@ -905,3 +905,6 @@ index b39e6940a576..f6610434c83f 100644
  };
  
  /*  Used in the VIDIOC_QUERYCTRL ioctl for querying controls */
+-- 
+2.55.0
+

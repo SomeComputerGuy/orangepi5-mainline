@@ -1,7 +1,7 @@
 From 7fc2292cc460d8ea115fd8d449225710031ab09f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 06:05:14 +0000
-Subject: [PATCH 708/785] media: verisilicon: Reset the RK3588 AV1 decoder
+Subject: [PATCH 708/787] media: verisilicon: Reset the RK3588 AV1 decoder
  after an error
 
 After an error interrupt the AV1 core can still access the buffers of the
@@ -224,3 +224,6 @@ index b2f3bf489d77..c16f7c8257a4 100644
  	.irqs = rk3588_vpu981_irqs,
  	.num_irqs = ARRAY_SIZE(rk3588_vpu981_irqs),
  	.clk_names = rk3588_vpu981_vpu_clk_names,
+-- 
+2.55.0
+

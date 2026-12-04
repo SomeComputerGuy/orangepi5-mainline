@@ -1,7 +1,7 @@
 From beb8962f6ae952ccbd732e00ef23c479f9f1cb37 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 08:46:25 +0000
-Subject: [PATCH 567/785] media: rkvdec: Decode monochrome H.264 to GREY
+Subject: [PATCH 567/787] media: rkvdec: Decode monochrome H.264 to GREY
 
 The decoder writes only the luma plane of a 4:0:0 (monochrome) H.264
 picture: the register setup already says so (the YUV size of a 4:0:0
@@ -66,3 +66,6 @@ index 4f2558332271..9714f2b06f6a 100644
  };
  
  struct rkvdec_decoded_fmt_desc {
+-- 
+2.55.0
+

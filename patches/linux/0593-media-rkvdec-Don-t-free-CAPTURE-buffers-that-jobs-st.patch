@@ -1,7 +1,7 @@
 From 60eb7fec40c4334a6eadcc37477f8a4cc74f4a3e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 05:10:45 +0000
-Subject: [PATCH 593/785] media: rkvdec: Don't free CAPTURE buffers that jobs
+Subject: [PATCH 593/787] media: rkvdec: Don't free CAPTURE buffers that jobs
  still read
 
 The stateless decoder interface lets userspace drop the buffers of
@@ -118,3 +118,6 @@ index 38a5f0227606..62384eaa19af 100644
  /*
   * Waits until no job of @ctx is in flight and no completion path uses @ctx
   * anymore: the caller may free it once this returns.
+-- 
+2.55.0
+

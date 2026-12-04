@@ -1,7 +1,7 @@
 From 473c1c3812aee4079890d8900d2847001c1d342f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:14:58 +0000
-Subject: [PATCH 300/785] arm64: dts: rockchip: Add the VEPU580 encoder cores
+Subject: [PATCH 300/787] arm64: dts: rockchip: Add the VEPU580 encoder cores
  to the RK3588
 
 Add the two VEPU580 (RKVENC) video encoder cores and their IOMMUs.
@@ -83,3 +83,6 @@ index 9d2eb737861b..cd7e122cbdc9 100644
  	vdec0: video-codec@fdc38000 {
  		compatible = "rockchip,rk3588-vdec";
  		reg = <0x0 0xfdc38000 0x0 0x100>,
+-- 
+2.55.0
+

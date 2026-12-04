@@ -1,7 +1,7 @@
 From b969bb4fdaa3591b3241dfc404688f391320f64f Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:17:09 +0000
-Subject: [PATCH 363/785] drm/bridge: dw-hdmi-qp: Retry timed out DDC transfers
+Subject: [PATCH 363/787] drm/bridge: dw-hdmi-qp: Retry timed out DDC transfers
  and drop stale I2C IRQs
 
 A DDC transfer waits 100 ms for the I2C master completion interrupt. If
@@ -75,3 +75,6 @@ index fa62609fa1a0..3728f4509b00 100644
  	adap->owner = THIS_MODULE;
  	adap->dev.parent = hdmi->dev;
  	adap->algo = &dw_hdmi_qp_algorithm;
+-- 
+2.55.0
+

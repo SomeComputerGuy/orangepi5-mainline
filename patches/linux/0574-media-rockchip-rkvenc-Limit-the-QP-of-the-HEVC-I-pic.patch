@@ -1,7 +1,7 @@
 From e6d6f6d466eb7486578de43e87925ff1aba335d6 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 10 Nov 2026 01:25:03 +0000
-Subject: [PATCH 574/785] media: rockchip: rkvenc: Limit the QP of the HEVC I
+Subject: [PATCH 574/787] media: rockchip: rkvenc: Limit the QP of the HEVC I
  pictures to 15..51
 
 As the Rockchip MPP library does by default for HEVC, keep the I pictures
@@ -116,3 +116,6 @@ index 27006e393121..9baf76f7fc43 100644
  	{ .id = V4L2_CID_MPEG_VIDEO_HEVC_I_FRAME_QP, .max = 51, .step = 1, .def = 30, },
  	{ .id = V4L2_CID_MPEG_VIDEO_HEVC_P_FRAME_QP, .max = 51, .step = 1, .def = 32, },
  	{ .id = V4L2_CID_MPEG_VIDEO_AVERAGE_QP, .max = 51, .step = 1, },
+-- 
+2.55.0
+

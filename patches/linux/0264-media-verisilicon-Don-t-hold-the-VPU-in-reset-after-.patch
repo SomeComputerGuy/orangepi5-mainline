@@ -1,7 +1,7 @@
 From 2921c09df955a3e04d5de9bffd54a4556fd79700 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:20:32 +0000
-Subject: [PATCH 264/785] media: verisilicon: Don't hold the VPU in reset after
+Subject: [PATCH 264/787] media: verisilicon: Don't hold the VPU in reset after
  remove
 
 On the RK3588, the resets of the AV1 decoder include the AXI and APB
@@ -73,3 +73,6 @@ index 27265e86dca7..887c68774c1b 100644
  	pm_runtime_dont_use_autosuspend(vpu->dev);
  	pm_runtime_disable(vpu->dev);
  }
+-- 
+2.55.0
+

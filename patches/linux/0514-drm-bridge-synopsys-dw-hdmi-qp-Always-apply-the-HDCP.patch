@@ -1,7 +1,7 @@
 From a6e698001633b5c4149fedc84ec62e2431a97fd2 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 6 Nov 2026 11:49:13 +0000
-Subject: [PATCH 514/785] drm/bridge: synopsys: dw-hdmi-qp: Always apply the
+Subject: [PATCH 514/787] drm/bridge: synopsys: dw-hdmi-qp: Always apply the
  HDCP rekey keep-out
 
 The driver leaves FRAME_COMPOSER_CONFIG9 KEEPOUT_REKEY_CFG at its reset
@@ -52,3 +52,6 @@ index dfb8cb6614ad..2a36a5565b55 100644
  #define FRAME_COMPOSER_CONTROL0				0x86c
  /* Video Monitor Registers */
  #define VIDEO_MONITOR_CONFIG0				0x880
+-- 
+2.55.0
+

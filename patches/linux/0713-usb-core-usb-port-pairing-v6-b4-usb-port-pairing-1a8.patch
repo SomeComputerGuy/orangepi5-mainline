@@ -1,7 +1,7 @@
 From e387e9faae753940ddad0c33a1f12b131f9d523c Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 19 Nov 2026 04:46:52 +0000
-Subject: [PATCH 713/785] usb: core: usb-port-pairing v6 (b4/usb-port-pairing
+Subject: [PATCH 713/787] usb: core: usb-port-pairing v6 (b4/usb-port-pairing
  1a8584ed20fe)
 
 Connector peer only under a "usb" node; dwc3 SuperSpeed port connect_type
@@ -276,3 +276,6 @@ index 4be581bd2758..6de8029749b4 100644
  static inline enum usb_port_connect_type
  usb_of_get_connect_type(const struct usb_device *hub, int port1)
  {
+-- 
+2.55.0
+

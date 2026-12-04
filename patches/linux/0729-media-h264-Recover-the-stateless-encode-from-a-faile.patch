@@ -1,7 +1,7 @@
 From d16ab60da7eed4ef6ae718e22b2faa4449ecf78e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 20 Nov 2026 09:00:00 +0000
-Subject: [PATCH 729/785] media: h264: Recover the stateless encode from a
+Subject: [PATCH 729/787] media: h264: Recover the stateless encode from a
  failed picture
 
 A picture that fails in the hardware (e.g. a full coded buffer) never
@@ -107,3 +107,6 @@ index ff7166109551..bac9962b9f88 100644
  
  	unsigned int flags;
  };
+-- 
+2.55.0
+

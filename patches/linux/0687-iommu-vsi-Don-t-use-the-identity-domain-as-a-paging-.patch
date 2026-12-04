@@ -1,7 +1,7 @@
 From 48b909d145d89e47eece14c4256be0872e102ceb Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 14 Nov 2026 00:14:25 +0000
-Subject: [PATCH 687/785] iommu/vsi: Don't use the identity domain as a paging
+Subject: [PATCH 687/787] iommu/vsi: Don't use the identity domain as a paging
  domain
 
 vsi_identity_domain is a bare struct iommu_domain, but identity attach
@@ -117,3 +117,6 @@ index ffbf3cc0637d..4faedebaa78a 100644
  
  	return 0;
  }
+-- 
+2.55.0
+

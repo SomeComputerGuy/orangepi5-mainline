@@ -1,7 +1,7 @@
 From 32fa35ed7a14afa9c18da14195a00d1b97104423 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 12:59:52 +0000
-Subject: [PATCH 296/785] media: verisilicon: Add H.264 encoding to the
+Subject: [PATCH 296/787] media: verisilicon: Add H.264 encoding to the
  Rockchip VEPU2 of the RK3588
 
 The VEPU2 encoder encodes H.264 Constrained Baseline, Main and High
@@ -1242,3 +1242,6 @@ index a0c427ef561a..0b9ec4b362c5 100644
  const struct hantro_variant px30_vpu_variant = {
  	.enc_offset = 0x0,
  	.enc_fmts = rockchip_vpu_enc_fmts,
+-- 
+2.55.0
+

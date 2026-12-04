@@ -1,7 +1,7 @@
 From 26f349f5b57424c4aa57ca486567a9f227b74920 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:43:49 +0000
-Subject: [PATCH 459/785] drm/rockchip: dw_hdmi_qp: Use the BT.2020 matrix for
+Subject: [PATCH 459/787] drm/rockchip: dw_hdmi_qp: Use the BT.2020 matrix for
  BT.2020 YCbCr output
 
 Now that the Colorspace property is attached, the AVI InfoFrame can
@@ -82,3 +82,6 @@ index cec084bc683c..09a8ab58f371 100644
  	return 0;
  }
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From bdfb0fbb9d01c6afa621f7c534bb2a4e2ea1475a Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Wed, 25 Mar 2026 01:34:26 +0200
-Subject: [PATCH 194/785] drm/display: hdmi: Provide hook for extending FRL
+Subject: [PATCH 194/787] drm/display: hdmi: Provide hook for extending FRL
  mode validation
 
 Add the .frl_rate_valid() hook to struct drm_connector_hdmi_funcs,
@@ -114,3 +114,6 @@ index 6f6d44eac84c..6cd8eda4f391 100644
  	/**
  	 * @read_edid:
  	 *
+-- 
+2.55.0
+

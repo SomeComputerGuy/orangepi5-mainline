@@ -1,7 +1,7 @@
 From 53c52f5037ec9a9d73982456cba2f8897137d2aa Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 13:06:45 +0000
-Subject: [PATCH 287/785] media: hevc: Add stateless encode RBSP writer
+Subject: [PATCH 287/787] media: hevc: Add stateless encode RBSP writer
 
 Add a writer for the HEVC NAL units that a stateless encoder needs the
 kernel to produce: video, sequence and picture parameter sets, access
@@ -1337,3 +1337,6 @@ index 000000000000..b593fd6c0d96
 +				    const struct v4l2_hevc_slice_header *sh);
 +
 +#endif
+-- 
+2.55.0
+

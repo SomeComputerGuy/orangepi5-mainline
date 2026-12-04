@@ -1,7 +1,7 @@
 From 7415da15635c394f76eb88b6c283a89145987be8 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Fri, 21 Aug 2026 19:49:39 +0000
-Subject: [PATCH 211/785] drm/tests: connector: Add HDMI 2.1 FRL init coverage
+Subject: [PATCH 211/787] drm/tests: connector: Add HDMI 2.1 FRL init coverage
 
 Add KUnit tests for the FRL validation performed by
 drmm_connector_hdmi_init():
@@ -381,3 +381,6 @@ index f79cea11d161..4bc1fb64d0e5 100644
  	{ }
  };
  
+-- 
+2.55.0
+

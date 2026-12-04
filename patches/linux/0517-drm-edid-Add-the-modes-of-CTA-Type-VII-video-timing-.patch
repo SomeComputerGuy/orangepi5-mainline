@@ -1,7 +1,7 @@
 From 0bd22a6c597c5715b10fcff77472fa747a390f49 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 7 Nov 2026 19:17:50 +0000
-Subject: [PATCH 517/785] drm/edid: Add the modes of CTA Type VII video timing
+Subject: [PATCH 517/787] drm/edid: Add the modes of CTA Type VII video timing
  data blocks
 
 CTA-861-H lets a CTA extension carry DisplayID Type VII timings (T7VTDB,
@@ -79,3 +79,6 @@ index 85d1b4e84976..674291067161 100644
  	if (drm_edid->edid->features & DRM_EDID_FEATURE_CONTINUOUS_FREQ)
  		num_modes += add_inferred_modes(connector, drm_edid);
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From f8ab7aa4abe5929ea7ea4d793f2e3344282a3fae Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 18:18:25 +0000
-Subject: [PATCH 260/785] media: rkvdec: vdpu381-vp9: keep the count table
+Subject: [PATCH 260/787] media: rkvdec: vdpu381-vp9: keep the count table
  cacheable
 
 After each frame that refreshes its frame context, rkvdec_vp9_done()
@@ -99,3 +99,6 @@ index 0f797e7012aa..c22b48d7b0bc 100644
  
  	dma_free_coherent(rkvdec->main_core->dev, vp9_ctx->priv_tbl.size,
  			  vp9_ctx->priv_tbl.cpu, vp9_ctx->priv_tbl.dma);
+-- 
+2.55.0
+

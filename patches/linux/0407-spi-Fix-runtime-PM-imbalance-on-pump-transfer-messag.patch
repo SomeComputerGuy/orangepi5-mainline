@@ -1,7 +1,7 @@
 From 4e7d4a03ac0eca5f581963962237f0d7c9f7b23c Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 10 Nov 2026 01:41:58 +0100
-Subject: [PATCH 407/785] spi: Fix runtime PM imbalance on pump transfer
+Subject: [PATCH 407/787] spi: Fix runtime PM imbalance on pump transfer
  message error
 
 The current SPI message pumping code may drop the runtime PM twice when
@@ -50,3 +50,6 @@ index 5b5b3bc5f0d8..85402217ebc4 100644
  			msg->status = ret;
  			spi_finalize_current_message(ctlr);
  
+-- 
+2.55.0
+

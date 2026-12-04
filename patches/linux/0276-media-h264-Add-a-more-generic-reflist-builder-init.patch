@@ -1,7 +1,7 @@
 From 9f3291ddf417ab8fd367a216fde713327b3416d1 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:40 +0200
-Subject: [PATCH 276/785] media: h264: Add a more generic reflist builder init
+Subject: [PATCH 276/787] media: h264: Add a more generic reflist builder init
 
 This should become part of a larger reflist builder rework.
 
@@ -117,3 +117,6 @@ index 0d9eaa956123..1833c0556963 100644
  /**
   * v4l2_h264_build_b_ref_lists() - Build the B0/B1 reference lists
   *
+-- 
+2.55.0
+

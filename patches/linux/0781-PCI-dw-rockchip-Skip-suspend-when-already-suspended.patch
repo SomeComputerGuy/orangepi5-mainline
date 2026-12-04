@@ -1,7 +1,7 @@
 From 2cf0776a7a16ff636077f2e7a9657ce033c7556d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 1 Dec 2026 23:40:40 +0000
-Subject: [PATCH 781/785] PCI: dw-rockchip: Skip suspend when already suspended
+Subject: [PATCH 781/787] PCI: dw-rockchip: Skip suspend when already suspended
 
 Keep the guard and the INTx mask read before dw_pcie_suspend_noirq() from
 our version of 'PCI: dw-rockchip: Add system PM support'; the applied
@@ -36,3 +36,6 @@ index 77e608efba08..6dab783ad909 100644
  	gpiod_set_value_cansleep(rockchip->rst_gpio, 0);
  	rockchip_pcie_phy_deinit(rockchip);
  	clk_bulk_disable_unprepare(rockchip->clk_cnt, rockchip->clks);
+-- 
+2.55.0
+

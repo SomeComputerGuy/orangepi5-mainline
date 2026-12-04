@@ -1,7 +1,7 @@
 From e3cd7620491c7494f8f8136f35dd9482b0158c50 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 9 Jun 2026 21:36:08 +0000
-Subject: [PATCH 208/785] drm/bridge: dw-hdmi-qp: Add TxFFE level control
+Subject: [PATCH 208/787] drm/bridge: dw-hdmi-qp: Add TxFFE level control
  support
 
 Extend the QP bridge configuration with a .hdmi_frl_set_ffe_level()
@@ -79,3 +79,6 @@ index 1cd8ee27b4d0..ee37e5fc36c1 100644
  };
  
  struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+-- 
+2.55.0
+

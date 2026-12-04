@@ -1,7 +1,7 @@
 From a58800d0486c05e0b7b6553ddf3af4f477ba1a79 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
-Subject: [PATCH 335/785] drm/bridge: dw-hdmi-qp: Stop the link training
+Subject: [PATCH 335/787] drm/bridge: dw-hdmi-qp: Stop the link training
  patterns when FRL training passes
 
 When the sink clears its LTP request on every lane, link training has
@@ -38,3 +38,6 @@ index a0ab7b947cc2..1646d7aa62a9 100644
  
  	dw_hdmi_qp_write(hdmi, flt_cfg, FLT_CONFIG1);
  
+-- 
+2.55.0
+

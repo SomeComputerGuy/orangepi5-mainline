@@ -1,7 +1,7 @@
 From a3b475401b9f873493bfced6f12f1e22d4742792 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 7 Apr 2026 00:33:45 +0300
-Subject: [PATCH 209/785] drm/rockchip: dw_hdmi_qp: Wire up TxFFE level control
+Subject: [PATCH 209/787] drm/rockchip: dw_hdmi_qp: Wire up TxFFE level control
 
 Implement the .set_ffe_level() PHY callback, enabling the FLT state
 machine to request FFE level adjustments from the PHY during FRL link
@@ -78,3 +78,6 @@ index 9e155da3356c..a59efabac1b8 100644
  
  	plat_data.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
  				      BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
+-- 
+2.55.0
+

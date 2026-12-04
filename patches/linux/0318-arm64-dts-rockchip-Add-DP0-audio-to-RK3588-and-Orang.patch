@@ -1,7 +1,7 @@
 From 12ff2304356c47ea560a0063a8a1923afb4869c5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 23:00:35 +0000
-Subject: [PATCH 318/785] arm64: dts: rockchip: Add DP0 audio to RK3588 and
+Subject: [PATCH 318/787] arm64: dts: rockchip: Add DP0 audio to RK3588 and
  Orange Pi 5/5B
 
 The RK3588 DisplayPort controller takes audio from SPDIF_TX2 or I2S4,
@@ -74,3 +74,6 @@ index ff81b355a29e..ea6374294de5 100644
  &usb_host0_xhci {
  	dr_mode = "otg";
  	usb-role-switch;
+-- 
+2.55.0
+

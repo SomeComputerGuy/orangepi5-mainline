@@ -1,7 +1,7 @@
 From 50a92dc98093801e50c4e31714ee991733c76f7a Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:43:48 +0000
-Subject: [PATCH 458/785] drm/display: hdmi-state-helper: Force a modeset on
+Subject: [PATCH 458/787] drm/display: hdmi-state-helper: Force a modeset on
  Colorspace or HDR metadata changes
 
 drm_atomic_helper_connector_hdmi_check() regenerates the InfoFrames into
@@ -275,3 +275,6 @@ index 36a84321ed56..c22fa6638298 100644
  	KUNIT_CASE(drm_test_check_disable_connector),
  	KUNIT_CASE(drm_test_check_hdmi_funcs_reject_rate),
  	KUNIT_CASE(drm_test_check_max_tmds_rate_bpc_fallback_rgb),
+-- 
+2.55.0
+

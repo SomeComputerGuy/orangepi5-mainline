@@ -1,7 +1,7 @@
 From c019860d9885dc6c1e0e406b21e5228013217c84 Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Mon, 5 Oct 2026 03:38:10 +0300
-Subject: [PATCH 147/785] drm/rockchip: dw_hdmi_qp: Use local dev variable
+Subject: [PATCH 147/787] drm/rockchip: dw_hdmi_qp: Use local dev variable
  consistently in bind()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -130,3 +130,6 @@ index df0e2bb1eedc..456bf2f194d7 100644
  				     "Failed to init bridge connector\n");
  
  	platform_set_drvdata(pdev, hdmi);
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 6ff0a5967186d0da07734e47dfb772afd869ca0c Mon Sep 17 00:00:00 2001
 From: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
 Date: Mon, 5 Oct 2026 11:11:57 +0000
-Subject: [PATCH 402/785] PM: suspend: Do not call suspend_ops->begin()/end()
+Subject: [PATCH 402/787] PM: suspend: Do not call suspend_ops->begin()/end()
  for s2idle
 
 Commit 7602c0ec0bbf ("firmware: psci: Set
@@ -78,3 +78,6 @@ index 57c44268698f..32c055df02da 100644
  }
  
  static void platform_recover(suspend_state_t state)
+-- 
+2.55.0
+

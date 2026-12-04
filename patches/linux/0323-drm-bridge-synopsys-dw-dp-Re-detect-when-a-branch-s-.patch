@@ -1,7 +1,7 @@
 From 9371d75c0ed1fb8529895bc3544c16c4c9a12e9e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 31 Oct 2026 07:52:43 +0000
-Subject: [PATCH 323/785] drm/bridge: synopsys: dw-dp: Re-detect when a
+Subject: [PATCH 323/787] drm/bridge: synopsys: dw-dp: Re-detect when a
  branch's downstream port changes
 
 A DP branch device (dock, adapter) stays connected while monitors are
@@ -67,3 +67,6 @@ index 4164f083c392..646ea416dce4 100644
  	if (!long_hpd) {
  		if (dw_dp_needs_link_retrain(dp)) {
  			ret = dw_dp_link_retrain(dp);
+-- 
+2.55.0
+

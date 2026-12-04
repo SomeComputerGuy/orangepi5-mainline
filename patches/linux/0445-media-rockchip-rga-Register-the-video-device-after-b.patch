@@ -1,7 +1,7 @@
 From fcadf611d137d93e47502e0556b1495958593d41 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Tue, 3 Nov 2026 01:01:16 +0000
-Subject: [PATCH 445/785] media: rockchip: rga: Register the video device after
+Subject: [PATCH 445/787] media: rockchip: rga: Register the video device after
  binding the cores
 
 rga_bind() registers the video device before it binds the cores. When
@@ -85,3 +85,6 @@ index e50c6db9c513..96cb8ad8ca3a 100644
  rel_m2m:
  	v4l2_m2m_release(rga->m2m_dev);
  rel_vdev:
+-- 
+2.55.0
+

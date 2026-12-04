@@ -1,7 +1,7 @@
 From d6ecd72e1e970460632f4f3dd293649c6856d97e Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Wed, 21 Oct 2026 20:05:29 +0200
-Subject: [PATCH 064/785] usb: dwc3: core: add post PHY registration hook for
+Subject: [PATCH 064/787] usb: dwc3: core: add post PHY registration hook for
  platform glue
 
 Add support for custom PHY handling steps in platform glue code
@@ -62,3 +62,6 @@ index f3dabb37f806..5f745838b30c 100644
  #if IS_ENABLED(CONFIG_USB_DWC3_HOST) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
  int dwc3_host_init(struct dwc3 *dwc);
  void dwc3_host_exit(struct dwc3 *dwc);
+-- 
+2.55.0
+

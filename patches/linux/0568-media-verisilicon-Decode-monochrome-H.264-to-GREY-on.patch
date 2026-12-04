@@ -1,7 +1,7 @@
 From 168ccccda6b1a390ed9fb79f4afd97772b300a71 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 10:39:13 +0000
-Subject: [PATCH 568/785] media: verisilicon: Decode monochrome H.264 to GREY
+Subject: [PATCH 568/787] media: verisilicon: Decode monochrome H.264 to GREY
  on Rockchip
 
 The G1 and VDPU2 decoders write the direct mode motion vectors of a
@@ -295,3 +295,6 @@ index f5c771cf85c7..cce7769de3d8 100644
  	{
  		.fourcc = V4L2_PIX_FMT_H264_SLICE,
  		.codec_mode = HANTRO_MODE_H264_DEC,
+-- 
+2.55.0
+

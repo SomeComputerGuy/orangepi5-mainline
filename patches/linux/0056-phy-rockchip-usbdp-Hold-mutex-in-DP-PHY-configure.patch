@@ -1,7 +1,7 @@
 From 3c07bba4ede87f20048c9c6521380a3f1905ab1d Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 17:06:10 +0200
-Subject: [PATCH 056/785] phy: rockchip: usbdp: Hold mutex in DP PHY configure
+Subject: [PATCH 056/787] phy: rockchip: usbdp: Hold mutex in DP PHY configure
 
 rk_udphy_dp_phy_configure() accesses some variables from the struct
 rk_udphy, which are updated independently from the USB-C framework.
@@ -39,3 +39,6 @@ index 9864024b9c0a..2888a0a97088 100644
  	if (dp->set_rate) {
  		ret = rk_udphy_dp_phy_verify_link_rate(udphy, dp);
  		if (ret)
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 998c9d77c427b00f8a1b7bdedf91c0b4500cd087 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 2 Nov 2026 06:21:53 +0000
-Subject: [PATCH 333/785] drm/rockchip: dw_hdmi_qp: Always derive the link
+Subject: [PATCH 333/787] drm/rockchip: dw_hdmi_qp: Always derive the link
  configuration in atomic_check
 
 dw_hdmi_qp_rockchip_encoder_atomic_check() skips the PHY setup and the
@@ -66,3 +66,6 @@ index ef3b927dac93..8e35d8ce25ff 100644
  	hdmi->phy_bpc = phy_cfg.hdmi.bpc;
  
  	s->output_type = DRM_MODE_CONNECTOR_HDMIA;
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From add78f56ac0a0ad337c60ea0710a2b2d8a1490c8 Mon Sep 17 00:00:00 2001
 From: Chancel Liu <chancel.liu@nxp.com>
 Date: Sun, 13 Sep 2026 19:25:02 +0900
-Subject: [PATCH 766/785] ASoC: audio-graph-card2: Free jack GPIOs on card
+Subject: [PATCH 766/787] ASoC: audio-graph-card2: Free jack GPIOs on card
  remove
 
 audio-graph-card2 uses graph_util_card_probe() to set up the headphone
@@ -35,3 +35,6 @@ index 9fb3d3df5cf6..e11bc8135cb0 100644
  	card->owner	= THIS_MODULE;
  	card->dev	= dev;
  
+-- 
+2.55.0
+

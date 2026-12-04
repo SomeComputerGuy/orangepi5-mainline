@@ -1,7 +1,7 @@
 From e9cf127ef29834a6f5471713321181a465b4d776 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 21:09:39 +0000
-Subject: [PATCH 690/785] media: verisilicon: Size the VP8 segment map for the
+Subject: [PATCH 690/787] media: verisilicon: Size the VP8 segment map for the
  largest frame
 
 The segment map is allocated at STREAMON for the CAPTURE format of that
@@ -38,3 +38,6 @@ index 381bc1d3bfda..12907f000a92 100644
  	segment_map_size = round_up(DIV_ROUND_UP(mb_width * mb_height, 4), 64);
  
  	/*
+-- 
+2.55.0
+

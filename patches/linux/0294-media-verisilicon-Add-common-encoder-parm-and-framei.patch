@@ -1,7 +1,7 @@
 From 1698a62085de19885d3e8fb182f5c1cc58f437d0 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paulk@sys-base.io>
 Date: Fri, 22 May 2026 12:16:50 +0200
-Subject: [PATCH 294/785] media: verisilicon: Add common encoder parm and
+Subject: [PATCH 294/787] media: verisilicon: Add common encoder parm and
  frameintervals ioctls
 
 This introduces the required encoder ioctls for configuring the
@@ -188,3 +188,6 @@ index e4c9d7b3c366..35c226b0c3b9 100644
  
  	.vidioc_decoder_cmd = v4l2_m2m_ioctl_stateless_decoder_cmd,
  	.vidioc_try_decoder_cmd = v4l2_m2m_ioctl_stateless_try_decoder_cmd,
+-- 
+2.55.0
+

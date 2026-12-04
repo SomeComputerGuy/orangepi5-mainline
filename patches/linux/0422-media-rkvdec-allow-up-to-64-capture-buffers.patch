@@ -1,7 +1,7 @@
 From a652e24160e5f1ad0d27629aed6cdb2ece5548ee Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Tue, 20 Oct 2026 20:25:43 +0000
-Subject: [PATCH 422/785] media: rkvdec: allow up to 64 capture buffers
+Subject: [PATCH 422/787] media: rkvdec: allow up to 64 capture buffers
 
 The capture queue does not set max_num_buffers, so videobuf2 limits it to
 VB2_MAX_FRAME (32) buffers. Every reference frame must be a capture
@@ -36,3 +36,6 @@ index e291902d1fae..4b8a509f416c 100644
  
  	return vb2_queue_init(dst_vq);
  }
+-- 
+2.55.0
+

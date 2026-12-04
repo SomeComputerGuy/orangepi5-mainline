@@ -1,7 +1,7 @@
 From cb572535fb01df02d046701b4ef6141012d460e1 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 1 Nov 2026 06:35:55 +0000
-Subject: [PATCH 367/785] clk: rockchip: pll: Compute RK3588 PLL settings for
+Subject: [PATCH 367/787] clk: rockchip: pll: Compute RK3588 PLL settings for
  any rate
 
 The RK3588 PLL is fractional: Fout = 24 MHz * (m + k / 65536) / p / 2^s
@@ -184,3 +184,6 @@ index 72b36bba3152..ce0b5d1fcb03 100644
  
  #define PLL(_type, _id, _name, _pnames, _flags, _con, _mode, _mshift,	\
  		_lshift, _pflags, _rtable)				\
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From a310d7d22ae9f029b33fece4dc01b5b3fe0cef03 Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:27:13 +0000
-Subject: [PATCH 525/785] drm/bridge: synopsys: Add VTEM EMP support
+Subject: [PATCH 525/787] drm/bridge: synopsys: Add VTEM EMP support
 
 Add code to pack and schedule VTEM EMPs.
 
@@ -108,3 +108,6 @@ index 2a36a5565b55..33315f2c1d9c 100644
  #define PKTSCHED_AMD_TX_EN				BIT(8)
  #define PKTSCHED_GCP_TX_EN				BIT(3)
  #define PKTSCHED_AUDS_TX_EN				BIT(2)
+-- 
+2.55.0
+

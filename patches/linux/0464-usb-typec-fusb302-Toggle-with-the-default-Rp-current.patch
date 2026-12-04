@@ -1,7 +1,7 @@
 From badb4da993256b45681e5560dd72d33602b1a642 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Wed, 4 Nov 2026 18:46:09 +0000
-Subject: [PATCH 464/785] usb: typec: fusb302: Toggle with the default Rp
+Subject: [PATCH 464/787] usb: typec: fusb302: Toggle with the default Rp
  current
 
 tcpm_start_toggling() programs the Rp current that tcpm asks for, which
@@ -72,3 +72,6 @@ index 3f11e60489a4..8130223fa5b8 100644
  	/* set polarity and pull_up, pull_down */
  	ret = fusb302_set_cc_polarity_and_pull(chip, cc_polarity, true, false);
  	if (ret < 0) {
+-- 
+2.55.0
+

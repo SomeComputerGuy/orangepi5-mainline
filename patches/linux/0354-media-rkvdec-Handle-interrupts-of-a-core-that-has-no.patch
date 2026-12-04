@@ -1,7 +1,7 @@
 From 0a3974bba0ee6261f4991da30803d8e4e10f00c9 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 30 Oct 2026 09:40:39 +0000
-Subject: [PATCH 354/785] media: rkvdec: Handle interrupts of a core that has
+Subject: [PATCH 354/787] media: rkvdec: Handle interrupts of a core that has
  no job
 
 rkvdec_irq_handler() takes the context from core->curr_ctx and
@@ -200,3 +200,6 @@ index 338ce1efb3cd..1cfa922b8e9a 100644
  	struct clk_bulk_data *clocks;
  	unsigned int num_clocks;
  	struct clk *axi_clk;
+-- 
+2.55.0
+

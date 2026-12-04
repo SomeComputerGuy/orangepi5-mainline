@@ -1,7 +1,7 @@
 From 57740c51ab35d5f8a35d7df43765a73a59eb375c Mon Sep 17 00:00:00 2001
 From: Sascha Hauer <s.hauer@pengutronix.de>
 Date: Mon, 24 Aug 2026 08:39:36 +0200
-Subject: [PATCH 420/785] media: verisilicon: Allow the EOS event to be
+Subject: [PATCH 420/787] media: verisilicon: Allow the EOS event to be
  subscribed
 
 hantro queues a V4L2_EVENT_EOS in three places.  vidioc_encoder_cmd()
@@ -73,3 +73,6 @@ index 1092cb4e6652..6e2598b3a18d 100644
  	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
  
  	.vidioc_streamon = v4l2_m2m_ioctl_streamon,
+-- 
+2.55.0
+

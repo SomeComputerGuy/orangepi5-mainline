@@ -1,7 +1,7 @@
 From 85a9f07cdf3e575ed68c8931e4f526a230cf1e49 Mon Sep 17 00:00:00 2001
 From: Yao Zi <me@ziyao.cc>
 Date: Thu, 5 Nov 2026 00:12:56 +0000
-Subject: [PATCH 401/785] pmdomain: rockchip: Only put clocks that have been
+Subject: [PATCH 401/787] pmdomain: rockchip: Only put clocks that have been
  successfully obtained
 
 Since pd->num_clks represents the number of clocks described in
@@ -43,3 +43,6 @@ index e193f978d5f3..538e7e2d148e 100644
  	return error;
  }
  
+-- 
+2.55.0
+

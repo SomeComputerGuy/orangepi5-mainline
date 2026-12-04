@@ -1,7 +1,7 @@
 From a3c7d6ec30b7c4f0f8e67f985026ebeb7b469c2e Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Fri, 13 Nov 2026 11:19:33 +0000
-Subject: [PATCH 674/785] arm64: dts: rockchip: Add the reset lines of the
+Subject: [PATCH 674/787] arm64: dts: rockchip: Add the reset lines of the
  RK3588 AV1 IOMMU
 
 The AV1 IOMMU shares the four AV1 resets with the decoder. Describe
@@ -28,3 +28,6 @@ index 59506dbe0567..5626c514dba8 100644
  	};
  
  	vicap: video-capture@fdce0000 {
+-- 
+2.55.0
+

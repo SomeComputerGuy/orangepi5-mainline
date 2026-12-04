@@ -1,7 +1,7 @@
 From b87563bff7bc5079b768cc24ca62c2c3081d8cb4 Mon Sep 17 00:00:00 2001
 From: Igor Paunovic <royalnet026@gmail.com>
 Date: Sat, 8 Aug 2026 11:57:22 +0200
-Subject: [PATCH 455/785] drm/rockchip: dw_dp: Attach "max bpc" connector
+Subject: [PATCH 455/787] drm/rockchip: dw_dp: Attach "max bpc" connector
  property
 
 The dw-dp bridge already filters candidate output formats on
@@ -70,3 +70,6 @@ index 59c66b657031..d9aa8b31a0dd 100644
  	return 0;
  }
  
+-- 
+2.55.0
+

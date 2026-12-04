@@ -1,7 +1,7 @@
 From f6d4de0732f2ace97226be09e5a587fb82c6caa4 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:01 +0200
-Subject: [PATCH 047/785] phy: rockchip: usbdp: Use FIELD_PREP_WM16_CONST
+Subject: [PATCH 047/787] phy: rockchip: usbdp: Use FIELD_PREP_WM16_CONST
 
 Cleanup code by replacing open-coded version of FIELD_PREP_WM16_CONST
 with the existing helper macro.
@@ -48,3 +48,6 @@ index 9dae41239e48..d95a44835caf 100644
  }
  
  #define RK_UDPHY_GEN_GRF_REG(offset, bitend, bitstart, disable, enable) \
+-- 
+2.55.0
+

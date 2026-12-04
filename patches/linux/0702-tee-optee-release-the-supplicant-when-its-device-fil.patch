@@ -1,7 +1,7 @@
 From b545ea23163b43518f286ee8cbda7a6952a81bd5 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sun, 15 Nov 2026 00:17:22 +0000
-Subject: [PATCH 702/785] tee: optee: release the supplicant when its device
+Subject: [PATCH 702/787] tee: optee: release the supplicant when its device
  file is closed
 
 optee_supp_release() runs from .release, i.e. on the context's last
@@ -81,3 +81,6 @@ index 51624443359b..0278dc6b0119 100644
  	.supp_recv = optee_supp_recv,
  	.supp_send = optee_supp_send,
  	.shm_register = optee_shm_register_supp,
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 648c2f6af109b34bf5c7824f9db8a117842671dc Mon Sep 17 00:00:00 2001
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Date: Tue, 1 Sep 2026 21:50:26 +0300
-Subject: [PATCH 117/785] drm/connector: hdmi: Handle reset() state allocation
+Subject: [PATCH 117/787] drm/connector: hdmi: Handle reset() state allocation
  failure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,3 +43,6 @@ index b69e3776b153..290c54e37621 100644
  	}
  
  	drm_connector_attach_max_bpc_property(connector, 8, max_bpc);
+-- 
+2.55.0
+

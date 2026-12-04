@@ -1,7 +1,7 @@
 From e39041f5264b07e400b647d4a3023286e416351f Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Mon, 1 Jun 2026 15:42:59 +0200
-Subject: [PATCH 232/785] drm/rockchip: Select SND_SOC_HDMI_CODEC for
+Subject: [PATCH 232/787] drm/rockchip: Select SND_SOC_HDMI_CODEC for
  ROCKCHIP_DW_HDMI_QP
 
 The HDMI QP bridge driver supports HDMI audio, but this requires
@@ -30,3 +30,6 @@ index 4e58685f58ff..b276c90e1027 100644
  	help
  	  Choose this option if you have a Rockchip soc chipset.
  	  This driver provides kernel mode setting and buffer
+-- 
+2.55.0
+

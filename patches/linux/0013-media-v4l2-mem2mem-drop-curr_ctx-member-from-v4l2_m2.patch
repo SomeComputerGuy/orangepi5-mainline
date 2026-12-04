@@ -1,7 +1,7 @@
 From 8023b6a55b578bab65047e318092181694339c65 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:47 +0200
-Subject: [PATCH 013/785] media: v4l2-mem2mem: drop curr_ctx member from
+Subject: [PATCH 013/787] media: v4l2-mem2mem: drop curr_ctx member from
  v4l2_m2m_dev struct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -165,3 +165,6 @@ index a65cbb124cfe..60cca9419516 100644
  	m2m_dev->m2m_ops = m2m_ops;
  	INIT_LIST_HEAD(&m2m_dev->job_queue);
  	spin_lock_init(&m2m_dev->job_spinlock);
+-- 
+2.55.0
+

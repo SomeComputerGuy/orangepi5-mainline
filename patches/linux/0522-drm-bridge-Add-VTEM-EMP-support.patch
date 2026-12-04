@@ -1,7 +1,7 @@
 From 19aadd36393e2b643972c36cee7dea73ba33fdb8 Mon Sep 17 00:00:00 2001
 From: Derek Foreman <derek.foreman@collabora.com>
 Date: Sat, 7 Nov 2026 20:26:24 +0000
-Subject: [PATCH 522/785] drm/bridge: Add VTEM EMP support
+Subject: [PATCH 522/787] drm/bridge: Add VTEM EMP support
 
 Add setters and support bit for VTEM emp to the bridge.
 
@@ -154,3 +154,6 @@ index 67191df0cb67..b6d094797af4 100644
  };
  
  /**
+-- 
+2.55.0
+

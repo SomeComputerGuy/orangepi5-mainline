@@ -1,7 +1,7 @@
 From 02619c5005851ba777f79c1ed5ac0e5df712f17b Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Sat, 21 Nov 2026 03:15:10 +0000
-Subject: [PATCH 738/785] media: rockchip: iep2: fail the probe if the IOMMU
+Subject: [PATCH 738/787] media: rockchip: iep2: fail the probe if the IOMMU
  domain allocation fails (b4/iep2 v4)
 
 
@@ -29,3 +29,6 @@ index 83b7e46a9191..fce77d32889a 100644
  	}
  
  	pm_runtime_set_autosuspend_delay(dev, IEP_AUTOSUSPEND_MS);
+-- 
+2.55.0
+

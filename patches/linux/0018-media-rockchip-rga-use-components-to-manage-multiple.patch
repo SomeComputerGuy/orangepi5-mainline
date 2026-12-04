@@ -1,7 +1,7 @@
 From ebb7a7ab79e506bf126e4c0bbdd4ccfe56a45936 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
 Date: Wed, 16 Sep 2026 17:09:52 +0200
-Subject: [PATCH 018/785] media: rockchip: rga: use components to manage
+Subject: [PATCH 018/787] media: rockchip: rga: use components to manage
  multiple cores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -363,3 +363,6 @@ index 52e899a7ae65..13c0e469c07c 100644
  MODULE_AUTHOR("Jacob Chen <jacob-chen@iotwrt.com>");
  MODULE_DESCRIPTION("Rockchip Raster 2d Graphic Acceleration Unit");
  MODULE_LICENSE("GPL");
+-- 
+2.55.0
+

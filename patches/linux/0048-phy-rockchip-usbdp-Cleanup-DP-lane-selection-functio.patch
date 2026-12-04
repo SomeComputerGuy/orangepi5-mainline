@@ -1,7 +1,7 @@
 From 09d44392019b8bc2a4827d18ad03af93a4444931 Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 15 Sep 2026 15:50:02 +0200
-Subject: [PATCH 048/785] phy: rockchip: usbdp: Cleanup DP lane selection
+Subject: [PATCH 048/787] phy: rockchip: usbdp: Cleanup DP lane selection
  function
 
 Use FIELD_PREP_WM16() helpers to simplify the DP lane selection
@@ -60,3 +60,6 @@ index d95a44835caf..8874f8429a67 100644
  }
  
  static void rk_udphy_dp_lane_enable(struct rk_udphy *udphy, int dp_lanes)
+-- 
+2.55.0
+

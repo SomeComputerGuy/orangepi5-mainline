@@ -1,7 +1,7 @@
 From 921a2c67981073f2a6c33f307dbf122df6b9847f Mon Sep 17 00:00:00 2001
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 Date: Tue, 18 Aug 2026 21:10:12 +0200
-Subject: [PATCH 097/785] drm/connector: Cache out-of-band hotplug events
+Subject: [PATCH 097/787] drm/connector: Cache out-of-band hotplug events
 
 When the USB-C state machine finished negotiating DP AltMode before the
 DRM device has been probed, the out-of-band hotplug events fired to
@@ -224,3 +224,6 @@ index c808958a2188..466888b6c838 100644
  }
  
  static int __init drm_core_init(void)
+-- 
+2.55.0
+

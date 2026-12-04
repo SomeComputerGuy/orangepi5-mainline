@@ -1,7 +1,7 @@
 From 667a9c354efb5909594edbe28dcfb84aa9c4bee4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@kernel.org>
 Date: Tue, 29 Sep 2026 03:45:02 +0000
-Subject: [PATCH 645/785] genirq/msi: Provide
+Subject: [PATCH 645/787] genirq/msi: Provide
  msi_device_domain_restore_msi_msgs()
 
 Devices that provide the message store for MSI interrupts in their own
@@ -81,3 +81,6 @@ index df460a574d80..8fb855b5e09f 100644
 +	}
 +}
 +EXPORT_SYMBOL_GPL(msi_device_domain_restore_msi_msgs);
+-- 
+2.55.0
+

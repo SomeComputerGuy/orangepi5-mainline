@@ -1,7 +1,7 @@
 From adae6b995e2e8770ac79acfe91c2fc0781cd785d Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Mon, 30 Nov 2026 09:41:07 +0000
-Subject: [PATCH 777/785] media: verisilicon: av1: Refuse frames 57 to 64
+Subject: [PATCH 777/787] media: verisilicon: av1: Refuse frames 57 to 64
  pixels high
 
 The RK3588 AV1 decoder never finishes a frame that is 8 blocks (57 to 64
@@ -34,3 +34,6 @@ index cf13de8a45e6..cf0ee58e9ba8 100644
  	ctrls->film_grain =
  	    hantro_get_ctrl(ctx, V4L2_CID_STATELESS_AV1_FILM_GRAIN);
  
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From 9555edcf592c0a29ddcf2d31c607e16a32f54a20 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 5 Nov 2026 20:44:25 +0000
-Subject: [PATCH 507/785] media: uapi: mpeg2: document that D-pictures are
+Subject: [PATCH 507/787] media: uapi: mpeg2: document that D-pictures are
  optional
 
 MPEG-1 D-pictures (DC coefficients only) are rare and not every MPEG-1
@@ -33,3 +33,6 @@ index 89aef9524f18..1aef1a868563 100644
      * - __u8
        - ``picture_structure``
        - Picture structure (1: interlaced top field, 2: interlaced bottom field,
+-- 
+2.55.0
+

@@ -1,7 +1,7 @@
 From a0a45dd26afb1b65a18e94abfceed8ebdb45887f Mon Sep 17 00:00:00 2001
 From: Haobo Cheng <i@4t.pw>
 Date: Tue, 4 Aug 2026 16:34:34 +0800
-Subject: [PATCH 095/785] usb: typec: mux: initialize orientation switch array
+Subject: [PATCH 095/787] usb: typec: mux: initialize orientation switch array
 
 Commit a53b4f9c51a9 ("usb: typec: mux: avoid duplicated orientation
 switches") started using the orientation switch result array as state for
@@ -38,3 +38,6 @@ index afa6fc181397..57149f537692 100644
  	struct typec_switch *sw;
  	int count;
  	int err;
+-- 
+2.55.0
+

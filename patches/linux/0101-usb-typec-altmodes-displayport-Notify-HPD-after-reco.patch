@@ -1,7 +1,7 @@
 From 9c9e76db8923733b42f3369fd6bcf30008e8a514 Mon Sep 17 00:00:00 2001
 From: Arun Iyengar <aiyengar1990@gmail.com>
 Date: Thu, 29 Oct 2026 22:17:27 +0000
-Subject: [PATCH 101/785] usb: typec: altmodes/displayport: Notify HPD after
+Subject: [PATCH 101/787] usb: typec: altmodes/displayport: Notify HPD after
  reconfiguring with HPD high
 
 A Configure command sent while the sink asserts HPD, for example after
@@ -48,3 +48,6 @@ index 51c92dd887ab..dc26738340a0 100644
  	}
  
  	return dp_altmode_notify(dp);
+-- 
+2.55.0
+
