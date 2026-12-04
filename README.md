@@ -132,7 +132,7 @@ Not finished. Listed so you know what is coming; no dates.
   the image (`PHP_SMMU=off` in `scripts/build-uboot.sh`) until the stock kernel has the IOMMU
   suspend fixes.
 - Crypto engine: driver ported; self-tests and the hardware random number generator pass
-  on the board. A test under concurrent load is pending.
+  on the board, also under the full-load test below.
 - OP-TEE with a firmware TPM and secure storage: on the board, OP-TEE's test suite (no
   failures), TPM sealing, PCRs, a TPM-unlocked LUKS volume, and TPM state over 3 of 3 reboots
   pass. Upgrading the Debian OP-TEE client package while the TPM is in use no longer hangs
@@ -163,9 +163,8 @@ rkvdec, RGA, IEP, crypto and I/O pass. The Hantro and AV1 decoders, the H.264/HE
 JPEG decoder return errors or a wrong frame under this load, and DisplayPort logs AUX timeouts.
 Being fixed.
 
-Known problems: rare crash (SError) when a video decoder's IOMMU is switched on during video
-decoding (fix passed on the board, comes with the next kernel); the Hantro H.264 decoder can
-stop after long AV1 decoding runs (fix passed on the board, comes with the next kernel); two
+Known problems: rare crash (SError) when a video decoder's IOMMU is switched on after the
+decoder hung (fix in the kernel; passes with a forced failure, not yet seen on a real hang); two
 H.264 conformance streams occasionally decode wrongly (under 2 % of runs) on the Hantro
 decoder; rare "No Signal" after HDMI FRL mode changes; rare black DP output after a mode
 change; underruns at 1366x768 on both outputs; some VP9 conformance streams fail; an SD card
@@ -174,8 +173,9 @@ inserted while the board is running is not seen until reboot (fix written, board
 Not tested yet: the SD images built from the current kernel (the last boot test was on an
 older one), NVMe and PCIe suspend, 8K output (no 8K display), DisplayPort audio, HDMI audio
 beyond stereo LPCM (8 channels, 96/192 kHz, Dolby/DTS passthrough), HDMI VRR and ALLM end to
-end, the headphone jack by ear, USB-C device mode, cameras and MIPI DSI panels
-(`patches/linux-extra`, no hardware attached).
+end, 480i/576i HDMI output on screen, DisplayPort through the HDMI PHY (no sink on it), a
+USB webcam error-path fix (no webcam attached), the headphone jack by ear, USB-C device mode,
+cameras and MIPI DSI panels (`patches/linux-extra`, no hardware attached).
 
 ## Licensing
 
