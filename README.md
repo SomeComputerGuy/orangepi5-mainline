@@ -120,6 +120,10 @@ Not finished. Listed so you know what is coming; no dates.
 - VC-1 decode: passes on the board (9 streams identical to the software decoder); in the
   current kernel.
 - VP9: one group of conformance streams (very small frame sizes) still fails.
+- AV1 decoder fixes that pass on the board and come with the next kernel: references
+  looked up by timestamp, line stride for widths not a multiple of 64, frames 8 pixels
+  wide or narrower and frames 57 to 64 pixels high refused instead of decoded wrongly or
+  hanging, and a use-after-free when buffers are removed during a decode.
 - Encoders: an FFmpeg encoder is planned; today only GStreamer can use them.
 - HDR10+ and Dolby Vision video: decoding with the metadata kept is in testing. Sending HDR10+
   metadata to the TV needs a kernel interface that does not exist yet (planned). Dolby Vision
@@ -167,8 +171,10 @@ Known problems: rare crash (SError) when a video decoder's IOMMU is switched on 
 decoder hung (fix in the kernel; passes with a forced failure, not yet seen on a real hang); two
 H.264 conformance streams occasionally decode wrongly (under 2 % of runs) on the Hantro
 decoder; rare "No Signal" after HDMI FRL mode changes; rare black DP output after a mode
-change; underruns at 1366x768 on both outputs; some VP9 conformance streams fail; an SD card
-inserted while the board is running is not seen until reboot (fix written, board test pending).
+change; underruns at 1366x768 on both outputs; some VP9 conformance streams fail; VP9 4K
+with very large frames (several MB each) times out on the rkvdec decoder when FFmpeg decodes
+with more than one thread (one thread is exact); an SD card inserted while the board is
+running is not seen until reboot (fix written, board test pending).
 
 Not tested yet: the SD images built from the current kernel (the last boot test was on an
 older one), NVMe and PCIe suspend, 8K output (no 8K display), DisplayPort audio, HDMI audio
